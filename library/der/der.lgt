@@ -22,16 +22,16 @@
 :- object(der).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-21,
+		date is 2026-12-23,
 		comment is 'ASN.1 Distinguished Encoding Rules (DER) codec for common universal types and tagged values. Implements the schema-independent checks described in the library notes.'
 	]).
 
 	:- public(parse/2).
 	:- mode(parse(@list(byte), -ground), one_or_error).
 	:- info(parse/2, [
-		comment is 'Decodes exactly one DER value. Rejects trailing bytes.',
+		comment is 'Decodes exactly one DER value. Returns character strings and times as code lists. Rejects trailing bytes.',
 		argnames is ['Bytes', 'Term'],
 		exceptions is [
 			'``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable' - instantiation_error,
@@ -45,7 +45,7 @@
 	:- public(parse/3).
 	:- mode(parse(@list(byte), -ground, -list(byte)), one_or_error).
 	:- info(parse/3, [
-		comment is 'Decodes one DER value from the start of Bytes and returns the unconsumed byte list.',
+		comment is 'Decodes one DER value from the start of Bytes and returns the unconsumed byte list. Returns character strings and times as code lists.',
 		argnames is ['Bytes', 'Term', 'Rest'],
 		exceptions is [
 			'``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable' - instantiation_error,
@@ -59,7 +59,7 @@
 	:- public(generate/2).
 	:- mode(generate(@ground, -list(byte)), one_or_error).
 	:- info(generate/2, [
-		comment is 'Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by their complete encodings.',
+		comment is 'Encodes one ground ASN.1 value as a DER byte list. Character string and time arguments accept atoms or character code lists. SET OF elements are sorted by their complete encodings.',
 		argnames is ['Term', 'Bytes'],
 		exceptions is [
 			'``Term`` is not ground' - instantiation_error,
@@ -77,8 +77,7 @@
 
 	parse(Bytes, Term) :-
 		context(Context),
-		check(list(byte), Bytes, Context),
-		parse(Bytes, Value, Tail),
+		parse(Bytes, Value, Tail, Context),
 		(	Tail == [] ->
 			Term = Value
 		;	domain_error(der_byte_sequence, Bytes)
@@ -86,12 +85,15 @@
 
 	parse(Bytes, Term, Rest) :-
 		context(Context),
+		parse(Bytes, Term, Rest, Context).
+
+	parse(Bytes, Term, Rest, Context) :-
 		check(list(byte), Bytes, Context),
 		length(Bytes, Size),
 		(	decode(Bytes, Size, Value, Tail, _) ->
 			Term = Value,
 			Rest = Tail
-		;	domain_error(der_byte_sequence, Bytes)
+		;	throw(error(domain_error(der_byte_sequence, Bytes), Context))
 		).
 
 	generate(Term, Bytes) :-
@@ -294,8 +296,9 @@
 		!,
 		Arcs = [_| _],
 		encode_arcs(Arcs, Bytes).
-	encode_primitive(utf8_string(Codes), 12, Bytes) :-
+	encode_primitive(utf8_string(Text), 12, Bytes) :-
 		!,
+		text_codes(Text, Codes),
 		utf_8::codes_to_bytes(Codes, Bytes).
 	encode_primitive(Term, Number, Bytes) :-
 		primitive(Number, Bytes, Term).
@@ -339,13 +342,17 @@
 	primitive(4, Bytes, octet_string(Bytes)) :-
 		valid(list(byte), Bytes).
 	primitive(5, [], null).
-	primitive(18, Codes, numeric_string(Codes)) :-
+	primitive(18, Codes, numeric_string(Text)) :-
+		text_codes(Text, Codes),
 		valid_string(Codes, numeric).
-	primitive(19, Codes, printable_string(Codes)) :-
+	primitive(19, Codes, printable_string(Text)) :-
+		text_codes(Text, Codes),
 		valid_string(Codes, printable).
-	primitive(22, Codes, ia5_string(Codes)) :-
+	primitive(22, Codes, ia5_string(Text)) :-
+		text_codes(Text, Codes),
 		valid_string(Codes, ia5).
-	primitive(23, Codes, utc_time(Codes)) :-
+	primitive(23, Codes, utc_time(Text)) :-
+		text_codes(Text, Codes),
 		Codes = [A,B| Rest],
 		two_digits(A, B, Short),
 		(	Short < 50 ->
@@ -353,15 +360,24 @@
 		;	Year is 1900 + Short
 		),
 		date_time(Year, Rest, [90]).
-	primitive(24, Codes, generalized_time(Codes)) :-
+	primitive(24, Codes, generalized_time(Text)) :-
+		text_codes(Text, Codes),
 		Codes = [A,B,C,D| Rest],
 		two_digits(A, B, Century),
 		two_digits(C, D, Short),
 		Year is Century * 100 + Short,
 		date_time(Year, Rest, Suffix),
 		time_suffix(Suffix).
-	primitive(26, Codes, visible_string(Codes)) :-
+	primitive(26, Codes, visible_string(Text)) :-
+		text_codes(Text, Codes),
 		valid_string(Codes, visible).
+
+	% Decoding always returns codes. Some backends also classify [] as an atom.
+	text_codes(Text, Codes) :-
+		(	Text \== [], atom(Text) ->
+			atom_codes(Text, Codes)
+		;	Codes = Text
+		).
 
 	% INTEGER uses the shortest signed two's-complement representation
 	minimal_integer([_]) :-

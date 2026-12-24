@@ -35,10 +35,11 @@ _-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
 Custom size, alphabet, and representation (atoms, lists of characters,
 or lists of character codes) are supported using a parametric object.
 
-The generation of random identifiers uses the `/dev/urandom` random number
-generator when available. This includes macOS, Linux, *BSD, and other POSIX
-operating systems. On Windows, a pseudo-random generator is used, randomized
-using the current wall time.
+Identifier generation uses `crypto::random_bytes/2`. When the
+[`secure_random` library](../secure_random/NOTES.md) cannot supply bytes,
+[`crypto`](../crypto/NOTES.md) uses a generator seeded from CPU time and,
+when available, the process ID and wall time. This fallback is not
+cryptographically secure.
 
 See also the `cuid2`, `ids`, `ksuid`, `snowflakeid`, `sqids`, `typeid`,
 `ulid`, and `uuid` libraries.

@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="x25519" href="x25519_0.html" />
-    <link rel="prev" title="crypto" href="crypto_0.html" />
+    <link rel="next" title="kem_protocol" href="kem_protocol_0.html" />
+    <link rel="prev" title="crypto_xwing" href="crypto_xwing_0.html" />
    
 </head>
 
@@ -121,10 +121,31 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#crs-projections"><span class="xref std std-ref">crs_projections</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#crypto"><span class="xref std std-ref">crypto</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="authenticated_channel_0.html">authenticated_channel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="authenticated_channel_binary_0.html">authenticated_channel_binary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="crypto_0.html">crypto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_ed25519_0.html">crypto_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_der_0.html">crypto_key_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pbes2_0.html">crypto_key_pbes2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pem_0.html">crypto_key_pem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_0.html">crypto_mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_ed25519_0.html">crypto_mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mlkem768_0.html">crypto_mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_pkcs10_0.html">crypto_pkcs10</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_random_0.html">crypto_random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_0.html">crypto_x509</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_crl_0.html">crypto_x509_crl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_issuance_0.html">crypto_x509_issuance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_validation_0.html">crypto_x509_validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_xwing_0.html">crypto_xwing</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kem_protocol_0.html">kem_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_0.html">mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_ed25519_0.html">mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mlkem768_0.html">mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signature_protocol_0.html">signature_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="x25519_0.html">x25519</a></li>
 <li class="toctree-l3"><a class="reference internal" href="xchacha20_poly1305_0.html">xchacha20_poly1305</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xwing_0.html">xwing</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#csv"><span class="xref std std-ref">csv</span></a></li>
@@ -393,6 +414,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -513,10 +535,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p class="right" id="ed25519-0"><span id="index-0"></span><strong>category</strong></p>
+  <p class="right" id="ed25519-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="ed25519">
 <h1><code class="docutils literal notranslate"><span class="pre">ed25519</span></code><a class="headerlink" href="#ed25519" title="Link to this heading"></a></h1>
-<p>Ed25519 (RFC 8032) public-key signature implementation. Requires exact, unbounded integer arithmetic for arithmetic modulo the 255-bit field prime and modulo the group order.</p>
+<p>Ed25519 signatures with 32-byte private seeds. Delegates to the crypto object, including its random_bytes/2 fallback for key generation. Signing is not constant-time.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -525,25 +547,23 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-10-21</div>
+<div class="line"><strong>Version:</strong> 1:0:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-21</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static,</span> <span class="pre">context_switching_calls</span></code></div>
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Complements:</strong></div>
+<div class="line"><strong>Implements:</strong></div>
 <div class="line-block">
-<div class="line"><a class="reference internal" href="crypto_0.html#crypto-0"><span class="std std-ref">crypto</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0"><span class="std std-ref">signature_protocol</span></a></div>
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="sha512_0.html#sha512-0"><span class="std std-ref">sha512</span></a></div>
-<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
+<div class="line"><a class="reference internal" href="crypto_0.html#crypto-0"><span class="std std-ref">crypto</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -555,169 +575,21 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line">(none)</div>
+<div class="line"> <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-keypair-2"><span class="std std-ref">keypair/2</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-private-key-size-1"><span class="std std-ref">private_key_size/1</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-public-key-2"><span class="std std-ref">public_key/2</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-public-key-size-1"><span class="std std-ref">public_key_size/1</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-sign-3"><span class="std std-ref">sign/3</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-signature-size-1"><span class="std std-ref">signature_size/1</span></a>  <a class="reference internal" href="signature_protocol_0.html#signature-protocol-0-verify-3"><span class="std std-ref">verify/3</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#ed25519-keypair-2" id="id2"><code class="docutils literal notranslate"><span class="pre">ed25519_keypair/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#ed25519-public-key-2" id="id3"><code class="docutils literal notranslate"><span class="pre">ed25519_public_key/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#ed25519-sign-3" id="id4"><code class="docutils literal notranslate"><span class="pre">ed25519_sign/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#ed25519-verify-3" id="id5"><code class="docutils literal notranslate"><span class="pre">ed25519_verify/3</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id6">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id7">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id8">Operators</a></p></li>
+<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
-<section id="ed25519-keypair-2">
-<span id="ed25519-0-ed25519-keypair-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">ed25519_keypair/2</span></code></a><a class="headerlink" href="#ed25519-keypair-2" title="Link to this heading"></a></h3>
-<p>Generates a fresh random 32-byte Seed and derives the corresponding 32-byte PublicKey. The seed is the value to keep secret and to pass to ed25519_sign/3; it is also sometimes called the “secret key”. Available only on backends with unbounded integer arithmetic.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_keypair(Seed,PublicKey)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_keypair(-list(byte),-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="ed25519-public-key-2">
-<span id="ed25519-0-ed25519-public-key-2"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">ed25519_public_key/2</span></code></a><a class="headerlink" href="#ed25519-public-key-2" title="Link to this heading"></a></h3>
-<p>Derives the 32-byte PublicKey corresponding to a 32-byte Seed. Available only on backends with unbounded integer arithmetic.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_public_key(Seed,PublicKey)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_public_key(+list(byte),-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> is neither a variable nor a list of 32 bytes:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Seed)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> contains a non-integer byte:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="ed25519-sign-3">
-<span id="ed25519-0-ed25519-sign-3"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">ed25519_sign/3</span></code></a><a class="headerlink" href="#ed25519-sign-3" title="Link to this heading"></a></h3>
-<p>Computes the 64-byte Ed25519 Signature of Message using Seed. Not constant-time; see the module-level note on this section. Available only on backends with unbounded integer arithmetic.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_sign(Seed,Message,Signature)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_sign(+list(byte),+list(byte),-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> is neither a variable nor a list of 32 bytes:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Seed)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> contains a non-integer byte:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Seed</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is neither a variable nor a list of bytes:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte),Message)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> contains a non-integer byte:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="ed25519-verify-3">
-<span id="ed25519-0-ed25519-verify-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">ed25519_verify/3</span></code></a><a class="headerlink" href="#ed25519-verify-3" title="Link to this heading"></a></h3>
-<p>Succeeds if Signature is a valid Ed25519 signature of Message under PublicKey, and fails otherwise (invalid signature, non-canonical S, non-canonical or small-order PublicKey or R component, or malformed input lengths); see the module-level note on this section for the exact verification policy. Available only on backends with unbounded integer arithmetic.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_verify(PublicKey,Message,Signature)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">ed25519_verify(+list(byte),+list(byte),+list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -729,6 +601,10 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="crypto_0.html#crypto-0"><span class="std std-ref">crypto</span></a></p>
+</div>
 </section>
 </section>
 
@@ -736,8 +612,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="crypto_0.html" class="btn btn-neutral float-left" title="crypto" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="x25519_0.html" class="btn btn-neutral float-right" title="x25519" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="crypto_xwing_0.html" class="btn btn-neutral float-left" title="crypto_xwing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="kem_protocol_0.html" class="btn btn-neutral float-right" title="kem_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

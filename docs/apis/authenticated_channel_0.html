@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="crypto" href="crypto_0.html" />
+    <link rel="next" title="authenticated_channel_binary" href="authenticated_channel_binary_0.html" />
     <link rel="prev" title="crs_projections_protocol" href="crs_projections_protocol_0.html" />
    
 </head>
@@ -121,10 +121,31 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#crs-projections"><span class="xref std std-ref">crs_projections</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#crypto"><span class="xref std std-ref">crypto</span></a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">authenticated_channel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="authenticated_channel_binary_0.html">authenticated_channel_binary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="crypto_0.html">crypto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_ed25519_0.html">crypto_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_der_0.html">crypto_key_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pbes2_0.html">crypto_key_pbes2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pem_0.html">crypto_key_pem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_0.html">crypto_mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_ed25519_0.html">crypto_mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mlkem768_0.html">crypto_mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_pkcs10_0.html">crypto_pkcs10</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_random_0.html">crypto_random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_0.html">crypto_x509</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_crl_0.html">crypto_x509_crl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_issuance_0.html">crypto_x509_issuance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_validation_0.html">crypto_x509_validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_xwing_0.html">crypto_xwing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ed25519_0.html">ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kem_protocol_0.html">kem_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_0.html">mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_ed25519_0.html">mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mlkem768_0.html">mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signature_protocol_0.html">signature_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="x25519_0.html">x25519</a></li>
 <li class="toctree-l3"><a class="reference internal" href="xchacha20_poly1305_0.html">xchacha20_poly1305</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xwing_0.html">xwing</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#csv"><span class="xref std std-ref">csv</span></a></li>
@@ -393,6 +414,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -516,7 +538,7 @@
   <p class="right" id="authenticated-channel-0"><span id="index-0"></span><strong>category</strong></p>
 <section id="authenticated-channel">
 <h1><code class="docutils literal notranslate"><span class="pre">authenticated_channel</span></code><a class="headerlink" href="#authenticated-channel" title="Link to this heading"></a></h1>
-<p>Identity-authenticated ephemeral X25519 channels with directional XChaCha20-Poly1305 keys, strict counters, and per-message symmetric key ratcheting.</p>
+<p>Ephemeral X25519 or X-Wing channels authenticated by Ed25519 or composite ML-DSA-65 and Ed25519 signatures with directional XChaCha20-Poly1305 keys, strict counters, and per-message symmetric key ratcheting. Version 3 supports pinned keys and mutual X.509 authentication.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -525,8 +547,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-09-24</div>
+<div class="line"><strong>Version:</strong> 1:7:3</div>
+<div class="line"><strong>Date:</strong> 2026-12-23</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -541,9 +563,12 @@
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
+<div class="line"><a class="reference internal" href="hmac_0.html#hmac-0"><span class="std std-ref">hmac</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
+<div class="line"><a class="reference internal" href="mldsa65_ed25519_0.html#mldsa65-ed25519-0"><span class="std std-ref">mldsa65_ed25519</span></a></div>
 <div class="line"><a class="reference internal" href="sha256_0.html#sha256-0"><span class="std std-ref">sha256</span></a></div>
 <div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
+<div class="line"><a class="reference internal" href="x509_0.html#x509-0"><span class="std std-ref">x509</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -564,14 +589,18 @@
 <ul>
 <li><p><a class="reference internal" href="#authenticated-channel-initiate-4" id="id2"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/4</span></code></a></p></li>
 <li><p><a class="reference internal" href="#authenticated-channel-accept-5" id="id3"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#authenticated-channel-finalize-3" id="id4"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#authenticated-channel-encrypt-5" id="id5"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#authenticated-channel-decrypt-5" id="id6"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-initiate-5" id="id4"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-accept-6" id="id5"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-initiate-x509-6" id="id6"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-accept-x509-6" id="id7"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-finalize-3" id="id8"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-encrypt-5" id="id9"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authenticated-channel-decrypt-5" id="id10"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id7">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id8">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id9">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id11">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id12">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id13">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -688,11 +717,11 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is a variable or contains a partial byte list or a byte list with an element which is a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not ground:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is neither a variable nor a compound term:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is ground but not a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Offer)</span></code></div>
 </div>
@@ -720,9 +749,471 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="authenticated-channel-initiate-5">
+<span id="authenticated-channel-0-authenticated-channel-initiate-5"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/5</span></code></a><a class="headerlink" href="#authenticated-channel-initiate-5" title="Link to this heading"></a></h3>
+<p>Creates a signed offer and a private single-use pending state. Use [] for version 1, [kem(xwing)] for version 2 or [kem(xwing), signature(mldsa65_ed25519)] for version 3.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate(IdentityPrivateKey,ResponderIdentityPublicKey,Offer,PendingState,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate(+list(byte),+list(byte),-compound,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is a partial list or a list of the required length with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ResponderIdentityPublicKey</span></code> is a partial list or a list of the required length with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the <code class="docutils literal notranslate"><span class="pre">Options</span></code> list is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">For version 1 or 2, <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 32:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line">For version 1 or 2, <code class="docutils literal notranslate"><span class="pre">ResponderIdentityPublicKey</span></code> is neither a partial list nor a list of length 32:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),ResponderIdentityPublicKey)</span></code></div>
+</div>
+<div class="line">For version 3, <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 64:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,64),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line">For version 3, <code class="docutils literal notranslate"><span class="pre">ResponderIdentityPublicKey</span></code> is neither a partial list nor a list of length 1984:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1984),ResponderIdentityPublicKey)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> or <code class="docutils literal notranslate"><span class="pre">ResponderIdentityPublicKey</span></code> is neither a variable nor an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a list of compound terms but contains an unsupported combination or a duplicate option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_options,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> or <code class="docutils literal notranslate"><span class="pre">ResponderIdentityPublicKey</span></code> is an integer but not a valid byte:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line">Secure random bytes are unavailable for version 2 or 3:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(secure_random)</span></code></div>
+</div>
+<div class="line">The version 3 signing attempt limit was reached:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(mldsa65_signing_attempts)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="authenticated-channel-accept-6">
+<span id="authenticated-channel-0-authenticated-channel-accept-6"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/6</span></code></a><a class="headerlink" href="#authenticated-channel-accept-6" title="Link to this heading"></a></h3>
+<p>Checks the signed offer against the pinned identity and locally required suite. Pass [kem(xwing), signature(mldsa65_ed25519)] for version 3. In versions 2 and 3 the responder must decrypt the first initiator message before sending.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept(IdentityPrivateKey,InitiatorIdentityPublicKey,Offer,Response,Channel,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept(+list(byte),+list(byte),+compound,-compound,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is a partial list or a list of the required length with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InitiatorIdentityPublicKey</span></code> is a partial list or a list of the required length with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the <code class="docutils literal notranslate"><span class="pre">Options</span></code> list is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">For version 1 or 2, <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 32:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line">For version 1 or 2, <code class="docutils literal notranslate"><span class="pre">InitiatorIdentityPublicKey</span></code> is neither a partial list nor a list of length 32:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),InitiatorIdentityPublicKey)</span></code></div>
+</div>
+<div class="line">The version 1 or 2 identity key or version 1 ephemeral key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 32:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Key)</span></code></div>
+</div>
+<div class="line">For version 3, <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 64:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,64),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line">For version 3, <code class="docutils literal notranslate"><span class="pre">InitiatorIdentityPublicKey</span></code> is neither a partial list nor a list of length 1984:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1984),InitiatorIdentityPublicKey)</span></code></div>
+</div>
+<div class="line">The version 3 identity key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 1984:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1984),Key)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of a key or signature list is neither a variable nor an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Offer)</span></code></div>
+</div>
+<div class="line">The version 1 or 2 signature in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 64:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,64),Signature)</span></code></div>
+</div>
+<div class="line">The version 3 signature in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 3373:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,3373),Signature)</span></code></div>
+</div>
+<div class="line">The X-Wing public key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 1216:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1216),PublicKey)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a list of compound terms but contains an unsupported combination or a duplicate option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_options,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of a key or signature list is an integer but not a valid byte:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is a compound term but has the wrong format, version or suite:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_offer,Offer)</span></code></div>
+</div>
+<div class="line">The X-Wing public key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> has a non-canonical ML-KEM coefficient:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xwing_public_key,PublicKey)</span></code></div>
+</div>
+<div class="line">Secure random bytes are unavailable for version 2 or 3:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(secure_random)</span></code></div>
+</div>
+<div class="line">The version 3 signing attempt limit was reached:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(mldsa65_signing_attempts)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="authenticated-channel-initiate-x509-6">
+<span id="authenticated-channel-0-authenticated-channel-initiate-x509-6"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509/6</span></code></a><a class="headerlink" href="#authenticated-channel-initiate-x509-6" title="Link to this heading"></a></h3>
+<p>Creates an X.509 authenticated version 3 offer and single-use pending state. Checks the responder path and expected peer name before signing. InitiatorPath must start with the local composite certificate. Fails if authentication or the local key check fails.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509(IdentityPrivateKey,InitiatorPath,ResponderPath,Peer,Offer,PendingState)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509(&#64;list(byte),&#64;list(compound),&#64;list(compound),&#64;compound,-compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is a partial list or a list of length 64 with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InitiatorPath</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ResponderPath</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 64:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,64),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InitiatorPath</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),InitiatorPath)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ResponderPath</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),ResponderPath)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Peer)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),TrustAnchors)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Certificate</span></code> of <code class="docutils literal notranslate"><span class="pre">InitiatorPath</span></code>, <code class="docutils literal notranslate"><span class="pre">ResponderPath</span></code>, or <code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Certificate)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CRLs</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),CRLs)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">CRL</span></code> of <code class="docutils literal notranslate"><span class="pre">CRLs</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,CRL)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Time)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a variable nor an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is a ground compound term other than <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> or <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">crls(CRLs))</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_peer,Peer)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Name</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a supported reference identity:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_peer_name,Name)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is a ground compound term but not a supported X.509 time:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(x509_time,Time)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is an integer but not a valid byte:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line">Secure random bytes are unavailable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(secure_random)</span></code></div>
+</div>
+<div class="line">The signing attempt limit was reached:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(mldsa65_signing_attempts)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Trust policy: Supply <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> locally. Use <code class="docutils literal notranslate"><span class="pre">dns_name(NameAtom)</span></code> or <code class="docutils literal notranslate"><span class="pre">ip_address(AddressAtom)</span></code> for the expected identity, trusted CA certificates for the anchors, and an explicit X.509 UTC time. Times accept atoms or character code lists. Paths are leaf first and exclude the trust anchor.</p></li>
+<li><p>Revocation: Use <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">crls(CRLs))</span></code> to require current, verified CRLs for the responder leaf and all intermediates. Fails if coverage is missing or a certificate is revoked. The three-argument form skips revocation checks.</p></li>
+<li><p>Leaf credentials: Requires ML-DSA-65 with Ed25519, digital signature usage, and an explicit server_auth purpose for the peer.</p></li>
+</ul>
+</div></blockquote>
+<div class="line-block">
+<div class="line"><strong>See also:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="#authenticated-channel-0-authenticated-channel-accept-x509-6"><span class="std std-ref">authenticated_channel_accept_x509/6</span></a></div>
+<div class="line"><a class="reference internal" href="#authenticated-channel-0-authenticated-channel-finalize-3"><span class="std std-ref">authenticated_channel_finalize/3</span></a></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="authenticated-channel-accept-x509-6">
+<span id="authenticated-channel-0-authenticated-channel-accept-x509-6"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509/6</span></code></a><a class="headerlink" href="#authenticated-channel-accept-x509-6" title="Link to this heading"></a></h3>
+<p>Checks the initiator path, expected peer name, and version 3 offer before encapsulating. Requires a local composite private key matching ResponderCertificate. The responder must receive the first confirmed initiator record before sending.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509(IdentityPrivateKey,ResponderCertificate,Peer,Offer,Response,Channel)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509(&#64;list(byte),&#64;compound,&#64;compound,&#64;compound,-compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is a partial list or a list of length 64 with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ResponderCertificate</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> is neither a partial list nor a list of length 64:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,64),IdentityPrivateKey)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ResponderCertificate</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,ResponderCertificate)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Peer)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Offer)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),TrustAnchors)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Certificate</span></code> of <code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Certificate)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CRLs</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(compound),CRLs)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">CRL</span></code> of <code class="docutils literal notranslate"><span class="pre">CRLs</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,CRL)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Time)</span></code></div>
+</div>
+<div class="line">The X-Wing public key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 1216:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1216),PublicKey)</span></code></div>
+</div>
+<div class="line">The composite signature in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is not a list of length 3373:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,3373),Signature)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> or a key or signature in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is neither a variable nor an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Peer</span></code> is a ground compound term other than <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> or <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">crls(CRLs))</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_peer,Peer)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Name</span></code> in <code class="docutils literal notranslate"><span class="pre">Peer</span></code> is not a supported reference identity:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_peer_name,Name)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is a ground compound term but not a supported X.509 time:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(x509_time,Time)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Offer</span></code> is a ground compound term with the wrong format, version, or suite:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_offer,Offer)</span></code></div>
+</div>
+<div class="line">The X-Wing public key in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> has a non-canonical ML-KEM coefficient:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xwing_public_key,PublicKey)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of <code class="docutils literal notranslate"><span class="pre">IdentityPrivateKey</span></code> or a key or signature in <code class="docutils literal notranslate"><span class="pre">Offer</span></code> is an integer but not a valid byte:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line">Secure random bytes are unavailable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(secure_random)</span></code></div>
+</div>
+<div class="line">The signing attempt limit was reached:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">resource_error(mldsa65_signing_attempts)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Trust policy: Supply <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> locally. Use <code class="docutils literal notranslate"><span class="pre">dns_name(NameAtom)</span></code> or <code class="docutils literal notranslate"><span class="pre">ip_address(AddressAtom)</span></code> for the expected identity, trusted CA certificates for the anchors, and an explicit X.509 UTC time. Times accept atoms or character code lists. Paths are leaf first and exclude the trust anchor.</p></li>
+<li><p>Revocation: Use <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">crls(CRLs))</span></code> to require current, verified CRLs for the initiator leaf and all intermediates. Fails if coverage is missing or a certificate is revoked. The three-argument form skips revocation checks.</p></li>
+<li><p>Leaf credentials: Requires ML-DSA-65 with Ed25519, digital signature usage, and an explicit client_auth purpose for the peer.</p></li>
+</ul>
+</div></blockquote>
+<div class="line-block">
+<div class="line"><strong>See also:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="#authenticated-channel-0-authenticated-channel-initiate-x509-6"><span class="std std-ref">authenticated_channel_initiate_x509/6</span></a></div>
+<div class="line"><a class="reference internal" href="#authenticated-channel-0-authenticated-channel-finalize-3"><span class="std std-ref">authenticated_channel_finalize/3</span></a></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="authenticated-channel-finalize-3">
-<span id="authenticated-channel-0-authenticated-channel-finalize-3"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></a><a class="headerlink" href="#authenticated-channel-finalize-3" title="Link to this heading"></a></h3>
-<p>Verifies Response against the identity pinned in PendingState and returns the initiator Channel state.</p>
+<span id="authenticated-channel-0-authenticated-channel-finalize-3"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></a><a class="headerlink" href="#authenticated-channel-finalize-3" title="Link to this heading"></a></h3>
+<p>Verifies the response against the pending version, suite and authenticated identity. In X.509 mode the transcript binds both leaf certificates. Versions 2 and 3 also verify responder key confirmation. Discard PendingState after one handshake.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -742,17 +1233,17 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> is a variable or contains a partial byte list or a byte list with an element which is a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is not ground:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,PendingState)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> is not a valid authenticated channel pending-state term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_pending_state,PendingState)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> contains a key field which is not a list of 32 bytes:</div>
 <div class="line-block">
@@ -766,23 +1257,27 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is a variable or contains a partial byte list or a byte list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is neither a variable nor a compound term:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is ground but not a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Response)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is not a valid authenticated channel response term:</div>
+<div class="line">A version 3 identity public key is not a list of 1984 bytes:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_response,Response)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1984),Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> contains a key field which is not a list of 32 bytes:</div>
+<div class="line">A version 3 signature is not a list of 3373 bytes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,3373),Signature)</span></code></div>
+</div>
+<div class="line">The version 2 or 3 encapsulation key is not a list of 1216 bytes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1216),PublicKey)</span></code></div>
+</div>
+<div class="line">The version 2 or 3 ciphertext is not a list of 1120 bytes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,1120),Ciphertext)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> contains a key or confirmation tag which is not a list of 32 bytes:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Bytes)</span></code></div>
 </div>
@@ -794,6 +1289,18 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> is not a valid authenticated channel pending-state term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_pending_state,PendingState)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PendingState</span></code> contains an integer outside the byte range:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> is not a valid authenticated channel response term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_response,Response)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Response</span></code> contains an integer outside the byte range:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
@@ -803,8 +1310,8 @@
 <hr class="docutils" />
 </section>
 <section id="authenticated-channel-encrypt-5">
-<span id="authenticated-channel-0-authenticated-channel-encrypt-5"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code></a><a class="headerlink" href="#authenticated-channel-encrypt-5" title="Link to this heading"></a></h3>
-<p>Encrypts and authenticates Plaintext and returns Message and the replacement Channel state. The caller must discard the input state.</p>
+<span id="authenticated-channel-0-authenticated-channel-encrypt-5"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code></a><a class="headerlink" href="#authenticated-channel-encrypt-5" title="Link to this heading"></a></h3>
+<p>Encrypts and authenticates Plaintext and returns Message and the replacement Channel state. In versions 2 and 3 the first initiator message carries key confirmation. The caller must discard the input state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -824,7 +1331,15 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is a partial list or a list with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Plaintext</span></code> is a partial list or a list with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
@@ -832,11 +1347,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Channel0)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a valid authenticated channel state term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_state,Channel0)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a hash or key field which is not a list of 32 bytes:</div>
+<div class="line">A hash, key, or initial confirmation tag in <code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a list of length 32:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Bytes)</span></code></div>
 </div>
@@ -848,23 +1359,11 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a counter which is not an integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Counter)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a negative counter:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is neither a variable nor a list of bytes:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte),AAD)</span></code></div>
 </div>
@@ -872,15 +1371,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Plaintext</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Plaintext</span></code> is neither a variable nor a list of bytes:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Plaintext</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte),Plaintext)</span></code></div>
 </div>
@@ -888,9 +1379,29 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a valid authenticated channel state term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_state,Channel0)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains an integer outside the byte range:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a negative counter:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> contains an integer outside the byte range:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Plaintext</span></code> contains an integer outside the byte range:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line">The version 2 or 3 responder has not received key confirmation:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(send,unconfirmed_channel,responder)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> send counter is exhausted:</div>
 <div class="line-block">
@@ -901,8 +1412,8 @@
 <hr class="docutils" />
 </section>
 <section id="authenticated-channel-decrypt-5">
-<span id="authenticated-channel-0-authenticated-channel-decrypt-5"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code></a><a class="headerlink" href="#authenticated-channel-decrypt-5" title="Link to this heading"></a></h3>
-<p>Authenticates and decrypts the next strictly ordered Message and returns Plaintext and the replacement Channel state. The caller must discard the input state.</p>
+<span id="authenticated-channel-0-authenticated-channel-decrypt-5"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code></a><a class="headerlink" href="#authenticated-channel-decrypt-5" title="Link to this heading"></a></h3>
+<p>Authenticates and decrypts the next strictly ordered Message and returns Plaintext and the replacement Channel state. In versions 2 and 3 the confirmation field must be empty or contain 32 bytes. The responder checks initiator key confirmation on the first message. Fails if a well-formed confirmation field does not match the channel state. The caller must discard the input state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -922,7 +1433,15 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is a partial list or a list with an element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not ground:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
@@ -930,11 +1449,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Channel0)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a valid authenticated channel state term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_state,Channel0)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a hash or key field which is not a list of 32 bytes:</div>
+<div class="line">A hash, key, or initial confirmation tag in <code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a list of length 32:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Bytes)</span></code></div>
 </div>
@@ -946,23 +1461,11 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a counter which is not an integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Counter)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a negative counter:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is a partial list or a list with an element which is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is neither a variable nor a list of bytes:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte),AAD)</span></code></div>
 </div>
@@ -970,39 +1473,51 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> contains an integer outside the byte range:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Message)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not a valid authenticated channel message term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_message,Message)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> counter is not an integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Counter)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> counter is negative:</div>
+<div class="line">The confirmation field <code class="docutils literal notranslate"><span class="pre">Confirmation</span></code> in a version 2 or 3 <code class="docutils literal notranslate"><span class="pre">Message</span></code> is neither the empty list nor a list of length 32:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte,32),Confirmation)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> ciphertext and tag is not a list of bytes:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list(byte),CiphertextAndTag)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> ciphertext and tag contains a non-integer byte:</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of the confirmation field, ciphertext, or authentication tag in <code class="docutils literal notranslate"><span class="pre">Message</span></code> is not an integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Byte)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> ciphertext and tag contains an integer outside the byte range:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> is not a valid authenticated channel state term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_state,Channel0)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains an integer outside the byte range:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Channel0</span></code> contains a negative counter:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AAD</span></code> contains an integer outside the byte range:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not a valid authenticated channel message term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(authenticated_channel_message,Message)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> counter is negative:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_negative_integer,Counter)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Byte</span></code> of the confirmation field, ciphertext, or authentication tag in <code class="docutils literal notranslate"><span class="pre">Message</span></code> is an integer but not a valid byte:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(byte,Byte)</span></code></div>
 </div>
@@ -1030,6 +1545,10 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="authenticated_channel_binary_0.html#authenticated-channel-binary-0"><span class="std std-ref">authenticated_channel_binary</span></a>, <a class="reference internal" href="crypto_x509_0.html#crypto-x509-0"><span class="std std-ref">crypto_x509</span></a>, <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0"><span class="std std-ref">crypto_x509_validation</span></a>, <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0"><span class="std std-ref">crypto_x509_crl</span></a></p>
+</div>
 </section>
 </section>
 
@@ -1038,7 +1557,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="crs_projections_protocol_0.html" class="btn btn-neutral float-left" title="crs_projections_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="crypto_0.html" class="btn btn-neutral float-right" title="crypto" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="authenticated_channel_binary_0.html" class="btn btn-neutral float-right" title="authenticated_channel_binary" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -8,14 +8,14 @@
 ``authenticated_channel``
 =========================
 
-Identity-authenticated ephemeral X25519 channels with directional XChaCha20-Poly1305 keys, strict counters, and per-message symmetric key ratcheting.
+Ephemeral X25519 or X-Wing channels authenticated by Ed25519 or composite ML-DSA-65 and Ed25519 signatures with directional XChaCha20-Poly1305 keys, strict counters, and per-message symmetric key ratcheting. Version 3 supports pinned keys and mutual X.509 authentication.
 
 | **Availability:** 
 |    ``logtalk_load(crypto(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-09-24
+| **Version:** 1:7:3
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static``
@@ -24,9 +24,12 @@ Identity-authenticated ephemeral X25519 channels with directional XChaCha20-Poly
 | **Complements:**
 |    :ref:`crypto <crypto/0>`
 | **Uses:**
+|    :ref:`hmac <hmac/0>`
 |    :ref:`list <list/0>`
+|    :ref:`mldsa65_ed25519 <mldsa65_ed25519/0>`
 |    :ref:`sha256 <sha256/0>`
 |    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
 
 | **Remarks:**
 |    (none)
@@ -111,9 +114,9 @@ Verifies Offer against the pinned InitiatorIdentityPublicKey, creates a signed R
 |        ``type_error(integer,Byte)``
 |    ``InitiatorIdentityPublicKey`` contains an integer outside the byte range:
 |        ``domain_error(byte,Byte)``
-|    ``Offer`` is a variable or contains a partial byte list or a byte list with an element which is a variable:
+|    ``Offer`` is not ground:
 |        ``instantiation_error``
-|    ``Offer`` is neither a variable nor a compound term:
+|    ``Offer`` is ground but not a compound term:
 |        ``type_error(compound,Offer)``
 |    ``Offer`` is not a valid authenticated channel offer term:
 |        ``domain_error(authenticated_channel_offer,Offer)``
@@ -129,13 +132,279 @@ Verifies Offer against the pinned InitiatorIdentityPublicKey, creates a signed R
 
 ------------
 
+.. index:: authenticated_channel_initiate/5
+.. _authenticated_channel/0::authenticated_channel_initiate/5:
+
+``authenticated_channel_initiate/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Creates a signed offer and a private single-use pending state. Use [] for version 1, [kem(xwing)] for version 2 or [kem(xwing), signature(mldsa65_ed25519)] for version 3.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_initiate(IdentityPrivateKey,ResponderIdentityPublicKey,Offer,PendingState,Options)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_initiate(+list(byte),+list(byte),-compound,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``IdentityPrivateKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``ResponderIdentityPublicKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    For version 1 or 2, ``IdentityPrivateKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),IdentityPrivateKey)``
+|    For version 1 or 2, ``ResponderIdentityPublicKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),ResponderIdentityPublicKey)``
+|    For version 3, ``IdentityPrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),IdentityPrivateKey)``
+|    For version 3, ``ResponderIdentityPublicKey`` is neither a partial list nor a list of length 1984:
+|        ``type_error(list(byte,1984),ResponderIdentityPublicKey)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` or ``ResponderIdentityPublicKey`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Options`` is a list of compound terms but contains an unsupported combination or a duplicate option:
+|        ``domain_error(authenticated_channel_options,Options)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` or ``ResponderIdentityPublicKey`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Secure random bytes are unavailable for version 2 or 3:
+|        ``resource_error(secure_random)``
+|    The version 3 signing attempt limit was reached:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: authenticated_channel_accept/6
+.. _authenticated_channel/0::authenticated_channel_accept/6:
+
+``authenticated_channel_accept/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the signed offer against the pinned identity and locally required suite. Pass [kem(xwing), signature(mldsa65_ed25519)] for version 3. In versions 2 and 3 the responder must decrypt the first initiator message before sending.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_accept(IdentityPrivateKey,InitiatorIdentityPublicKey,Offer,Response,Channel,Options)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_accept(+list(byte),+list(byte),+compound,-compound,-compound,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``IdentityPrivateKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``InitiatorIdentityPublicKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Offer`` is not ground:
+|        ``instantiation_error``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    For version 1 or 2, ``IdentityPrivateKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),IdentityPrivateKey)``
+|    For version 1 or 2, ``InitiatorIdentityPublicKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),InitiatorIdentityPublicKey)``
+|    The version 1 or 2 identity key or version 1 ephemeral key in ``Offer`` is not a list of length 32:
+|        ``type_error(list(byte,32),Key)``
+|    For version 3, ``IdentityPrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),IdentityPrivateKey)``
+|    For version 3, ``InitiatorIdentityPublicKey`` is neither a partial list nor a list of length 1984:
+|        ``type_error(list(byte,1984),InitiatorIdentityPublicKey)``
+|    The version 3 identity key in ``Offer`` is not a list of length 1984:
+|        ``type_error(list(byte,1984),Key)``
+|    An element ``Byte`` of a key or signature list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Offer`` is ground but not a compound term:
+|        ``type_error(compound,Offer)``
+|    The version 1 or 2 signature in ``Offer`` is not a list of length 64:
+|        ``type_error(list(byte,64),Signature)``
+|    The version 3 signature in ``Offer`` is not a list of length 3373:
+|        ``type_error(list(byte,3373),Signature)``
+|    The X-Wing public key in ``Offer`` is not a list of length 1216:
+|        ``type_error(list(byte,1216),PublicKey)``
+|    ``Options`` is a list of compound terms but contains an unsupported combination or a duplicate option:
+|        ``domain_error(authenticated_channel_options,Options)``
+|    An element ``Byte`` of a key or signature list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Offer`` is a compound term but has the wrong format, version or suite:
+|        ``domain_error(authenticated_channel_offer,Offer)``
+|    The X-Wing public key in ``Offer`` has a non-canonical ML-KEM coefficient:
+|        ``domain_error(xwing_public_key,PublicKey)``
+|    Secure random bytes are unavailable for version 2 or 3:
+|        ``resource_error(secure_random)``
+|    The version 3 signing attempt limit was reached:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: authenticated_channel_initiate_x509/6
+.. _authenticated_channel/0::authenticated_channel_initiate_x509/6:
+
+``authenticated_channel_initiate_x509/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Creates an X.509 authenticated version 3 offer and single-use pending state. Checks the responder path and expected peer name before signing. InitiatorPath must start with the local composite certificate. Fails if authentication or the local key check fails.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_initiate_x509(IdentityPrivateKey,InitiatorPath,ResponderPath,Peer,Offer,PendingState)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_initiate_x509(@list(byte),@list(compound),@list(compound),@compound,-compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``IdentityPrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``InitiatorPath`` is not ground:
+|        ``instantiation_error``
+|    ``ResponderPath`` is not ground:
+|        ``instantiation_error``
+|    ``Peer`` is not ground:
+|        ``instantiation_error``
+|    ``IdentityPrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),IdentityPrivateKey)``
+|    ``InitiatorPath`` is ground but not a list:
+|        ``type_error(list(compound),InitiatorPath)``
+|    ``ResponderPath`` is ground but not a list:
+|        ``type_error(list(compound),ResponderPath)``
+|    ``Peer`` is ground but not a compound term:
+|        ``type_error(compound,Peer)``
+|    ``TrustAnchors`` in ``Peer`` is not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``InitiatorPath``, ``ResponderPath``, or ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``CRLs`` in ``Peer`` is not a list:
+|        ``type_error(list(compound),CRLs)``
+|    An element ``CRL`` of ``CRLs`` is not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``Time`` in ``Peer`` is not a compound term:
+|        ``type_error(compound,Time)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Peer`` is a ground compound term other than ``peer(Name, TrustAnchors, Time)`` or ``peer(Name, TrustAnchors, Time, crls(CRLs))``:
+|        ``domain_error(authenticated_channel_peer,Peer)``
+|    ``Name`` in ``Peer`` is not a supported reference identity:
+|        ``domain_error(authenticated_channel_peer_name,Name)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The signing attempt limit was reached:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **Remarks:**
+
+    - Trust policy: Supply ``peer(Name, TrustAnchors, Time)`` locally. Use ``dns_name(NameAtom)`` or ``ip_address(AddressAtom)`` for the expected identity, trusted CA certificates for the anchors, and an explicit X.509 UTC time. Times accept atoms or character code lists. Paths are leaf first and exclude the trust anchor.
+    - Revocation: Use ``peer(Name, TrustAnchors, Time, crls(CRLs))`` to require current, verified CRLs for the responder leaf and all intermediates. Fails if coverage is missing or a certificate is revoked. The three-argument form skips revocation checks.
+    - Leaf credentials: Requires ML-DSA-65 with Ed25519, digital signature usage, and an explicit server_auth purpose for the peer.
+
+| **See also:**
+|    :ref:`authenticated_channel/0::authenticated_channel_accept_x509/6`
+|    :ref:`authenticated_channel/0::authenticated_channel_finalize/3`
+
+
+------------
+
+.. index:: authenticated_channel_accept_x509/6
+.. _authenticated_channel/0::authenticated_channel_accept_x509/6:
+
+``authenticated_channel_accept_x509/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the initiator path, expected peer name, and version 3 offer before encapsulating. Requires a local composite private key matching ResponderCertificate. The responder must receive the first confirmed initiator record before sending.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_accept_x509(IdentityPrivateKey,ResponderCertificate,Peer,Offer,Response,Channel)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_accept_x509(@list(byte),@compound,@compound,@compound,-compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``IdentityPrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``ResponderCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``Peer`` is not ground:
+|        ``instantiation_error``
+|    ``Offer`` is not ground:
+|        ``instantiation_error``
+|    ``IdentityPrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),IdentityPrivateKey)``
+|    ``ResponderCertificate`` is ground but not a compound term:
+|        ``type_error(compound,ResponderCertificate)``
+|    ``Peer`` is ground but not a compound term:
+|        ``type_error(compound,Peer)``
+|    ``Offer`` is ground but not a compound term:
+|        ``type_error(compound,Offer)``
+|    ``TrustAnchors`` in ``Peer`` is not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``CRLs`` in ``Peer`` is not a list:
+|        ``type_error(list(compound),CRLs)``
+|    An element ``CRL`` of ``CRLs`` is not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``Time`` in ``Peer`` is not a compound term:
+|        ``type_error(compound,Time)``
+|    The X-Wing public key in ``Offer`` is not a list of length 1216:
+|        ``type_error(list(byte,1216),PublicKey)``
+|    The composite signature in ``Offer`` is not a list of length 3373:
+|        ``type_error(list(byte,3373),Signature)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` or a key or signature in ``Offer`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Peer`` is a ground compound term other than ``peer(Name, TrustAnchors, Time)`` or ``peer(Name, TrustAnchors, Time, crls(CRLs))``:
+|        ``domain_error(authenticated_channel_peer,Peer)``
+|    ``Name`` in ``Peer`` is not a supported reference identity:
+|        ``domain_error(authenticated_channel_peer_name,Name)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+|    ``Offer`` is a ground compound term with the wrong format, version, or suite:
+|        ``domain_error(authenticated_channel_offer,Offer)``
+|    The X-Wing public key in ``Offer`` has a non-canonical ML-KEM coefficient:
+|        ``domain_error(xwing_public_key,PublicKey)``
+|    An element ``Byte`` of ``IdentityPrivateKey`` or a key or signature in ``Offer`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The signing attempt limit was reached:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **Remarks:**
+
+    - Trust policy: Supply ``peer(Name, TrustAnchors, Time)`` locally. Use ``dns_name(NameAtom)`` or ``ip_address(AddressAtom)`` for the expected identity, trusted CA certificates for the anchors, and an explicit X.509 UTC time. Times accept atoms or character code lists. Paths are leaf first and exclude the trust anchor.
+    - Revocation: Use ``peer(Name, TrustAnchors, Time, crls(CRLs))`` to require current, verified CRLs for the initiator leaf and all intermediates. Fails if coverage is missing or a certificate is revoked. The three-argument form skips revocation checks.
+    - Leaf credentials: Requires ML-DSA-65 with Ed25519, digital signature usage, and an explicit client_auth purpose for the peer.
+
+| **See also:**
+|    :ref:`authenticated_channel/0::authenticated_channel_initiate_x509/6`
+|    :ref:`authenticated_channel/0::authenticated_channel_finalize/3`
+
+
+------------
+
 .. index:: authenticated_channel_finalize/3
 .. _authenticated_channel/0::authenticated_channel_finalize/3:
 
 ``authenticated_channel_finalize/3``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Verifies Response against the identity pinned in PendingState and returns the initiator Channel state.
+Verifies the response against the pending version, suite and authenticated identity. In X.509 mode the transcript binds both leaf certificates. Versions 2 and 3 also verify responder key confirmation. Discard PendingState after one handshake.
 
 | **Compilation flags:**
 |    ``static``
@@ -146,32 +415,40 @@ Verifies Response against the identity pinned in PendingState and returns the in
 |    ``authenticated_channel_finalize(+compound,+compound,-compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
-|    ``PendingState`` is a variable or contains a partial byte list or a byte list with an element which is a variable:
+|    ``PendingState`` is not ground:
+|        ``instantiation_error``
+|    ``Response`` is not ground:
 |        ``instantiation_error``
 |    ``PendingState`` is neither a variable nor a compound term:
 |        ``type_error(compound,PendingState)``
-|    ``PendingState`` is not a valid authenticated channel pending-state term:
-|        ``domain_error(authenticated_channel_pending_state,PendingState)``
 |    ``PendingState`` contains a key field which is not a list of 32 bytes:
 |        ``type_error(list(byte,32),Bytes)``
 |    ``PendingState`` contains a signature field which is not a list of 64 bytes:
 |        ``type_error(list(byte,64),Signature)``
 |    ``PendingState`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
-|    ``PendingState`` contains an integer outside the byte range:
-|        ``domain_error(byte,Byte)``
-|    ``Response`` is a variable or contains a partial byte list or a byte list with an element which is a variable:
-|        ``instantiation_error``
-|    ``Response`` is neither a variable nor a compound term:
+|    ``Response`` is ground but not a compound term:
 |        ``type_error(compound,Response)``
-|    ``Response`` is not a valid authenticated channel response term:
-|        ``domain_error(authenticated_channel_response,Response)``
-|    ``Response`` contains a key field which is not a list of 32 bytes:
+|    A version 3 identity public key is not a list of 1984 bytes:
+|        ``type_error(list(byte,1984),Key)``
+|    A version 3 signature is not a list of 3373 bytes:
+|        ``type_error(list(byte,3373),Signature)``
+|    The version 2 or 3 encapsulation key is not a list of 1216 bytes:
+|        ``type_error(list(byte,1216),PublicKey)``
+|    The version 2 or 3 ciphertext is not a list of 1120 bytes:
+|        ``type_error(list(byte,1120),Ciphertext)``
+|    ``Response`` contains a key or confirmation tag which is not a list of 32 bytes:
 |        ``type_error(list(byte,32),Bytes)``
 |    ``Response`` contains a signature field which is not a list of 64 bytes:
 |        ``type_error(list(byte,64),Signature)``
 |    ``Response`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
+|    ``PendingState`` is not a valid authenticated channel pending-state term:
+|        ``domain_error(authenticated_channel_pending_state,PendingState)``
+|    ``PendingState`` contains an integer outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Response`` is not a valid authenticated channel response term:
+|        ``domain_error(authenticated_channel_response,Response)``
 |    ``Response`` contains an integer outside the byte range:
 |        ``domain_error(byte,Byte)``
 
@@ -184,7 +461,7 @@ Verifies Response against the identity pinned in PendingState and returns the in
 ``authenticated_channel_encrypt/5``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Encrypts and authenticates Plaintext and returns Message and the replacement Channel state. The caller must discard the input state.
+Encrypts and authenticates Plaintext and returns Message and the replacement Channel state. In versions 2 and 3 the first initiator message carries key confirmation. The caller must discard the input state.
 
 | **Compilation flags:**
 |    ``static``
@@ -195,40 +472,42 @@ Encrypts and authenticates Plaintext and returns Message and the replacement Cha
 |    ``authenticated_channel_encrypt(+compound,+list(byte),+list(byte),-compound,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Channel0`` is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:
+|    ``Channel0`` is not ground:
+|        ``instantiation_error``
+|    ``AAD`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Plaintext`` is a partial list or a list with an element ``Byte`` which is a variable:
 |        ``instantiation_error``
 |    ``Channel0`` is neither a variable nor a compound term:
 |        ``type_error(compound,Channel0)``
-|    ``Channel0`` is not a valid authenticated channel state term:
-|        ``domain_error(authenticated_channel_state,Channel0)``
-|    ``Channel0`` contains a hash or key field which is not a list of 32 bytes:
+|    A hash, key, or initial confirmation tag in ``Channel0`` is not a list of length 32:
 |        ``type_error(list(byte,32),Bytes)``
 |    ``Channel0`` contains a nonce-prefix field which is not a list of 16 bytes:
 |        ``type_error(list(byte,16),Bytes)``
 |    ``Channel0`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
-|    ``Channel0`` contains an integer outside the byte range:
-|        ``domain_error(byte,Byte)``
 |    ``Channel0`` contains a counter which is not an integer:
 |        ``type_error(integer,Counter)``
-|    ``Channel0`` contains a negative counter:
-|        ``domain_error(non_negative_integer,Counter)``
-|    ``AAD`` is a partial list or a list with an element which is a variable:
-|        ``instantiation_error``
-|    ``AAD`` is neither a variable nor a list of bytes:
+|    ``AAD`` is neither a partial list nor a list:
 |        ``type_error(list(byte),AAD)``
 |    ``AAD`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
-|    ``AAD`` contains an integer outside the byte range:
-|        ``domain_error(byte,Byte)``
-|    ``Plaintext`` is a partial list or a list with an element which is a variable:
-|        ``instantiation_error``
-|    ``Plaintext`` is neither a variable nor a list of bytes:
+|    ``Plaintext`` is neither a partial list nor a list:
 |        ``type_error(list(byte),Plaintext)``
 |    ``Plaintext`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
+|    ``Channel0`` is not a valid authenticated channel state term:
+|        ``domain_error(authenticated_channel_state,Channel0)``
+|    ``Channel0`` contains an integer outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Channel0`` contains a negative counter:
+|        ``domain_error(non_negative_integer,Counter)``
+|    ``AAD`` contains an integer outside the byte range:
+|        ``domain_error(byte,Byte)``
 |    ``Plaintext`` contains an integer outside the byte range:
 |        ``domain_error(byte,Byte)``
+|    The version 2 or 3 responder has not received key confirmation:
+|        ``permission_error(send,unconfirmed_channel,responder)``
 |    ``Channel0`` send counter is exhausted:
 |        ``resource_error(authenticated_channel_counter)``
 
@@ -241,7 +520,7 @@ Encrypts and authenticates Plaintext and returns Message and the replacement Cha
 ``authenticated_channel_decrypt/5``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Authenticates and decrypts the next strictly ordered Message and returns Plaintext and the replacement Channel state. The caller must discard the input state.
+Authenticates and decrypts the next strictly ordered Message and returns Plaintext and the replacement Channel state. In versions 2 and 3 the confirmation field must be empty or contain 32 bytes. The responder checks initiator key confirmation on the first message. Fails if a well-formed confirmation field does not match the channel state. The caller must discard the input state.
 
 | **Compilation flags:**
 |    ``static``
@@ -252,47 +531,49 @@ Authenticates and decrypts the next strictly ordered Message and returns Plainte
 |    ``authenticated_channel_decrypt(+compound,+list(byte),+compound,-list(byte),-compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
-|    ``Channel0`` is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:
+|    ``Channel0`` is not ground:
+|        ``instantiation_error``
+|    ``AAD`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Message`` is not ground:
 |        ``instantiation_error``
 |    ``Channel0`` is neither a variable nor a compound term:
 |        ``type_error(compound,Channel0)``
-|    ``Channel0`` is not a valid authenticated channel state term:
-|        ``domain_error(authenticated_channel_state,Channel0)``
-|    ``Channel0`` contains a hash or key field which is not a list of 32 bytes:
+|    A hash, key, or initial confirmation tag in ``Channel0`` is not a list of length 32:
 |        ``type_error(list(byte,32),Bytes)``
 |    ``Channel0`` contains a nonce-prefix field which is not a list of 16 bytes:
 |        ``type_error(list(byte,16),Bytes)``
 |    ``Channel0`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
-|    ``Channel0`` contains an integer outside the byte range:
-|        ``domain_error(byte,Byte)``
 |    ``Channel0`` contains a counter which is not an integer:
 |        ``type_error(integer,Counter)``
-|    ``Channel0`` contains a negative counter:
-|        ``domain_error(non_negative_integer,Counter)``
-|    ``AAD`` is a partial list or a list with an element which is a variable:
-|        ``instantiation_error``
-|    ``AAD`` is neither a variable nor a list of bytes:
+|    ``AAD`` is neither a partial list nor a list:
 |        ``type_error(list(byte),AAD)``
 |    ``AAD`` contains a non-integer byte:
 |        ``type_error(integer,Byte)``
-|    ``AAD`` contains an integer outside the byte range:
-|        ``domain_error(byte,Byte)``
-|    ``Message`` is a variable or contains a partial byte list, a byte list with an element which is a variable, or a variable counter:
-|        ``instantiation_error``
 |    ``Message`` is neither a variable nor a compound term:
 |        ``type_error(compound,Message)``
-|    ``Message`` is not a valid authenticated channel message term:
-|        ``domain_error(authenticated_channel_message,Message)``
 |    ``Message`` counter is not an integer:
 |        ``type_error(integer,Counter)``
-|    ``Message`` counter is negative:
-|        ``domain_error(non_negative_integer,Counter)``
+|    The confirmation field ``Confirmation`` in a version 2 or 3 ``Message`` is neither the empty list nor a list of length 32:
+|        ``type_error(list(byte,32),Confirmation)``
 |    ``Message`` ciphertext and tag is not a list of bytes:
 |        ``type_error(list(byte),CiphertextAndTag)``
-|    ``Message`` ciphertext and tag contains a non-integer byte:
+|    An element ``Byte`` of the confirmation field, ciphertext, or authentication tag in ``Message`` is not an integer:
 |        ``type_error(integer,Byte)``
-|    ``Message`` ciphertext and tag contains an integer outside the byte range:
+|    ``Channel0`` is not a valid authenticated channel state term:
+|        ``domain_error(authenticated_channel_state,Channel0)``
+|    ``Channel0`` contains an integer outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Channel0`` contains a negative counter:
+|        ``domain_error(non_negative_integer,Counter)``
+|    ``AAD`` contains an integer outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Message`` is not a valid authenticated channel message term:
+|        ``domain_error(authenticated_channel_message,Message)``
+|    ``Message`` counter is negative:
+|        ``domain_error(non_negative_integer,Counter)``
+|    An element ``Byte`` of the confirmation field, ciphertext, or authentication tag in ``Message`` is an integer but not a valid byte:
 |        ``domain_error(byte,Byte)``
 |    ``Message`` ciphertext and tag is shorter than 16 bytes:
 |        ``domain_error(minimum_byte_length(16),CiphertextAndTag)``
@@ -316,4 +597,8 @@ Operators
 ---------
 
 (none)
+
+.. seealso::
+
+   :ref:`authenticated_channel_binary <authenticated_channel_binary/0>`, :ref:`crypto_x509 <crypto_x509/0>`, :ref:`crypto_x509_validation <crypto_x509_validation/0>`, :ref:`crypto_x509_crl <crypto_x509_crl/0>`
 

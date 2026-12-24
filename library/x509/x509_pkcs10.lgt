@@ -22,9 +22,9 @@
 :- category(x509_pkcs10).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'PKCS #10 certification request syntax, attributes, and requested X.509 extensions (RFC 2986). Parsing does not verify the signature.',
 		see_also is [x509, x509_extensions, der, pem]
 	]).
@@ -91,9 +91,9 @@
 	]).
 
 	:- public(write_request/2).
-	:- mode(write_request(+compound, @compound), one_or_error).
+	:- mode(write_request(+compound, @compound), zero_or_one_or_error).
 	:- info(write_request/2, [
-		comment is 'Writes one ``CERTIFICATE REQUEST`` block to a PEM text sink.',
+		comment is 'Writes one ``CERTIFICATE REQUEST`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'Request'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -236,14 +236,15 @@
 
 	write_request(Sink, Request) :-
 		context(Context),
-		check(compound, Sink, Context),
+		check(pem_sink, Sink, Context),
 		encode_request(Request, Bytes, Context),
 		catch(pem::generate(Sink, 'CERTIFICATE REQUEST', Bytes), error(Error, logtalk(_, _)), throw(error(Error, Context))).
 
 	generate_request_info(Info, Bytes) :-
 		context(Context),
 		check(ground(compound), Info, Context),
-		(	info_term(Info, Term), @encode_term(Term, Encoding) ->
+		(	info_term(Info, Term),
+			::encode_term(Term, Encoding) ->
 			Bytes = Encoding
 		;	domain_error(pkcs10_request_info, Info)
 		).
@@ -282,20 +283,24 @@
 		context(Context),
 		check(ground(compound), Request, Context),
 		(	request_term(Request, sequence([Info, Algorithm, Signature])),
-			@encode_term(Algorithm, _), @encode_term(Signature, _), @encode_term(Info, Encoding) ->
+			::encode_term(Algorithm, _),
+			::encode_term(Signature, _),
+			::encode_term(Info, Encoding) ->
 			Bytes = Encoding
 		;	domain_error(pkcs10_request, Request)
 		).
 
 	decode_request(Bytes, Request, Context) :-
-		(	decode_der(Bytes, Term), request_term(Parsed, Term) ->
+		(	decode_der(Bytes, Term),
+			request_term(Parsed, Term) ->
 			Request = Parsed
 		;	throw(error(domain_error(pkcs10_byte_sequence, Bytes), Context))
 		).
 
 	encode_request(Request, Bytes, Context) :-
 		check(ground(compound), Request, Context),
-		(	request_term(Request, Term), @encode_term(Term, Encoding) ->
+		(	request_term(Request, Term),
+			::encode_term(Term, Encoding) ->
 			Bytes = Encoding
 		;	throw(error(domain_error(pkcs10_request, Request), Context))
 		).
@@ -304,23 +309,23 @@
 		catch(der::parse(Bytes, Term), error(domain_error(der_byte_sequence, _), _), fail).
 
 	request_term(request(Info, Algorithm, Signature), sequence([Term, Algorithm, Signature])) :-
-		@algorithm(Algorithm),
+		::algorithm(Algorithm),
 		Signature = bit_string(_, [_| _]),
 		info_term(Info, Term).
 
 	% RFC 2986 section 4.1: the implicit attributes field is required,
 	% including when the SET OF attributes is empty
 	info_term(request_info(Subject, SPKI, Attributes), sequence([integer(0), Subject, SPKI, Tagged])) :-
-		@name(Subject),
+		::name(Subject),
 		SPKI = sequence([Algorithm, bit_string(_, [_| _])]),
-		@algorithm(Algorithm),
+		::algorithm(Algorithm),
 		(	var(Tagged) ->
 			attributes(Attributes, Terms, []),
-			@encode_term(set_of(Terms), [49| Tail]),
+			::encode_term(set_of(Terms), [49| Tail]),
 			decode_der([160| Tail], Tagged)
 		;	Tagged = tagged(context, 0, constructed(Terms)),
 			% restore the universal tag so DER checks the original ordering
-			@encode_term(Tagged, [160| Tail]),
+			::encode_term(Tagged, [160| Tail]),
 			decode_der([49| Tail], set_of(Terms)),
 			attributes(Attributes, Terms, [])
 		).
@@ -334,7 +339,7 @@
 	% the single-valued PKCS #9 extensionRequest attribute uses the
 	% same non-empty Extensions sequence as a version 3 certificate
 	attribute(extension_request([First| Rest]), [1,2,840,113549,1,9,14], [sequence(Values)]) :-
-		@extensions([First| Rest], Values, []).
+		::extensions([First| Rest], Values, []).
 	attribute(attribute(OID, [First| Rest]), OID, [First| Rest]) :-
 		OID \== [1,2,840,113549,1,9,14].
 

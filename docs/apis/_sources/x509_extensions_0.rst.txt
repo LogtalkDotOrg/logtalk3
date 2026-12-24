@@ -14,8 +14,8 @@ Typed X.509 certificate, CRL, and CRL entry extensions (RFC 5280, sections 4.2, 
 |    ``logtalk_load(x509(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-22
+| **Version:** 1:2:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static``
@@ -23,6 +23,7 @@ Typed X.509 certificate, CRL, and CRL entry extensions (RFC 5280, sections 4.2, 
 
 | **Uses:**
 |    :ref:`der <der/0>`
+|    :ref:`ip_grammars(Format) <ip_grammars/1>`
 |    :ref:`type <type/0>`
 
 | **Remarks:**
@@ -242,7 +243,7 @@ Returns ``authority_key_identifier(KeyID, IssuerNames, Serial)``. Each absent fi
 ``encode_extension/3``
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. The caller selects the critical flag.
+Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. Textual names and times accept atoms or character code lists. IP addresses accept IPv4 or IPv6 atoms or network-order byte lists. The caller selects the critical flag.
 
 | **Compilation flags:**
 |    ``static``
@@ -278,7 +279,7 @@ Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a cert
 ``decode_extension/2``
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. The critical flag is independent of the value.
+Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. Textual names and times are returned as character code lists and IP addresses as network-order byte lists. The critical flag is independent of the value.
 
 | **Compilation flags:**
 |    ``static``

@@ -1101,18 +1101,60 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       authenticated_channel <authenticated_channel_0>
+      authenticated_channel_binary <authenticated_channel_binary_0>
       crypto <crypto_0>
+      crypto_ed25519 <crypto_ed25519_0>
+      crypto_key_der <crypto_key_der_0>
+      crypto_key_pbes2 <crypto_key_pbes2_0>
+      crypto_key_pem <crypto_key_pem_0>
+      crypto_mldsa65 <crypto_mldsa65_0>
+      crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519_0>
+      crypto_mlkem768 <crypto_mlkem768_0>
+      crypto_pkcs10 <crypto_pkcs10_0>
+      crypto_random <crypto_random_0>
+      crypto_x509 <crypto_x509_0>
+      crypto_x509_crl <crypto_x509_crl_0>
+      crypto_x509_issuance <crypto_x509_issuance_0>
+      crypto_x509_validation <crypto_x509_validation_0>
+      crypto_xwing <crypto_xwing_0>
       ed25519 <ed25519_0>
+      kem_protocol <kem_protocol_0>
+      mldsa65 <mldsa65_0>
+      mldsa65_ed25519 <mldsa65_ed25519_0>
+      mlkem768 <mlkem768_0>
+      signature_protocol <signature_protocol_0>
       x25519 <x25519_0>
       xchacha20_poly1305 <xchacha20_poly1305_0>
+      xwing <xwing_0>
 
 .. only:: latex
 
    * :doc:`authenticated_channel <authenticated_channel_0>`
+   * :doc:`authenticated_channel_binary <authenticated_channel_binary_0>`
    * :doc:`crypto <crypto_0>`
+   * :doc:`crypto_ed25519 <crypto_ed25519_0>`
+   * :doc:`crypto_key_der <crypto_key_der_0>`
+   * :doc:`crypto_key_pbes2 <crypto_key_pbes2_0>`
+   * :doc:`crypto_key_pem <crypto_key_pem_0>`
+   * :doc:`crypto_mldsa65 <crypto_mldsa65_0>`
+   * :doc:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519_0>`
+   * :doc:`crypto_mlkem768 <crypto_mlkem768_0>`
+   * :doc:`crypto_pkcs10 <crypto_pkcs10_0>`
+   * :doc:`crypto_random <crypto_random_0>`
+   * :doc:`crypto_x509 <crypto_x509_0>`
+   * :doc:`crypto_x509_crl <crypto_x509_crl_0>`
+   * :doc:`crypto_x509_issuance <crypto_x509_issuance_0>`
+   * :doc:`crypto_x509_validation <crypto_x509_validation_0>`
+   * :doc:`crypto_xwing <crypto_xwing_0>`
    * :doc:`ed25519 <ed25519_0>`
+   * :doc:`kem_protocol <kem_protocol_0>`
+   * :doc:`mldsa65 <mldsa65_0>`
+   * :doc:`mldsa65_ed25519 <mldsa65_ed25519_0>`
+   * :doc:`mlkem768 <mlkem768_0>`
+   * :doc:`signature_protocol <signature_protocol_0>`
    * :doc:`x25519 <x25519_0>`
    * :doc:`xchacha20_poly1305 <xchacha20_poly1305_0>`
+   * :doc:`xwing <xwing_0>`
 
 ``library/csv/``
 ----------------
@@ -5985,6 +6027,20 @@ To load an entity, always load the library that includes it using the goal ``log
 .. only:: latex
 
    * :doc:`schulze_ranker <schulze_ranker_0>`
+
+``library/secure_random/``
+--------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      secure_random <secure_random_0>
+
+.. only:: latex
+
+   * :doc:`secure_random <secure_random_0>`
 
 ``library/sequential_pattern_mining_protocols/``
 ------------------------------------------------

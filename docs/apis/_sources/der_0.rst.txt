@@ -14,8 +14,8 @@ ASN.1 Distinguished Encoding Rules (DER) codec for common universal types and ta
 |    ``logtalk_load(der(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-21
+| **Version:** 1:1:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -45,7 +45,7 @@ Public predicates
 ``parse/2``
 ^^^^^^^^^^^
 
-Decodes exactly one DER value. Rejects trailing bytes.
+Decodes exactly one DER value. Returns character strings and times as code lists. Rejects trailing bytes.
 
 | **Compilation flags:**
 |    ``static``
@@ -76,7 +76,7 @@ Decodes exactly one DER value. Rejects trailing bytes.
 ``parse/3``
 ^^^^^^^^^^^
 
-Decodes one DER value from the start of Bytes and returns the unconsumed byte list.
+Decodes one DER value from the start of Bytes and returns the unconsumed byte list. Returns character strings and times as code lists.
 
 | **Compilation flags:**
 |    ``static``
@@ -107,7 +107,7 @@ Decodes one DER value from the start of Bytes and returns the unconsumed byte li
 ``generate/2``
 ^^^^^^^^^^^^^^
 
-Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by their complete encodings.
+Encodes one ground ASN.1 value as a DER byte list. Character string and time arguments accept atoms or character code lists. SET OF elements are sorted by their complete encodings.
 
 | **Compilation flags:**
 |    ``static``

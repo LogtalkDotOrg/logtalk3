@@ -1,0 +1,220 @@
+.. index:: single: signature_protocol
+.. _signature_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``signature_protocol``
+======================
+
+Protocol for digital signature schemes with fixed-size keys and detached signatures. Keys, messages, and signatures are byte lists. Each scheme defines its key encodings and randomness requirements.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: keypair/2
+.. _signature_protocol/0::keypair/2:
+
+``keypair/2``
+^^^^^^^^^^^^^
+
+Generates a fresh private signing key and the corresponding public verification key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``keypair(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``keypair(-list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The scheme requires secure random bytes for key generation and they are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: public_key/2
+.. _signature_protocol/0::public_key/2:
+
+``public_key/2``
+^^^^^^^^^^^^^^^^
+
+Derives the public verification key from the private key in the representation returned by keypair/2.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``public_key(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``public_key(+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of the required length:
+|        ``type_error(list(byte,PrivateKeySize),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+.. index:: sign/3
+.. _signature_protocol/0::sign/3:
+
+``sign/3``
+^^^^^^^^^^
+
+Produces a detached signature of Message using PrivateKey.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sign(PrivateKey,Message,Signature)``
+| **Mode and number of proofs:**
+|    ``sign(+list(byte),+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of the required length with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Message`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of the required length:
+|        ``type_error(list(byte,PrivateKeySize),PrivateKey)``
+|    ``Message`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Message)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Message`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Message`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    The scheme requires secure random bytes for signing and they are unavailable:
+|        ``resource_error(secure_random)``
+|    For ML-DSA-65 or composite ML-DSA-65 and Ed25519, the ML-DSA-65 mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: verify/3
+.. _signature_protocol/0::verify/3:
+
+``verify/3``
+^^^^^^^^^^^^
+
+Succeeds if Signature verifies for Message under PublicKey. Fails for invalid signatures or malformed inputs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``verify(PublicKey,Message,Signature)``
+| **Mode and number of proofs:**
+|    ``verify(+list(byte),+list(byte),+list(byte))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: private_key_size/1
+.. _signature_protocol/0::private_key_size/1:
+
+``private_key_size/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the size in bytes of the private key representation returned by keypair/2.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``private_key_size(PrivateKeySize)``
+| **Mode and number of proofs:**
+|    ``private_key_size(-positive_integer)`` - ``one``
+
+
+------------
+
+.. index:: public_key_size/1
+.. _signature_protocol/0::public_key_size/1:
+
+``public_key_size/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Returns the public verification key size in bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``public_key_size(PublicKeySize)``
+| **Mode and number of proofs:**
+|    ``public_key_size(-positive_integer)`` - ``one``
+
+
+------------
+
+.. index:: signature_size/1
+.. _signature_protocol/0::signature_size/1:
+
+``signature_size/1``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns the detached signature size in bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``signature_size(SignatureSize)``
+| **Mode and number of proofs:**
+|    ``signature_size(-positive_integer)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

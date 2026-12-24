@@ -379,6 +379,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sampling_protocols.html"><code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sat.html"><code class="docutils literal notranslate"><span class="pre">sat</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="schulze_ranker.html"><code class="docutils literal notranslate"><span class="pre">schulze_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="secure_random.html"><code class="docutils literal notranslate"><span class="pre">secure_random</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sequential_pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">sequential_pattern_mining_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sets.html"><code class="docutils literal notranslate"><span class="pre">sets</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sgd_classifier.html"><code class="docutils literal notranslate"><span class="pre">sgd_classifier</span></code></a></li>
@@ -567,6 +568,15 @@ the order of the blocks and any duplicates.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">file(Path)</span></code> for a text file named by a path atom.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> for an open text stream or its alias.</p></li>
 </ul>
+<p>For an <code class="docutils literal notranslate"><span class="pre">atom/1</span></code>, <code class="docutils literal notranslate"><span class="pre">chars/1</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes/1</span></code> sink, use a variable to
+collect the generated text. Supplying the text instead checks for an
+exact match, including line breaks and the final newline. A mismatch
+causes generation to fail.</p>
+<p>The library defines the <code class="docutils literal notranslate"><span class="pre">pem_sink</span></code> type. Use
+<code class="docutils literal notranslate"><span class="pre">type::valid(pem_sink,</span> <span class="pre">Sink)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">type::check(pem_sink,</span> <span class="pre">Sink,</span> <span class="pre">Context)</span></code> to validate a destination
+before preparing the payload. Checking a file sink validates the path
+argument without opening the file or checking write permissions.</p>
 <p>A file sink replaces the file contents. The generator validates the
 entire bundle before opening the file or writing to a stream. The parser
 reads the entire source, including a stream up to the end of the stream.

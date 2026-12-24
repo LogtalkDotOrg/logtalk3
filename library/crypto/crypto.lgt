@@ -22,16 +22,16 @@
 :- object(crypto).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-10-12,
+		date is 2026-12-23,
 		comment is 'Transport-neutral cryptographic helper predicates.'
 	]).
 
 	:- public(random_bytes/2).
 	:- mode(random_bytes(+non_negative_integer, -list(byte)), one_or_error).
 	:- info(random_bytes/2, [
-		comment is 'Returns a list with the requested number of random bytes. It tries ``/dev/urandom`` first and falls back to a pseudo-random generator when necessary.',
+		comment is 'Returns a list with the requested number of random bytes. If ``secure_random::bytes/2`` cannot supply them, uses the independent pseudo-random generator in the ``crypto_random`` object. The fallback bytes are not cryptographically secure.',
 		argnames is ['Count', 'Bytes'],
 		exceptions is [
 			'``Count`` is a variable' - instantiation_error,
@@ -43,7 +43,7 @@
 	:- public(token_hex/2).
 	:- mode(token_hex(+non_negative_integer, -atom), one_or_error).
 	:- info(token_hex/2, [
-		comment is 'Returns a lowercase hexadecimal token generated from the requested number of random bytes.',
+		comment is 'Returns a lowercase hexadecimal token generated using ``random_bytes/2``, including its non-cryptographic fallback.',
 		argnames is ['Count', 'Token'],
 		exceptions is [
 			'``Count`` is a variable' - instantiation_error,
@@ -55,7 +55,7 @@
 	:- public(token_urlsafe/2).
 	:- mode(token_urlsafe(+non_negative_integer, -atom), one_or_error).
 	:- info(token_urlsafe/2, [
-		comment is 'Returns an unpadded Base64URL token generated from the requested number of random bytes.',
+		comment is 'Returns an unpadded Base64URL token generated using ``random_bytes/2``, including its non-cryptographic fallback.',
 		argnames is ['Count', 'Token'],
 		exceptions is [
 			'``Count`` is a variable' - instantiation_error,
@@ -67,7 +67,7 @@
 	:- public(random_below/2).
 	:- mode(random_below(+positive_integer, -non_negative_integer), one_or_error).
 	:- info(random_below/2, [
-		comment is 'Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound.',
+		comment is 'Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound. Uses ``random_bytes/2``, including its non-cryptographic fallback.',
 		argnames is ['UpperBound', 'Integer'],
 		exceptions is [
 			'``UpperBound`` is a variable' - instantiation_error,
@@ -337,6 +337,13 @@
 		]
 	]).
 
+	:- private(constant_time_difference/4).
+	:- mode(constant_time_difference(+list(byte), +list(byte), +byte, -byte), one).
+	:- info(constant_time_difference/4, [
+		comment is 'Accumulates the bitwise OR of all byte differences.',
+		argnames is ['Expected', 'Candidate', 'Initial', 'Difference']
+	]).
+
 	:- private(xor_bytes/3).
 	:- mode(xor_bytes(+list(byte), +list(byte), -list(byte)), one).
 	:- info(xor_bytes/3, [
@@ -355,14 +362,6 @@
 		append/2, append/3, length/2, nth0/3
 	]).
 
-	:- uses(fast_random(xoshiro128pp), [
-		randomize/1, sequence/4
-	]).
-
-	:- uses(os, [
-		cpu_time/1, pid/1, wall_time/1
-	]).
-
 	:- uses(type, [
 		check/3
 	]).
@@ -378,15 +377,12 @@
 	random_bytes(Count, Bytes) :-
 		context(Context),
 		check(non_negative_integer, Count, Context),
-		catch(open('/dev/urandom', read, Stream, [type(binary)]), _, fail),
-		length(Bytes, Count),
-		read_random_bytes(Bytes, Stream),
-		close(Stream),
-		!.
-	random_bytes(Count, Bytes) :-
-		fallback_seed(Seed),
-		randomize(Seed),
-		sequence(Count, 0, 255, Bytes).
+		catch(
+			secure_random::bytes(Count, Random),
+			error(resource_error(secure_random), _),
+			crypto_random::sequence(Count, 0, 255, Random)
+		),
+		Bytes = Random.
 
 	token_hex(Count, Token) :-
 		random_bytes(Count, Bytes),
@@ -614,19 +610,6 @@
 				Atom == CanonicalAtom
 			)
 		).
-
-	fallback_seed(Seed) :-
-		pid(PID),
-		cpu_time(CPU0),
-		wall_time(Wall0),
-		CPU is round(CPU0),
-		Wall is round(Wall0),
-		W is 0xFFFFFFFF,
-		S0 is xor(xor(PID, Wall << 8), CPU << 16) /\ W,
-		S1 is xor(S0, S0 >> 11),
-		S2 is xor(S1, S1 << 7) /\ W,
-		S3 is xor(S2, S2 >> 17),
-		Seed is xor(S3, (S3 << 5)) /\ W.
 
 	integer_bit_length(Integer, Length) :-
 		integer_bit_length(Integer, 0, Length).
@@ -1544,11 +1527,6 @@
 		!,
 		Difference1 is Difference0 \/ xor(ExpectedByte, CandidateByte),
 		constant_time_difference(Expected, Candidate, Difference1, Difference).
-
-	read_random_bytes([], _).
-	read_random_bytes([Byte| Bytes], Stream) :-
-		get_byte(Stream, Byte),
-		read_random_bytes(Bytes, Stream).
 
 	bcrypt_initial_s0([
 		[0xd1310ba6,0x98dfb5ac,0x2ffd72db,0xd01adfb7,0xb8e1afed,0x6a267e96,0xba7c9045,0xf12c7f99,0x24a19947,0xb3916cf7,0x0801f2e2,0x858efc16,0x636920d8,0x71574e69,0xa458fea3,0xf4933d7e],

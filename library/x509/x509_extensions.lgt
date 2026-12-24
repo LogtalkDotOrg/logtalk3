@@ -22,9 +22,9 @@
 :- category(x509_extensions).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'Typed X.509 certificate, CRL, and CRL entry extensions (RFC 5280, sections 4.2, 5.2, and 5.3).',
 		see_also is [x509, x509_crl, der]
 	]).
@@ -116,7 +116,7 @@
 	:- public(encode_extension/3).
 	:- mode(encode_extension(@compound, @boolean, -compound), one_or_error).
 	:- info(encode_extension/3, [
-		comment is 'Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. The caller selects the critical flag.',
+		comment is 'Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. Textual names and times accept atoms or character code lists. IP addresses accept IPv4 or IPv6 atoms or network-order byte lists. The caller selects the critical flag.',
 		argnames is ['Value', 'Critical', 'Extension'],
 		see_also is [decode_extension/2],
 		exceptions is [
@@ -132,7 +132,7 @@
 	:- public(decode_extension/2).
 	:- mode(decode_extension(@compound, -compound), one_or_error).
 	:- info(decode_extension/2, [
-		comment is 'Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. The critical flag is independent of the value.',
+		comment is 'Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. Textual names and times are returned as character code lists and IP addresses as network-order byte lists. The critical flag is independent of the value.',
 		argnames is ['Extension', 'Value'],
 		see_also is [encode_extension/3],
 		exceptions is [
@@ -175,12 +175,13 @@
 	% a present but undecodable value must never look absent
 	read_extension(Certificate, Value, Context) :-
 		extension_oid(Value, OID),
+		Extension = extension(OID, _, _),
 		catch(
-			once(::extension(Certificate, OID, extension(Critical, Bytes))),
+			once(::extension(Certificate, Extension)),
 			error(Error, logtalk(_, _)),
 			throw(error(Error, Context))
 		),
-		decode(extension(OID, Critical, Bytes), Value, Context).
+		decode(Extension, Value, Context).
 
 	encode_extension(Value, Critical, Extension) :-
 		context(Context),
@@ -244,18 +245,11 @@
 		authority_issuer(Issuer, Serial, Rest),
 		Fields = [_| _].
 	extension_term(crl_number(Number), Number) :-
-		(	Number == integer(0) ->
-			true
-		;	Number == integer_bytes([0]) ->
-			true
-		;	Number == unsigned_integer([0]) ->
-			true
-		;	@serial(Number)
-		).
+		::non_negative_number(Number, _).
 	extension_term(crl_reason(Reason), enumerated(Code)) :-
 		reason(Reason, Code).
-	extension_term(invalidity_date(generalized_time(Codes)), generalized_time(Codes)) :-
-		@time_key(generalized_time(Codes), _).
+	extension_term(invalidity_date(generalized_time(Text)), generalized_time(Text)) :-
+		::time_key(generalized_time(Text), _).
 
 	reason(unspecified, 0).
 	reason(key_compromise, 1).
@@ -345,25 +339,33 @@
 		name_list(Names, Values).
 
 	general_name(other_name(OID, Value), tagged(context, 0, constructed([oid(OID), tagged(context, 0, constructed([Value]))]))).
-	general_name(rfc822_name(Codes), tagged(context, 1, primitive(Codes))) :-
+	general_name(rfc822_name(Text), tagged(context, 1, primitive(Codes))) :-
+		::text_codes(Text, Codes),
 		ia5_text(Codes).
-	general_name(dns_name(Codes), tagged(context, 2, primitive(Codes))) :-
+	general_name(dns_name(Text), tagged(context, 2, primitive(Codes))) :-
+		::text_codes(Text, Codes),
 		ia5_text(Codes).
 	general_name(x400_address(Fields), tagged(context, 3, constructed(Fields))) :-
 		Fields = [sequence(_)| Optional],
 		address_optional(Optional).
 	general_name(directory_name(Name), tagged(context, 4, constructed([Name]))) :-
 		Name = sequence([_| _]),
-		@name(Name).
+		::name(Name).
 	general_name(edi_party_name(Assigner, Party), tagged(context, 5, constructed(Fields))) :-
 		edi_fields(Assigner, Party, Fields),
 		directory_string(Party).
-	general_name(uri(Codes), tagged(context, 6, primitive(Codes))) :-
+	general_name(uri(Text), tagged(context, 6, primitive(Codes))) :-
+		::text_codes(Text, Codes),
 		ia5_text(Codes).
-	general_name(ip_address(Bytes), tagged(context, 7, primitive(Bytes))) :-
-		(	Bytes = [_,_,_,_] ->
-			true
-		;	Bytes = [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+	general_name(ip_address(Address), tagged(context, 7, primitive(Bytes))) :-
+		(	atom(Address) ->
+			atom_codes(Address, Codes),
+			phrase(ip_grammars(codes)::ip_address(Bytes), Codes)
+		;	Address = Bytes,
+			(	valid(list(byte, 4), Bytes) ->
+				true
+			;	valid(list(byte, 16), Bytes)
+			)
 		).
 	general_name(registered_id(Arcs), tagged(context, 8, primitive(Bytes))) :-
 		implicit_primitive(6, oid(Arcs), Bytes).
@@ -378,8 +380,12 @@
 	edi_fields(Assigner, Party, [tagged(context, 0, constructed([Assigner])), tagged(context, 1, constructed([Party]))]) :-
 		directory_string(Assigner).
 
-	directory_string(utf8_string([_| _])).
-	directory_string(printable_string([_| _])).
+	directory_string(utf8_string(Text)) :-
+		::text_codes(Text, Codes),
+		Codes = [_| _].
+	directory_string(printable_string(Text)) :-
+		::text_codes(Text, Codes),
+		Codes = [_| _].
 
 	% these IA5 names use visible ASCII. Preserve the supplied text
 	% without interning input strings as atoms or matching identities
@@ -399,7 +405,7 @@
 	authority_issuer(Names, Serial, [tagged(context, 1, constructed(Values)), tagged(context, 2, primitive(Bytes))]) :-
 		general_names(Names, Values),
 		implicit_primitive(2, Serial, Bytes),
-		@serial(Serial).
+		::serial(Serial, _).
 
 	% reuse the DER codec for implicitly tagged INTEGERs and OIDs,
 	% including long-form lengths and serials outside the integer range;

@@ -1,0 +1,214 @@
+.. index:: single: crypto_xwing
+.. _crypto_xwing/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_xwing``
+================
+
+X-Wing hybrid key encapsulation using ML-KEM-768 and X25519 (draft-connolly-cfrg-xwing-kem-11). Requires unbounded integers. This portable implementation is not constant-time.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`secure_random <secure_random/0>`
+|    :ref:`sha3_256 <sha3_256/0>`
+|    :ref:`shake256(OutputBytes) <shake256/1>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: xwing_keypair/2
+.. _crypto_xwing/0::xwing_keypair/2:
+
+``xwing_keypair/2``
+^^^^^^^^^^^^^^^^^^^
+
+Generates a fresh 32-byte private seed and the corresponding 1216-byte public encapsulation key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_keypair(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``xwing_keypair(-list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: xwing_public_key/2
+.. _crypto_xwing/0::xwing_public_key/2:
+
+``xwing_public_key/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Derives the 1216-byte X-Wing public key from the 32-byte private seed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_public_key(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``xwing_public_key(+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 32 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+.. index:: xwing_encapsulate/3
+.. _crypto_xwing/0::xwing_encapsulate/3:
+
+``xwing_encapsulate/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Encapsulates a fresh 32-byte shared secret for the supplied public key, producing a 1120-byte ciphertext. Fails for an all-zero X25519 result.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_encapsulate(PublicKey,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``xwing_encapsulate(+list(byte),-list(byte),-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``PublicKey`` is a partial list or a list of length 1216 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PublicKey`` is neither a partial list nor a list of length 1216:
+|        ``type_error(list(byte,1216),PublicKey)``
+|    An element ``Byte`` of the ``PublicKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PublicKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    The ML-KEM part of ``PublicKey`` contains a non-canonical coefficient:
+|        ``domain_error(xwing_public_key,PublicKey)``
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: xwing_decapsulate/3
+.. _crypto_xwing/0::xwing_decapsulate/3:
+
+``xwing_decapsulate/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Decapsulates a 1120-byte ciphertext with a 32-byte private seed. Fails for an all-zero X25519 result. ML-KEM implicit rejection produces a replacement secret. Success does not authenticate the ciphertext or sender.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_decapsulate(PrivateKey,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``xwing_decapsulate(+list(byte),+list(byte),-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 32 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Ciphertext`` is a partial list or a list of length 1120 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 32:
+|        ``type_error(list(byte,32),PrivateKey)``
+|    ``Ciphertext`` is neither a partial list nor a list of length 1120:
+|        ``type_error(list(byte,1120),Ciphertext)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Ciphertext`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Ciphertext`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: xwing_decode_key/2
+.. _crypto_xwing/0::xwing_decode_key/2:
+
+``xwing_decode_key/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes a 1216-byte public key. Fails if the ML-KEM part contains a non-canonical coefficient.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_decode_key(PublicKey,DecodedKey)``
+| **Mode and number of proofs:**
+|    ``xwing_decode_key(+list(byte),-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: xwing_encapsulate_derand/4
+.. _crypto_xwing/0::xwing_encapsulate_derand/4:
+
+``xwing_encapsulate_derand/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encapsulates using a decoded public key and 64 bytes of caller-supplied randomness.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``xwing_encapsulate_derand(DecodedKey,Coins,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``xwing_encapsulate_derand(+compound,+list(byte),-list(byte),-list(byte))`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

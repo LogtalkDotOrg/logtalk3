@@ -85,7 +85,7 @@ encoding.
 For example, from the library directory, convert the supplied ML-DSA-65
 certificate to DER and check that it decodes to the same term.
 
-	| ?- x509::read_certificate(file('mldsa65.pem'), Certificate),
+	| ?- x509::read_certificate(file('test_files/mldsa65.pem'), Certificate),
 	     x509::generate(Certificate, Bytes),
 	     x509::parse(Bytes, Parsed),
 	     Parsed == Certificate.
@@ -103,6 +103,31 @@ PEM sources and sinks are `atom(Atom)`, `chars(Chars)`, `codes(Codes)`,
 `file(Path)`, or `stream(Stream)`. The library reads the entire input
 into memory and leaves caller-supplied streams open. A file sink
 replaces the file contents after all certificates have been encoded.
+For an atom, character list, or code list sink, supplying the text
+checks that the generated PEM matches it exactly.
+
+
+Checking individual fields
+--------------------------
+
+The `x509` object defines three types for checking ground fields before
+assembling a certificate or CRL.
+
+- `x509_serial` accepts a positive DER integer with at most 20 content
+  octets, including any leading sign octet.
+- `x509_name` accepts a DER distinguished name, including `sequence([])`.
+  Whether an empty name is permitted depends on where it is used.
+- `x509_extensions` accepts a list of `extension(OID, Critical, Bytes)`
+  terms with distinct identifiers. It checks the structure and treats
+  each non-empty byte list as opaque. Use `decode_extension/2` to check
+  the value of a supported extension.
+
+For example, check a serial number and a list of extensions using the
+`type` library.
+
+	| ?- type::valid(x509_serial, integer(42)),
+	     x509::encode_extension(key_usage([digital_signature]), true, Usage),
+	     type::valid(x509_extensions, [Usage]).
 
 
 Inspecting a certificate
@@ -112,24 +137,34 @@ Use `version/2`, `serial_number/2`, `issuer/2`, `subject/2`, and
 `validity/3` to inspect the certificate. Distinguished names retain
 the sequence of relative distinguished names, including multi-valued
 sets of attributes. The validity bounds are inclusive DER time terms.
-Use `valid_at(Certificate, Time)` to check just this interval at an
-explicit UTC instant. The `crypto` library provides
+Use `check_time(Time)` to validate a UTC instant independently of a
+certificate or CRL. Supply `utc_time('270101000000Z')` or
+`generalized_time('20270101000000Z')` with whole seconds.
+`valid_at(Certificate, Time)` raises an error for a malformed instant
+and fails for an instant outside the interval. The `crypto` library provides
 `x509_validate_path/3` and `x509_validate_path/4` for checking a path
 against trusted CA certificates.
 
-	| ?- x509::read_certificate(file('mldsa65.pem'), Certificate),
+Textual names and times accept atoms or character code lists as input.
+This applies to certificates, signing requests, and CRLs. Decoding DER
+or PEM returns code lists for these fields.
+
+	| ?- x509::read_certificate(file('test_files/mldsa65.pem'), Certificate),
 	     x509::subject(Certificate, Subject),
 	     x509::validity(Certificate, NotBefore, NotAfter),
-	     atom_codes('20270101000000Z', Codes),
-	     x509::valid_at(Certificate, generalized_time(Codes)).
+	     x509::valid_at(Certificate, generalized_time('20270101000000Z')).
 
 The public key and signed data are available as complete DER encodings.
 The signature algorithm and signature are returned as DER terms.
 
-	| ?- x509::read_certificate(file('mldsa65.pem'), Certificate),
+	| ?- x509::read_certificate(file('test_files/mldsa65.pem'), Certificate),
 	     x509::subject_public_key_info(Certificate, PublicKeyInfo),
 	     x509::tbs_certificate(Certificate, SignedBytes),
 	     x509::signature(Certificate, Algorithm, bit_string(0, SignatureBytes)).
+
+Use `extension/2` to enumerate complete `extension(OID, Critical, Bytes)`
+terms in certificate order. Pass these terms directly to `decode_extension/2`
+for supported extensions.
 
 Use `extension/3` with an object identifier arc list to look up an
 extension, or leave the identifier unbound to enumerate extensions in
@@ -137,7 +172,7 @@ certificate order. The bytes are the contents of the extension's OCTET
 STRING. The following query decodes the Basic Constraints extension
 of the sample certificate.
 
-	| ?- x509::read_certificate(file('mldsa65.pem'), Certificate),
+	| ?- x509::read_certificate(file('test_files/mldsa65.pem'), Certificate),
 	     x509::extension(Certificate, [2,5,29,19], extension(Critical, Bytes)),
 	     der::parse(Bytes, Constraints).
 	Critical = true
@@ -167,7 +202,7 @@ opaque.
 
 For example, read the supplied certificate from the library directory.
 
-	| ?- x509::read_certificate(file('extensions.pem'), Certificate),
+	| ?- x509::read_certificate(file('test_files/extensions.pem'), Certificate),
 	     x509::basic_constraints(Certificate, CA, PathLength),
 	     x509::key_usage(Certificate, Usages),
 	     x509::extended_key_usage(Certificate, Purposes).
@@ -187,14 +222,13 @@ Use `decode_extension(Extension, Value)` to inspect an entry on its own.
 	Value = key_usage([digital_signature])
 	yes
 
-The caller selects the critical flag. Use `extension/3` to read the
-flag or inspect an extension with an unknown identifier. For example,
-to retain the critical flag when decoding Basic Constraints, use
+The caller selects the critical flag. To retain the flag when decoding
+Basic Constraints, use
 
-	| ?- x509::read_certificate(file('extensions.pem'), Certificate),
-	     OID = [2,5,29,19],
-	     x509::extension(Certificate, OID, extension(Critical, Bytes)),
-	     x509::decode_extension(extension(OID, Critical, Bytes), Value).
+	| ?- x509::read_certificate(file('test_files/extensions.pem'), Certificate),
+	     Extension = extension([2,5,29,19], Critical, _),
+	     x509::extension(Certificate, Extension),
+	     x509::decode_extension(Extension, Value).
 
 
 Extension values
@@ -220,13 +254,14 @@ Extension values
   `KeyID` is a non-empty byte list, `IssuerNames` is a non-empty list
   of GeneralName terms, and `Serial` is a DER certificate serial number.
 
-Use `dns_name(Codes)`, `rfc822_name(Codes)`, and `uri(Codes)` with
-non-empty lists of visible ASCII character codes. Use `ip_address(Bytes)`
-with 4 or 16 bytes in network order. For example, encode two alternatives
-for a certificate with a non-empty subject.
+Use `dns_name(Text)`, `rfc822_name(Text)`, and `uri(Text)` with
+non-empty visible ASCII text. For `ip_address(Address)`, supply an IPv4
+or IPv6 atom or a list of 4 or 16 bytes in network order. The
+[`grammars` library](../grammars/NOTES.md#ip-addresses) handles compressed
+IPv6 addresses and dotted decimal endings. Decoding always returns the
+address bytes.
 
-	| ?- atom_codes('example.org', DNS),
-	     Names = [dns_name(DNS),ip_address([192,0,2,1])],
+	| ?- Names = [dns_name('example.org'),ip_address('192.0.2.1'),ip_address('2001:db8::1')],
 	     x509::encode_extension(subject_alternative_names(Names), false, Extension).
 
 Other GeneralName forms are `registered_id(Arcs)`, `directory_name(Name)`,
@@ -254,7 +289,7 @@ certificates and require the label `X509 CRL`
 For example, from the library directory, look up serial number 2 and
 decode its reason code.
 
-	| ?- x509::read_crl(file('ed25519.crl'), CRL),
+	| ?- x509::read_crl(file('test_files/ed25519.crl'), CRL),
 	     x509::crl_entry(CRL, integer(2), Date, [Extension]),
 	     x509::decode_extension(Extension, crl_reason(Reason)),
 	     x509::write_crl(atom(PEM), CRL).
@@ -275,10 +310,10 @@ identifiers must agree.
   list. Each serial must be unique, positive, and at most 20 content
   octets. The revocation date cannot follow `ThisUpdate`.
   `crl_entry/4` compares DER serial encodings and fails if absent.
-- `crl_extension/3` enumerates list extensions in the same form as
-  `extension/3`. Both extension lists use `extension(Arcs, Critical, Bytes)`
-  terms. The typed extension predicates also support `crl_number(Number)`
-  with a non-negative DER integer, `invalidity_date(generalized_time(Codes))`,
+- `crl_extension/2` and `crl_extension/3` enumerate CRL extensions in the
+  same forms as `extension/2` and `extension/3`. The typed extension
+  predicates also support `crl_number(Number)` with a non-negative DER
+  integer of at most 20 content octets, `invalidity_date(generalized_time(Text))`,
   and `crl_reason(Reason)`. Reasons are `unspecified`, `key_compromise`,
   `ca_compromise`, `affiliation_changed`, `superseded`, `cessation_of_operation`,
   `certificate_hold`, `remove_from_crl`, `privilege_withdrawn`, and `aa_compromise`.
@@ -304,7 +339,7 @@ legacy `NEW CERTIFICATE REQUEST` label and write `CERTIFICATE REQUEST`
 For example, from the library directory, inspect the names requested
 in the first extension of the Ed25519 fixture.
 
-	| ?- x509::read_request(file('ed25519.csr'), Request),
+	| ?- x509::read_request(file('test_files/ed25519.csr'), Request),
 	     x509::request_subject(Request, Subject),
 	     x509::request_extensions(Request, [First| _]),
 	     x509::decode_extension(First, subject_alternative_names(Names)),
@@ -365,7 +400,7 @@ including any parameters.
 - `Issuer` and `Subject` are DER sequences of sets of attribute sequences.
   The issuer must be non-empty. An empty subject requires a critical
   Subject Alternative Name extension.
-- The validity interval uses `utc_time(Codes)` or `generalized_time(Codes)`
+- The validity interval uses `utc_time(Text)` or `generalized_time(Text)`
   with whole seconds and a trailing `Z`. The start must precede or equal
   the end.
 - `SubjectPublicKeyInfo` is a DER sequence containing the key algorithm

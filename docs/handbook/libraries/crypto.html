@@ -129,6 +129,36 @@
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#der-key-import-and-export">DER key import and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pem-key-import-and-export">PEM key import and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#encrypted-pkcs-8-private-keys">Encrypted PKCS #8 private keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pkcs-10-certificate-signing-requests">PKCS #10 certificate signing requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x-509-certificates">X.509 certificates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#issuing-certificates-from-pkcs-10-requests">Issuing certificates from PKCS #10 requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#certificate-revocation-lists">Certificate revocation lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x-509-peer-identity-verification">X.509 peer identity verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x-509-certificate-path-building">X.509 certificate path building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x-509-certificate-path-validation">X.509 certificate path validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#digital-signature-protocol">Digital signature protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ml-dsa-65-signatures">ML-DSA-65 signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#composite-ml-dsa-65-and-ed25519-signatures">Composite ML-DSA-65 and Ed25519 signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#authenticated-channels">Authenticated channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#version-2-handshake">Version 2 handshake</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#version-2-byte-encoding">Version 2 byte encoding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#version-3-handshake">Version 3 handshake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#version-3-with-mutual-x-509-authentication">Version 3 with mutual X.509 authentication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#certificate-handshake-encoding">Certificate handshake encoding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#binary-channel-messages">Binary channel messages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wire-format">Wire format</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#key-encapsulation-protocol">Key encapsulation protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ml-kem-768">ML-KEM-768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x-wing-hybrid-key-encapsulation">X-Wing hybrid key encapsulation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
 </ul>
 </li>
@@ -377,6 +407,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sampling_protocols.html"><code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sat.html"><code class="docutils literal notranslate"><span class="pre">sat</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="schulze_ranker.html"><code class="docutils literal notranslate"><span class="pre">schulze_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="secure_random.html"><code class="docutils literal notranslate"><span class="pre">secure_random</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sequential_pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">sequential_pattern_mining_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sets.html"><code class="docutils literal notranslate"><span class="pre">sets</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sgd_classifier.html"><code class="docutils literal notranslate"><span class="pre">sgd_classifier</span></code></a></li>
@@ -516,6 +547,76 @@ code coverage: in PBKDF2, iteration count is a work factor, not an
 algorithmic requirement. Instead, tests with much smaller number of
 iterations are used to speedup testing on slower backends without
 loosing code coverage.</p>
+<p>The X-Wing tests use all three vectors from <a class="reference external" href="https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11#appendix-C">Appendix C of the X-Wing
+draft</a>.
+They check SHA3-256 digests of the public keys and ciphertexts and
+compare the full shared secrets. The ML-KEM-768 tests check key
+expansion, encapsulation, decapsulation, and implicit rejection
+independently of X-Wing. The ML-KEM-768 fixture and the X-Wing implicit
+rejection result were generated with libsodium 1.0.22. The authenticated
+channel tests check all three protocol versions against independent
+transcripts generated with libsodium and Python’s <code class="docutils literal notranslate"><span class="pre">hashlib</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hmac</span></code> modules. Versions 2 and 3 use the first Appendix C vector. The
+version 3 reference transcript adds OpenSSL for deterministic ML-DSA-65
+signing. It checks responder and initiator key confirmation and the
+first encrypted record. Separate round-trip tests use fresh randomness
+and hedged signing.</p>
+<p>The ML-DSA-65 tests use NIST ACVP <a class="reference external" href="https://github.com/usnistgov/ACVP-Server/blob/master/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json">key generation case
+26</a>
+and <a class="reference external" href="https://github.com/usnistgov/ACVP-Server/blob/master/gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json">signature generation case
+32</a>.
+They check the public key digest, verify the supplied signature with its
+context, and compare SHA3-256 digests of deterministic signatures
+against fixtures generated with OpenSSL 4.1.1 using the seed from case
+26.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code> tests use the raw keys and both signatures for
+<code class="docutils literal notranslate"><span class="pre">id-MLDSA65-Ed25519-SHA512</span></code> from <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc10073.html#appendix-E">RFC 10073 Appendix
+E</a>. They
+derive the public key, verify the signatures with empty and nonempty
+contexts, and reject signatures with one component exchanged between the
+examples. Separate deterministic signing tests use SHA3-256 digests of
+the concatenated component signatures generated with OpenSSL 4.1.1. The
+DER tests compare the encoded composite keys with the private key and
+certificate public key from the same appendix. They also check
+SubjectPublicKeyInfo digests against OpenSSL outputs for Ed25519,
+X25519, ML-KEM-768, and ML-DSA-65. The X-Wing fixture uses Python’s
+<code class="docutils literal notranslate"><span class="pre">hashlib</span></code> for seed expansion and OpenSSL for its two component keys.
+The PEM tests check both key types for all six algorithms. They use the
+Ed25519 public key from <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8410.html#section-10.1">RFC 8410 section
+10.1</a>, the
+composite private key from RFC 10073 Appendix E, and OpenSSL 4.1.1
+fixtures for public keys and seed-only ML-KEM and ML-DSA private keys.
+The encrypted PKCS #8 tests import Ed25519 and ML-KEM-768 fixtures from
+OpenSSL 4.1.1 and round-trip all six algorithms through DER and PEM.
+They use small iteration counts to keep the tests fast. The X.509 tests
+verify the composite certificate from RFC 10073 Appendix E and OpenSSL
+certificates with an ML-DSA-65 signature and an Ed25519 signature over
+an ML-KEM-768 subject key. The tests also check that changing either
+component of a composite signature invalidates it. The path validation
+fixtures in <code class="docutils literal notranslate"><span class="pre">test_files/path.pem</span></code> and <code class="docutils literal notranslate"><span class="pre">test_files/root.pem</span></code> were
+generated with OpenSSL 4.1.1 and verified using its strict server
+certificate checks. The Ed25519 root signs an ML-DSA-65 intermediate
+which signs an Ed25519 leaf. Separate tests exercise a composite issuer,
+all six subject key algorithms, CA key rollover, path length limits, and
+invalid paths. The version 3 certificate handshake tests issue composite
+leaf certificates under a test intermediate. They reconstruct both
+signed inputs, test certificate substitution with unchanged public keys,
+and exercise key confirmation and encrypted records in both directions.
+They also check both peers’ revocation policies with revoked leaves and
+intermediates, missing coverage, expired CRLs, and altered signatures.
+The binary framing tests check exact header and payload bytes, malformed
+frames, and concatenated messages. Live exchanges pass offers,
+responses, and encrypted records through the codec for all three
+versions. The PKCS #10 tests verify Ed25519 and ML-DSA-65 requests
+generated with OpenSSL 4.1.1, reproduce the Ed25519 request byte for
+byte, and check that changing either composite signature component fails
+verification. The issuance tests build and validate chains with
+ML-DSA-65 and composite intermediate CAs. They also check that a request
+for CA privileges cannot add those privileges to an end-entity
+certificate. The CRL tests reproduce an OpenSSL 4.1.1 Ed25519 CRL byte
+for byte, verify ML-DSA-65 and composite CRLs, and check revocation of
+leaves and intermediate CAs. Running the tests requires no external
+cryptographic library.</p>
 </section>
 <section id="scope">
 <h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
@@ -536,32 +637,104 @@ loosing code coverage.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">password_hash_needs_rehash/3</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verify_password_hash/2</span></code></p></li>
 </ul>
-<p>When using a backend that supports unbound integer arithmetic, the
-following authenticated encryption with associated data and public-key
-signature public predicates are also available:</p>
+<p>Backends with unbounded integer arithmetic also support the following
+encryption, signature, key establishment, and authenticated channel
+predicates:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">xchacha20_poly1305_encrypt/5</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">xchacha20_poly1305_decrypt/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public_key_der/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">private_key_der/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_public_key_pem/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write_public_key_pem/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_private_key_pem/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write_private_key_pem/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">encrypted_private_key_der/4</span></code> and <code class="docutils literal notranslate"><span class="pre">encrypted_private_key_der/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_encrypted_private_key_pem/4</span></code> and
+<code class="docutils literal notranslate"><span class="pre">read_encrypted_private_key_pem/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write_encrypted_private_key_pem/4</span></code> and
+<code class="docutils literal notranslate"><span class="pre">write_encrypted_private_key_pem/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_public_key/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_verify_signature/2</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_verify_signature/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_verify_identity/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_sign/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_issue/8</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_build_path/5</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_build_path/6</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_validate_path/3</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_crl_issue/7</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_crl_verify/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_crl_sign/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_crl_verify_signature/2</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_crl_verify_signature/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pkcs10_create/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pkcs10_verify/1</span></code> and <code class="docutils literal notranslate"><span class="pre">pkcs10_verify/3</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ed25519_keypair/2</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ed25519_public_key/2</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ed25519_sign/3</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ed25519_verify/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_keypair/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_public_key/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_sign/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_sign/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_verify/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_verify/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_keypair/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_public_key/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_sign/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_sign/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_verify/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519_verify/4</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">x25519_keypair/2</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">x25519_public_key/2</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">x25519_shared_secret/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mlkem768_keypair/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mlkem768_public_key/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mlkem768_encapsulate/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mlkem768_decapsulate/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xwing_keypair/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xwing_public_key/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xwing_encapsulate/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xwing_decapsulate/3</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/5</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/6</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509/6</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509/6</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_encode/2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_decode/2</span></code> and
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_decode/3</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_frame_size/2</span></code></p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">random_below/2</span></code> predicate returns a uniformly distributed random
 integer greater than or equal to zero and less than the given exclusive
 upper bound.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code> predicate returns a list with the requested
-number of random bytes. It tries to read bytes from <code class="docutils literal notranslate"><span class="pre">/dev/urandom</span></code>
-first and falls back to a pseudo-random generator when that source is
-unavailable.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code> predicate requests bytes from the
+<code class="docutils literal notranslate"><span class="pre">`secure_random</span></code> library &lt;../secure_random/NOTES.md&gt;`__. If the
+provider cannot supply them, <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">crypto_random::sequence/4</span></code>. The <code class="docutils literal notranslate"><span class="pre">crypto_random</span></code> object extends
+<code class="docutils literal notranslate"><span class="pre">random(xoshiro128pp)</span></code> and keeps its own state. Initializing and using
+it leaves the sequences generated by <code class="docutils literal notranslate"><span class="pre">random(xoshiro128pp)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fast_random(xoshiro128pp)</span></code> undisturbed.</p>
+<p>At load time, <code class="docutils literal notranslate"><span class="pre">crypto_random</span></code> starts with the process ID if available,
+or zero otherwise. It takes eight samples of CPU time and, when
+available, wall time. Each round uses BLAKE2s to mix the clock readings
+with the previous result, preserving the precision reported by the
+backend. The object converts the final 16-byte digest to a positive
+integer for <code class="docutils literal notranslate"><span class="pre">randomize/1</span></code>, using fewer bytes on backends with bounded
+integers to avoid overflow.</p>
+<p>The same choice of random byte source applies to <code class="docutils literal notranslate"><span class="pre">random_below/2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">token_hex/2</span></code>, <code class="docutils literal notranslate"><span class="pre">token_urlsafe/2</span></code>, automatically generated password
+salts, and identifier libraries that call <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>.</p>
+<p><strong>The fallback is not cryptographically secure.</strong> The input samples
+provide limited entropy. When unpredictability is required, call
+<code class="docutils literal notranslate"><span class="pre">secure_random::bytes/2</span></code> directly. It raises an exception if the
+requested bytes are unavailable. A successful availability check alone
+cannot guarantee that a later request will succeed.</p>
+<p>Post-quantum key generation, encapsulation, hedged signing, and PBES2
+private key encryption always require secure random bytes. They never
+use the compatibility fallback.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">hex_bytes/2</span></code> predicate relates hexadecimal atoms with lists of
 bytes.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">token_hex/2</span></code> and <code class="docutils literal notranslate"><span class="pre">token_urlsafe/2</span></code> predicates return either a
@@ -631,17 +804,827 @@ predicates require unbounded integer arithmetic. Although the Montgomery
 ladder has fixed control flow and uses arithmetic conditional swaps, the
 underlying Prolog big-integer operations are not guaranteed to be
 constant-time.</p>
-<p>The authenticated channel predicates compose Ed25519 identity
-signatures, ephemeral X25519 key agreement, HKDF-SHA-256, and
-XChaCha20-Poly1305. The initiator calls
-<code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/4</span></code> with its identity seed and the
-responder Ed25519 public key obtained through a trusted out-of-band
-mechanism. The responder calls <code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/5</span></code> with
-its identity seed, the pinned initiator identity public key, and the
-offer. The initiator completes the handshake using
-<code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code>. Both signatures bind the protocol
-version, roles, both identity keys, and the ephemeral keys; the
-responder signature also binds the initiator offer signature.</p>
+</section>
+<section id="der-key-import-and-export">
+<h2>DER key import and export<a class="headerlink" href="#der-key-import-and-export" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto_key_der</span></code> category complements <code class="docutils literal notranslate"><span class="pre">crypto</span></code> on backends with
+unbounded integers. It uses the <code class="docutils literal notranslate"><span class="pre">der</span></code> library to convert between raw
+key bytes and DER byte lists. Use
+<code class="docutils literal notranslate"><span class="pre">public_key_der(Algorithm,</span> <span class="pre">Key,</span> <span class="pre">DER)</span></code> for SubjectPublicKeyInfo and
+<code class="docutils literal notranslate"><span class="pre">private_key_der(Algorithm,</span> <span class="pre">Key,</span> <span class="pre">DER)</span></code> for unencrypted PKCS #8
+PrivateKeyInfo.</p>
+<p>To export a key, supply the algorithm and raw key and leave <code class="docutils literal notranslate"><span class="pre">DER</span></code>
+unbound. To import a key, supply the complete DER byte list. Specify the
+expected algorithm to reject a mismatch, or leave it unbound to read the
+algorithm from the key. For example, this query exports and imports a
+verification key for a version 3 channel identity.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mldsa65_ed25519<span class="o">::</span>keypair(<span class="nv">_Private</span>, <span class="nv">Public</span>),
+     crypto<span class="o">::</span>public_key_der(mldsa65_ed25519, <span class="nv">Public</span>, <span class="nv">DER</span>),
+     crypto<span class="o">::</span>public_key_der(mldsa65_ed25519, <span class="nv">Restored</span>, <span class="nv">DER</span>),
+     <span class="nv">Restored</span> <span class="o">==</span> <span class="nv">Public</span>.
+</pre></div>
+</div>
+<p>The following table lists the supported algorithms and the contents of
+the private key OCTET STRING.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Private key contents</p></th>
+<th class="head"><p>Specification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ed25519</span></code>,
+<code class="docutils literal notranslate"><span class="pre">x25519</span></code></p></td>
+<td><p>DER OCTET STRING
+containing 32 bytes</p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8410.html">RFC 8410</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mlkem768</span></code></p></td>
+<td><p>Implicitly tagged
+seed of 64 bytes</p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9935.html">RFC 9935</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65</span></code></p></td>
+<td><p>Implicitly tagged
+seed of 32 bytes</p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9881.html">RFC 9881</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code></p></td>
+<td><p>Raw 64-byte
+composite private
+key</p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc10073.html">RFC 10073</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xwing</span></code></p></td>
+<td><p>Raw 32-byte seed</p></td>
+<td><p><a class="reference external" href="https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11#section-5.8">X-Wing draft 11, section
+5.8</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Supply one of the algorithm names in the table. An unknown name, an
+incorrect raw key length, or an invalid raw public key raises an error.
+On import, a well-formed DER value that does not encode a supported key
+of the requested kind and algorithm causes the predicate to fail. The
+DER and PEM readers raise an error before parsing a DER payload longer
+than 2005 bytes for a public key or 86 bytes for an unencrypted private
+key. Within these limits, malformed DER and trailing data also raise
+errors.</p>
+<p>Private key import requires version zero and no attributes or embedded
+public key. For ML-KEM and ML-DSA, select the seed-only format when
+exporting from another implementation. Expanded keys and combinations of
+a seed and an expanded key are unsupported.</p>
+<p>Public keys use a byte-aligned BIT STRING. Conversion checks ML-KEM
+coefficients and Ed25519 point encodings, including those in composite
+or hybrid keys. The X25519 all-zero shared secret check takes place
+during key agreement. Applications must authenticate the public key
+separately. These predicates do not parse certificates.</p>
+<p><strong>Keep both the raw private key and its DER encoding secret.</strong> The DER
+encoding provides no encryption or access control.</p>
+</section>
+<section id="pem-key-import-and-export">
+<h2>PEM key import and export<a class="headerlink" href="#pem-key-import-and-export" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto_key_pem</span></code> category complements <code class="docutils literal notranslate"><span class="pre">crypto</span></code> on backends with
+unbounded integers. It uses the <code class="docutils literal notranslate"><span class="pre">pem</span></code> library for the text format and
+the DER predicates above for key conversion and validation. The same six
+algorithms and private key formats are supported.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predicate</p></th>
+<th class="head"><p>PEM label</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_public_key_pem(Source,</span> <span class="pre">Algorithm,</span> <span class="pre">PublicKey)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PUBLIC</span> <span class="pre">KEY</span></code></p></td>
+<td><p>SubjectPublicKeyInfo</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_public_key_pem(Sink,</span> <span class="pre">Algorithm,</span> <span class="pre">PublicKey)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PUBLIC</span> <span class="pre">KEY</span></code></p></td>
+<td><p>SubjectPublicKeyInfo</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_private_key_pem(Source,</span> <span class="pre">Algorithm,</span> <span class="pre">PrivateKey)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PRIVATE</span> <span class="pre">KEY</span></code></p></td>
+<td><p>Unencrypted PKCS #8
+PrivateKeyInfo</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_private_key_pem(Sink,</span> <span class="pre">Algorithm,</span> <span class="pre">PrivateKey)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PRIVATE</span> <span class="pre">KEY</span></code></p></td>
+<td><p>Unencrypted PKCS #8
+PrivateKeyInfo</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">atom(Atom)</span></code>, <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> for the source or sink. The caller opens and
+closes supplied text streams. Reading consumes the entire source.
+Writing to a file replaces its contents after the key has been
+validated. If an atom, character list, or code list sink already
+contains text, the writer succeeds only if the generated PEM matches it
+exactly.</p>
+<p>For example, export a version 3 channel verification key and read it
+back, requiring the expected signature algorithm.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mldsa65_ed25519<span class="o">::</span>keypair(<span class="nv">_Private</span>, <span class="nv">Public</span>),
+     crypto<span class="o">::</span>write_public_key_pem(<span class="k">atom</span>(<span class="nv">PEM</span>), mldsa65_ed25519, <span class="nv">Public</span>),
+     crypto<span class="o">::</span>read_public_key_pem(<span class="k">atom</span>(<span class="nv">PEM</span>), mldsa65_ed25519, <span class="nv">Restored</span>),
+     <span class="nv">Restored</span> <span class="o">==</span> <span class="nv">Public</span>.
+</pre></div>
+</div>
+<p>Leave <code class="docutils literal notranslate"><span class="pre">Algorithm</span></code> unbound when reading to identify the algorithm from
+the encoded key. For example, to inspect a public key file, use</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> crypto<span class="o">::</span>read_public_key_pem(file(<span class="s">&#39;identity.pem&#39;</span>), <span class="nv">Algorithm</span>, <span class="nv">PublicKey</span>).
+</pre></div>
+</div>
+<p>Each reader expects exactly one PEM block. Malformed PEM, invalid
+Base64, and bundles raise errors. A different label causes the reader to
+fail. The same algorithm, key, and DER checks apply as for <a class="reference external" href="#der-key-import-and-export">DER key
+import and export</a>.</p>
+<p><strong>The ``PRIVATE KEY`` block is unencrypted.</strong> Protect it in the same way
+as the raw private key. The writer does not set file permissions.</p>
+</section>
+<section id="encrypted-pkcs-8-private-keys">
+<h2>Encrypted PKCS #8 private keys<a class="headerlink" href="#encrypted-pkcs-8-private-keys" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto_key_pbes2</span></code> category complements <code class="docutils literal notranslate"><span class="pre">crypto</span></code> on backends
+with unbounded integers. It supports the same six private key formats
+inside an
+<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc5958.html#section-3">EncryptedPrivateKeyInfo</a>.
+It uses
+<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8018.html#section-6.2">PBES2</a> with
+PBKDF2-HMAC-SHA-256 and AES-256-CBC with PKCS #7 padding. Each export
+obtains a fresh 16-byte salt and a fresh 16-byte initialization vector
+from the operating system.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">encrypted_private_key_der(Algorithm,</span> <span class="pre">PrivateKey,</span> <span class="pre">Password,</span> <span class="pre">DER)</span></code>
+with <code class="docutils literal notranslate"><span class="pre">DER</span></code> unbound to encrypt a raw private key. Supply a DER byte
+list to decrypt it. To use PEM, call
+<code class="docutils literal notranslate"><span class="pre">write_encrypted_private_key_pem(Sink,</span> <span class="pre">Algorithm,</span> <span class="pre">PrivateKey,</span> <span class="pre">Password)</span></code>
+or
+<code class="docutils literal notranslate"><span class="pre">read_encrypted_private_key_pem(Source,</span> <span class="pre">Algorithm,</span> <span class="pre">PrivateKey,</span> <span class="pre">Password)</span></code>.
+These predicates use a single <code class="docutils literal notranslate"><span class="pre">ENCRYPTED</span> <span class="pre">PRIVATE</span> <span class="pre">KEY</span></code> block and accept
+the same sources and sinks as the other PEM predicates.</p>
+<p>Pass the password as a list of bytes. The library uses the bytes as
+supplied. Applications using text passwords must agree on their
+encoding. On import, specify the expected algorithm or leave it unbound
+to discover it. For example, the following clauses use a password
+supplied by the caller to save and restore a version 3 channel identity.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>save_identity(<span class="nv">Path</span>, <span class="nv">PrivateKey</span>, <span class="nv">Password</span>) <span class="o">:-</span>
+    crypto<span class="o">::</span>write_encrypted_private_key_pem(file(<span class="nv">Path</span>), mldsa65_ed25519, <span class="nv">PrivateKey</span>, <span class="nv">Password</span>).
+
+load_identity(<span class="nv">Path</span>, <span class="nv">PrivateKey</span>, <span class="nv">Password</span>) <span class="o">:-</span>
+    crypto<span class="o">::</span>read_encrypted_private_key_pem(file(<span class="nv">Path</span>), mldsa65_ed25519, <span class="nv">PrivateKey</span>, <span class="nv">Password</span>).
+</pre></div>
+</div>
+<p>Each predicate also accepts a fifth argument, a list of options. An
+empty list selects the defaults.</p>
+<ul class="simple">
+<li><p>On export, <code class="docutils literal notranslate"><span class="pre">[iterations(Count)]</span></code> sets the positive PBKDF2 iteration
+count. The default is 600000. The portable implementation can take
+several minutes at this setting, depending on the backend and
+hardware.</p></li>
+<li><p>On import, <code class="docutils literal notranslate"><span class="pre">[max_iterations(Count)]</span></code> sets a positive upper bound on
+the work requested by the file. The default is 600000. The reader
+checks the limit before deriving a key. If you export a key with a
+higher count, increase the import limit accordingly.</p></li>
+</ul>
+<p>The reader accepts salts of 8 to 64 bytes, a 16-byte IV and an explicit
+HMAC-SHA-256 PRF. The optional PBKDF2 key length must be 32 bytes when
+present. Other ciphers, PRFs and key derivation functions are
+unsupported. For ML-KEM and ML-DSA, export the seed-only form from other
+tools.</p>
+<p>The same argument and syntax checks apply as for unencrypted keys. An
+encrypted DER payload over 256 bytes raises an error. Unsupported
+parameters, excessive iteration counts, invalid padding and invalid
+decrypted keys all cause the operation to fail.</p>
+<p><strong>AES-CBC does not authenticate the key.</strong> Successful decryption does
+not establish the integrity or origin of a key. Protect the file against
+modification and avoid exposing decryption results or timing to
+untrusted callers. Keep passwords and private keys out of logs,
+including exception contexts and debugger output.</p>
+</section>
+<section id="pkcs-10-certificate-signing-requests">
+<h2>PKCS #10 certificate signing requests<a class="headerlink" href="#pkcs-10-certificate-signing-requests" title="Link to this heading"></a></h2>
+<p>On backends with unbounded integers, the <code class="docutils literal notranslate"><span class="pre">crypto_pkcs10</span></code> category adds
+request signing and verification to <code class="docutils literal notranslate"><span class="pre">crypto</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">pkcs10_create(Algorithm,</span> <span class="pre">PrivateKey,</span> <span class="pre">Subject,</span> <span class="pre">Attributes,</span> <span class="pre">Request)</span></code>
+with an <code class="docutils literal notranslate"><span class="pre">ed25519</span></code>, <code class="docutils literal notranslate"><span class="pre">mldsa65</span></code>, or <code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code> private seed.
+The predicate derives the subject public key and signs the DER request
+information. A malformed subject or attribute raises an error. ML-DSA-65
+and composite signing require secure random bytes. Key encapsulation
+keys cannot sign these requests.</p>
+<p>Textual fields in certificate requests, certificates, and CRLs accept
+atoms or character code lists. For example,
+<code class="docutils literal notranslate"><span class="pre">utf8_string('example.org')</span></code> and <code class="docutils literal notranslate"><span class="pre">dns_name('example.org')</span></code> use the
+same text in a distinguished name and a Subject Alternative Name.
+Decoding returns character code lists.</p>
+<p>Given the private seed of a composite signing key, request a certificate
+for a server as follows. The subject is a DER distinguished name. Use
+the <code class="docutils literal notranslate"><span class="pre">`x509</span></code>
+library &lt;../x509/NOTES.md#pkcs-10-certificate-signing-requests&gt;`__ to
+build the requested extensions and write the request.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>server_request(<span class="nv">PrivateKey</span>, <span class="nv">PEM</span>) <span class="o">:-</span>
+    <span class="nv">DNS</span> <span class="o">=</span> <span class="s">&#39;example.org&#39;</span>,
+    <span class="nv">Subject</span> <span class="o">=</span> sequence([set_of([sequence([oid([<span class="m">2</span>,<span class="m">5</span>,<span class="m">4</span>,<span class="m">3</span>]),utf8_string(<span class="nv">DNS</span>)])])]),
+    x509<span class="o">::</span>encode_extension(subject_alternative_names([dns_name(<span class="nv">DNS</span>)]), <span class="k">false</span>, <span class="nv">Names</span>),
+    x509<span class="o">::</span>encode_extension(key_usage([digital_signature]), <span class="k">true</span>, <span class="nv">Usage</span>),
+    x509<span class="o">::</span>encode_extension(extended_key_usage([server_auth]), <span class="k">false</span>, <span class="nv">Purpose</span>),
+    <span class="nv">Attributes</span> <span class="o">=</span> [extension_request([<span class="nv">Names</span>,<span class="nv">Usage</span>,<span class="nv">Purpose</span>])],
+    crypto<span class="o">::</span>pkcs10_create(mldsa65_ed25519, <span class="nv">PrivateKey</span>, <span class="nv">Subject</span>, <span class="nv">Attributes</span>, <span class="nv">Request</span>),
+    x509<span class="o">::</span>write_request(<span class="k">atom</span>(<span class="nv">PEM</span>), <span class="nv">Request</span>).
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">[]</span></code> for a request without attributes. Request attributes are
+visible to anyone with the request. Avoid logging sensitive values.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pkcs10_verify(Request)</span></code> to check the signature against the
+embedded key. Use <code class="docutils literal notranslate"><span class="pre">pkcs10_verify(Request,</span> <span class="pre">Algorithm,</span> <span class="pre">PublicKey)</span></code> to
+also obtain the raw public key. Leave <code class="docutils literal notranslate"><span class="pre">Algorithm</span></code> unbound to discover
+the scheme or supply the expected scheme. The key and signature
+identifiers must match and have absent parameters. Both component
+signatures must verify for a composite request.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_request(file(<span class="s">&#39;server.csr&#39;</span>), <span class="nv">Request</span>),
+     crypto<span class="o">::</span>pkcs10_verify(<span class="nv">Request</span>, mldsa65_ed25519, <span class="nv">PublicKey</span>),
+     x509<span class="o">::</span>request_subject(<span class="nv">Request</span>, <span class="nv">Subject</span>),
+     x509<span class="o">::</span>request_extensions(<span class="nv">Request</span>, <span class="nv">Extensions</span>).
+</pre></div>
+</div>
+<p><strong>A valid signature proves possession of the signing key at signing
+time.</strong> It does not establish the applicant’s identity or authorize the
+requested names or privileges. Before issuing a certificate, verify the
+applicant’s claims and select the subject and extensions according to
+the issuer’s policy.</p>
+</section>
+<section id="x-509-certificates">
+<span id="x509-certificates"></span><h2>X.509 certificates<a class="headerlink" href="#x-509-certificates" title="Link to this heading"></a></h2>
+<p>On backends with unbounded integers, the <code class="docutils literal notranslate"><span class="pre">crypto_x509</span></code> category
+complements <code class="docutils literal notranslate"><span class="pre">crypto</span></code> with operations on the certificate terms of the
+<code class="docutils literal notranslate"><span class="pre">`x509</span></code> library &lt;../x509/NOTES.md&gt;`__. Use <code class="docutils literal notranslate"><span class="pre">x509::parse/2</span></code> for DER
+bytes or <code class="docutils literal notranslate"><span class="pre">x509::read_certificate/2</span></code> for a PEM certificate.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crypto::x509_public_key(Certificate,</span> <span class="pre">Algorithm,</span> <span class="pre">PublicKey)</span></code> to
+extract the raw subject key. Leave <code class="docutils literal notranslate"><span class="pre">Algorithm</span></code> unbound to discover it
+or supply the expected algorithm. The same six algorithms and key
+encoding checks as for <code class="docutils literal notranslate"><span class="pre">public_key_der/3</span></code> apply. Extraction alone does
+not authenticate the key.</p>
+<p>The issuer’s signature algorithm is independent of the subject key. For
+example, an Ed25519 issuer can sign an ML-KEM-768 certificate. This
+query checks the signature using a previously authenticated issuer key
+and extracts the subject’s encapsulation key.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> crypto<span class="o">::</span>read_public_key_pem(file(<span class="s">&#39;issuer-key.pem&#39;</span>), ed25519, <span class="nv">IssuerKey</span>),
+     x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;recipient.pem&#39;</span>), <span class="nv">Certificate</span>),
+     crypto<span class="o">::</span>x509_verify_signature(<span class="nv">Certificate</span>, ed25519, <span class="nv">IssuerKey</span>),
+     crypto<span class="o">::</span>x509_public_key(<span class="nv">Certificate</span>, mlkem768, <span class="nv">EncapsulationKey</span>).
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crypto::x509_verify_signature(Certificate,</span> <span class="pre">IssuerCertificate)</span></code> to
+obtain the verification key from a certificate. To check a
+self-signature, pass the same certificate twice. The following example
+uses the composite test certificate from the <code class="docutils literal notranslate"><span class="pre">crypto</span></code> library
+directory.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/rfc10073.pem&#39;</span>), <span class="nv">Certificate</span>),
+     crypto<span class="o">::</span>x509_verify_signature(<span class="nv">Certificate</span>, <span class="nv">Certificate</span>).
+</pre></div>
+</div>
+<p><strong>A valid signature does not establish trust.</strong> The two verification
+predicates check only the signature over the DER TBSCertificate. They do
+not authenticate the issuer, match names, check the current time,
+enforce key usage or other extensions, check revocation, or validate a
+certification path.</p>
+<p>Signing and verification support the following signature identifiers.
+All three require absent parameters and byte-aligned signatures.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Signature AlgorithmIdentifier</p></th>
+<th class="head"><p>Specification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ed25519</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sequence([oid([1,3,101,112])])</span></code></p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8410.html">RFC
+8410</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sequence([oid([2,16,840,1,101,3,4,3,18])])</span></code></p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9881.html">RFC
+9881</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sequence([oid([1,3,6,1,5,5,7,6,48])])</span></code></p></td>
+<td><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc10073.html">RFC
+10073</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crypto::x509_sign(TBS,</span> <span class="pre">Algorithm,</span> <span class="pre">IssuerPrivateKey,</span> <span class="pre">Certificate)</span></code>
+with a complete, ground <code class="docutils literal notranslate"><span class="pre">tbs/10</span></code> term. Its signature identifier must
+match <code class="docutils literal notranslate"><span class="pre">Algorithm</span></code>. The caller supplies the raw issuer private key and
+is responsible for approving the subject key, names, serial number,
+validity interval, and extensions before signing.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>sign_certificate(<span class="nv">TBS</span>, <span class="nv">IssuerPrivateKey</span>, <span class="nv">PEM</span>) <span class="o">:-</span>
+    crypto<span class="o">::</span>x509_sign(<span class="nv">TBS</span>, mldsa65, <span class="nv">IssuerPrivateKey</span>, <span class="nv">Certificate</span>),
+    x509<span class="o">::</span>write_certificate(<span class="k">atom</span>(<span class="nv">PEM</span>), <span class="nv">Certificate</span>).
+</pre></div>
+</div>
+<p>The signer uses <code class="docutils literal notranslate"><span class="pre">x509::generate_tbs/2</span></code> and the selected scheme’s
+<code class="docutils literal notranslate"><span class="pre">sign/3</span></code> predicate. ML-DSA-65 and composite signing use fresh
+randomness and an empty application context. Both components of a
+composite signature must verify.</p>
+<p>For certificates, CRLs, and PKCS #10 requests, specifying an unsupported
+signature algorithm or supplying a raw key of the wrong length raises an
+error. Signing a malformed <code class="docutils literal notranslate"><span class="pre">tbs/10</span></code> or <code class="docutils literal notranslate"><span class="pre">tbs_crl/7</span></code> term also raises
+an error. A well-formed term with a different signature identifier
+causes signing to fail. Verification fails if an embedded algorithm is
+unsupported, the identifiers differ, or a signature does not verify with
+the given key.</p>
+</section>
+<section id="issuing-certificates-from-pkcs-10-requests">
+<h2>Issuing certificates from PKCS #10 requests<a class="headerlink" href="#issuing-certificates-from-pkcs-10-requests" title="Link to this heading"></a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">crypto_x509_issuance</span></code> category on backends with unbounded
+integers to issue a version 3 certificate from a signed request.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>crypto<span class="o">::</span>x509_issue(<span class="nv">Request</span>, <span class="nv">IssuerCertificate</span>, <span class="nv">IssuerPrivateKey</span>,
+                   <span class="nv">Serial</span>, <span class="nv">Validity</span>, <span class="nv">Subject</span>, <span class="nv">Extensions</span>, <span class="nv">Certificate</span>)
+</pre></div>
+</div>
+<p>The predicate verifies the request signature and takes the public key
+from the signed request. Supply an independently approved subject name.
+Its DER encoding must match the requested name. A malformed serial
+number, subject, or list of approved extensions raises an error. The
+issuer checks all recognized extension values before applying policy, so
+a malformed value raises an error even if an earlier extension is
+unsupported. Issuance fails if the authorized name differs from the
+requested name or the issuer key does not match the CA certificate.</p>
+<p><strong>No requested extensions are copied automatically.</strong> Review the
+applicant’s claims and construct the approved extensions under the
+issuer’s policy (<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc2986.html#section-3">RFC 2986, section
+3</a>).</p>
+<p>For example, after authorizing the applicant for <code class="docutils literal notranslate"><span class="pre">example.org</span></code>, issue
+a server certificate with only that DNS name and the required key
+usages. The caller supplies the CA credentials, allocated serial number,
+and validity interval.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>issue_server(<span class="nv">RequestPEM</span>, <span class="nv">CA</span>, <span class="nv">CAKey</span>, <span class="nv">Serial</span>, <span class="nv">Validity</span>, <span class="nv">CertificatePEM</span>) <span class="o">:-</span>
+    x509<span class="o">::</span>read_request(<span class="k">atom</span>(<span class="nv">RequestPEM</span>), <span class="nv">Request</span>),
+    <span class="nv">DNS</span> <span class="o">=</span> <span class="s">&#39;example.org&#39;</span>,
+    <span class="nv">Subject</span> <span class="o">=</span> sequence([set_of([sequence([oid([<span class="m">2</span>,<span class="m">5</span>,<span class="m">4</span>,<span class="m">3</span>]),utf8_string(<span class="nv">DNS</span>)])])]),
+    x509<span class="o">::</span>encode_extension(subject_alternative_names([dns_name(<span class="nv">DNS</span>)]), <span class="k">false</span>, <span class="nv">SAN</span>),
+    x509<span class="o">::</span>encode_extension(key_usage([digital_signature]), <span class="k">true</span>, <span class="nv">KU</span>),
+    x509<span class="o">::</span>encode_extension(extended_key_usage([server_auth]), <span class="k">false</span>, <span class="nv">EKU</span>),
+    crypto<span class="o">::</span>x509_issue(<span class="nv">Request</span>, <span class="nv">CA</span>, <span class="nv">CAKey</span>, <span class="nv">Serial</span>, <span class="nv">Validity</span>, <span class="nv">Subject</span>, [<span class="nv">SAN</span>,<span class="nv">KU</span>,<span class="nv">EKU</span>], <span class="nv">Leaf</span>),
+    x509<span class="o">::</span>write_certificate(<span class="k">atom</span>(<span class="nv">CertificatePEM</span>), <span class="nv">Leaf</span>).
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Supply a trusted issuer certificate and the matching raw private seed.
+The signing algorithm follows the issuer’s public key and can differ
+from the request algorithm. Both support Ed25519, ML-DSA-65, and
+composite ML-DSA-65 with Ed25519.</p></li>
+<li><p>Assign a unique positive DER serial number such as <code class="docutils literal notranslate"><span class="pre">integer(42)</span></code>.
+The encoding allows up to 20 content octets. The predicate rejects
+reuse of a self-issued CA’s own serial. The caller must track all
+serials allocated by the issuer.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">validity(NotBefore,</span> <span class="pre">NotAfter)</span></code> with DER time terms. A malformed
+endpoint raises an error. Issuance fails if the interval is reversed
+or extends beyond the issuer’s validity interval.</p></li>
+<li><p>An empty subject requires a critical Subject Alternative Name
+extension.</p></li>
+<li><p>Supply a list of approved <code class="docutils literal notranslate"><span class="pre">extension(Arcs,</span> <span class="pre">Critical,</span> <span class="pre">Bytes)</span></code> terms.
+Use <code class="docutils literal notranslate"><span class="pre">[]</span></code> to include only the two automatic key identifiers. The
+Subject Key Identifier uses the first 20 bytes of SHA-256 over the raw
+subject public key (<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc7093.html#section-2">RFC 7093, section
+2</a>). The
+Authority Key Identifier uses the issuer’s Subject Key Identifier if
+available and the same hash method otherwise. Supplying either
+identifier in the list causes failure.</p></li>
+</ul>
+<p>The issuer must have critical CA Basic Constraints and, if Key Usage is
+present, <code class="docutils literal notranslate"><span class="pre">key_cert_sign</span></code>. Issuance checks the immediate issuer’s path
+length limit. A restricted issuer Extended Key Usage requires explicit
+purposes within that set. End-entity usages and purposes must be
+compatible with the signing key. To issue an intermediate CA, explicitly
+approve a non-empty subject, critical
+<code class="docutils literal notranslate"><span class="pre">basic_constraints(true,</span> <span class="pre">Limit)</span></code>, and Key Usage including
+<code class="docutils literal notranslate"><span class="pre">key_cert_sign</span></code>.</p>
+<p>The caller is responsible for trust in the issuer, validation of its
+chain at the relevant time, and any restrictions imposed by higher CAs.
+Issuance does not consult the system clock or check revocation.</p>
+</section>
+<section id="certificate-revocation-lists">
+<h2>Certificate revocation lists<a class="headerlink" href="#certificate-revocation-lists" title="Link to this heading"></a></h2>
+<p>On backends with unbounded integers, <code class="docutils literal notranslate"><span class="pre">crypto_x509_crl</span></code> supports
+complete version 2 CRLs signed directly by the issuing CA using Ed25519,
+ML-DSA-65, or composite ML-DSA-65 with Ed25519. The <code class="docutils literal notranslate"><span class="pre">`x509</span></code>
+library &lt;../x509/NOTES.md#certificate-revocation-lists&gt;`__ provides the
+DER and PEM codecs.</p>
+<p>For example, from the library directory, verify the supplied CRL at a
+fixed instant and look up a revoked certificate.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/crl_ca.pem&#39;</span>), <span class="nv">CA</span>),
+     x509<span class="o">::</span>read_crl(file(<span class="s">&#39;../x509/test_files/ed25519.crl&#39;</span>), <span class="nv">CRL</span>),
+     crypto<span class="o">::</span>x509_crl_verify(<span class="nv">CRL</span>, <span class="nv">CA</span>, generalized_time(<span class="s">&#39;20270101000000Z&#39;</span>)),
+     x509<span class="o">::</span>crl_entry(<span class="nv">CRL</span>, <span class="k">integer</span>(<span class="m">2</span>), <span class="nv">RevokedAt</span>, <span class="nv">Extensions</span>).
+</pre></div>
+</div>
+<p>Supply a trusted issuing CA. Verification checks the issuer name,
+authority key identifier, signature, CA constraints, CRL number, and
+update interval. The CA must be valid at both issuance and verification.
+If Key Usage is present, the direct issuer needs both <code class="docutils literal notranslate"><span class="pre">key_cert_sign</span></code>
+and <code class="docutils literal notranslate"><span class="pre">crl_sign</span></code>. The current time must be at or after <code class="docutils literal notranslate"><span class="pre">thisUpdate</span></code>
+and strictly before <code class="docutils literal notranslate"><span class="pre">nextUpdate</span></code>. Delta, indirect, and partitioned
+lists, Freshest CRL references, critical CRL or entry extensions, and
+<code class="docutils literal notranslate"><span class="pre">remove_from_crl</span></code> entries are unsupported.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">x509_crl_issue/7</span></code> with the CA certificate, matching private seed,
+an increasing non-negative DER CRL number, two DER update times within
+the CA validity period, and the complete list of revoked certificates. A
+malformed CRL number, update time, or
+<code class="docutils literal notranslate"><span class="pre">revoked(Serial,</span> <span class="pre">Date,</span> <span class="pre">Extensions)</span></code> entry raises an error. The issuer
+checks CRL reasons and invalidity dates across all entries before
+applying policy. Issuance fails if two entries identify the same
+certificate or an entry has a revocation date after the update time. The
+predicate adds the issuer key identifier and CRL number. The following
+example assumes that exactly one certificate is revoked.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>issue_crl(<span class="nv">CA</span>, <span class="nv">Seed</span>, <span class="nv">Number</span>, <span class="nv">Start</span>, <span class="nv">End</span>, <span class="nv">Serial</span>, <span class="nv">Date</span>, <span class="nv">PEM</span>) <span class="o">:-</span>
+    x509<span class="o">::</span>encode_extension(crl_reason(key_compromise), <span class="k">false</span>, <span class="nv">Reason</span>),
+    <span class="nv">Entries</span> <span class="o">=</span> [revoked(<span class="nv">Serial</span>, <span class="nv">Date</span>, [<span class="nv">Reason</span>])],
+    crypto<span class="o">::</span>x509_crl_issue(<span class="nv">CA</span>, <span class="nv">Seed</span>, <span class="nv">Number</span>, <span class="nv">Start</span>, <span class="nv">End</span>, <span class="nv">Entries</span>, <span class="nv">CRL</span>),
+    x509<span class="o">::</span>write_crl(<span class="k">atom</span>(<span class="nv">PEM</span>), <span class="nv">CRL</span>).
+</pre></div>
+</div>
+<p>The issuer must maintain the revocation records and sequence numbers.
+Use <code class="docutils literal notranslate"><span class="pre">[]</span></code> only when there are no revoked certificates to list. For
+lower-level operations,
+<code class="docutils literal notranslate"><span class="pre">x509_crl_sign(TBS,</span> <span class="pre">Algorithm,</span> <span class="pre">PrivateKey,</span> <span class="pre">CRL)</span></code> signs a complete
+<code class="docutils literal notranslate"><span class="pre">tbs_crl/7</span></code> term. <code class="docutils literal notranslate"><span class="pre">x509_crl_verify_signature(CRL,</span> <span class="pre">CA)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">x509_crl_verify_signature(CRL,</span> <span class="pre">Algorithm,</span> <span class="pre">PublicKey)</span></code> check only the
+signature.</p>
+</section>
+<section id="x-509-peer-identity-verification">
+<span id="x509-peer-identity-verification"></span><h2>X.509 peer identity verification<a class="headerlink" href="#x-509-peer-identity-verification" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crypto::x509_verify_identity(Certificate,</span> <span class="pre">Identity)</span></code> to check
+whether a certificate’s Subject Alternative Name extension lists the
+expected peer. Configure the expected identity independently of the
+certificate. This check alone establishes no trust in the certificate.
+To check the identity and the certification path together, pass
+<code class="docutils literal notranslate"><span class="pre">identity(Identity)</span></code> to <code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code>.</p>
+<p>The matcher uses a restricted set of the comparison rules in <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9525.html#section-6">RFC 9525,
+section 6</a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dns_name(Name)</span></code> matches the entire DNS name, ignoring ASCII case.
+Supply an atom without a trailing dot. Use ASCII A-labels for
+internationalized names. Each label contains 1 to 63 letters, digits,
+or hyphens and starts and ends with a letter or digit. The full name
+must contain at least one letter and at most 253 characters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ip_address(Address)</span></code> accepts an IPv4 or IPv6 atom such as
+<code class="docutils literal notranslate"><span class="pre">ip_address('192.0.2.1')</span></code> or <code class="docutils literal notranslate"><span class="pre">ip_address('2001:db8::1')</span></code>. Supply
+the address alone, without brackets, port, prefix length, or zone
+identifier. Matching compares the address bytes, so compressed and
+expanded IPv6 spellings match. An IPv4-mapped IPv6 address remains
+distinct from an IPv4 address. A DNS entry containing a textual IP
+address cannot satisfy this check.</p></li>
+</ul>
+<p>The matcher never expands wildcards or falls back to the subject common
+name. It fails if the certificate or the extension is malformed, the
+extension is missing, or no entry matches.</p>
+<p>For example, check the leaf in the supplied test path from the library
+directory.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificates(file(<span class="s">&#39;test_files/path.pem&#39;</span>), [<span class="nv">Leaf</span>| <span class="nv">_</span>]),
+     crypto<span class="o">::</span>x509_verify_identity(<span class="nv">Leaf</span>, dns_name(<span class="s">&#39;Example.ORG&#39;</span>)).
+</pre></div>
+</div>
+</section>
+<section id="x-509-certificate-path-building">
+<span id="x509-certificate-path-building"></span><h2>X.509 certificate path building<a class="headerlink" href="#x-509-certificate-path-building" title="Link to this heading"></a></h2>
+<p>Use
+<code class="docutils literal notranslate"><span class="pre">crypto::x509_build_path(Leaf,</span> <span class="pre">Candidates,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">Path)</span></code>
+when you know the end-entity certificate and have an unordered
+collection of possible issuers. The six-argument form takes <code class="docutils literal notranslate"><span class="pre">Options</span></code>
+last and supports the same identity, usage, purpose, and revocation
+checks as
+<code class="docutils literal notranslate"><span class="pre">`x509_validate_path/4</span></code> &lt;#x509-certificate-path-validation&gt;`__.</p>
+<p>Supply <code class="docutils literal notranslate"><span class="pre">Leaf</span></code> separately. <code class="docutils literal notranslate"><span class="pre">Candidates</span></code> may include unrelated
+certificates, duplicates, and alternative issuers. Only the locally
+configured <code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> can establish trust. <strong>A root certificate
+supplied by the peer remains untrusted unless you independently trust
+it.</strong></p>
+<p>The builder returns one validated <code class="docutils literal notranslate"><span class="pre">Path</span></code> with the leaf first, followed
+by the selected intermediates in issuer order. It omits the trust
+anchor. If an anchor issued the leaf directly, the result is <code class="docutils literal notranslate"><span class="pre">[Leaf]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Candidates</span></code> can be empty. The call fails if no path meets all the
+requirements. Without options, the builder skips peer identity and
+revocation checks and requires no specific key usage or purpose.</p>
+<p>For example, build a server path from the supplied test certificates at
+a fixed instant. The test file lists the leaf first.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificates(file(<span class="s">&#39;test_files/path.pem&#39;</span>), [<span class="nv">Leaf</span>| <span class="nv">Candidates</span>]),
+     x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/root.pem&#39;</span>), <span class="nv">Root</span>),
+     <span class="nv">Options</span> <span class="o">=</span> [identity(dns_name(<span class="s">&#39;example.org&#39;</span>)), key_usage(digital_signature),
+                extended_key_usage(server_auth)],
+     crypto<span class="o">::</span>x509_build_path(<span class="nv">Leaf</span>, <span class="nv">Candidates</span>, [<span class="nv">Root</span>], generalized_time(<span class="s">&#39;20270101000000Z&#39;</span>), <span class="nv">Path</span>, <span class="nv">Options</span>).
+</pre></div>
+</div>
+<p>At each step the builder tries the trust anchors first, then explores
+candidate issuers depth first in input order. If a branch fails, the
+search continues with the next issuer. An issuer name and serial number
+pair can occur only once on a branch. The first valid path wins, so
+changing candidate order can change the result. The builder makes no
+guarantee that the path is the shortest.</p>
+<p>The search is offline. Limit the size of untrusted candidate lists, as
+many alternative issuers can make the search expensive. When the
+application requires a specific ordered path, use
+<code class="docutils literal notranslate"><span class="pre">x509_validate_path/3</span></code> or <code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code> to check that exact
+sequence.</p>
+</section>
+<section id="x-509-certificate-path-validation">
+<span id="x509-certificate-path-validation"></span><h2>X.509 certificate path validation<a class="headerlink" href="#x-509-certificate-path-validation" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto_x509_validation</span></code> category checks a supplied path from an
+end-entity certificate to a separately trusted CA. It implements a
+restricted, offline profile of <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc5280.html#section-6">RFC 5280, section
+6</a> on backends
+with unbounded integers.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crypto::x509_validate_path(Path,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> for the
+path checks below. Use
+<code class="docutils literal notranslate"><span class="pre">crypto::x509_validate_path(Path,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">Options)</span></code> to
+also check the expected peer identity, key usage, application purpose,
+or revocation status.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Path</span></code> is a non-empty list of certificates. Supply the leaf first,
+followed by its intermediates in issuer order. Omit the trust anchor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> is a list of locally trusted CA certificates. At
+least one must validate the final link. <strong>Never derive this list from
+a peer-supplied bundle.</strong></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Time</span></code> is an explicit UTC instant expressed as <code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> with whole seconds. Supply an atom or a
+list of character codes, for example <code class="docutils literal notranslate"><span class="pre">utc_time('270101000000Z')</span></code>.
+Use a trusted clock for live connections. Both validity endpoints are
+inclusive.</p></li>
+</ul>
+<p>For example, from the library directory, validate the supplied test path
+at a fixed instant and extract the leaf public key.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificates(file(<span class="s">&#39;test_files/path.pem&#39;</span>), <span class="nv">Path</span>),
+     x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/root.pem&#39;</span>), <span class="nv">Root</span>),
+     <span class="nv">Options</span> <span class="o">=</span> [identity(dns_name(<span class="s">&#39;example.org&#39;</span>)), key_usage(digital_signature),
+                extended_key_usage(server_auth)],
+     crypto<span class="o">::</span>x509_validate_path(<span class="nv">Path</span>, [<span class="nv">Root</span>], generalized_time(<span class="s">&#39;20270101000000Z&#39;</span>), <span class="nv">Options</span>),
+     <span class="nv">Path</span> <span class="o">=</span> [<span class="nv">Leaf</span>| <span class="nv">_</span>],
+     crypto<span class="o">::</span>x509_public_key(<span class="nv">Leaf</span>, ed25519, <span class="nv">PublicKey</span>).
+</pre></div>
+</div>
+<p>Each option can occur once. The empty options list is equivalent to the
+three-argument call.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">identity(Identity)</span></code> requires a matching Subject Alternative Name in
+the leaf certificate using the <a class="reference external" href="#x509-peer-identity-verification">peer identity
+rules</a>. Names in intermediates or
+trust anchors cannot satisfy this requirement. Omitting this option
+skips peer identity verification.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key_usage(Usage)</span></code> requires an explicit leaf Key Usage extension
+asserting the requested flag. Supported flags are
+<code class="docutils literal notranslate"><span class="pre">digital_signature</span></code>, <code class="docutils literal notranslate"><span class="pre">non_repudiation</span></code>, <code class="docutils literal notranslate"><span class="pre">crl_sign</span></code>,
+<code class="docutils literal notranslate"><span class="pre">key_encipherment</span></code>, <code class="docutils literal notranslate"><span class="pre">key_agreement</span></code>, <code class="docutils literal notranslate"><span class="pre">encipher_only</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">decipher_only</span></code>. Signature keys, key agreement keys, and
+encapsulation keys must have compatible flags. This profile uses
+<code class="docutils literal notranslate"><span class="pre">key_encipherment</span></code> for ML-KEM-768 and X-Wing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extended_key_usage(Purpose)</span></code> requires an explicit leaf Extended Key
+Usage extension permitting <code class="docutils literal notranslate"><span class="pre">server_auth</span></code>, <code class="docutils literal notranslate"><span class="pre">client_auth</span></code>,
+<code class="docutils literal notranslate"><span class="pre">code_signing</span></code>, <code class="docutils literal notranslate"><span class="pre">email_protection</span></code>, <code class="docutils literal notranslate"><span class="pre">time_stamping</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">ocsp_signing</span></code>. Each issuer with this extension must also permit
+that purpose. The wildcard <code class="docutils literal notranslate"><span class="pre">any_extended_key_usage</span></code> in a certificate
+permits any of the six. The purpose must be compatible with the target
+key and requested usage. A critical, restricted Extended Key Usage
+requires a purpose.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crls(CRLs)</span></code> enables offline revocation checking. Supply CRL terms
+for the leaf and all intermediates. Each certificate needs coverage
+from its direct issuer. The trust anchor itself is exempt. Missing
+coverage, including <code class="docutils literal notranslate"><span class="pre">crls([])</span></code>, causes failure. When current
+verified lists overlap, the highest CRL number takes precedence. A
+revocation in any list with that number causes failure.</p></li>
+</ul>
+<p>For a leaf issued by an intermediate CA, combine the two CRLs with the
+usual usage checks.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="nv">Options</span> <span class="o">=</span> [crls([<span class="nv">IntermediateCRL</span>,<span class="nv">RootCRL</span>]), key_usage(digital_signature),
+           extended_key_usage(server_auth)],
+crypto<span class="o">::</span>x509_validate_path([<span class="nv">Leaf</span>,<span class="nv">Intermediate</span>], [<span class="nv">Root</span>], <span class="nv">Time</span>, <span class="nv">Options</span>).
+</pre></div>
+</div>
+<p>The caller supplies fresh lists and retains the latest accepted numbers
+across calls to prevent rollback. Omitting <code class="docutils literal notranslate"><span class="pre">crls/1</span></code> leaves revocation
+checking disabled.</p>
+<p>The validator checks each signature using the issuer’s public key and
+compares distinguished names by exact DER encoding. It checks matching
+authority and subject key identifiers when both are present. A supplied
+authority issuer and serial number pair must identify the issuer
+certificate. Repeated issuer name and serial number pairs are rejected.</p>
+<p>The leaf must be an end entity. Every issuer must have critical Basic
+Constraints with the CA flag set and, when Key Usage is present, the
+<code class="docutils literal notranslate"><span class="pre">key_cert_sign</span></code> flag. Path length limits count non-self-issued
+intermediate CAs below each issuer. The validator also applies validity,
+CA, usage, and path length checks to the selected trust anchor. Its
+trust comes from local configuration and its own signature is not
+checked.</p>
+<p>Malformed supported extensions and unsupported critical extensions cause
+failure. Name Constraints, Policy Mappings, Policy Constraints, and
+Inhibit Any Policy are rejected even when noncritical. Path building and
+validation both use these checks. Neither fetches certificates or CRLs
+or processes certificate policies. Applications must check any required
+policy information separately. A successful call without usage options
+makes no assertion about the intended application purpose.</p>
+</section>
+<section id="digital-signature-protocol">
+<h2>Digital signature protocol<a class="headerlink" href="#digital-signature-protocol" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto</span></code> library loads <code class="docutils literal notranslate"><span class="pre">signature_protocol</span></code> on all backends.
+Objects implementing it use byte lists for keys, messages, and detached
+signatures.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keypair(PrivateKey,</span> <span class="pre">PublicKey)</span></code> generates a fresh key pair.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public_key(PrivateKey,</span> <span class="pre">PublicKey)</span></code> derives the public verification
+key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sign(PrivateKey,</span> <span class="pre">Message,</span> <span class="pre">Signature)</span></code> signs the message.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verify(PublicKey,</span> <span class="pre">Message,</span> <span class="pre">Signature)</span></code> succeeds for a valid
+signature and fails for invalid signatures or malformed inputs.</p></li>
+</ul>
+<p>The predicates <code class="docutils literal notranslate"><span class="pre">private_key_size/1</span></code>, <code class="docutils literal notranslate"><span class="pre">public_key_size/1</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">signature_size/1</span></code> return sizes in bytes. The private key size refers
+to the representation returned by <code class="docutils literal notranslate"><span class="pre">keypair/2</span></code>.</p>
+<p>On backends with unbounded integers, the following objects implement
+<code class="docutils literal notranslate"><span class="pre">signature_protocol</span></code> using the corresponding <code class="docutils literal notranslate"><span class="pre">crypto</span></code> predicates.
+For each scheme, the two interfaces accept the same keys and signatures.
+The following sizes are in bytes.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object</p></th>
+<th class="head"><p>Private key</p></th>
+<th class="head"><p>Public key</p></th>
+<th class="head"><p>Signature</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ed25519</span></code></p></td>
+<td><p>32</p></td>
+<td><p>32</p></td>
+<td><p>64</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65</span></code></p></td>
+<td><p>32</p></td>
+<td><p>1952</p></td>
+<td><p>3309</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code></p></td>
+<td><p>64</p></td>
+<td><p>1984</p></td>
+<td><p>3373</p></td>
+</tr>
+</tbody>
+</table>
+<p>This example works with any of the three objects.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">Scheme</span> <span class="o">=</span> ed25519,
+     <span class="nv">Scheme</span><span class="o">::</span>keypair(<span class="nv">Seed</span>, <span class="nv">PublicKey</span>),
+     <span class="nv">Scheme</span><span class="o">::</span><span class="k">sign</span>(<span class="nv">Seed</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>),
+     <span class="nv">Scheme</span><span class="o">::</span>verify(<span class="nv">PublicKey</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>).
+yes
+</pre></div>
+</div>
+<p>Ed25519 signing is not constant-time. The <code class="docutils literal notranslate"><span class="pre">ed25519::keypair/2</span></code>
+predicate delegates to <code class="docutils literal notranslate"><span class="pre">crypto::ed25519_keypair/2</span></code>, which uses
+<code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code> with its compatibility fallback. To require secure
+randomness, obtain a 32-byte seed with <code class="docutils literal notranslate"><span class="pre">secure_random::bytes/2</span></code> and
+derive the public key with <code class="docutils literal notranslate"><span class="pre">ed25519::public_key/2</span></code>.</p>
+</section>
+<section id="ml-dsa-65-signatures">
+<h2>ML-DSA-65 signatures<a class="headerlink" href="#ml-dsa-65-signatures" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">mldsa65</span></code> object provides pure ML-DSA-65 as specified in <a class="reference external" href="https://csrc.nist.gov/pubs/fips/204/final">FIPS
+204</a>. It signs the message
+bytes directly. HashML-DSA is outside the scope of this interface. The
+private key is the 32-byte key generation seed. Keep it secret. The
+implementation expands it internally for public key derivation and
+signing. The API does not accept a 4032-byte expanded private key. The
+public key and signature use the raw FIPS 204 encodings.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sign/3</span></code> uses hedged signing with an empty context. Both <code class="docutils literal notranslate"><span class="pre">keypair/2</span></code>
+and hedged signing require 32 secure random bytes per call. Public key
+derivation and verification require no random source.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sign/4</span></code> and <code class="docutils literal notranslate"><span class="pre">verify/4</span></code> take a final options list. The corresponding
+predicates on <code class="docutils literal notranslate"><span class="pre">crypto</span></code> are <code class="docutils literal notranslate"><span class="pre">mldsa65_sign/4</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mldsa65_verify/4</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">context(Bytes)</span></code> supplies an application context of up to 255 bytes.
+The default is <code class="docutils literal notranslate"><span class="pre">[]</span></code>. Verification requires the same context used for
+signing. The signature does not carry the context.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deterministic(true)</span></code> selects deterministic signing without fresh
+randomness. The default is <code class="docutils literal notranslate"><span class="pre">deterministic(false)</span></code>. Only signing
+accepts this option. Both signing modes use the same verifier.</p></li>
+</ul>
+<p>For example, sign and verify a message with the ASCII context <code class="docutils literal notranslate"><span class="pre">demo</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mldsa65<span class="o">::</span>keypair(<span class="nv">Seed</span>, <span class="nv">PublicKey</span>),
+     <span class="nv">Options</span> <span class="o">=</span> [<span class="k">context</span>([<span class="m">100</span>,<span class="m">101</span>,<span class="m">109</span>,<span class="m">111</span>])],
+     mldsa65<span class="o">::</span><span class="k">sign</span>(<span class="nv">Seed</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>, <span class="nv">Options</span>),
+     mldsa65<span class="o">::</span>verify(<span class="nv">PublicKey</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>, <span class="nv">Options</span>).
+yes
+</pre></div>
+</div>
+<p>Verification fails for an incorrect message, context, public key, or
+signature, including malformed signature encodings. Invalid options,
+repeated options, and contexts exceeding 255 bytes raise errors.</p>
+<p>This portable implementation is not constant-time. Logtalk cannot
+guarantee erasure of secret data.</p>
+</section>
+<section id="composite-ml-dsa-65-and-ed25519-signatures">
+<h2>Composite ML-DSA-65 and Ed25519 signatures<a class="headerlink" href="#composite-ml-dsa-65-and-ed25519-signatures" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code> object implements the <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc10073.html">RFC
+10073</a> algorithm
+<code class="docutils literal notranslate"><span class="pre">id-MLDSA65-Ed25519-SHA512</span></code> (OID <code class="docutils literal notranslate"><span class="pre">1.3.6.1.5.5.7.6.48</span></code>). Verification
+succeeds only when <strong>both</strong> component signatures verify. The object uses
+the raw byte encodings in section 4 of the RFC. Use
+<code class="docutils literal notranslate"><span class="pre">crypto::public_key_der/3</span></code> and <code class="docutils literal notranslate"><span class="pre">crypto::private_key_der/3</span></code> with
+<code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code> to convert the keys to and from DER.</p>
+<ul class="simple">
+<li><p>The 64-byte private key contains a 32-byte ML-DSA seed followed by a
+32-byte Ed25519 seed.</p></li>
+<li><p>The 1984-byte public key contains the 1952-byte ML-DSA public key
+followed by the 32-byte Ed25519 public key.</p></li>
+<li><p>The 3373-byte signature contains the 3309-byte ML-DSA signature
+followed by the 64-byte Ed25519 signature.</p></li>
+</ul>
+<p>Generate a fresh composite key pair using <code class="docutils literal notranslate"><span class="pre">keypair/2</span></code>. Keep both seeds
+secret. Reserve both component keys exclusively for this composite key.
+<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc10073.html#section-9.3">RFC 10073 section
+9.3</a>
+prohibits reusing them independently or in other composite keys. The
+library cannot determine how an imported key was previously used.</p>
+<p>Pass the original message bytes to <code class="docutils literal notranslate"><span class="pre">sign/3</span></code> and <code class="docutils literal notranslate"><span class="pre">verify/3</span></code>. Both
+algorithms sign the same message representative, which contains the RFC
+prefix, the algorithm label, a one-byte context length, the application
+context, and SHA-512 of the message. The underlying pure ML-DSA
+operation always uses the algorithm label as its own context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sign/4</span></code> and <code class="docutils literal notranslate"><span class="pre">verify/4</span></code> accept <code class="docutils literal notranslate"><span class="pre">context(Bytes)</span></code> with up to 255
+bytes. The default is the empty context. Supply the same context to both
+calls. The example signs the message <code class="docutils literal notranslate"><span class="pre">Hi</span></code> with the application context
+<code class="docutils literal notranslate"><span class="pre">demo</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mldsa65_ed25519<span class="o">::</span>keypair(<span class="nv">PrivateKey</span>, <span class="nv">PublicKey</span>),
+     <span class="nv">Options</span> <span class="o">=</span> [<span class="k">context</span>([<span class="m">100</span>,<span class="m">101</span>,<span class="m">109</span>,<span class="m">111</span>])],
+     mldsa65_ed25519<span class="o">::</span><span class="k">sign</span>(<span class="nv">PrivateKey</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>, <span class="nv">Options</span>),
+     mldsa65_ed25519<span class="o">::</span>verify(<span class="nv">PublicKey</span>, [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Signature</span>, <span class="nv">Options</span>).
+yes
+</pre></div>
+</div>
+<p>Key generation requires 64 secure random bytes. Signing uses hedged
+ML-DSA by default and requires 32 fresh bytes. Only <code class="docutils literal notranslate"><span class="pre">sign/4</span></code> accepts
+<code class="docutils literal notranslate"><span class="pre">deterministic(true)</span></code>, which selects deterministic ML-DSA signing.
+Ed25519 signing is always deterministic. The timing and key erasure
+limitations of the component implementations still apply.</p>
+<p>Versions 1 and 2 of the authenticated channel continue to use Ed25519
+for identity authentication.</p>
+</section>
+<section id="authenticated-channels">
+<h2>Authenticated channels<a class="headerlink" href="#authenticated-channels" title="Link to this heading"></a></h2>
+<p>Choose the version locally on both peers. The last argument of
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/5</span></code> and
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/6</span></code> selects both the key establishment
+and identity signature algorithms.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Version</p></th>
+<th class="head"><p>Options</p></th>
+<th class="head"><p>Key establishment</p></th>
+<th class="head"><p>Identity
+signatures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>X25519</p></td>
+<td><p>Ed25519</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[kem(xwing)]</span></code></p></td>
+<td><p>X-Wing</p></td>
+<td><p>Ed25519</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[kem(xwing),</span> <span class="pre">signature(mldsa65_ed25519)]</span></code></p></td>
+<td><p>X-Wing</p></td>
+<td><p>ML-DSA-65 and
+Ed25519</p></td>
+</tr>
+</tbody>
+</table>
+<p>The table describes authentication with pinned public keys. For mutual
+certificate authentication, use the two dedicated version 3 predicates
+described below. The original arities select version 1. There is no
+negotiation or automatic fallback. The version 3 options may appear in
+either order. The library rejects unsupported combinations and duplicate
+options. All versions require ground offers and responses. All versions
+use <code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code> and
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_decrypt/5</span></code>. Use the <a class="reference external" href="#binary-channel-messages">binary frame
+format</a> to transport offers, responses, and
+encrypted records.</p>
+<p>Version 1 of the authenticated channel uses Ed25519 identity signatures,
+ephemeral X25519 key agreement, HKDF-SHA-256, and XChaCha20-Poly1305.
+The initiator calls <code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/4</span></code> with its
+identity seed and the responder Ed25519 public key obtained through a
+trusted out-of-band mechanism. The responder calls
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept/5</span></code> with its identity seed, the pinned
+initiator identity public key, and the offer. The initiator completes
+the handshake using <code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code>. Both
+signatures bind the protocol version, roles, both identity keys, and the
+ephemeral keys; the responder signature also binds the initiator offer
+signature.</p>
 <p>The handshake derives independent initiator-to-responder and
 responder-to-initiator chain keys and nonce prefixes. The
 <code class="docutils literal notranslate"><span class="pre">authenticated_channel_encrypt/5</span></code> and
@@ -660,11 +1643,458 @@ discarded key material is immediately overwritten in memory. This
 construction is not a Double Ratchet: compromise of the current state is
 not healed without a new authenticated ephemeral handshake, and
 out-of-order message delivery is not supported.</p>
-<p>The key-pair predicates use <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>. If <code class="docutils literal notranslate"><span class="pre">/dev/urandom</span></code> is
-unavailable, that predicate falls back to the library pseudo-random
-generator. Applications that require fail-closed cryptographic entropy
-must generate private key bytes externally and call
-<code class="docutils literal notranslate"><span class="pre">ed25519_public_key/2</span></code> or <code class="docutils literal notranslate"><span class="pre">x25519_public_key/2</span></code> instead.</p>
+<p>The version 1 handshake retains the original behavior of the Ed25519 and
+X25519 key-pair predicates. Both use <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>, including its
+non-cryptographic fallback. This also applies to the ephemeral X25519
+keys generated during the handshake. Use version 2 or 3 when the
+handshake must stop if secure randomness is unavailable.</p>
+</section>
+<section id="version-2-handshake">
+<h2>Version 2 handshake<a class="headerlink" href="#version-2-handshake" title="Link to this heading"></a></h2>
+<p>To select version 2, pass <code class="docutils literal notranslate"><span class="pre">[kem(xwing)]</span></code> on both peers. Generating the
+ephemeral key pair and encapsulating both require secure randomness.</p>
+<p>Version 2 uses ephemeral X-Wing keys and retains Ed25519 authentication.
+Each peer needs a securely generated identity seed and a trusted copy of
+the other peer’s identity public key. Identity authentication remains
+classical. This is a Logtalk-specific protocol without an independent
+security review.</p>
+<ol class="arabic simple">
+<li><p>The initiator generates a fresh X-Wing key pair. It sends its
+identity, the public encapsulation key and an Ed25519 signature. It
+keeps the private seed and signed offer in a single-use pending
+state.</p></li>
+<li><p>The responder verifies the identity and signature before
+encapsulating. The signed response carries the responder identity,
+the KEM ciphertext and a responder confirmation tag. The responder
+can only receive until it verifies the initiator’s first message.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code> checks the pinned responder
+identity and signature, decapsulates, and verifies the responder tag
+before returning an initiator channel. A replacement secret from
+implicit rejection cannot complete the handshake with the original
+tag.</p></li>
+<li><p>The first initiator message includes a separate initiator
+confirmation tag. The responder verifies both this tag and the
+authenticated ciphertext before returning plaintext and a state that
+permits sending. The initiator can send an empty plaintext if the
+responder has the first application payload. This consumes counter
+zero.</p></li>
+</ol>
+<p>The responder must receive key confirmation before sending. In versions
+2 and 3, the confirmation field of an encrypted record is either empty
+or a list of 32 bytes. Other lengths raise an error. A well-formed field
+that does not match the channel state causes decryption to fail. Invalid
+signatures and identity mismatches also cause failure. Malformed terms
+and version or suite mismatches raise errors.</p>
+<p>Keep pending and channel states private. Use each pending state for one
+handshake only. After each successful operation discard the previous
+state. Reusing an old state can repeat keys and nonces.</p>
+<section id="version-2-byte-encoding">
+<h3>Version 2 byte encoding<a class="headerlink" href="#version-2-byte-encoding" title="Link to this heading"></a></h3>
+<p>The following specifies the bytes covered by the signatures and MACs.
+<code class="docutils literal notranslate"><span class="pre">||</span></code> denotes concatenation, and each number in brackets denotes one
+byte. <code class="docutils literal notranslate"><span class="pre">L</span></code> is the ASCII string
+<code class="docutils literal notranslate"><span class="pre">logtalk-crypto-authenticated-channel-v2-xwing</span></code>. <code class="docutils literal notranslate"><span class="pre">I</span></code> and <code class="docutils literal notranslate"><span class="pre">R</span></code> are
+the 32-byte initiator and responder identity public keys. <code class="docutils literal notranslate"><span class="pre">P</span></code> is the
+1216-byte X-Wing public key and <code class="docutils literal notranslate"><span class="pre">C</span></code> the 1120-byte ciphertext.</p>
+<ul class="simple">
+<li><p>The initiator signs <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[0]</span> <span class="pre">||</span> <span class="pre">I</span> <span class="pre">||</span> <span class="pre">R</span> <span class="pre">||</span> <span class="pre">P</span></code> to produce <code class="docutils literal notranslate"><span class="pre">SI</span></code>.</p></li>
+<li><p>The responder signs <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[1]</span> <span class="pre">||</span> <span class="pre">I</span> <span class="pre">||</span> <span class="pre">R</span> <span class="pre">||</span> <span class="pre">P</span> <span class="pre">||</span> <span class="pre">C</span> <span class="pre">||</span> <span class="pre">SI</span></code> to produce
+<code class="docutils literal notranslate"><span class="pre">SR</span></code>.</p></li>
+<li><p>The transcript hash <code class="docutils literal notranslate"><span class="pre">T</span></code> is
+<code class="docutils literal notranslate"><span class="pre">SHA-256(L</span> <span class="pre">||</span> <span class="pre">[2]</span> <span class="pre">||</span> <span class="pre">I</span> <span class="pre">||</span> <span class="pre">R</span> <span class="pre">||</span> <span class="pre">P</span> <span class="pre">||</span> <span class="pre">C</span> <span class="pre">||</span> <span class="pre">SI</span> <span class="pre">||</span> <span class="pre">SR)</span></code>.</p></li>
+</ul>
+<p>Both HKDF-SHA-256 invocations use the KEM secret as input key material
+and <code class="docutils literal notranslate"><span class="pre">T</span></code> as salt. With info <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[3]</span></code>, the 96 output bytes supply
+two 32-byte chain keys followed by two 16-byte nonce prefixes, each pair
+in initiator-to-responder then responder-to-initiator order. With info
+<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[6]</span></code>, the 64 output bytes supply separate 32-byte confirmation
+keys <code class="docutils literal notranslate"><span class="pre">KR</span></code> then <code class="docutils literal notranslate"><span class="pre">KI</span></code>. The responder tag is
+<code class="docutils literal notranslate"><span class="pre">HMAC-SHA-256(KR,</span> <span class="pre">L</span> <span class="pre">||</span> <span class="pre">[7]</span> <span class="pre">||</span> <span class="pre">T)</span></code>. The initiator tag is
+<code class="docutils literal notranslate"><span class="pre">HMAC-SHA-256(KI,</span> <span class="pre">L</span> <span class="pre">||</span> <span class="pre">[8]</span> <span class="pre">||</span> <span class="pre">T</span> <span class="pre">||</span> <span class="pre">ResponderTag)</span></code>. Only the initiator
+tag is retained until the first message.</p>
+<p>Each direction starts with counter zero. Let <code class="docutils literal notranslate"><span class="pre">D</span></code> be 0 for initiator to
+responder and 1 for responder to initiator, and <code class="docutils literal notranslate"><span class="pre">N</span></code> the eight-byte
+little-endian counter. For each message HKDF-SHA-256 takes the current
+directional chain key, salt <code class="docutils literal notranslate"><span class="pre">T</span></code> and info <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[4,</span> <span class="pre">D]</span> <span class="pre">||</span> <span class="pre">N</span></code>. Its
+first 32 bytes are the message key and its last 32 bytes replace the
+chain key. XChaCha20-Poly1305 uses the directional nonce prefix followed
+by <code class="docutils literal notranslate"><span class="pre">N</span></code> and associated data <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">[5,</span> <span class="pre">D]</span> <span class="pre">||</span> <span class="pre">T</span> <span class="pre">||</span> <span class="pre">N</span> <span class="pre">||</span> <span class="pre">AAD</span></code>. The first
+initiator message carries the confirmation tag separately from the
+ciphertext and its authentication tag. All subsequent messages use an
+empty confirmation field.</p>
+</section>
+</section>
+<section id="version-3-handshake">
+<h2>Version 3 handshake<a class="headerlink" href="#version-3-handshake" title="Link to this heading"></a></h2>
+<p>To use pinned keys with hybrid key establishment and composite
+authentication, pass <code class="docutils literal notranslate"><span class="pre">[kem(xwing),</span> <span class="pre">signature(mldsa65_ed25519)]</span></code> on
+both peers. Generate fresh identity keys with
+<code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519::keypair/2</span></code>. Provision each peer with the complete
+1984-byte public key of the other peer through a trusted mechanism.
+Never reuse an Ed25519 key from an earlier channel version as a
+component of a composite identity.</p>
+<p>Version 3 follows the version 2 message flow and key schedule with the
+following changes.</p>
+<ul class="simple">
+<li><p>The ASCII label <code class="docutils literal notranslate"><span class="pre">L</span></code> is
+<code class="docutils literal notranslate"><span class="pre">logtalk-crypto-authenticated-channel-v3-xwing-mldsa65_ed25519</span></code>. It
+binds the version and both algorithms to the signed bytes, transcript
+hash, key derivation, confirmation tags and record associated data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">I</span></code> and <code class="docutils literal notranslate"><span class="pre">R</span></code> are the full composite public keys. Each peer signs
+with its 64-byte composite private key. The 3373-byte signatures
+<code class="docutils literal notranslate"><span class="pre">SI</span></code> and <code class="docutils literal notranslate"><span class="pre">SR</span></code> use the RFC 10073 construction with an empty
+application context and hedged ML-DSA signing. The entire signatures
+enter the transcript.</p></li>
+<li><p>The offer, response and encrypted messages carry the version number
+<code class="docutils literal notranslate"><span class="pre">3</span></code>, KEM identifier <code class="docutils literal notranslate"><span class="pre">xwing</span></code> and signature identifier
+<code class="docutils literal notranslate"><span class="pre">mldsa65_ed25519</span></code>. Each receiver checks all three against the local
+selection before using any peer-supplied key or signature.</p></li>
+</ul>
+<p>The responder checks the pinned identity and both offer signature
+components before encapsulating. The initiator checks the pinned
+responder and both response signature components before decapsulating.
+The initiator also verifies the responder confirmation tag. The
+responder must authenticate the first initiator message and its
+confirmation tag before sending. This message may carry an empty
+plaintext.</p>
+<p>Key generation, encapsulation and signing require secure randomness.
+Keep the pending state and channel states private and discard each
+superseded state. Version 3 is a Logtalk-specific construction without
+independent security review. The underlying portable implementations do
+not guarantee constant-time execution or key erasure.</p>
+</section>
+<section id="version-3-with-mutual-x-509-authentication">
+<span id="version-3-with-mutual-x509-authentication"></span><h2>Version 3 with mutual X.509 authentication<a class="headerlink" href="#version-3-with-mutual-x-509-authentication" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate_x509/6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_accept_x509/6</span></code> to authenticate both peers with
+certificates. These predicates select X-Wing and composite ML-DSA-65
+with Ed25519. The pinned-key predicates keep their original message
+formats. The two authentication modes cannot be mixed in one handshake.</p>
+<p>Each peer needs a 64-byte composite private key and its matching leaf
+certificate. The peers must have distinct public keys. Both leaves must
+explicitly allow <code class="docutils literal notranslate"><span class="pre">digital_signature</span></code> and include the appropriate
+Extended Key Usage. The initiator needs <code class="docutils literal notranslate"><span class="pre">client_auth</span></code> and the
+responder needs <code class="docutils literal notranslate"><span class="pre">server_auth</span></code>. A wildcard purpose alone is
+insufficient.</p>
+<p>Each side supplies its own policy for authenticating the other peer. Use
+<code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time,</span> <span class="pre">crls(CRLs))</span></code> to require offline
+revocation checks. The original <code class="docutils literal notranslate"><span class="pre">peer(Name,</span> <span class="pre">TrustAnchors,</span> <span class="pre">Time)</span></code> form
+skips revocation checks.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Name</span></code> is the expected peer identity, configured independently of
+the received certificate. Both peers check the identity during path
+validation. Use <code class="docutils literal notranslate"><span class="pre">dns_name(NameAtom)</span></code> or <code class="docutils literal notranslate"><span class="pre">ip_address(AddressAtom)</span></code>
+as described under <a class="reference external" href="#x509-peer-identity-verification">X.509 peer identity
+verification</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrustAnchors</span></code> is the local list of trusted CA certificates. Each
+peer validates the other peer’s path using the restricted profile
+described above. Configure the anchors for this application. The
+security of the identity binding also depends on the issuer algorithms
+and issuance policy. A classical CA signature can authenticate a
+composite key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Time</span></code> is a trusted UTC instant for this handshake, supplied as a
+<code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> or <code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> term. The text can be
+an atom or a list of character codes. The same instant is used for
+certificate validity and CRL freshness.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CRLs</span></code> is a local list of parsed <a class="reference external" href="#certificate-revocation-lists">certificate revocation
+lists</a>. Supply a current, complete,
+direct CRL for the peer’s leaf and each intermediate, signed by the
+respective issuer. For a path with one intermediate, supply the
+intermediate’s CRL for the leaf and the root’s CRL for the
+intermediate. The trust anchor itself is exempt.</p></li>
+</ul>
+<p>The initiator checks the server path before signing the offer. The
+responder checks the client path before encapsulating. Both use the
+<code class="docutils literal notranslate"><span class="pre">`crls/1</span></code> option of
+<code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code> &lt;#x509-certificate-path-validation&gt;`__
+alongside the required key usage and purpose. A revoked certificate or
+missing verified coverage fails the handshake. In particular,
+<code class="docutils literal notranslate"><span class="pre">crls([])</span></code> always fails. Overlapping lists follow the same
+highest-number rule as path validation.</p>
+<p>CRLs stay local and do not change the handshake messages or signed
+inputs. Each application must refresh its lists, guard against rollback,
+and decide when to reauthenticate established channels. Record
+processing does not repeat the handshake checks.</p>
+<p>The initiator needs the responder path before signing the offer because
+the signature covers both identities. Obtain it from a directory, a
+previous exchange, or a preliminary transport message. Both paths are
+lists of parsed certificates, leaf first, with the trust anchor omitted.
+The offer carries the initiator path. The responder supplies the same
+leaf certificate that the initiator validated.</p>
+<p>For example, the following clauses enable revocation checks on both
+sides. Each application supplies its own private key, local trust
+anchors, time, and CRLs for the other peer’s path.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>start(<span class="nv">ClientKey</span>, <span class="nv">ClientPath</span>, <span class="nv">ServerPath</span>, <span class="nv">Roots</span>, <span class="nv">Time</span>, <span class="nv">ServerCRLs</span>, <span class="nv">Offer</span>, <span class="nv">Pending</span>) <span class="o">:-</span>
+    <span class="nv">Server</span> <span class="o">=</span> peer(dns_name(<span class="s">&#39;api.example.org&#39;</span>), <span class="nv">Roots</span>, <span class="nv">Time</span>, crls(<span class="nv">ServerCRLs</span>)),
+    crypto<span class="o">::</span>authenticated_channel_initiate_x509(
+        <span class="nv">ClientKey</span>, <span class="nv">ClientPath</span>, <span class="nv">ServerPath</span>, <span class="nv">Server</span>, <span class="nv">Offer</span>, <span class="nv">Pending</span>
+    ).
+
+respond(<span class="nv">ServerKey</span>, <span class="nv">ServerLeaf</span>, <span class="nv">Roots</span>, <span class="nv">Time</span>, <span class="nv">ClientCRLs</span>, <span class="nv">Offer</span>, <span class="nv">Response</span>, <span class="nv">Channel</span>) <span class="o">:-</span>
+    <span class="nv">Client</span> <span class="o">=</span> peer(ip_address(<span class="s">&#39;192.0.2.1&#39;</span>), <span class="nv">Roots</span>, <span class="nv">Time</span>, crls(<span class="nv">ClientCRLs</span>)),
+    crypto<span class="o">::</span>authenticated_channel_accept_x509(
+        <span class="nv">ServerKey</span>, <span class="nv">ServerLeaf</span>, <span class="nv">Client</span>, <span class="nv">Offer</span>, <span class="nv">Response</span>, <span class="nv">Channel</span>
+    ).
+</pre></div>
+</div>
+<p>The initiator calls <code class="docutils literal notranslate"><span class="pre">crypto::authenticated_channel_finalize/3</span></code> once
+with the pending state and response to obtain its channel. The existing
+encryption and decryption predicates handle records. The responder must
+receive and authenticate the first initiator record before sending. Keep
+pending states and private keys local. Certificate paths are public.
+Limit untrusted message sizes and certificate counts at the transport
+boundary before decoding.</p>
+<section id="certificate-handshake-encoding">
+<h3>Certificate handshake encoding<a class="headerlink" href="#certificate-handshake-encoding" title="Link to this heading"></a></h3>
+<p>The offer and response have the following forms. <code class="docutils literal notranslate"><span class="pre">Path</span></code> is a list of
+complete DER byte lists. The responder obtains <code class="docutils literal notranslate"><span class="pre">I</span></code> from the validated
+leaf. The other fields use the version 3 representations.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>authenticated_channel_offer(<span class="m">3</span>, xwing, mldsa65_ed25519, x509, <span class="nv">Path</span>, <span class="nv">P</span>, <span class="nv">SI</span>)
+authenticated_channel_response(<span class="m">3</span>, xwing, mldsa65_ed25519, x509, <span class="nv">R</span>, <span class="nv">C</span>, <span class="nv">SR</span>, <span class="nv">Tag</span>)
+</pre></div>
+</div>
+<p>For signatures, the transcript hash, key derivation, and confirmation
+tags, replace the version 3 label <code class="docutils literal notranslate"><span class="pre">L</span></code> with
+<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">||</span> <span class="pre">ASCII(&quot;-x509&quot;)</span> <span class="pre">||</span> <span class="pre">SHA-256(DER(InitiatorLeaf))</span> <span class="pre">||</span> <span class="pre">SHA-256(DER(ResponderLeaf))</span></code>.
+The hashes cover the complete signed certificates in role order.
+Substituting another certificate with the same public key changes the
+signed bytes. The record format and record label remain unchanged. This
+Logtalk-specific handshake has not undergone independent security
+review.</p>
+</section>
+</section>
+<section id="binary-channel-messages">
+<h2>Binary channel messages<a class="headerlink" href="#binary-channel-messages" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">authenticated_channel_binary</span></code> category adds a
+transport-independent binary format for all three channel versions,
+including version 3 with X.509 authentication. The codec handles only
+public offers, responses, and encrypted records. Keep private keys,
+pending states, channel states, trust anchors, and CRLs local. The
+application supplies the same associated data separately at each end.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">authenticated_channel_encode(Message,</span> <span class="pre">Bytes)</span></code> before sending a
+message and <code class="docutils literal notranslate"><span class="pre">authenticated_channel_decode(Bytes,</span> <span class="pre">Message)</span></code> after
+receiving one complete frame. Both predicates fail for unsupported or
+malformed messages. The two-argument decoder also rejects trailing
+bytes.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>send_record(<span class="nv">Channel0</span>, <span class="nv">AAD</span>, <span class="nv">Plaintext</span>, <span class="nv">Bytes</span>, <span class="nv">Channel</span>) <span class="o">:-</span>
+    crypto<span class="o">::</span>authenticated_channel_encrypt(<span class="nv">Channel0</span>, <span class="nv">AAD</span>, <span class="nv">Plaintext</span>, <span class="nv">Message</span>, <span class="nv">Channel</span>),
+    crypto<span class="o">::</span>authenticated_channel_encode(<span class="nv">Message</span>, <span class="nv">Bytes</span>).
+
+receive_record(<span class="nv">Channel0</span>, <span class="nv">AAD</span>, <span class="nv">Bytes</span>, <span class="nv">Plaintext</span>, <span class="nv">Channel</span>) <span class="o">:-</span>
+    crypto<span class="o">::</span>authenticated_channel_decode(<span class="nv">Bytes</span>, <span class="nv">Message</span>),
+    crypto<span class="o">::</span>authenticated_channel_decrypt(<span class="nv">Channel0</span>, <span class="nv">AAD</span>, <span class="nv">Message</span>, <span class="nv">Plaintext</span>, <span class="nv">Channel</span>).
+</pre></div>
+</div>
+<p><strong>Decoding checks structure only.</strong> Pass the decoded term to the
+appropriate accept, finalize, or decrypt predicate. Select the expected
+version and authentication mode locally. The framing bytes are outside
+the signed inputs and associated data described above.</p>
+<p>For a byte stream, read exactly eight bytes and call
+<code class="docutils literal notranslate"><span class="pre">authenticated_channel_frame_size(Header,</span> <span class="pre">Size)</span></code>. The result includes
+the header. Check this untrusted size against an application limit
+before reading the remaining <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">-</span> <span class="pre">8</span></code> bytes. For a buffer containing
+several frames, <code class="docutils literal notranslate"><span class="pre">authenticated_channel_decode(Bytes,</span> <span class="pre">Message,</span> <span class="pre">Rest)</span></code>
+consumes the first frame and returns the unconsumed bytes. It fails for
+an incomplete or malformed first frame.</p>
+<section id="wire-format">
+<h3>Wire format<a class="headerlink" href="#wire-format" title="Link to this heading"></a></h3>
+<p>The eight-byte header starts with ASCII <code class="docutils literal notranslate"><span class="pre">LC</span></code> (bytes 76 and 67),
+followed by one byte each for the channel version and message kind, then
+a four-byte unsigned <strong>big-endian</strong> payload length excluding the header.
+The version fixes the algorithm suite. The table lists payload fields in
+wire order. Numbers in parentheses are byte counts.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Version</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Payload</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>1 offer, 2 response</p></td>
+<td><p>Ed25519 identity (32),
+ephemeral X25519 public key
+(32), signature (64)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>1 offer</p></td>
+<td><p>Ed25519 identity (32),
+X-Wing public key (1216),
+signature (64)</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>2 response</p></td>
+<td><p>Ed25519 identity (32),
+X-Wing ciphertext (1120),
+signature (64),
+confirmation (32)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>1 pinned offer</p></td>
+<td><p>Composite identity (1984),
+X-Wing public key (1216),
+signature (3373)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>4 certificate offer</p></td>
+<td><p>Certificate path, X-Wing
+public key (1216),
+signature (3373)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>2 pinned response, 5
+certificate response</p></td>
+<td><p>Composite identity (1984),
+X-Wing ciphertext (1120),
+signature (3373),
+confirmation (32)</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>3 record</p></td>
+<td><p>Counter (8), ciphertext and
+authentication tag</p></td>
+</tr>
+<tr class="row-odd"><td><p>2, 3</p></td>
+<td><p>3 record</p></td>
+<td><p>Counter (8), confirmation
+length (1), confirmation,
+ciphertext and
+authentication tag</p></td>
+</tr>
+</tbody>
+</table>
+<p>The certificate path starts with a one-byte count from 1 to 255. Each
+certificate is a four-byte unsigned big-endian length followed by
+exactly that many DER bytes. Certificates are in leaf-first order. The
+decoder checks each certificate’s syntax. Trust and peer identity checks
+remain part of the handshake.</p>
+<p>Record counters are unsigned <strong>little-endian</strong> integers, matching the
+nonce encoding. The all-ones value is reserved for counter exhaustion.
+The first initiator record in versions 2 and 3 has counter zero and a
+32-byte confirmation. All other records in these versions have a zero
+confirmation length. The remaining bytes contain the ciphertext followed
+by the 16-byte Poly1305 tag. Empty plaintext is allowed.</p>
+</section>
+</section>
+<section id="key-encapsulation-protocol">
+<h2>Key encapsulation protocol<a class="headerlink" href="#key-encapsulation-protocol" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">kem_protocol</span></code> protocol defines a common interface for key
+encapsulation mechanisms (KEMs). The <code class="docutils literal notranslate"><span class="pre">crypto</span></code> library loads the
+protocol on all backends. An object implementing the protocol supplies
+four operations.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keypair(PrivateKey,</span> <span class="pre">PublicKey)</span></code> generates a fresh key pair.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public_key(PrivateKey,</span> <span class="pre">PublicKey)</span></code> derives the corresponding public
+key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">encapsulate(PublicKey,</span> <span class="pre">Ciphertext,</span> <span class="pre">SharedSecret)</span></code> creates a
+ciphertext for the recipient and a shared secret for the sender.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decapsulate(PrivateKey,</span> <span class="pre">Ciphertext,</span> <span class="pre">SharedSecret)</span></code> recovers the
+shared secret for the recipient.</p></li>
+</ul>
+<p>All four values are byte lists. The predicates <code class="docutils literal notranslate"><span class="pre">private_key_size/1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">public_key_size/1</span></code>, <code class="docutils literal notranslate"><span class="pre">ciphertext_size/1</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">shared_secret_size/1</span></code> report their lengths in bytes. For a mechanism
+that returns a private seed, <code class="docutils literal notranslate"><span class="pre">private_key_size/1</span></code> reports the seed
+length.</p>
+<p>Each mechanism specifies how it rejects invalid inputs. A mechanism with
+implicit rejection can return a replacement secret for an invalid
+ciphertext. Applications must confirm key agreement separately.</p>
+<p>On backends with unbounded integers, the objects <code class="docutils literal notranslate"><span class="pre">mlkem768</span></code> and
+<code class="docutils literal notranslate"><span class="pre">xwing</span></code> implement <code class="docutils literal notranslate"><span class="pre">kem_protocol</span></code>. Each object delegates the four
+operations to the corresponding predicates of <code class="docutils literal notranslate"><span class="pre">crypto</span></code>. For example,
+<code class="docutils literal notranslate"><span class="pre">mlkem768::keypair/2</span></code> and <code class="docutils literal notranslate"><span class="pre">crypto::mlkem768_keypair/2</span></code> use the same
+implementation.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object</p></th>
+<th class="head"><p>Private seed</p></th>
+<th class="head"><p>Public key</p></th>
+<th class="head"><p>Ciphertext</p></th>
+<th class="head"><p>Shared secret</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mlkem768</span></code></p></td>
+<td><p>64</p></td>
+<td><p>1184</p></td>
+<td><p>1088</p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xwing</span></code></p></td>
+<td><p>32</p></td>
+<td><p>1216</p></td>
+<td><p>1120</p></td>
+<td><p>32</p></td>
+</tr>
+</tbody>
+</table>
+<p>This example works with either object. In a real exchange, the recipient
+keeps the private key secret and the sender obtains an authenticated
+copy of the public key.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">KEM</span> <span class="o">=</span> mlkem768,
+     <span class="nv">KEM</span><span class="o">::</span>keypair(<span class="nv">PrivateKey</span>, <span class="nv">PublicKey</span>),
+     <span class="nv">KEM</span><span class="o">::</span>encapsulate(<span class="nv">PublicKey</span>, <span class="nv">Ciphertext</span>, <span class="nv">SenderSecret</span>),
+     <span class="nv">KEM</span><span class="o">::</span>decapsulate(<span class="nv">PrivateKey</span>, <span class="nv">Ciphertext</span>, <span class="nv">RecipientSecret</span>),
+     crypto<span class="o">::</span>secure_compare(<span class="nv">SenderSecret</span>, <span class="nv">RecipientSecret</span>).
+yes
+</pre></div>
+</div>
+<p>Both mechanisms require secure random bytes for key generation and
+encapsulation. Public-key derivation and decapsulation require no random
+source.</p>
+<p>The portable Logtalk implementations cannot guarantee constant-time
+execution or erasure of intermediate secrets. Applications requiring
+these protections should use a suitable audited native implementation.</p>
+</section>
+<section id="ml-kem-768">
+<h2>ML-KEM-768<a class="headerlink" href="#ml-kem-768" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">mlkem768</span></code> object implements <a class="reference external" href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM-768 (FIPS
+203)</a>. The private key is
+a 64-byte seed consisting of the 32-byte value <code class="docutils literal notranslate"><span class="pre">d</span></code> followed by the
+32-byte value <code class="docutils literal notranslate"><span class="pre">z</span></code>. Keep both halves secret. The predicates
+<code class="docutils literal notranslate"><span class="pre">mlkem768_public_key/2</span></code> and <code class="docutils literal notranslate"><span class="pre">mlkem768_decapsulate/3</span></code> reconstruct the
+key material from this seed. The 2400-byte expanded decapsulation key is
+outside the public API.</p>
+<p>Encapsulation rejects public keys containing a non-canonical
+coefficient. Decapsulation checks the ciphertext length and byte values.
+If a correctly encoded ciphertext fails the internal re-encryption
+check, implicit rejection returns a replacement secret without signaling
+the result of that check.</p>
+</section>
+<section id="x-wing-hybrid-key-encapsulation">
+<h2>X-Wing hybrid key encapsulation<a class="headerlink" href="#x-wing-hybrid-key-encapsulation" title="Link to this heading"></a></h2>
+<p>X-Wing combines
+<a class="reference external" href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM-768</a> and X25519 to
+establish a shared secret. This implementation follows
+<a class="reference external" href="https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11">draft-connolly-cfrg-xwing-kem-11</a>.
+The specification is an Internet-Draft and may change. Versions 2 and 3
+of the authenticated channel use X-Wing for ephemeral key establishment.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">crypto_mlkem768</span></code> and <code class="docutils literal notranslate"><span class="pre">crypto_xwing</span></code> categories complement
+<code class="docutils literal notranslate"><span class="pre">crypto</span></code>. They share private ML-KEM-768 operations for deterministic
+key expansion, encapsulation, and decapsulation.</p>
+<p>All inputs and outputs are byte lists. The recipient generates a key
+pair with <code class="docutils literal notranslate"><span class="pre">xwing_keypair(PrivateKey,</span> <span class="pre">PublicKey)</span></code> and keeps the 32-byte
+private seed secret. The recipient can reconstruct the 1216-byte public
+key from the seed using <code class="docutils literal notranslate"><span class="pre">xwing_public_key/2</span></code>. The sender obtains an
+authenticated copy of that public key and calls <code class="docutils literal notranslate"><span class="pre">xwing_encapsulate/3</span></code>.
+Only the 1120-byte ciphertext needs to travel back to the recipient. The
+recipient uses <code class="docutils literal notranslate"><span class="pre">xwing_decapsulate/3</span></code> to recover the same 32-byte
+shared secret.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> crypto<span class="o">::</span>xwing_keypair(<span class="nv">PrivateKey</span>, <span class="nv">PublicKey</span>),
+     crypto<span class="o">::</span>xwing_encapsulate(<span class="nv">PublicKey</span>, <span class="nv">Ciphertext</span>, <span class="nv">SenderSecret</span>),
+     crypto<span class="o">::</span>xwing_decapsulate(<span class="nv">PrivateKey</span>, <span class="nv">Ciphertext</span>, <span class="nv">RecipientSecret</span>),
+     crypto<span class="o">::</span>secure_compare(<span class="nv">SenderSecret</span>, <span class="nv">RecipientSecret</span>).
+yes
+</pre></div>
+</div>
+<p>Encapsulation rejects non-canonical ML-KEM public keys. Both operations
+fail if X25519 produces an all-zero result. ML-KEM uses implicit
+rejection. If the ML-KEM part of a correctly sized ciphertext fails its
+internal check, decapsulation returns a replacement secret without
+signaling that failure. Successful decapsulation alone establishes
+neither sender identity nor agreement on the secret. Use a protocol that
+authenticates the exchange and confirms the derived keys.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
@@ -725,6 +2155,42 @@ yes
 </div>
 <p>The application must retain <code class="docutils literal notranslate"><span class="pre">AliceChannel1</span></code> and <code class="docutils literal notranslate"><span class="pre">BobChannel1</span></code> for
 subsequent messages and discard the corresponding input states.</p>
+<p>To require X-Wing on both sides, use the following version 2 exchange.
+Here Alice sends an empty message to confirm the key so Bob can send the
+first application payload. The identity keys are generated locally for
+this example only.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> crypto<span class="o">::</span>ed25519_keypair(<span class="nv">AliceSeed</span>, <span class="nv">AlicePublicKey</span>),
+     crypto<span class="o">::</span>ed25519_keypair(<span class="nv">BobSeed</span>, <span class="nv">BobPublicKey</span>),
+     crypto<span class="o">::</span>authenticated_channel_initiate(<span class="nv">AliceSeed</span>, <span class="nv">BobPublicKey</span>, <span class="nv">Offer</span>, <span class="nv">Pending</span>, [kem(xwing)]),
+     crypto<span class="o">::</span>authenticated_channel_accept(<span class="nv">BobSeed</span>, <span class="nv">AlicePublicKey</span>, <span class="nv">Offer</span>, <span class="nv">Response</span>, <span class="nv">BobChannel0</span>, [kem(xwing)]),
+     crypto<span class="o">::</span>authenticated_channel_finalize(<span class="nv">Pending</span>, <span class="nv">Response</span>, <span class="nv">AliceChannel0</span>),
+     crypto<span class="o">::</span>authenticated_channel_encrypt(<span class="nv">AliceChannel0</span>, [], [], <span class="nv">First</span>, <span class="nv">AliceChannel1</span>),
+     crypto<span class="o">::</span>authenticated_channel_decrypt(<span class="nv">BobChannel0</span>, [], <span class="nv">First</span>, [], <span class="nv">BobChannel1</span>),
+     crypto<span class="o">::</span>authenticated_channel_encrypt(<span class="nv">BobChannel1</span>, [], [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">Reply</span>, <span class="nv">BobChannel2</span>),
+     crypto<span class="o">::</span>authenticated_channel_decrypt(<span class="nv">AliceChannel1</span>, [], <span class="nv">Reply</span>, <span class="nv">Plaintext</span>, <span class="nv">AliceChannel2</span>).
+<span class="nv">Plaintext</span> <span class="o">=</span> [<span class="m">72</span>,<span class="m">105</span>]
+yes
+</pre></div>
+</div>
+<p>Only <code class="docutils literal notranslate"><span class="pre">Offer</span></code>, <code class="docutils literal notranslate"><span class="pre">Response</span></code>, <code class="docutils literal notranslate"><span class="pre">First</span></code> and <code class="docutils literal notranslate"><span class="pre">Reply</span></code> cross the channel.
+The peers continue with <code class="docutils literal notranslate"><span class="pre">AliceChannel2</span></code> and <code class="docutils literal notranslate"><span class="pre">BobChannel2</span></code>,
+respectively.</p>
+<p>For version 3, Alice and Bob use composite identities. Here the first
+message carries both Alice’s confirmation and the application payload.
+The example generates both identities locally for demonstration.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mldsa65_ed25519<span class="o">::</span>keypair(<span class="nv">AlicePrivate</span>, <span class="nv">AlicePublic</span>),
+     mldsa65_ed25519<span class="o">::</span>keypair(<span class="nv">BobPrivate</span>, <span class="nv">BobPublic</span>),
+     <span class="nv">Options</span> <span class="o">=</span> [kem(xwing), signature(mldsa65_ed25519)],
+     crypto<span class="o">::</span>authenticated_channel_initiate(<span class="nv">AlicePrivate</span>, <span class="nv">BobPublic</span>, <span class="nv">Offer</span>, <span class="nv">Pending</span>, <span class="nv">Options</span>),
+     crypto<span class="o">::</span>authenticated_channel_accept(<span class="nv">BobPrivate</span>, <span class="nv">AlicePublic</span>, <span class="nv">Offer</span>, <span class="nv">Response</span>, <span class="nv">Bob0</span>, <span class="nv">Options</span>),
+     crypto<span class="o">::</span>authenticated_channel_finalize(<span class="nv">Pending</span>, <span class="nv">Response</span>, <span class="nv">Alice0</span>),
+     crypto<span class="o">::</span>authenticated_channel_encrypt(<span class="nv">Alice0</span>, [], [<span class="m">72</span>,<span class="m">105</span>], <span class="nv">First</span>, <span class="nv">Alice1</span>),
+     crypto<span class="o">::</span>authenticated_channel_decrypt(<span class="nv">Bob0</span>, [], <span class="nv">First</span>, <span class="nv">Plaintext</span>, <span class="nv">Bob1</span>).
+<span class="nv">Plaintext</span> <span class="o">=</span> [<span class="m">72</span>,<span class="m">105</span>]
+yes
+</pre></div>
+</div>
+<p>Bob can now send using <code class="docutils literal notranslate"><span class="pre">Bob1</span></code>. Alice continues with <code class="docutils literal notranslate"><span class="pre">Alice1</span></code>.</p>
 </section>
 </section>
 

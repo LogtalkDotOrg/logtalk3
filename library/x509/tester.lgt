@@ -22,6 +22,7 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(der(loader)),
+	logtalk_load(grammars(loader)),
 	logtalk_load(pem(loader)),
 	logtalk_load([
 		x509_extensions,

@@ -386,6 +386,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -524,8 +525,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-22</div>
+<div class="line"><strong>Version:</strong> 1:4:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-23</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -540,6 +541,11 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="x509_crl_0.html#x509-crl-0"><span class="std std-ref">x509_crl</span></a></div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0"><span class="std std-ref">x509_pkcs10</span></a></div>
 </div>
+<div class="line"><strong>Provides:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="type_0.html#type-0-type-1"><span class="std std-ref">type::type/1</span></a></div>
+<div class="line"><a class="reference internal" href="type_0.html#type-0-check-2"><span class="std std-ref">type::check/2</span></a></div>
+</div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="der_0.html#der-0"><span class="std std-ref">der</span></a></div>
@@ -550,14 +556,16 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
-<div class="line-block">
-<div class="line">(none)</div>
 </div>
-</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Provided types: The <code class="docutils literal notranslate"><span class="pre">x509_serial</span></code>, <code class="docutils literal notranslate"><span class="pre">x509_name</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_extensions</span></code> types check a certificate serial number, distinguished name and list of extension structures, respectively.</p></li>
+</ul>
+</div></blockquote>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-authority-key-identifier-2"><span class="std std-ref">authority_key_identifier/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-basic-constraints-3"><span class="std std-ref">basic_constraints/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entries-2"><span class="std std-ref">crl_entries/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entry-4"><span class="std std-ref">crl_entry/4</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-extension-3"><span class="std std-ref">crl_extension/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-issuer-2"><span class="std std-ref">crl_issuer/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-signature-3"><span class="std std-ref">crl_signature/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-updates-3"><span class="std std-ref">crl_updates/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-valid-at-2"><span class="std std-ref">crl_valid_at/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-version-2"><span class="std std-ref">crl_version/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-decode-extension-2"><span class="std std-ref">decode_extension/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-encode-extension-3"><span class="std std-ref">encode_extension/3</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-extended-key-usage-2"><span class="std std-ref">extended_key_usage/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-crl-2"><span class="std std-ref">generate_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-2"><span class="std std-ref">generate_request/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-info-2"><span class="std std-ref">generate_request_info/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-tbs-crl-2"><span class="std std-ref">generate_tbs_crl/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-key-usage-2"><span class="std std-ref">key_usage/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-parse-crl-2"><span class="std std-ref">parse_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-parse-request-2"><span class="std std-ref">parse_request/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-read-crl-2"><span class="std std-ref">read_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-read-request-2"><span class="std std-ref">read_request/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-attributes-2"><span class="std std-ref">request_attributes/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-extensions-2"><span class="std std-ref">request_extensions/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-info-2"><span class="std std-ref">request_info/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-signature-3"><span class="std std-ref">request_signature/3</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-2"><span class="std std-ref">request_subject/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-public-key-info-2"><span class="std std-ref">request_subject_public_key_info/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-alternative-names-2"><span class="std std-ref">subject_alternative_names/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-key-identifier-2"><span class="std std-ref">subject_key_identifier/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-tbs-crl-2"><span class="std std-ref">tbs_crl/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-write-crl-2"><span class="std std-ref">write_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-write-request-2"><span class="std std-ref">write_request/2</span></a></div>
+<div class="line"> <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-authority-key-identifier-2"><span class="std std-ref">authority_key_identifier/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-basic-constraints-3"><span class="std std-ref">basic_constraints/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entries-2"><span class="std std-ref">crl_entries/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entry-4"><span class="std std-ref">crl_entry/4</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-extension-2"><span class="std std-ref">crl_extension/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-extension-3"><span class="std std-ref">crl_extension/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-issuer-2"><span class="std std-ref">crl_issuer/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-signature-3"><span class="std std-ref">crl_signature/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-updates-3"><span class="std std-ref">crl_updates/3</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-valid-at-2"><span class="std std-ref">crl_valid_at/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-version-2"><span class="std std-ref">crl_version/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-decode-extension-2"><span class="std std-ref">decode_extension/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-encode-extension-3"><span class="std std-ref">encode_extension/3</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-extended-key-usage-2"><span class="std std-ref">extended_key_usage/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-crl-2"><span class="std std-ref">generate_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-2"><span class="std std-ref">generate_request/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-info-2"><span class="std std-ref">generate_request_info/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-tbs-crl-2"><span class="std std-ref">generate_tbs_crl/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-key-usage-2"><span class="std std-ref">key_usage/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-parse-crl-2"><span class="std std-ref">parse_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-parse-request-2"><span class="std std-ref">parse_request/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-read-crl-2"><span class="std std-ref">read_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-read-request-2"><span class="std std-ref">read_request/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-attributes-2"><span class="std std-ref">request_attributes/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-extensions-2"><span class="std std-ref">request_extensions/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-info-2"><span class="std std-ref">request_info/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-signature-3"><span class="std std-ref">request_signature/3</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-2"><span class="std std-ref">request_subject/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-public-key-info-2"><span class="std std-ref">request_subject_public_key_info/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-alternative-names-2"><span class="std std-ref">subject_alternative_names/2</span></a>  <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-key-identifier-2"><span class="std std-ref">subject_key_identifier/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-tbs-crl-2"><span class="std std-ref">tbs_crl/2</span></a>  <a class="reference internal" href="x509_crl_0.html#x509-crl-0-write-crl-2"><span class="std std-ref">write_crl/2</span></a>  <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-write-request-2"><span class="std std-ref">write_request/2</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -576,25 +584,30 @@
 <li><p><a class="reference internal" href="#issuer-2" id="id11"><code class="docutils literal notranslate"><span class="pre">issuer/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#subject-2" id="id12"><code class="docutils literal notranslate"><span class="pre">subject/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#validity-3" id="id13"><code class="docutils literal notranslate"><span class="pre">validity/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#valid-at-2" id="id14"><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#subject-public-key-info-2" id="id15"><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#extension-3" id="id16"><code class="docutils literal notranslate"><span class="pre">extension/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#signature-3" id="id17"><code class="docutils literal notranslate"><span class="pre">signature/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#tbs-certificate-2" id="id18"><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#check-time-1" id="id14"><code class="docutils literal notranslate"><span class="pre">check_time/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#valid-at-2" id="id15"><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#subject-public-key-info-2" id="id16"><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#extension-2" id="id17"><code class="docutils literal notranslate"><span class="pre">extension/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#extension-3" id="id18"><code class="docutils literal notranslate"><span class="pre">extension/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#signature-3" id="id19"><code class="docutils literal notranslate"><span class="pre">signature/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#tbs-certificate-2" id="id20"><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id19">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id20">Private predicates</a></p>
+<li><p><a class="reference internal" href="#protected-predicates" id="id21">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id22">Private predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#algorithm-1" id="id21"><code class="docutils literal notranslate"><span class="pre">algorithm/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#extensions-3" id="id22"><code class="docutils literal notranslate"><span class="pre">extensions/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#encode-term-2" id="id23"><code class="docutils literal notranslate"><span class="pre">encode_term/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#time-key-2" id="id24"><code class="docutils literal notranslate"><span class="pre">time_key/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#serial-1" id="id25"><code class="docutils literal notranslate"><span class="pre">serial/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#name-1" id="id26"><code class="docutils literal notranslate"><span class="pre">name/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#algorithm-1" id="id23"><code class="docutils literal notranslate"><span class="pre">algorithm/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#extensions-3" id="id24"><code class="docutils literal notranslate"><span class="pre">extensions/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#encode-term-2" id="id25"><code class="docutils literal notranslate"><span class="pre">encode_term/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#text-codes-2" id="id26"><code class="docutils literal notranslate"><span class="pre">text_codes/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#check-time-3" id="id27"><code class="docutils literal notranslate"><span class="pre">check_time/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#time-key-2" id="id28"><code class="docutils literal notranslate"><span class="pre">time_key/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#serial-2" id="id29"><code class="docutils literal notranslate"><span class="pre">serial/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#non-negative-number-2" id="id30"><code class="docutils literal notranslate"><span class="pre">non_negative_number/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#name-1" id="id31"><code class="docutils literal notranslate"><span class="pre">name/1</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#operators" id="id27">Operators</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id32">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -989,7 +1002,7 @@
 </section>
 <section id="write-certificate-2">
 <span id="x509-0-write-certificate-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">write_certificate/2</span></code></a><a class="headerlink" href="#write-certificate-2" title="Link to this heading"></a></h3>
-<p>Writes one <code class="docutils literal notranslate"><span class="pre">CERTIFICATE</span></code> block to a PEM text sink.</p>
+<p>Writes one <code class="docutils literal notranslate"><span class="pre">CERTIFICATE</span></code> block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1003,7 +1016,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">write_certificate(+compound,&#64;compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">write_certificate(+compound,&#64;compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1111,7 +1124,7 @@
 </section>
 <section id="write-certificates-2">
 <span id="x509-0-write-certificates-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">write_certificates/2</span></code></a><a class="headerlink" href="#write-certificates-2" title="Link to this heading"></a></h3>
-<p>Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing.</p>
+<p>Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing. Fails if the generated PEM differs from the text supplied in the sink.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1125,7 +1138,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">write_certificates(+compound,&#64;list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">write_certificates(+compound,&#64;list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1429,9 +1442,53 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="check-time-1">
+<span id="x509-0-check-time-1"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">check_time/1</span></code></a><a class="headerlink" href="#check-time-1" title="Link to this heading"></a></h3>
+<p>Checks an X.509 UTC instant independently of a certificate or CRL. Supply <code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> or <code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> with whole seconds, using an atom or a character code list.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">check_time(Time)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">check_time(&#64;compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Time)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is a ground compound term but not a supported X.509 time:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(x509_time,Time)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>See also:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="#x509-0-valid-at-2"><span class="std std-ref">valid_at/2</span></a></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="valid-at-2">
-<span id="x509-0-valid-at-2"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code></a><a class="headerlink" href="#valid-at-2" title="Link to this heading"></a></h3>
-<p>Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Time must be a DER <code class="docutils literal notranslate"><span class="pre">utc_time(Codes)</span></code> or <code class="docutils literal notranslate"><span class="pre">generalized_time(Codes)</span></code> term with whole seconds.</p>
+<span id="x509-0-valid-at-2"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code></a><a class="headerlink" href="#valid-at-2" title="Link to this heading"></a></h3>
+<p>Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Supply <code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> or <code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> with whole seconds, using an atom or a character code list.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1481,12 +1538,13 @@
 <div class="line"><strong>See also:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="#x509-0-validity-3"><span class="std std-ref">validity/3</span></a></div>
+<div class="line"><a class="reference internal" href="#x509-0-check-time-1"><span class="std std-ref">check_time/1</span></a></div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
 <section id="subject-public-key-info-2">
-<span id="x509-0-subject-public-key-info-2"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code></a><a class="headerlink" href="#subject-public-key-info-2" title="Link to this heading"></a></h3>
+<span id="x509-0-subject-public-key-info-2"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code></a><a class="headerlink" href="#subject-public-key-info-2" title="Link to this heading"></a></h3>
 <p>Returns the complete DER encoding of the SubjectPublicKeyInfo, including the algorithm identifier.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1523,8 +1581,52 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="extension-2">
+<span id="x509-0-extension-2"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">extension/2</span></code></a><a class="headerlink" href="#extension-2" title="Link to this heading"></a></h3>
+<p>Enumerates complete <code class="docutils literal notranslate"><span class="pre">extension(OID,</span> <span class="pre">Critical,</span> <span class="pre">Bytes)</span></code> terms in certificate order. Each term can be passed directly to <code class="docutils literal notranslate"><span class="pre">decode_extension/2</span></code>.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">extension(Certificate,Extension)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">extension(&#64;compound,?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Certificate</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Certificate</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Certificate)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Certificate</span></code> is a ground compound term but not a supported X.509 certificate:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(x509_certificate,Certificate)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>See also:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="#x509-0-extension-3"><span class="std std-ref">extension/3</span></a></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="extension-3">
-<span id="x509-0-extension-3"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">extension/3</span></code></a><a class="headerlink" href="#extension-3" title="Link to this heading"></a></h3>
+<span id="x509-0-extension-3"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">extension/3</span></code></a><a class="headerlink" href="#extension-3" title="Link to this heading"></a></h3>
 <p>Enumerates, in certificate order, extension OID arc lists and <code class="docutils literal notranslate"><span class="pre">extension(Critical,</span> <span class="pre">Bytes)</span></code> terms. The bytes are the contents of the extnValue OCTET STRING.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1559,10 +1661,16 @@
 </div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>See also:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="#x509-0-extension-2"><span class="std std-ref">extension/2</span></a></div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="signature-3">
-<span id="x509-0-signature-3"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">signature/3</span></code></a><a class="headerlink" href="#signature-3" title="Link to this heading"></a></h3>
+<span id="x509-0-signature-3"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">signature/3</span></code></a><a class="headerlink" href="#signature-3" title="Link to this heading"></a></h3>
 <p>Returns the signature AlgorithmIdentifier and signature BIT STRING as DER terms.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1600,7 +1708,7 @@
 <hr class="docutils" />
 </section>
 <section id="tbs-certificate-2">
-<span id="x509-0-tbs-certificate-2"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code></a><a class="headerlink" href="#tbs-certificate-2" title="Link to this heading"></a></h3>
+<span id="x509-0-tbs-certificate-2"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code></a><a class="headerlink" href="#tbs-certificate-2" title="Link to this heading"></a></h3>
 <p>Returns the DER encoding of the TBSCertificate covered by the signature.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1645,7 +1753,7 @@
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
 <section id="algorithm-1">
-<span id="x509-0-algorithm-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">algorithm/1</span></code></a><a class="headerlink" href="#algorithm-1" title="Link to this heading"></a></h3>
+<span id="x509-0-algorithm-1"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">algorithm/1</span></code></a><a class="headerlink" href="#algorithm-1" title="Link to this heading"></a></h3>
 <p>Checks the structure of an AlgorithmIdentifier.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1666,7 +1774,7 @@
 <hr class="docutils" />
 </section>
 <section id="extensions-3">
-<span id="x509-0-extensions-3"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">extensions/3</span></code></a><a class="headerlink" href="#extensions-3" title="Link to this heading"></a></h3>
+<span id="x509-0-extensions-3"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">extensions/3</span></code></a><a class="headerlink" href="#extensions-3" title="Link to this heading"></a></h3>
 <p>Relates extension terms to their ASN.1 sequences, rejecting duplicate identifiers.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1688,7 +1796,7 @@
 <hr class="docutils" />
 </section>
 <section id="encode-term-2">
-<span id="x509-0-encode-term-2"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">encode_term/2</span></code></a><a class="headerlink" href="#encode-term-2" title="Link to this heading"></a></h3>
+<span id="x509-0-encode-term-2"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">encode_term/2</span></code></a><a class="headerlink" href="#encode-term-2" title="Link to this heading"></a></h3>
 <p>Encodes a DER term, failing for unsupported representations.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1708,8 +1816,67 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="text-codes-2">
+<span id="x509-0-text-codes-2"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">text_codes/2</span></code></a><a class="headerlink" href="#text-codes-2" title="Link to this heading"></a></h3>
+<p>Accepts atoms or code lists on input and preserves code lists when decoding.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">text_codes(Text,Codes)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">text_codes(?term,?list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="check-time-3">
+<span id="x509-0-check-time-3"></span><span id="index-24"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">check_time/3</span></code></a><a class="headerlink" href="#check-time-3" title="Link to this heading"></a></h3>
+<p>Checks an X.509 UTC instant and returns its comparison key in the caller context.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">check_time(Time,Instant,Context)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">check_time(&#64;compound,-list(integer),&#64;compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is ground but not a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Time)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Time</span></code> is a ground compound term but not a supported X.509 time:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(x509_time,Time)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="time-key-2">
-<span id="x509-0-time-key-2"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">time_key/2</span></code></a><a class="headerlink" href="#time-key-2" title="Link to this heading"></a></h3>
+<span id="x509-0-time-key-2"></span><span id="index-25"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">time_key/2</span></code></a><a class="headerlink" href="#time-key-2" title="Link to this heading"></a></h3>
 <p>Expands a DER UTC time to a comparable four-digit year and whole seconds.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1729,9 +1896,9 @@
 </div>
 <hr class="docutils" />
 </section>
-<section id="serial-1">
-<span id="x509-0-serial-1"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">serial/1</span></code></a><a class="headerlink" href="#serial-1" title="Link to this heading"></a></h3>
-<p>Checks the encoding, sign and length of a certificate serial number.</p>
+<section id="serial-2">
+<span id="x509-0-serial-2"></span><span id="index-26"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">serial/2</span></code></a><a class="headerlink" href="#serial-2" title="Link to this heading"></a></h3>
+<p>Checks a positive certificate serial number and returns its DER encoding.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1741,17 +1908,38 @@
 <div class="line-block">
 <div class="line"><strong>Template:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">serial(Serial)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">serial(Serial,Bytes)</span></code></div>
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">serial(&#64;compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">serial(&#64;compound,-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="non-negative-number-2">
+<span id="x509-0-non-negative-number-2"></span><span id="index-27"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">non_negative_number/2</span></code></a><a class="headerlink" href="#non-negative-number-2" title="Link to this heading"></a></h3>
+<p>Encodes a non-negative DER integer with at most 20 content octets for a certificate serial or CRL number.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">non_negative_number(Number,Bytes)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">non_negative_number(&#64;compound,-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
 <section id="name-1">
-<span id="x509-0-name-1"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">name/1</span></code></a><a class="headerlink" href="#name-1" title="Link to this heading"></a></h3>
+<span id="x509-0-name-1"></span><span id="index-28"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">name/1</span></code></a><a class="headerlink" href="#name-1" title="Link to this heading"></a></h3>
 <p>Checks the structure of a distinguished name.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1777,7 +1965,7 @@
 <p>(none)</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="der_0.html#der-0"><span class="std std-ref">der</span></a>, <a class="reference internal" href="pem_0.html#pem-0"><span class="std std-ref">pem</span></a>, <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0"><span class="std std-ref">x509_extensions</span></a>, <a class="reference internal" href="x509_crl_0.html#x509-crl-0"><span class="std std-ref">x509_crl</span></a>, <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0"><span class="std std-ref">x509_pkcs10</span></a></p>
+<p><a class="reference internal" href="der_0.html#der-0"><span class="std std-ref">der</span></a>, <a class="reference internal" href="pem_0.html#pem-0"><span class="std std-ref">pem</span></a>, <a class="reference internal" href="x509_extensions_0.html#x509-extensions-0"><span class="std std-ref">x509_extensions</span></a>, <a class="reference internal" href="x509_crl_0.html#x509-crl-0"><span class="std std-ref">x509_crl</span></a>, <a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0"><span class="std std-ref">x509_pkcs10</span></a>, <a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></p>
 </div>
 </section>
 </section>

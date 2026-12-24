@@ -97,6 +97,17 @@ All four predicates accept the following text representations.
 - ``file(Path)`` for a text file named by a path atom.
 - ``stream(Stream)`` for an open text stream or its alias.
 
+For an ``atom/1``, ``chars/1``, or ``codes/1`` sink, use a variable to
+collect the generated text. Supplying the text instead checks for an
+exact match, including line breaks and the final newline. A mismatch
+causes generation to fail.
+
+The library defines the ``pem_sink`` type. Use
+``type::valid(pem_sink, Sink)`` or
+``type::check(pem_sink, Sink, Context)`` to validate a destination
+before preparing the payload. Checking a file sink validates the path
+argument without opening the file or checking write permissions.
+
 A file sink replaces the file contents. The generator validates the
 entire bundle before opening the file or writing to a stream. The parser
 reads the entire source, including a stream up to the end of the stream.

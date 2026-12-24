@@ -14,13 +14,16 @@ Parser and generator for PEM textual encodings (RFC 7468). Labels are atoms and 
 |    ``logtalk_load(pem(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-22
+| **Version:** 1:0:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
+| **Provides:**
+|    :ref:`type::type/1 <type/0::type/1>`
+|    :ref:`type::check/2 <type/0::check/2>`
 | **Uses:**
 |    :ref:`base64 <base64/0>`
 |    :ref:`list <list/0>`
@@ -184,7 +187,7 @@ Reads one or more PEM blocks from the same sources as ``parse/3``, returning a l
 ``generate/3``
 ^^^^^^^^^^^^^^
 
-Encodes one PEM block with 64-character Base64 lines and a final newline to an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` sink.
+Encodes one PEM block with 64-character Base64 lines and a final newline to an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` sink. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -192,7 +195,7 @@ Encodes one PEM block with 64-character Base64 lines and a final newline to an `
 | **Template:**
 |    ``generate(Sink,Label,Bytes)``
 | **Mode and number of proofs:**
-|    ``generate(+compound,@atom,@list(byte))`` - ``one_or_error``
+|    ``generate(+compound,@atom,@list(byte))`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:
@@ -263,7 +266,7 @@ Encodes one PEM block with 64-character Base64 lines and a final newline to an `
 ``generate_all/2``
 ^^^^^^^^^^^^^^^^^^
 
-Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supported by ``generate/3``. Validates all blocks before writing.
+Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supported by ``generate/3``. Validates all blocks before writing. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -271,7 +274,7 @@ Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supp
 | **Template:**
 |    ``generate_all(Sink,Blocks)``
 | **Mode and number of proofs:**
-|    ``generate_all(+compound,@list(compound))`` - ``one_or_error``
+|    ``generate_all(+compound,@list(compound))`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:

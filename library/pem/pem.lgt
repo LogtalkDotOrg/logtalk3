@@ -22,9 +22,9 @@
 :- object(pem).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'Parser and generator for PEM textual encodings (RFC 7468). Labels are atoms and payloads are opaque byte lists.',
 		see_also is [base64]
 	]).
@@ -96,9 +96,9 @@
 	]).
 
 	:- public(generate/3).
-	:- mode(generate(+compound, @atom, @list(byte)), one_or_error).
+	:- mode(generate(+compound, @atom, @list(byte)), zero_or_one_or_error).
 	:- info(generate/3, [
-		comment is 'Encodes one PEM block with 64-character Base64 lines and a final newline to an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` sink.',
+		comment is 'Encodes one PEM block with 64-character Base64 lines and a final newline to an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` sink. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'Label', 'Bytes'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -134,9 +134,9 @@
 	]).
 
 	:- public(generate_all/2).
-	:- mode(generate_all(+compound, @list(compound)), one_or_error).
+	:- mode(generate_all(+compound, @list(compound)), zero_or_one_or_error).
 	:- info(generate_all/2, [
-		comment is 'Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supported by ``generate/3``. Validates all blocks before writing.',
+		comment is 'Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supported by ``generate/3``. Validates all blocks before writing. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'Blocks'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -183,6 +183,27 @@
 		check/3
 	]).
 
+	:- multifile(type::type/1).
+	type::type(pem_sink).
+
+	:- multifile(type::check/2).
+	type::check(pem_sink, Sink) :-
+		type::check(compound, Sink),
+		(	Sink = atom(Atom) ->
+			type::check(var_or(atom), Atom)
+		;	Sink = chars(Chars) ->
+			type::check(var_or(chars), Chars)
+		;	Sink = codes(Codes) ->
+			type::check(var_or(codes), Codes)
+		;	Sink = file(Path) ->
+			type::check(atom, Path)
+		;	Sink = stream(Stream) ->
+			type::check(nonvar, Stream),
+			type::check(stream_or_alias(output), Stream),
+			type::check(stream_or_alias(type(text)), Stream)
+		;	throw(domain_error(pem_sink, Sink))
+		).
+
 	parse(Source, Label, Bytes) :-
 		context(Context),
 		check(compound, Source, Context),
@@ -200,15 +221,13 @@
 
 	generate(Sink, Label, Bytes) :-
 		context(Context),
-		check(compound, Sink, Context),
-		check_sink(Sink, Context),
+		check(pem_sink, Sink, Context),
 		encode_block(Label, Bytes, Codes, [], Context),
 		write_sink(Sink, Codes).
 
 	generate_all(Sink, Blocks) :-
 		context(Context),
-		check(compound, Sink, Context),
-		check_sink(Sink, Context),
+		check(pem_sink, Sink, Context),
 		check(list(compound), Blocks, Context),
 		(	Blocks = [_| _],
 			encode_blocks(Blocks, Codes, Context) ->
@@ -368,27 +387,10 @@
 		check(atom, Path, Context),
 		reader::file_to_codes(Path, Codes).
 	source_codes(stream(Stream), Codes, Context) :-
-		check_stream(Stream, input, Context),
-		reader::stream_to_codes(Stream, Codes).
-
-	check_sink(Sink, Context) :-
-		(	Sink = atom(Atom) ->
-			check(var_or(atom), Atom, Context)
-		;	Sink = chars(Chars) ->
-			check(var_or(chars), Chars, Context)
-		;	Sink = codes(Codes) ->
-			check(var_or(codes), Codes, Context)
-		;	Sink = file(Path) ->
-			check(atom, Path, Context)
-		;	Sink = stream(Stream) ->
-			check_stream(Stream, output, Context)
-		;	throw(error(domain_error(pem_sink, Sink), Context))
-		).
-
-	check_stream(Stream, Direction, Context) :-
 		check(nonvar, Stream, Context),
-		check(stream_or_alias(Direction), Stream, Context),
-		check(stream_or_alias(type(text)), Stream, Context).
+		check(stream_or_alias(input), Stream, Context),
+		check(stream_or_alias(type(text)), Stream, Context),
+		reader::stream_to_codes(Stream, Codes).
 
 	write_sink(atom(Atom), Codes) :-
 		atom_codes(Atom, Codes).

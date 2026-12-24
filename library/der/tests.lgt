@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-21,
+		date is 2026-12-23,
 		comment is 'Unit tests for the "der" library: canonical ASN.1 DER encodings, key structures, and invalid inputs.'
 	]).
 
@@ -105,6 +105,27 @@
 
 	test(der_utf8, deterministic) :-
 		vector(utf8_string([65,0xA2,0x20AC,0x10348]), [12,10,65,194,162,226,130,172,240,144,141,136]).
+
+	test(der_text_atoms, deterministic) :-
+		text_vector(utf8_string, 'Example', 12),
+		text_vector(numeric_string, '1 2', 18),
+		text_vector(printable_string, 'Az0+', 19),
+		text_vector(ia5_string, 'example.org', 22),
+		text_vector(visible_string, ' ~', 26),
+		text_vector(visible_string, '', 26).
+
+	test(der_utf8_atom, deterministic) :-
+		atom_codes(Atom, [65,0xA2]),
+		der::generate(utf8_string(Atom), [12,3,65,194,162]).
+
+	test(der_invalid_text_atom, error(domain_error(der_term,numeric_string('1a')))) :-
+		der::generate(numeric_string('1a'), _).
+
+	test(der_invalid_time_atom, error(domain_error(der_term,utc_time('260229000000Z')))) :-
+		der::generate(utc_time('260229000000Z'), _).
+
+	test(der_binary_atom, error(domain_error(der_term,octet_string(abc)))) :-
+		der::generate(octet_string(abc), _).
 
 	test(der_numeric, deterministic) :-
 		vector(numeric_string([49,32,50]), [18,3,49,32,50]).
@@ -418,6 +439,12 @@
 	test(der_parse_variable, error(instantiation_error)) :-
 		der::parse([5,_], _).
 
+	test(der_parse_context, true(Caught == true)) :-
+		catch(der::parse([48,3,2], _), error(domain_error(der_byte_sequence, [48,3,2]), logtalk(parse([48,3,2], _), _)), Caught = true).
+
+	test(der_parse_prefix_context, true(Caught == true)) :-
+		catch(der::parse([48,3,2], _, _), error(domain_error(der_byte_sequence, [48,3,2]), logtalk(parse([48,3,2], _, _), _)), Caught = true).
+
 	test(der_parse_invalid_tail, error(domain_error(byte, 256))) :-
 		der::parse([5,0,256], _, _).
 
@@ -456,7 +483,9 @@
 	text_vector(Type, Atom, Tag) :-
 		atom_codes(Atom, Codes),
 		Term =.. [Type,Codes],
+		AtomTerm =.. [Type,Atom],
 		length(Codes, Size),
+		der::generate(AtomTerm, [Tag,Size| Codes]),
 		vector(Term, [Tag,Size| Codes]).
 
 	repeat_byte(0, _, []) :-

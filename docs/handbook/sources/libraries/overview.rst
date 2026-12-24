@@ -85,7 +85,8 @@ Library groups
   ``tptp``, and ``wmc``.
 - Security and integrity: ``block_ciphers``, ``cmac``, ``crypto``,
   ``hashes``, ``hmac``, ``jwt``, ``otp``, ``paseto``, and ``x509``.
-- Randomness: ``arbitrary``, ``mutations``, and ``random``.
+- Randomness: ``arbitrary``, ``mutations``, ``random``, and
+  ``secure_random``.
 - Mathematics and statistics: ``byte_order``, ``ieee_754``,
   ``linear_algebra``, ``linear_programming``, ``numerical_analysis``,
   ``univariate_distributions``, ``multivariate_distributions``, and

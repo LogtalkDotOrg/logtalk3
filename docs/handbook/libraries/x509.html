@@ -370,6 +370,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sampling_protocols.html"><code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sat.html"><code class="docutils literal notranslate"><span class="pre">sat</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="schulze_ranker.html"><code class="docutils literal notranslate"><span class="pre">schulze_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="secure_random.html"><code class="docutils literal notranslate"><span class="pre">secure_random</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sequential_pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">sequential_pattern_mining_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sets.html"><code class="docutils literal notranslate"><span class="pre">sets</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sgd_classifier.html"><code class="docutils literal notranslate"><span class="pre">sgd_classifier</span></code></a></li>
@@ -437,6 +438,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#reading-and-writing-certificates">Reading and writing certificates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-individual-fields">Checking individual fields</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#inspecting-a-certificate">Inspecting a certificate</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#typed-extensions">Typed extensions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#extension-values">Extension values</a></li>
@@ -550,7 +552,7 @@ certificate, <code class="docutils literal notranslate"><span class="pre">tbs_ce
 encoding.</p>
 <p>For example, from the library directory, convert the supplied ML-DSA-65
 certificate to DER and check that it decodes to the same term.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
      x509<span class="o">::</span>generate(<span class="nv">Certificate</span>, <span class="nv">Bytes</span>),
      x509<span class="o">::</span>parse(<span class="nv">Bytes</span>, <span class="nv">Parsed</span>),
      <span class="nv">Parsed</span> <span class="o">==</span> <span class="nv">Certificate</span>.
@@ -569,7 +571,32 @@ library preserves the input order and any duplicates.</p>
 <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, or <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>. The library
 reads the entire input into memory and leaves caller-supplied streams
 open. A file sink replaces the file contents after all certificates have
-been encoded.</p>
+been encoded. For an atom, character list, or code list sink, supplying
+the text checks that the generated PEM matches it exactly.</p>
+</section>
+<section id="checking-individual-fields">
+<h2>Checking individual fields<a class="headerlink" href="#checking-individual-fields" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">x509</span></code> object defines three types for checking ground fields
+before assembling a certificate or CRL.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_serial</span></code> accepts a positive DER integer with at most 20 content
+octets, including any leading sign octet.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_name</span></code> accepts a DER distinguished name, including
+<code class="docutils literal notranslate"><span class="pre">sequence([])</span></code>. Whether an empty name is permitted depends on where
+it is used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509_extensions</span></code> accepts a list of
+<code class="docutils literal notranslate"><span class="pre">extension(OID,</span> <span class="pre">Critical,</span> <span class="pre">Bytes)</span></code> terms with distinct identifiers.
+It checks the structure and treats each non-empty byte list as opaque.
+Use <code class="docutils literal notranslate"><span class="pre">decode_extension/2</span></code> to check the value of a supported
+extension.</p></li>
+</ul>
+<p>For example, check a serial number and a list of extensions using the
+<code class="docutils literal notranslate"><span class="pre">type</span></code> library.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> type<span class="o">::</span>valid(x509_serial, <span class="k">integer</span>(<span class="m">42</span>)),
+     x509<span class="o">::</span>encode_extension(key_usage([digital_signature]), <span class="k">true</span>, <span class="nv">Usage</span>),
+     type<span class="o">::</span>valid(x509_extensions, [<span class="nv">Usage</span>]).
+</pre></div>
+</div>
 </section>
 <section id="inspecting-a-certificate">
 <h2>Inspecting a certificate<a class="headerlink" href="#inspecting-a-certificate" title="Link to this heading"></a></h2>
@@ -577,31 +604,39 @@ been encoded.</p>
 <code class="docutils literal notranslate"><span class="pre">validity/3</span></code> to inspect the certificate. Distinguished names retain
 the sequence of relative distinguished names, including multi-valued
 sets of attributes. The validity bounds are inclusive DER time terms.
-Use <code class="docutils literal notranslate"><span class="pre">valid_at(Certificate,</span> <span class="pre">Time)</span></code> to check just this interval at an
-explicit UTC instant. The <code class="docutils literal notranslate"><span class="pre">crypto</span></code> library provides
-<code class="docutils literal notranslate"><span class="pre">x509_validate_path/3</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code> for checking a
-path against trusted CA certificates.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
+Use <code class="docutils literal notranslate"><span class="pre">check_time(Time)</span></code> to validate a UTC instant independently of a
+certificate or CRL. Supply <code class="docutils literal notranslate"><span class="pre">utc_time('270101000000Z')</span></code> or
+<code class="docutils literal notranslate"><span class="pre">generalized_time('20270101000000Z')</span></code> with whole seconds.
+<code class="docutils literal notranslate"><span class="pre">valid_at(Certificate,</span> <span class="pre">Time)</span></code> raises an error for a malformed instant
+and fails for an instant outside the interval. The <code class="docutils literal notranslate"><span class="pre">crypto</span></code> library
+provides <code class="docutils literal notranslate"><span class="pre">x509_validate_path/3</span></code> and <code class="docutils literal notranslate"><span class="pre">x509_validate_path/4</span></code> for
+checking a path against trusted CA certificates.</p>
+<p>Textual names and times accept atoms or character code lists as input.
+This applies to certificates, signing requests, and CRLs. Decoding DER
+or PEM returns code lists for these fields.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
      x509<span class="o">::</span>subject(<span class="nv">Certificate</span>, <span class="nv">Subject</span>),
      x509<span class="o">::</span>validity(<span class="nv">Certificate</span>, <span class="nv">NotBefore</span>, <span class="nv">NotAfter</span>),
-     <span class="k">atom_codes</span>(<span class="s">&#39;20270101000000Z&#39;</span>, <span class="nv">Codes</span>),
-     x509<span class="o">::</span>valid_at(<span class="nv">Certificate</span>, generalized_time(<span class="nv">Codes</span>)).
+     x509<span class="o">::</span>valid_at(<span class="nv">Certificate</span>, generalized_time(<span class="s">&#39;20270101000000Z&#39;</span>)).
 </pre></div>
 </div>
 <p>The public key and signed data are available as complete DER encodings.
 The signature algorithm and signature are returned as DER terms.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
      x509<span class="o">::</span>subject_public_key_info(<span class="nv">Certificate</span>, <span class="nv">PublicKeyInfo</span>),
      x509<span class="o">::</span>tbs_certificate(<span class="nv">Certificate</span>, <span class="nv">SignedBytes</span>),
      x509<span class="o">::</span>signature(<span class="nv">Certificate</span>, <span class="nv">Algorithm</span>, bit_string(<span class="m">0</span>, <span class="nv">SignatureBytes</span>)).
 </pre></div>
 </div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">extension/2</span></code> to enumerate complete
+<code class="docutils literal notranslate"><span class="pre">extension(OID,</span> <span class="pre">Critical,</span> <span class="pre">Bytes)</span></code> terms in certificate order. Pass
+these terms directly to <code class="docutils literal notranslate"><span class="pre">decode_extension/2</span></code> for supported extensions.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">extension/3</span></code> with an object identifier arc list to look up an
 extension, or leave the identifier unbound to enumerate extensions in
 certificate order. The bytes are the contents of the extension’s OCTET
 STRING. The following query decodes the Basic Constraints extension of
 the sample certificate.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/mldsa65.pem&#39;</span>), <span class="nv">Certificate</span>),
      x509<span class="o">::</span>extension(<span class="nv">Certificate</span>, [<span class="m">2</span>,<span class="m">5</span>,<span class="m">29</span>,<span class="m">19</span>], extension(<span class="nv">Critical</span>, <span class="nv">Bytes</span>)),
      der<span class="o">::</span>parse(<span class="nv">Bytes</span>, <span class="nv">Constraints</span>).
 <span class="nv">Critical</span> <span class="o">=</span> <span class="k">true</span>
@@ -647,7 +682,7 @@ opaque.</p>
 </tbody>
 </table>
 <p>For example, read the supplied certificate from the library directory.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;extensions.pem&#39;</span>), <span class="nv">Certificate</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/extensions.pem&#39;</span>), <span class="nv">Certificate</span>),
      x509<span class="o">::</span>basic_constraints(<span class="nv">Certificate</span>, <span class="nv">CA</span>, <span class="nv">PathLength</span>),
      x509<span class="o">::</span>key_usage(<span class="nv">Certificate</span>, <span class="nv">Usages</span>),
      x509<span class="o">::</span>extended_key_usage(<span class="nv">Certificate</span>, <span class="nv">Purposes</span>).
@@ -668,13 +703,12 @@ for the extensions list of a version 3 certificate before signing. Use
 yes
 </pre></div>
 </div>
-<p>The caller selects the critical flag. Use <code class="docutils literal notranslate"><span class="pre">extension/3</span></code> to read the
-flag or inspect an extension with an unknown identifier. For example, to
-retain the critical flag when decoding Basic Constraints, use</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;extensions.pem&#39;</span>), <span class="nv">Certificate</span>),
-     <span class="nv">OID</span> <span class="o">=</span> [<span class="m">2</span>,<span class="m">5</span>,<span class="m">29</span>,<span class="m">19</span>],
-     x509<span class="o">::</span>extension(<span class="nv">Certificate</span>, <span class="nv">OID</span>, extension(<span class="nv">Critical</span>, <span class="nv">Bytes</span>)),
-     x509<span class="o">::</span>decode_extension(extension(<span class="nv">OID</span>, <span class="nv">Critical</span>, <span class="nv">Bytes</span>), <span class="nv">Value</span>).
+<p>The caller selects the critical flag. To retain the flag when decoding
+Basic Constraints, use</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_certificate(file(<span class="s">&#39;test_files/extensions.pem&#39;</span>), <span class="nv">Certificate</span>),
+     <span class="nv">Extension</span> <span class="o">=</span> extension([<span class="m">2</span>,<span class="m">5</span>,<span class="m">29</span>,<span class="m">19</span>], <span class="nv">Critical</span>, <span class="nv">_</span>),
+     x509<span class="o">::</span>extension(<span class="nv">Certificate</span>, <span class="nv">Extension</span>),
+     x509<span class="o">::</span>decode_extension(<span class="nv">Extension</span>, <span class="nv">Value</span>).
 </pre></div>
 </div>
 </section>
@@ -703,12 +737,13 @@ serial number pair, or both. Use <code class="docutils literal notranslate"><spa
 list of GeneralName terms, and <code class="docutils literal notranslate"><span class="pre">Serial</span></code> is a DER certificate serial
 number.</p></li>
 </ul>
-<p>Use <code class="docutils literal notranslate"><span class="pre">dns_name(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">rfc822_name(Codes)</span></code>, and <code class="docutils literal notranslate"><span class="pre">uri(Codes)</span></code> with
-non-empty lists of visible ASCII character codes. Use
-<code class="docutils literal notranslate"><span class="pre">ip_address(Bytes)</span></code> with 4 or 16 bytes in network order. For example,
-encode two alternatives for a certificate with a non-empty subject.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">atom_codes</span>(<span class="s">&#39;example.org&#39;</span>, <span class="nv">DNS</span>),
-     <span class="nv">Names</span> <span class="o">=</span> [dns_name(<span class="nv">DNS</span>),ip_address([<span class="m">192</span>,<span class="m">0</span>,<span class="m">2</span>,<span class="m">1</span>])],
+<p>Use <code class="docutils literal notranslate"><span class="pre">dns_name(Text)</span></code>, <code class="docutils literal notranslate"><span class="pre">rfc822_name(Text)</span></code>, and <code class="docutils literal notranslate"><span class="pre">uri(Text)</span></code> with
+non-empty visible ASCII text. For <code class="docutils literal notranslate"><span class="pre">ip_address(Address)</span></code>, supply an
+IPv4 or IPv6 atom or a list of 4 or 16 bytes in network order. The
+<code class="docutils literal notranslate"><span class="pre">`grammars</span></code> library &lt;../grammars/NOTES.md#ip-addresses&gt;`__ handles
+compressed IPv6 addresses and dotted decimal endings. Decoding always
+returns the address bytes.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">Names</span> <span class="o">=</span> [dns_name(<span class="s">&#39;example.org&#39;</span>),ip_address(<span class="s">&#39;192.0.2.1&#39;</span>),ip_address(<span class="s">&#39;2001:db8::1&#39;</span>)],
      x509<span class="o">::</span>encode_extension(subject_alternative_names(<span class="nv">Names</span>), <span class="k">false</span>, <span class="nv">Extension</span>).
 </pre></div>
 </div>
@@ -734,7 +769,7 @@ certificates and require the label <code class="docutils literal notranslate"><s
 6</a>).</p>
 <p>For example, from the library directory, look up serial number 2 and
 decode its reason code.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_crl(file(<span class="s">&#39;ed25519.crl&#39;</span>), <span class="nv">CRL</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_crl(file(<span class="s">&#39;test_files/ed25519.crl&#39;</span>), <span class="nv">CRL</span>),
      x509<span class="o">::</span>crl_entry(<span class="nv">CRL</span>, <span class="k">integer</span>(<span class="m">2</span>), <span class="nv">Date</span>, [<span class="nv">Extension</span>]),
      x509<span class="o">::</span>decode_extension(<span class="nv">Extension</span>, crl_reason(<span class="nv">Reason</span>)),
      x509<span class="o">::</span>write_crl(<span class="k">atom</span>(<span class="nv">PEM</span>), <span class="nv">CRL</span>).
@@ -758,11 +793,11 @@ next update. <code class="docutils literal notranslate"><span class="pre">crl_va
 list. Each serial must be unique, positive, and at most 20 content
 octets. The revocation date cannot follow <code class="docutils literal notranslate"><span class="pre">ThisUpdate</span></code>.
 <code class="docutils literal notranslate"><span class="pre">crl_entry/4</span></code> compares DER serial encodings and fails if absent.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">crl_extension/3</span></code> enumerates list extensions in the same form as
-<code class="docutils literal notranslate"><span class="pre">extension/3</span></code>. Both extension lists use
-<code class="docutils literal notranslate"><span class="pre">extension(Arcs,</span> <span class="pre">Critical,</span> <span class="pre">Bytes)</span></code> terms. The typed extension
-predicates also support <code class="docutils literal notranslate"><span class="pre">crl_number(Number)</span></code> with a non-negative DER
-integer, <code class="docutils literal notranslate"><span class="pre">invalidity_date(generalized_time(Codes))</span></code>, and
+<li><p><code class="docutils literal notranslate"><span class="pre">crl_extension/2</span></code> and <code class="docutils literal notranslate"><span class="pre">crl_extension/3</span></code> enumerate CRL extensions
+in the same forms as <code class="docutils literal notranslate"><span class="pre">extension/2</span></code> and <code class="docutils literal notranslate"><span class="pre">extension/3</span></code>. The typed
+extension predicates also support <code class="docutils literal notranslate"><span class="pre">crl_number(Number)</span></code> with a
+non-negative DER integer of at most 20 content octets,
+<code class="docutils literal notranslate"><span class="pre">invalidity_date(generalized_time(Text))</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">crl_reason(Reason)</span></code>. Reasons are <code class="docutils literal notranslate"><span class="pre">unspecified</span></code>,
 <code class="docutils literal notranslate"><span class="pre">key_compromise</span></code>, <code class="docutils literal notranslate"><span class="pre">ca_compromise</span></code>, <code class="docutils literal notranslate"><span class="pre">affiliation_changed</span></code>,
 <code class="docutils literal notranslate"><span class="pre">superseded</span></code>, <code class="docutils literal notranslate"><span class="pre">cessation_of_operation</span></code>, <code class="docutils literal notranslate"><span class="pre">certificate_hold</span></code>,
@@ -787,7 +822,7 @@ label and write <code class="docutils literal notranslate"><span class="pre">CER
 7</a>).</p>
 <p>For example, from the library directory, inspect the names requested in
 the first extension of the Ed25519 fixture.</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_request(file(<span class="s">&#39;ed25519.csr&#39;</span>), <span class="nv">Request</span>),
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> x509<span class="o">::</span>read_request(file(<span class="s">&#39;test_files/ed25519.csr&#39;</span>), <span class="nv">Request</span>),
      x509<span class="o">::</span>request_subject(<span class="nv">Request</span>, <span class="nv">Subject</span>),
      x509<span class="o">::</span>request_extensions(<span class="nv">Request</span>, [<span class="nv">First</span>| <span class="nv">_</span>]),
      x509<span class="o">::</span>decode_extension(<span class="nv">First</span>, subject_alternative_names(<span class="nv">Names</span>)),
@@ -851,8 +886,8 @@ integer range, <code class="docutils literal notranslate"><span class="pre">inte
 <li><p><code class="docutils literal notranslate"><span class="pre">Issuer</span></code> and <code class="docutils literal notranslate"><span class="pre">Subject</span></code> are DER sequences of sets of attribute
 sequences. The issuer must be non-empty. An empty subject requires a
 critical Subject Alternative Name extension.</p></li>
-<li><p>The validity interval uses <code class="docutils literal notranslate"><span class="pre">utc_time(Codes)</span></code> or
-<code class="docutils literal notranslate"><span class="pre">generalized_time(Codes)</span></code> with whole seconds and a trailing <code class="docutils literal notranslate"><span class="pre">Z</span></code>.
+<li><p>The validity interval uses <code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> with whole seconds and a trailing <code class="docutils literal notranslate"><span class="pre">Z</span></code>.
 The start must precede or equal the end.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SubjectPublicKeyInfo</span></code> is a DER sequence containing the key
 algorithm identifier and a BIT STRING.</p></li>

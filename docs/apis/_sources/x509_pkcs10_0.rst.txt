@@ -14,8 +14,8 @@ PKCS #10 certification request syntax, attributes, and requested X.509 extension
 |    ``logtalk_load(x509(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-22
+| **Version:** 1:0:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static``
@@ -177,7 +177,7 @@ Reads one PEM request labeled ``CERTIFICATE REQUEST`` or ``NEW CERTIFICATE REQUE
 ``write_request/2``
 ^^^^^^^^^^^^^^^^^^^
 
-Writes one ``CERTIFICATE REQUEST`` block to a PEM text sink.
+Writes one ``CERTIFICATE REQUEST`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -185,7 +185,7 @@ Writes one ``CERTIFICATE REQUEST`` block to a PEM text sink.
 | **Template:**
 |    ``write_request(Sink,Request)``
 | **Mode and number of proofs:**
-|    ``write_request(+compound,@compound)`` - ``one_or_error``
+|    ``write_request(+compound,@compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:

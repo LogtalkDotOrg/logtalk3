@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="ed25519" href="ed25519_0.html" />
-    <link rel="prev" title="authenticated_channel" href="authenticated_channel_0.html" />
+    <link rel="next" title="crypto_ed25519" href="crypto_ed25519_0.html" />
+    <link rel="prev" title="authenticated_channel_binary" href="authenticated_channel_binary_0.html" />
    
 </head>
 
@@ -121,10 +121,31 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#crs-projections"><span class="xref std std-ref">crs_projections</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#crypto"><span class="xref std std-ref">crypto</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="authenticated_channel_0.html">authenticated_channel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="authenticated_channel_binary_0.html">authenticated_channel_binary</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">crypto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_ed25519_0.html">crypto_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_der_0.html">crypto_key_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pbes2_0.html">crypto_key_pbes2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_key_pem_0.html">crypto_key_pem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_0.html">crypto_mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mldsa65_ed25519_0.html">crypto_mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_mlkem768_0.html">crypto_mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_pkcs10_0.html">crypto_pkcs10</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_random_0.html">crypto_random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_0.html">crypto_x509</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_crl_0.html">crypto_x509_crl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_issuance_0.html">crypto_x509_issuance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_x509_validation_0.html">crypto_x509_validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto_xwing_0.html">crypto_xwing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ed25519_0.html">ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kem_protocol_0.html">kem_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_0.html">mldsa65</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mldsa65_ed25519_0.html">mldsa65_ed25519</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mlkem768_0.html">mlkem768</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signature_protocol_0.html">signature_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="x25519_0.html">x25519</a></li>
 <li class="toctree-l3"><a class="reference internal" href="xchacha20_poly1305_0.html">xchacha20_poly1305</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xwing_0.html">xwing</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#csv"><span class="xref std std-ref">csv</span></a></li>
@@ -393,6 +414,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -525,8 +547,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:3:0</div>
-<div class="line"><strong>Date:</strong> 2026-10-12</div>
+<div class="line"><strong>Version:</strong> 1:5:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-23</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -538,11 +560,11 @@
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="base64url_no_padding_0.html#base64url-no-padding-0"><span class="std std-ref">base64url_no_padding</span></a></div>
-<div class="line"><a class="reference internal" href="fast_random_1.html#fast-random-1"><span class="std std-ref">fast_random(Algorithm)</span></a></div>
+<div class="line"><a class="reference internal" href="crypto_random_0.html#crypto-random-0"><span class="std std-ref">crypto_random</span></a></div>
 <div class="line"><a class="reference internal" href="hmac_0.html#hmac-0"><span class="std std-ref">hmac</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="md5_0.html#md5-0"><span class="std std-ref">md5</span></a></div>
-<div class="line"><a class="reference internal" href="os_0.html#os-0"><span class="std std-ref">os</span></a></div>
+<div class="line"><a class="reference internal" href="secure_random_0.html#secure-random-0"><span class="std std-ref">secure_random</span></a></div>
 <div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
 </div>
 </div>
@@ -555,7 +577,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-accept-5"><span class="std std-ref">authenticated_channel_accept/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-decrypt-5"><span class="std std-ref">authenticated_channel_decrypt/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-encrypt-5"><span class="std std-ref">authenticated_channel_encrypt/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-finalize-3"><span class="std std-ref">authenticated_channel_finalize/3</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-initiate-4"><span class="std std-ref">authenticated_channel_initiate/4</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-chacha20-block-4"><span class="std std-ref">chacha20_block/4</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-chacha20-encrypt-5"><span class="std std-ref">chacha20_encrypt/5</span></a>  <a class="reference internal" href="ed25519_0.html#ed25519-0-ed25519-keypair-2"><span class="std std-ref">ed25519_keypair/2</span></a>  <a class="reference internal" href="ed25519_0.html#ed25519-0-ed25519-public-key-2"><span class="std std-ref">ed25519_public_key/2</span></a>  <a class="reference internal" href="ed25519_0.html#ed25519-0-ed25519-sign-3"><span class="std std-ref">ed25519_sign/3</span></a>  <a class="reference internal" href="ed25519_0.html#ed25519-0-ed25519-verify-3"><span class="std std-ref">ed25519_verify/3</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-keypair-2"><span class="std std-ref">x25519_keypair/2</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-public-key-2"><span class="std std-ref">x25519_public_key/2</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-shared-secret-3"><span class="std std-ref">x25519_shared_secret/3</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-4"><span class="std std-ref">xchacha20/4</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-poly1305-decrypt-5"><span class="std std-ref">xchacha20_poly1305_decrypt/5</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-poly1305-encrypt-5"><span class="std std-ref">xchacha20_poly1305_encrypt/5</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-subkey-and-nonce-4"><span class="std std-ref">xchacha20_subkey_and_nonce/4</span></a></div>
+<div class="line"> <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-accept-5"><span class="std std-ref">authenticated_channel_accept/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-accept-6"><span class="std std-ref">authenticated_channel_accept/6</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-accept-x509-6"><span class="std std-ref">authenticated_channel_accept_x509/6</span></a>  <a class="reference internal" href="authenticated_channel_binary_0.html#authenticated-channel-binary-0-authenticated-channel-decode-2"><span class="std std-ref">authenticated_channel_decode/2</span></a>  <a class="reference internal" href="authenticated_channel_binary_0.html#authenticated-channel-binary-0-authenticated-channel-decode-3"><span class="std std-ref">authenticated_channel_decode/3</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-decrypt-5"><span class="std std-ref">authenticated_channel_decrypt/5</span></a>  <a class="reference internal" href="authenticated_channel_binary_0.html#authenticated-channel-binary-0-authenticated-channel-encode-2"><span class="std std-ref">authenticated_channel_encode/2</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-encrypt-5"><span class="std std-ref">authenticated_channel_encrypt/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-finalize-3"><span class="std std-ref">authenticated_channel_finalize/3</span></a>  <a class="reference internal" href="authenticated_channel_binary_0.html#authenticated-channel-binary-0-authenticated-channel-frame-size-2"><span class="std std-ref">authenticated_channel_frame_size/2</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-initiate-4"><span class="std std-ref">authenticated_channel_initiate/4</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-initiate-5"><span class="std std-ref">authenticated_channel_initiate/5</span></a>  <a class="reference internal" href="authenticated_channel_0.html#authenticated-channel-0-authenticated-channel-initiate-x509-6"><span class="std std-ref">authenticated_channel_initiate_x509/6</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-chacha20-block-4"><span class="std std-ref">chacha20_block/4</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-chacha20-encrypt-5"><span class="std std-ref">chacha20_encrypt/5</span></a>  <a class="reference internal" href="crypto_ed25519_0.html#crypto-ed25519-0-ed25519-keypair-2"><span class="std std-ref">ed25519_keypair/2</span></a>  <a class="reference internal" href="crypto_ed25519_0.html#crypto-ed25519-0-ed25519-public-key-2"><span class="std std-ref">ed25519_public_key/2</span></a>  <a class="reference internal" href="crypto_ed25519_0.html#crypto-ed25519-0-ed25519-sign-3"><span class="std std-ref">ed25519_sign/3</span></a>  <a class="reference internal" href="crypto_ed25519_0.html#crypto-ed25519-0-ed25519-verify-3"><span class="std std-ref">ed25519_verify/3</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-encrypted-private-key-der-4"><span class="std std-ref">encrypted_private_key_der/4</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-encrypted-private-key-der-5"><span class="std std-ref">encrypted_private_key_der/5</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-keypair-2"><span class="std std-ref">mldsa65_ed25519_keypair/2</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-public-key-2"><span class="std std-ref">mldsa65_ed25519_public_key/2</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-sign-3"><span class="std std-ref">mldsa65_ed25519_sign/3</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-sign-4"><span class="std std-ref">mldsa65_ed25519_sign/4</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-verify-3"><span class="std std-ref">mldsa65_ed25519_verify/3</span></a>  <a class="reference internal" href="crypto_mldsa65_ed25519_0.html#crypto-mldsa65-ed25519-0-mldsa65-ed25519-verify-4"><span class="std std-ref">mldsa65_ed25519_verify/4</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-keypair-2"><span class="std std-ref">mldsa65_keypair/2</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-public-key-2"><span class="std std-ref">mldsa65_public_key/2</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-sign-3"><span class="std std-ref">mldsa65_sign/3</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-sign-4"><span class="std std-ref">mldsa65_sign/4</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-verify-3"><span class="std std-ref">mldsa65_verify/3</span></a>  <a class="reference internal" href="crypto_mldsa65_0.html#crypto-mldsa65-0-mldsa65-verify-4"><span class="std std-ref">mldsa65_verify/4</span></a>  <a class="reference internal" href="crypto_mlkem768_0.html#crypto-mlkem768-0-mlkem768-decapsulate-3"><span class="std std-ref">mlkem768_decapsulate/3</span></a>  <a class="reference internal" href="crypto_mlkem768_0.html#crypto-mlkem768-0-mlkem768-encapsulate-3"><span class="std std-ref">mlkem768_encapsulate/3</span></a>  <a class="reference internal" href="crypto_mlkem768_0.html#crypto-mlkem768-0-mlkem768-keypair-2"><span class="std std-ref">mlkem768_keypair/2</span></a>  <a class="reference internal" href="crypto_mlkem768_0.html#crypto-mlkem768-0-mlkem768-public-key-2"><span class="std std-ref">mlkem768_public_key/2</span></a>  <a class="reference internal" href="crypto_pkcs10_0.html#crypto-pkcs10-0-pkcs10-create-5"><span class="std std-ref">pkcs10_create/5</span></a>  <a class="reference internal" href="crypto_pkcs10_0.html#crypto-pkcs10-0-pkcs10-verify-1"><span class="std std-ref">pkcs10_verify/1</span></a>  <a class="reference internal" href="crypto_pkcs10_0.html#crypto-pkcs10-0-pkcs10-verify-3"><span class="std std-ref">pkcs10_verify/3</span></a>  <a class="reference internal" href="crypto_key_der_0.html#crypto-key-der-0-private-key-der-3"><span class="std std-ref">private_key_der/3</span></a>  <a class="reference internal" href="crypto_key_der_0.html#crypto-key-der-0-public-key-der-3"><span class="std std-ref">public_key_der/3</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-read-encrypted-private-key-pem-4"><span class="std std-ref">read_encrypted_private_key_pem/4</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-read-encrypted-private-key-pem-5"><span class="std std-ref">read_encrypted_private_key_pem/5</span></a>  <a class="reference internal" href="crypto_key_pem_0.html#crypto-key-pem-0-read-private-key-pem-3"><span class="std std-ref">read_private_key_pem/3</span></a>  <a class="reference internal" href="crypto_key_pem_0.html#crypto-key-pem-0-read-public-key-pem-3"><span class="std std-ref">read_public_key_pem/3</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-write-encrypted-private-key-pem-4"><span class="std std-ref">write_encrypted_private_key_pem/4</span></a>  <a class="reference internal" href="crypto_key_pbes2_0.html#crypto-key-pbes2-0-write-encrypted-private-key-pem-5"><span class="std std-ref">write_encrypted_private_key_pem/5</span></a>  <a class="reference internal" href="crypto_key_pem_0.html#crypto-key-pem-0-write-private-key-pem-3"><span class="std std-ref">write_private_key_pem/3</span></a>  <a class="reference internal" href="crypto_key_pem_0.html#crypto-key-pem-0-write-public-key-pem-3"><span class="std std-ref">write_public_key_pem/3</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-keypair-2"><span class="std std-ref">x25519_keypair/2</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-public-key-2"><span class="std std-ref">x25519_public_key/2</span></a>  <a class="reference internal" href="x25519_0.html#x25519-0-x25519-shared-secret-3"><span class="std std-ref">x25519_shared_secret/3</span></a>  <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0-x509-build-path-5"><span class="std std-ref">x509_build_path/5</span></a>  <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0-x509-build-path-6"><span class="std std-ref">x509_build_path/6</span></a>  <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0-x509-crl-issue-7"><span class="std std-ref">x509_crl_issue/7</span></a>  <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0-x509-crl-sign-4"><span class="std std-ref">x509_crl_sign/4</span></a>  <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0-x509-crl-verify-3"><span class="std std-ref">x509_crl_verify/3</span></a>  <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0-x509-crl-verify-signature-2"><span class="std std-ref">x509_crl_verify_signature/2</span></a>  <a class="reference internal" href="crypto_x509_crl_0.html#crypto-x509-crl-0-x509-crl-verify-signature-3"><span class="std std-ref">x509_crl_verify_signature/3</span></a>  <a class="reference internal" href="crypto_x509_issuance_0.html#crypto-x509-issuance-0-x509-issue-8"><span class="std std-ref">x509_issue/8</span></a>  <a class="reference internal" href="crypto_x509_0.html#crypto-x509-0-x509-public-key-3"><span class="std std-ref">x509_public_key/3</span></a>  <a class="reference internal" href="crypto_x509_0.html#crypto-x509-0-x509-sign-4"><span class="std std-ref">x509_sign/4</span></a>  <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0-x509-validate-path-3"><span class="std std-ref">x509_validate_path/3</span></a>  <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0-x509-validate-path-4"><span class="std std-ref">x509_validate_path/4</span></a>  <a class="reference internal" href="crypto_x509_validation_0.html#crypto-x509-validation-0-x509-verify-identity-2"><span class="std std-ref">x509_verify_identity/2</span></a>  <a class="reference internal" href="crypto_x509_0.html#crypto-x509-0-x509-verify-signature-2"><span class="std std-ref">x509_verify_signature/2</span></a>  <a class="reference internal" href="crypto_x509_0.html#crypto-x509-0-x509-verify-signature-3"><span class="std std-ref">x509_verify_signature/3</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-4"><span class="std std-ref">xchacha20/4</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-poly1305-decrypt-5"><span class="std std-ref">xchacha20_poly1305_decrypt/5</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-poly1305-encrypt-5"><span class="std std-ref">xchacha20_poly1305_encrypt/5</span></a>  <a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-xchacha20-subkey-and-nonce-4"><span class="std std-ref">xchacha20_subkey_and_nonce/4</span></a>  <a class="reference internal" href="crypto_xwing_0.html#crypto-xwing-0-xwing-decapsulate-3"><span class="std std-ref">xwing_decapsulate/3</span></a>  <a class="reference internal" href="crypto_xwing_0.html#crypto-xwing-0-xwing-encapsulate-3"><span class="std std-ref">xwing_encapsulate/3</span></a>  <a class="reference internal" href="crypto_xwing_0.html#crypto-xwing-0-xwing-keypair-2"><span class="std std-ref">xwing_keypair/2</span></a>  <a class="reference internal" href="crypto_xwing_0.html#crypto-xwing-0-xwing-public-key-2"><span class="std std-ref">xwing_public_key/2</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -581,18 +603,19 @@
 <li><p><a class="reference internal" href="#protected-predicates" id="id16">Protected predicates</a></p></li>
 <li><p><a class="reference internal" href="#private-predicates" id="id17">Private predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#xor-bytes-3" id="id18"><code class="docutils literal notranslate"><span class="pre">xor_bytes/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#constant-time-equal-2" id="id19"><code class="docutils literal notranslate"><span class="pre">constant_time_equal/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#constant-time-difference-4" id="id18"><code class="docutils literal notranslate"><span class="pre">constant_time_difference/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#xor-bytes-3" id="id19"><code class="docutils literal notranslate"><span class="pre">xor_bytes/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#constant-time-equal-2" id="id20"><code class="docutils literal notranslate"><span class="pre">constant_time_equal/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#operators" id="id20">Operators</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id21">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="random-bytes-2">
 <span id="crypto-0-random-bytes-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code></a><a class="headerlink" href="#random-bytes-2" title="Link to this heading"></a></h3>
-<p>Returns a list with the requested number of random bytes. It tries <code class="docutils literal notranslate"><span class="pre">/dev/urandom</span></code> first and falls back to a pseudo-random generator when necessary.</p>
+<p>Returns a list with the requested number of random bytes. If <code class="docutils literal notranslate"><span class="pre">secure_random::bytes/2</span></code> cannot supply them, uses the independent pseudo-random generator in the <code class="docutils literal notranslate"><span class="pre">crypto_random</span></code> object. The fallback bytes are not cryptographically secure.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -630,7 +653,7 @@
 </section>
 <section id="token-hex-2">
 <span id="crypto-0-token-hex-2"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">token_hex/2</span></code></a><a class="headerlink" href="#token-hex-2" title="Link to this heading"></a></h3>
-<p>Returns a lowercase hexadecimal token generated from the requested number of random bytes.</p>
+<p>Returns a lowercase hexadecimal token generated using <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>, including its non-cryptographic fallback.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -668,7 +691,7 @@
 </section>
 <section id="token-urlsafe-2">
 <span id="crypto-0-token-urlsafe-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">token_urlsafe/2</span></code></a><a class="headerlink" href="#token-urlsafe-2" title="Link to this heading"></a></h3>
-<p>Returns an unpadded Base64URL token generated from the requested number of random bytes.</p>
+<p>Returns an unpadded Base64URL token generated using <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>, including its non-cryptographic fallback.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -706,7 +729,7 @@
 </section>
 <section id="random-below-2">
 <span id="crypto-0-random-below-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">random_below/2</span></code></a><a class="headerlink" href="#random-below-2" title="Link to this heading"></a></h3>
-<p>Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound.</p>
+<p>Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound. Uses <code class="docutils literal notranslate"><span class="pre">random_bytes/2</span></code>, including its non-cryptographic fallback.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1636,8 +1659,29 @@
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
+<section id="constant-time-difference-4">
+<span id="crypto-0-constant-time-difference-4"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">constant_time_difference/4</span></code></a><a class="headerlink" href="#constant-time-difference-4" title="Link to this heading"></a></h3>
+<p>Accumulates the bitwise OR of all byte differences.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">constant_time_difference(Expected,Candidate,Initial,Difference)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">constant_time_difference(+list(byte),+list(byte),+byte,-byte)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="xor-bytes-3">
-<span id="crypto-0-xor-bytes-3"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">xor_bytes/3</span></code></a><a class="headerlink" href="#xor-bytes-3" title="Link to this heading"></a></h3>
+<span id="crypto-0-xor-bytes-3"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">xor_bytes/3</span></code></a><a class="headerlink" href="#xor-bytes-3" title="Link to this heading"></a></h3>
 <p>Computes the byte-wise exclusive disjunction of two equal-length byte lists.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1658,7 +1702,7 @@
 <hr class="docutils" />
 </section>
 <section id="constant-time-equal-2">
-<span id="crypto-0-constant-time-equal-2"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">constant_time_equal/2</span></code></a><a class="headerlink" href="#constant-time-equal-2" title="Link to this heading"></a></h3>
+<span id="crypto-0-constant-time-equal-2"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">constant_time_equal/2</span></code></a><a class="headerlink" href="#constant-time-equal-2" title="Link to this heading"></a></h3>
 <p>Compares two byte lists using a constant-time strategy.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1689,8 +1733,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="authenticated_channel_0.html" class="btn btn-neutral float-left" title="authenticated_channel" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ed25519_0.html" class="btn btn-neutral float-right" title="ed25519" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="authenticated_channel_binary_0.html" class="btn btn-neutral float-left" title="authenticated_channel_binary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="crypto_ed25519_0.html" class="btn btn-neutral float-right" title="crypto_ed25519" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

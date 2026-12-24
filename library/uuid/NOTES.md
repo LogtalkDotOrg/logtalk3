@@ -38,10 +38,11 @@ the available local time fields when computing the UUID timestamp. To compute
 UUID timestamps using UTC instead, use the `uuid_v1/3` and `uuid_v7/2`
 predicates and pass the current local UTC offset as `Z`, `+HH:MM`, or `-HH:MM`.
 
-The generation of version 4 and version 7 UUIDs uses the `/dev/urandom` random
-number generator when available. This includes macOS, Linux, *BSD, and other
-POSIX operating-systems. On Windows, a pseudo-random generator is used, but
-randomized using the current wall time.
+Identifier generation uses `crypto::random_bytes/2`. When the
+[`secure_random` library](../secure_random/NOTES.md) cannot supply bytes,
+[`crypto`](../crypto/NOTES.md) uses a generator seeded from CPU time and,
+when available, the process ID and wall time. This fallback is not
+cryptographically secure.
 
 Version 3 and version 5 UUIDs are namespace-name based UUIDs using the MD5 and
 SHA-1 hash functions, respectively.

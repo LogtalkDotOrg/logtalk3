@@ -32,7 +32,7 @@
 	:- public(x25519_keypair/2).
 	:- mode(x25519_keypair(-list(byte), -list(byte)), one).
 	:- info(x25519_keypair/2, [
-		comment is 'Generates a fresh random 32-byte PrivateKey and derives the corresponding 32-byte PublicKey. Available only on backends with unbounded integer arithmetic.',
+		comment is 'Generates a fresh random 32-byte PrivateKey and derives the corresponding 32-byte PublicKey. Uses ``random_bytes/2``, including its non-cryptographic fallback. Available only on backends with unbounded integer arithmetic.',
 		argnames is ['PrivateKey', 'PublicKey']
 	]).
 
@@ -75,7 +75,7 @@
 	]).
 
 	x25519_keypair(PrivateKey, PublicKey) :-
-		@random_bytes(32, PrivateKey),
+		::random_bytes(32, PrivateKey),
 		x25519_public_key(PrivateKey, PublicKey).
 
 	x25519_public_key(PrivateKey, PublicKey) :-

@@ -1,0 +1,260 @@
+.. index:: single: crypto_key_der
+.. _crypto_key_der/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_key_der``
+==================
+
+DER SubjectPublicKeyInfo and unencrypted PKCS #8 conversion for the fixed-size key representations used by the crypto library.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:1
+| **Date:** 2026-12-23
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`mldsa65 <mldsa65/0>`
+|    :ref:`mlkem768 <mlkem768/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: public_key_der/3
+.. _crypto_key_der/0::public_key_der/3:
+
+``public_key_der/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Relates a raw public key to a DER SubjectPublicKeyInfo. When decoding, supply the expected algorithm or leave it unbound to read the identifier. Fails if the encoded value does not match a supported public key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``public_key_der(Algorithm,PublicKey,DER)``
+| **Mode and number of proofs:**
+|    ``public_key_der(@atom,@list(byte),-list(byte))`` - ``one_or_error``
+|    ``public_key_der(?atom,-list(byte),@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``DER`` and ``Algorithm`` are variables:
+|        ``instantiation_error``
+|    ``DER`` is a variable and ``PublicKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``DER`` is a non-variable partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``DER`` is a variable and ``PublicKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),PublicKey)``
+|    ``DER`` is neither a partial list nor a list:
+|        ``type_error(list(byte),DER)``
+|    An element ``Byte`` of the input ``PublicKey`` or ``DER`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the input ``PublicKey`` or ``DER`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    ``DER`` is a variable and ``PublicKey`` has the required size but an invalid encoding for ``Algorithm``:
+|        ``domain_error(public_key(Algorithm),PublicKey)``
+|    The length ``Length`` of the input ``DER`` byte list exceeds 2005 bytes:
+|        ``domain_error(maximum_der_key_length(2005),Length)``
+|    The input ``DER`` byte list within the size limit is malformed or contains trailing data:
+|        ``representation_error(der)``
+
+| **See also:**
+|    :ref:`crypto_key_der/0::private_key_der/3`
+
+
+------------
+
+.. index:: private_key_der/3
+.. _crypto_key_der/0::private_key_der/3:
+
+``private_key_der/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Relates a raw private key to an unencrypted DER PKCS #8 PrivateKeyInfo without attributes. Uses the seed form for ML-KEM and ML-DSA. Fails if the encoded value does not match a supported private key. Keep both representations secret.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``private_key_der(Algorithm,PrivateKey,DER)``
+| **Mode and number of proofs:**
+|    ``private_key_der(@atom,@list(byte),-list(byte))`` - ``one_or_error``
+|    ``private_key_der(?atom,-list(byte),@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``DER`` and ``Algorithm`` are variables:
+|        ``instantiation_error``
+|    ``DER`` is a variable and ``PrivateKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``DER`` is a non-variable partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``DER`` is a variable and ``PrivateKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),PrivateKey)``
+|    ``DER`` is neither a partial list nor a list:
+|        ``type_error(list(byte),DER)``
+|    An element ``Byte`` of the input ``PrivateKey`` or ``DER`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the input ``PrivateKey`` or ``DER`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    The length ``Length`` of the input ``DER`` byte list exceeds 86 bytes:
+|        ``domain_error(maximum_der_key_length(86),Length)``
+|    The input ``DER`` byte list within the size limit is malformed or contains trailing data:
+|        ``representation_error(der)``
+
+| **See also:**
+|    :ref:`crypto_key_der/0::public_key_der/3`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: check_key_filter/2
+.. _crypto_key_der/0::check_key_filter/2:
+
+``check_key_filter/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the optional algorithm supplied by the caller before reading a key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_key_filter(Algorithm,Context)``
+| **Mode and number of proofs:**
+|    ``check_key_filter(?atom,@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+
+
+------------
+
+.. index:: encode_key/5
+.. _crypto_key_der/0::encode_key/5:
+
+``encode_key/5``
+^^^^^^^^^^^^^^^^
+
+Checks and encodes a raw public or private key in the caller context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``encode_key(Kind,Algorithm,Key,DER,Context)``
+| **Mode and number of proofs:**
+|    ``encode_key(@atom,@atom,@list(byte),-list(byte),@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``Key`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Key`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),Key)``
+|    An element ``Byte`` of ``Key`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of ``Key`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    ``Key`` has the required size but an invalid public key encoding for ``Algorithm``:
+|        ``domain_error(public_key(Algorithm),Key)``
+
+
+------------
+
+.. index:: parse_key/4
+.. _crypto_key_der/0::parse_key/4:
+
+``parse_key/4``
+^^^^^^^^^^^^^^^
+
+Parses a key container within the size limit for the supported formats.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_key(DER,Kind,Term,Context)``
+| **Mode and number of proofs:**
+|    ``parse_key(@list(byte),@atom,-ground,@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The length ``Length`` of the input ``DER`` byte list exceeds ``Limit`` bytes:
+|        ``domain_error(maximum_der_key_length(Limit),Length)``
+|    The input ``DER`` byte list within the size limit is malformed or contains trailing data:
+|        ``representation_error(der)``
+
+
+------------
+
+.. index:: decode_key/4
+.. _crypto_key_der/0::decode_key/4:
+
+``decode_key/4``
+^^^^^^^^^^^^^^^^
+
+Matches a decoded DER term against the supported public or private key formats.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decode_key(Kind,Algorithm,Key,Term)``
+| **Mode and number of proofs:**
+|    ``decode_key(@atom,?atom,-list(byte),@ground)`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

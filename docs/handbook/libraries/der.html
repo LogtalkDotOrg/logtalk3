@@ -379,6 +379,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sampling_protocols.html"><code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sat.html"><code class="docutils literal notranslate"><span class="pre">sat</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="schulze_ranker.html"><code class="docutils literal notranslate"><span class="pre">schulze_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="secure_random.html"><code class="docutils literal notranslate"><span class="pre">secure_random</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sequential_pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">sequential_pattern_mining_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sets.html"><code class="docutils literal notranslate"><span class="pre">sets</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sgd_classifier.html"><code class="docutils literal notranslate"><span class="pre">sgd_classifier</span></code></a></li>
@@ -547,6 +548,17 @@ yes
 </section>
 <section id="value-representation">
 <h2>Value representation<a class="headerlink" href="#value-representation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">generate/2</span></code> accepts an atom or a list of character codes for <code class="docutils literal notranslate"><span class="pre">Text</span></code>
+in character string and time terms. Both forms produce the same bytes.
+<code class="docutils literal notranslate"><span class="pre">parse/2</span></code> and <code class="docutils literal notranslate"><span class="pre">parse/3</span></code> always return code lists for these fields,
+so decoding arbitrary input does not create atoms from its text.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> der<span class="o">::</span>generate(printable_string(<span class="s">&#39;ABC&#39;</span>), <span class="nv">Bytes</span>),
+     der<span class="o">::</span>parse(<span class="nv">Bytes</span>, <span class="nv">Term</span>).
+<span class="nv">Bytes</span> <span class="o">=</span> [<span class="m">19</span>,<span class="m">3</span>,<span class="m">65</span>,<span class="m">66</span>,<span class="m">67</span>]
+<span class="nv">Term</span> <span class="o">=</span> printable_string([<span class="m">65</span>,<span class="m">66</span>,<span class="m">67</span>])
+yes
+</pre></div>
+</div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">null</span></code>, <code class="docutils literal notranslate"><span class="pre">boolean(false)</span></code>, and <code class="docutils literal notranslate"><span class="pre">boolean(true)</span></code> represent NULL and
 BOOLEAN.</p></li>
@@ -559,15 +571,15 @@ bits in the final byte. These bits must be zero. The count ranges from
 <li><p><code class="docutils literal notranslate"><span class="pre">oid(Arcs)</span></code> holds at least two non-negative integer arcs. The first
 is 0, 1, or 2. For 0 and 1, the second is at most 39.
 <code class="docutils literal notranslate"><span class="pre">relative_oid(Arcs)</span></code> takes one or more non-negative arcs.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">utf8_string(Codes)</span></code> takes Unicode scalar values.
-<code class="docutils literal notranslate"><span class="pre">numeric_string(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">printable_string(Codes)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">ia5_string(Codes)</span></code>, and <code class="docutils literal notranslate"><span class="pre">visible_string(Codes)</span></code> take character
-codes in the corresponding ASN.1 character sets.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">utc_time(Codes)</span></code> uses <code class="docutils literal notranslate"><span class="pre">YYMMDDhhmmssZ</span></code> with years interpreted as
-1950 through 2049. <code class="docutils literal notranslate"><span class="pre">generalized_time(Codes)</span></code> uses
-<code class="docutils literal notranslate"><span class="pre">YYYYMMDDhhmmssZ</span></code> and also accepts fractional seconds such as
-<code class="docutils literal notranslate"><span class="pre">20260301120000.125Z</span></code>. Both use character codes. Seconds range from
-00 to 59.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">utf8_string(Text)</span></code> takes Unicode scalar values.
+<code class="docutils literal notranslate"><span class="pre">numeric_string(Text)</span></code>, <code class="docutils literal notranslate"><span class="pre">printable_string(Text)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ia5_string(Text)</span></code>, and <code class="docutils literal notranslate"><span class="pre">visible_string(Text)</span></code> use the
+corresponding ASN.1 character sets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">utc_time(Text)</span></code> uses <code class="docutils literal notranslate"><span class="pre">YYMMDDhhmmssZ</span></code> with years interpreted as
+1950 through 2049. <code class="docutils literal notranslate"><span class="pre">generalized_time(Text)</span></code> uses <code class="docutils literal notranslate"><span class="pre">YYYYMMDDhhmmssZ</span></code>
+and also accepts fractional seconds as in
+<code class="docutils literal notranslate"><span class="pre">generalized_time('20260301120000.125Z')</span></code>. Seconds range from 00 to
+59.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sequence(Terms)</span></code> preserves element order. <code class="docutils literal notranslate"><span class="pre">set_of(Terms)</span></code> sorts
 by complete DER encodings on generation and preserves duplicates.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tagged(Class,</span> <span class="pre">Number,</span> <span class="pre">primitive(Bytes))</span></code> and

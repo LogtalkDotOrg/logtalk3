@@ -1,0 +1,253 @@
+.. index:: single: crypto_mldsa65_ed25519
+.. _crypto_mldsa65_ed25519/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_mldsa65_ed25519``
+==========================
+
+Composite ML-DSA-65 and Ed25519 signatures with SHA-512 (RFC 10073). Requires unbounded integers. This portable implementation is not constant-time.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`secure_random <secure_random/0>`
+|    :ref:`sha512 <sha512/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: mldsa65_ed25519_keypair/2
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_keypair/2:
+
+``mldsa65_ed25519_keypair/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Generates a fresh 64-byte composite private key and the corresponding 1984-byte public key. Reserve both component keys exclusively for this composite key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_keypair(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_keypair(-list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: mldsa65_ed25519_public_key/2
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_public_key/2:
+
+``mldsa65_ed25519_public_key/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Derives the 1984-byte public key from a 64-byte composite private key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_public_key(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_public_key(+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+.. index:: mldsa65_ed25519_sign/3
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/3:
+
+``mldsa65_ed25519_sign/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Produces a detached 3373-byte composite signature with an empty context and 32 fresh random bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_sign(PrivateKey,Message,Signature)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_sign(+list(byte),+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Message`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    ``Message`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Message)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Message`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Message`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: mldsa65_ed25519_verify/3
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/3:
+
+``mldsa65_ed25519_verify/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies both components of a detached composite signature with an empty context. Fails for invalid signatures or malformed inputs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_verify(PublicKey,Message,Signature)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_verify(+list(byte),+list(byte),+list(byte))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: mldsa65_ed25519_sign/4
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/4:
+
+``mldsa65_ed25519_sign/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Signs with optional context(Bytes) and deterministic(Boolean). Defaults to an empty context and hedged signing using 32 fresh random bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_sign(PrivateKey,Message,Signature,Options)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_sign(+list(byte),+list(byte),-list(byte),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Message`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    ``Message`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Message)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is not a list:
+|        ``type_error(list(byte),Bytes)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Byte`` of ``PrivateKey``, ``Message``, or ``Bytes`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Options`` is a list of compound terms but contains an unsupported or repeated option:
+|        ``domain_error(mldsa65_options,Options)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is a list of more than 255 bytes:
+|        ``domain_error(mldsa65_context,Bytes)``
+|    An element ``Byte`` of ``PrivateKey``, ``Message``, or ``Bytes`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: mldsa65_ed25519_verify/4
+.. _crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/4:
+
+``mldsa65_ed25519_verify/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies a signature with optional context(Bytes). Invalid signatures and malformed byte inputs fail. Invalid options raise an error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mldsa65_ed25519_verify(PublicKey,Message,Signature,Options)``
+| **Mode and number of proofs:**
+|    ``mldsa65_ed25519_verify(+list(byte),+list(byte),+list(byte),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is not a list:
+|        ``type_error(list(byte),Bytes)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Byte`` of the ``Bytes`` list is not an integer:
+|        ``type_error(integer,Byte)``
+|    ``Options`` is a list of compound terms but contains an unsupported or repeated option:
+|        ``domain_error(mldsa65_options,Options)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is a list of more than 255 bytes:
+|        ``domain_error(mldsa65_context,Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

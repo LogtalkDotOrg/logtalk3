@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'Unit tests for X.509 certificate encodings and field access.'
 	]).
 
@@ -70,6 +70,46 @@
 		^^assertion(Start == utc_time(First)),
 		^^assertion(End == generalized_time(Last)).
 
+	test(x509_serial_type, deterministic) :-
+		type::valid(x509_serial, integer(1)),
+		type::valid(x509_serial, unsigned_integer([0,128])),
+		\+ type::valid(x509_serial, integer(0)),
+		\+ type::valid(x509_serial, integer_bytes([255])).
+
+	test(x509_name_type, deterministic) :-
+		type::valid(x509_name, sequence([])),
+		type::valid(x509_name, sequence([set_of([sequence([oid([2,5,4,3]),utf8_string('Example')])])])),
+		\+ type::valid(x509_name, sequence([integer(1)])),
+		\+ type::valid(x509_name, sequence([set_of([sequence([oid([9,0]),null])])])).
+
+	test(x509_extensions_type, deterministic) :-
+		Extension = extension([1,2,3],false,[5,0]),
+		type::valid(x509_extensions, []),
+		type::valid(x509_extensions, [Extension]),
+		\+ type::valid(x509_extensions, [Extension,Extension]),
+		\+ type::valid(x509_extensions, [extension([1,2,3],false,[256])]).
+
+	test(x509_check_time, deterministic) :-
+		x509::check_time(utc_time('260101000000Z')),
+		atom_codes('20500228000000Z', Codes),
+		x509::check_time(generalized_time(Codes)).
+
+	test(x509_check_time_partial, error(instantiation_error)) :-
+		x509::check_time(utc_time(_)).
+
+	test(x509_check_time_type, error(type_error(compound, bad))) :-
+		x509::check_time(bad).
+
+	test(x509_check_time_invalid_date, error(domain_error(x509_time, utc_time('260229000000Z')))) :-
+		x509::check_time(utc_time('260229000000Z')).
+
+	test(x509_check_time_fraction, error(domain_error(x509_time, generalized_time('20270101000000.1Z')))) :-
+		x509::check_time(generalized_time('20270101000000.1Z')).
+
+	test(x509_bound_certificate_sink, fail) :-
+		certificate(Certificate),
+		x509::write_certificate(atom(wrong), Certificate).
+
 	test(x509_valid_at_endpoints, deterministic) :-
 		certificate(Certificate),
 		x509::validity(Certificate, First, Last),
@@ -77,6 +117,21 @@
 		x509::valid_at(Certificate, Last),
 		atom_codes('20260101000000Z', Codes),
 		x509::valid_at(Certificate, generalized_time(Codes)).
+
+	test(x509_time_and_name_atoms, deterministic) :-
+		fixture(Bytes),
+		x509::parse(Bytes, certificate(tbs(V,N,A,_,_,_,K,X,Y,E), Signature)),
+		Name = sequence([set_of([sequence([oid([2,5,4,3]),utf8_string('Example')])])]),
+		Validity = validity(utc_time('260101000000Z'),generalized_time('20510101000000Z')),
+		Certificate = certificate(tbs(V,N,A,Name,Validity,Name,K,X,Y,E), Signature),
+		x509::generate(Certificate, Bytes),
+		x509::valid_at(Certificate, utc_time('260101000000Z')),
+		x509::valid_at(Certificate, generalized_time('20510101000000Z')),
+		\+ x509::valid_at(Certificate, utc_time('500101000000Z')).
+
+	test(x509_bad_atom_time, error(domain_error(x509_time,generalized_time('20260229000000Z')))) :-
+		certificate(Certificate),
+		x509::valid_at(Certificate, generalized_time('20260229000000Z')).
 
 	test(x509_valid_at_century, deterministic) :-
 		sample(v1, none, none, [], Certificate),
@@ -150,6 +205,20 @@
 	test(x509_no_extension, fail) :-
 		certificate(Certificate),
 		x509::extension(Certificate, [1,2,3], _).
+
+	test(x509_extension_terms, deterministic) :-
+		certificate(Certificate),
+		findall(Extension, x509::extension(Certificate, Extension), Extensions),
+		Extensions = [Basic,extension([2,5,29,17],false,_)],
+		Basic = extension([2,5,29,19],true,[48,0]),
+		x509::decode_extension(Basic, basic_constraints(false,none)).
+
+	test(x509_extension_absent, fail) :-
+		certificate(Certificate),
+		x509::extension(Certificate, extension([1,2,3],_,_)).
+
+	test(x509_extension_invalid_certificate, error(domain_error(x509_certificate,bad(1)))) :-
+		x509::extension(bad(1), _).
 
 	% ML-DSA-65 certificate generated with OpenSSL 4.1.1; the offsets and
 	% lengths below include the DER headers reported by openssl asn1parse

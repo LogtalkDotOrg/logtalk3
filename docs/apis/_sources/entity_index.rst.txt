@@ -23,6 +23,7 @@ Categories
       assertions_messages <assertions_messages_0>
       association_rule_miner_common <association_rule_miner_common_0>
       authenticated_channel <authenticated_channel_0>
+      authenticated_channel_binary <authenticated_channel_binary_0>
       best_first <best_first_0>
       blake2_core(Key,DigestSize) <blake2_core_2>
       block_cipher_modes_common <block_cipher_modes_common_0>
@@ -42,6 +43,19 @@ Categories
       constrained_optimization_solver <constrained_optimization_solver_0>
       core_messages <core_messages_0>
       counters <counters_0>
+      crypto_ed25519 <crypto_ed25519_0>
+      crypto_key_der <crypto_key_der_0>
+      crypto_key_pbes2 <crypto_key_pbes2_0>
+      crypto_key_pem <crypto_key_pem_0>
+      crypto_mldsa65 <crypto_mldsa65_0>
+      crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519_0>
+      crypto_mlkem768 <crypto_mlkem768_0>
+      crypto_pkcs10 <crypto_pkcs10_0>
+      crypto_x509 <crypto_x509_0>
+      crypto_x509_crl <crypto_x509_crl_0>
+      crypto_x509_issuance <crypto_x509_issuance_0>
+      crypto_x509_validation <crypto_x509_validation_0>
+      crypto_xwing <crypto_xwing_0>
       csv_guess_questions <csv_guess_questions_0>
       dead_code_scanner_messages <dead_code_scanner_messages_0>
       debugger_messages <debugger_messages_0>
@@ -50,7 +64,6 @@ Categories
       dimension_reducer_common <dimension_reducer_common_0>
       directed_graph_common <directed_graph_common_0>
       directory_diagram(Format) <directory_diagram_1>
-      ed25519 <ed25519_0>
       exponential_smoothing_common <exponential_smoothing_common_0>
       feature_discretization <feature_discretization_0>
       feature_redundancy <feature_redundancy_0>
@@ -197,6 +210,7 @@ Categories
    * :doc:`assertions_messages <assertions_messages_0>`
    * :doc:`association_rule_miner_common <association_rule_miner_common_0>`
    * :doc:`authenticated_channel <authenticated_channel_0>`
+   * :doc:`authenticated_channel_binary <authenticated_channel_binary_0>`
    * :doc:`best_first <best_first_0>`
    * :doc:`blake2_core(Key,DigestSize) <blake2_core_2>`
    * :doc:`block_cipher_modes_common <block_cipher_modes_common_0>`
@@ -216,6 +230,19 @@ Categories
    * :doc:`constrained_optimization_solver <constrained_optimization_solver_0>`
    * :doc:`core_messages <core_messages_0>`
    * :doc:`counters <counters_0>`
+   * :doc:`crypto_ed25519 <crypto_ed25519_0>`
+   * :doc:`crypto_key_der <crypto_key_der_0>`
+   * :doc:`crypto_key_pbes2 <crypto_key_pbes2_0>`
+   * :doc:`crypto_key_pem <crypto_key_pem_0>`
+   * :doc:`crypto_mldsa65 <crypto_mldsa65_0>`
+   * :doc:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519_0>`
+   * :doc:`crypto_mlkem768 <crypto_mlkem768_0>`
+   * :doc:`crypto_pkcs10 <crypto_pkcs10_0>`
+   * :doc:`crypto_x509 <crypto_x509_0>`
+   * :doc:`crypto_x509_crl <crypto_x509_crl_0>`
+   * :doc:`crypto_x509_issuance <crypto_x509_issuance_0>`
+   * :doc:`crypto_x509_validation <crypto_x509_validation_0>`
+   * :doc:`crypto_xwing <crypto_xwing_0>`
    * :doc:`csv_guess_questions <csv_guess_questions_0>`
    * :doc:`dead_code_scanner_messages <dead_code_scanner_messages_0>`
    * :doc:`debugger_messages <debugger_messages_0>`
@@ -224,7 +251,6 @@ Categories
    * :doc:`dimension_reducer_common <dimension_reducer_common_0>`
    * :doc:`directed_graph_common <directed_graph_common_0>`
    * :doc:`directory_diagram(Format) <directory_diagram_1>`
-   * :doc:`ed25519 <ed25519_0>`
    * :doc:`exponential_smoothing_common <exponential_smoothing_common_0>`
    * :doc:`feature_discretization <feature_discretization_0>`
    * :doc:`feature_redundancy <feature_redundancy_0>`
@@ -518,6 +544,7 @@ Objects
       crontab(Representation) <crontab_1>
       crs_projections <crs_projections_0>
       crypto <crypto_0>
+      crypto_random <crypto_random_0>
       cs_language_profile <cs_language_profile_0>
       csv <csv_0>
       csv(Header,Separator,IgnoreQuotes) <csv_3>
@@ -585,6 +612,7 @@ Objects
       dump_trace <dump_trace_0>
       ecb <ecb_0>
       eclat_pattern_miner <eclat_pattern_miner_0>
+      ed25519 <ed25519_0>
       edcg <edcg_0>
       edmonds_karp <edmonds_karp_0>
       edmonds_karp(Dictionary) <edmonds_karp_1>
@@ -960,6 +988,9 @@ Objects
       minizinc_output <minizinc_output_0>
       minizinc_process <minizinc_process_0>
       minizinc_program <minizinc_program_0>
+      mldsa65 <mldsa65_0>
+      mldsa65_ed25519 <mldsa65_ed25519_0>
+      mlkem768 <mlkem768_0>
       mlp_classifier <mlp_classifier_0>
       modified_z_score_anomaly_detector <modified_z_score_anomaly_detector_0>
       modules_diagram_support <modules_diagram_support_0>
@@ -1175,6 +1206,7 @@ Objects
       sdbm_32 <sdbm_32_0>
       sdbm_64 <sdbm_64_0>
       secant_root_finder(Function) <secant_root_finder_1>
+      secure_random <secure_random_0>
       sequence_grammars <sequence_grammars_0>
       set <set_0>
       set(Type) <set_1>
@@ -1463,6 +1495,7 @@ Objects
       xunit_net_v2_report <xunit_net_v2_report_0>
       xunit_output <xunit_output_0>
       xunit_report <xunit_report_0>
+      xwing <xwing_0>
       yager_rule <yager_rule_0>
       yaml <yaml_0>
       yo_language_profile <yo_language_profile_0>
@@ -1622,6 +1655,7 @@ Objects
    * :doc:`crontab(Representation) <crontab_1>`
    * :doc:`crs_projections <crs_projections_0>`
    * :doc:`crypto <crypto_0>`
+   * :doc:`crypto_random <crypto_random_0>`
    * :doc:`cs_language_profile <cs_language_profile_0>`
    * :doc:`csv <csv_0>`
    * :doc:`csv(Header,Separator,IgnoreQuotes) <csv_3>`
@@ -1689,6 +1723,7 @@ Objects
    * :doc:`dump_trace <dump_trace_0>`
    * :doc:`ecb <ecb_0>`
    * :doc:`eclat_pattern_miner <eclat_pattern_miner_0>`
+   * :doc:`ed25519 <ed25519_0>`
    * :doc:`edcg <edcg_0>`
    * :doc:`edmonds_karp <edmonds_karp_0>`
    * :doc:`edmonds_karp(Dictionary) <edmonds_karp_1>`
@@ -2064,6 +2099,9 @@ Objects
    * :doc:`minizinc_output <minizinc_output_0>`
    * :doc:`minizinc_process <minizinc_process_0>`
    * :doc:`minizinc_program <minizinc_program_0>`
+   * :doc:`mldsa65 <mldsa65_0>`
+   * :doc:`mldsa65_ed25519 <mldsa65_ed25519_0>`
+   * :doc:`mlkem768 <mlkem768_0>`
    * :doc:`mlp_classifier <mlp_classifier_0>`
    * :doc:`modified_z_score_anomaly_detector <modified_z_score_anomaly_detector_0>`
    * :doc:`modules_diagram_support <modules_diagram_support_0>`
@@ -2279,6 +2317,7 @@ Objects
    * :doc:`sdbm_32 <sdbm_32_0>`
    * :doc:`sdbm_64 <sdbm_64_0>`
    * :doc:`secant_root_finder(Function) <secant_root_finder_1>`
+   * :doc:`secure_random <secure_random_0>`
    * :doc:`sequence_grammars <sequence_grammars_0>`
    * :doc:`set <set_0>`
    * :doc:`set(Type) <set_1>`
@@ -2567,6 +2606,7 @@ Objects
    * :doc:`xunit_net_v2_report <xunit_net_v2_report_0>`
    * :doc:`xunit_output <xunit_output_0>`
    * :doc:`xunit_report <xunit_report_0>`
+   * :doc:`xwing <xwing_0>`
    * :doc:`yager_rule <yager_rule_0>`
    * :doc:`yaml <yaml_0>`
    * :doc:`yo_language_profile <yo_language_profile_0>`
@@ -2701,6 +2741,7 @@ Protocols
       json_protocol <json_protocol_0>
       json_schema_protocol <json_schema_protocol_0>
       jtms_protocol <jtms_protocol_0>
+      kem_protocol <kem_protocol_0>
       ksuid_protocol <ksuid_protocol_0>
       language_detection_strategy_protocol <language_detection_strategy_protocol_0>
       language_detector_protocol <language_detector_protocol_0>
@@ -2807,6 +2848,7 @@ Protocols
       sentence_splitter_protocol <sentence_splitter_protocol_0>
       sequence_dataset_protocol <sequence_dataset_protocol_0>
       setp <setp_0>
+      signature_protocol <signature_protocol_0>
       similarity_metric_protocol <similarity_metric_protocol_0>
       simulated_annealing_protocol <simulated_annealing_protocol_0>
       smt_problem_protocol <smt_problem_protocol_0>
@@ -2983,6 +3025,7 @@ Protocols
    * :doc:`json_protocol <json_protocol_0>`
    * :doc:`json_schema_protocol <json_schema_protocol_0>`
    * :doc:`jtms_protocol <jtms_protocol_0>`
+   * :doc:`kem_protocol <kem_protocol_0>`
    * :doc:`ksuid_protocol <ksuid_protocol_0>`
    * :doc:`language_detection_strategy_protocol <language_detection_strategy_protocol_0>`
    * :doc:`language_detector_protocol <language_detector_protocol_0>`
@@ -3089,6 +3132,7 @@ Protocols
    * :doc:`sentence_splitter_protocol <sentence_splitter_protocol_0>`
    * :doc:`sequence_dataset_protocol <sequence_dataset_protocol_0>`
    * :doc:`setp <setp_0>`
+   * :doc:`signature_protocol <signature_protocol_0>`
    * :doc:`similarity_metric_protocol <similarity_metric_protocol_0>`
    * :doc:`simulated_annealing_protocol <simulated_annealing_protocol_0>`
    * :doc:`smt_problem_protocol <smt_problem_protocol_0>`

@@ -389,6 +389,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -521,8 +522,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-22</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-23</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -531,6 +532,11 @@
 </div>
 </div>
 <div class="line-block">
+<div class="line"><strong>Provides:</strong></div>
+<div class="line-block">
+<div class="line"><a class="reference internal" href="type_0.html#type-0-type-1"><span class="std std-ref">type::type/1</span></a></div>
+<div class="line"><a class="reference internal" href="type_0.html#type-0-check-2"><span class="std std-ref">type::check/2</span></a></div>
+</div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="base64_0.html#base64-0"><span class="std std-ref">base64</span></a></div>
@@ -814,7 +820,7 @@
 </section>
 <section id="generate-3">
 <span id="pem-0-generate-3"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">generate/3</span></code></a><a class="headerlink" href="#generate-3" title="Link to this heading"></a></h3>
-<p>Encodes one PEM block with 64-character Base64 lines and a final newline to an <code class="docutils literal notranslate"><span class="pre">atom(Atom)</span></code>, <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, or <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> sink.</p>
+<p>Encodes one PEM block with 64-character Base64 lines and a final newline to an <code class="docutils literal notranslate"><span class="pre">atom(Atom)</span></code>, <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, or <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> sink. Fails if the generated PEM differs from the text supplied in the sink.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -828,7 +834,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">generate(+compound,&#64;atom,&#64;list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">generate(+compound,&#64;atom,&#64;list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -956,7 +962,7 @@
 </section>
 <section id="generate-all-2">
 <span id="pem-0-generate-all-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">generate_all/2</span></code></a><a class="headerlink" href="#generate-all-2" title="Link to this heading"></a></h3>
-<p>Writes a non-empty list of <code class="docutils literal notranslate"><span class="pre">pem(Label,</span> <span class="pre">Bytes)</span></code> terms in order to any sink supported by <code class="docutils literal notranslate"><span class="pre">generate/3</span></code>. Validates all blocks before writing.</p>
+<p>Writes a non-empty list of <code class="docutils literal notranslate"><span class="pre">pem(Label,</span> <span class="pre">Bytes)</span></code> terms in order to any sink supported by <code class="docutils literal notranslate"><span class="pre">generate/3</span></code>. Validates all blocks before writing. Fails if the generated PEM differs from the text supplied in the sink.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -970,7 +976,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">generate_all(+compound,&#64;list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">generate_all(+compound,&#64;list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">

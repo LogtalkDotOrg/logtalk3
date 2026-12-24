@@ -1,0 +1,163 @@
+.. index:: single: crypto_x509_issuance
+.. _crypto_x509_issuance/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_x509_issuance``
+========================
+
+X.509 version 3 certificate issuance from PKCS #10 requests. Requires unbounded integers.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:3
+| **Date:** 2026-12-24
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`sha256 <sha256/0>`
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: x509_issue/8
+.. _crypto_x509_issuance/0::x509_issue/8:
+
+``x509_issue/8``
+^^^^^^^^^^^^^^^^
+
+Verifies a PKCS #10 request and signs a version 3 certificate for its public key. Fails for an invalid request, a different subject, an unsuitable CA or mismatched issuer key, or a conflict between otherwise valid fields or issuance requirements.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_issue(Request,IssuerCertificate,IssuerPrivateKey,Serial,Validity,Subject,Extensions,Certificate)``
+| **Mode and number of proofs:**
+|    ``x509_issue(@compound,@compound,@list(byte),@x509_serial,@compound,@x509_name,@x509_extensions,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Request`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerPrivateKey`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Serial`` is not ground:
+|        ``instantiation_error``
+|    ``Validity`` is not ground:
+|        ``instantiation_error``
+|    ``Subject`` is not ground:
+|        ``instantiation_error``
+|    ``Extensions`` is not ground:
+|        ``instantiation_error``
+|    ``Request`` is ground but not a compound term:
+|        ``type_error(compound,Request)``
+|    ``IssuerCertificate`` is ground but not a compound term:
+|        ``type_error(compound,IssuerCertificate)``
+|    ``IssuerPrivateKey`` is neither a partial list nor a list:
+|        ``type_error(list(byte),IssuerPrivateKey)``
+|    ``IssuerPrivateKey`` is a byte list whose length differs from the size ``Size`` required by the issuer algorithm:
+|        ``type_error(list(byte,Size),IssuerPrivateKey)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Serial`` is ground but not a compound term:
+|        ``type_error(compound,Serial)``
+|    ``Validity`` is ground but not a compound term:
+|        ``type_error(compound,Validity)``
+|    ``Validity`` is a ground compound term other than ``validity(NotBefore, NotAfter)``:
+|        ``domain_error(x509_validity,Validity)``
+|    An endpoint ``Time`` of ``Validity`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    An endpoint ``Time`` of ``Validity`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+|    ``Subject`` is ground but not a compound term:
+|        ``type_error(compound,Subject)``
+|    ``Extensions`` is ground but not a list:
+|        ``type_error(list(compound),Extensions)``
+|    An element ``Extension`` of the ``Extensions`` list is not a compound term:
+|        ``type_error(compound,Extension)``
+|    ``Serial`` is a ground compound term but not a positive DER integer with at most 20 content octets:
+|        ``domain_error(x509_serial,Serial)``
+|    ``Subject`` is a ground compound term but not a DER distinguished name:
+|        ``domain_error(x509_name,Subject)``
+|    ``Extensions`` is a ground list of compound terms with a malformed extension structure or duplicate identifier:
+|        ``domain_error(x509_extensions,Extensions)``
+|    A recognized certificate extension ``Extension`` in ``Extensions`` has a malformed value:
+|        ``domain_error(x509_extension,Extension)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The ML-DSA mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **Remarks:**
+
+    - Issuer: Supply a trusted CA certificate and its private seed. The caller must validate the issuer path and authorize the applicant.
+    - Serial and validity: Assign a unique positive DER integer and a ``validity(NotBefore, NotAfter)`` interval within the issuer validity period. Time terms accept atoms or character code lists.
+    - Subject: Supply the authorized DER distinguished name. Character strings accept atoms or code lists. The encoding must match the signed request.
+    - Extensions: Supply only issuer-approved ``extension/3`` terms. The predicate decodes all recognized extension values before applying issuance policy. No attributes are copied. The issuer and subject key identifiers are computed automatically.
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: x509_authority_id/3
+.. _crypto_x509_issuance/0::x509_authority_id/3:
+
+``x509_authority_id/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the CA subject key identifier or derives it from the issuer public key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_authority_id(Values,IssuerKey,Authority)``
+| **Mode and number of proofs:**
+|    ``x509_authority_id(@list(compound),@list(byte),-list(byte))`` - ``one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`crypto_pkcs10 <crypto_pkcs10/0>`, :ref:`crypto_x509 <crypto_x509/0>`, :ref:`crypto_x509_validation <crypto_x509_validation/0>`, :ref:`x509_extensions <x509_extensions/0>`
+

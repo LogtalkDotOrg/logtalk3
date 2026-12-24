@@ -1,0 +1,179 @@
+.. index:: single: crypto_pkcs10
+.. _crypto_pkcs10/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_pkcs10``
+=================
+
+Creation and proof-of-possession verification of PKCS #10 certification requests. Requires unbounded integers.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:2
+| **Date:** 2026-12-23
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: pkcs10_create/5
+.. _crypto_pkcs10/0::pkcs10_create/5:
+
+``pkcs10_create/5``
+^^^^^^^^^^^^^^^^^^^
+
+Derives the subject public key and signs a PKCS #10 request using ed25519, mldsa65, or mldsa65_ed25519. Supply a DER distinguished name and a list of request attributes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pkcs10_create(Algorithm,PrivateKey,Subject,Attributes,Request)``
+| **Mode and number of proofs:**
+|    ``pkcs10_create(@atom,@list(byte),@compound,@list(compound),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``Subject`` is not ground:
+|        ``instantiation_error``
+|    ``Attributes`` is not ground:
+|        ``instantiation_error``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+|    ``PrivateKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Subject`` is ground but not a compound term:
+|        ``type_error(compound,Subject)``
+|    ``Attributes`` is ground but not a list:
+|        ``type_error(list(compound),Attributes)``
+|    An element ``Attribute`` of the ``Attributes`` list is not a compound term:
+|        ``type_error(compound,Attribute)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Subject`` and ``Attributes`` do not form a supported ``request_info/3`` term ``Info`` with the derived public key:
+|        ``domain_error(pkcs10_request_info,Info)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The ML-DSA mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **See also:**
+|    :ref:`crypto_pkcs10/0::pkcs10_verify/1`
+|    :ref:`crypto_pkcs10/0::pkcs10_verify/3`
+
+
+------------
+
+.. index:: pkcs10_verify/1
+.. _crypto_pkcs10/0::pkcs10_verify/1:
+
+``pkcs10_verify/1``
+^^^^^^^^^^^^^^^^^^^
+
+Verifies the request signature with the embedded public key. Fails for malformed requests, unsupported or mismatched embedded algorithms, and invalid signatures. Does not authorize the subject name or requested extensions.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pkcs10_verify(Request)``
+| **Mode and number of proofs:**
+|    ``pkcs10_verify(@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Request`` is not ground:
+|        ``instantiation_error``
+|    ``Request`` is ground but not a compound term:
+|        ``type_error(compound,Request)``
+
+| **See also:**
+|    :ref:`crypto_pkcs10/0::pkcs10_verify/3`
+|    :ref:`crypto_pkcs10/0::pkcs10_create/5`
+
+
+------------
+
+.. index:: pkcs10_verify/3
+.. _crypto_pkcs10/0::pkcs10_verify/3:
+
+``pkcs10_verify/3``
+^^^^^^^^^^^^^^^^^^^
+
+Verifies proof of possession and returns the raw subject public key. Supply the expected algorithm or leave it unbound to discover it. Fails for malformed requests, unsupported or mismatched embedded algorithms, and invalid signatures.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pkcs10_verify(Request,Algorithm,PublicKey)``
+| **Mode and number of proofs:**
+|    ``pkcs10_verify(@compound,?atom,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Request`` is not ground:
+|        ``instantiation_error``
+|    ``Request`` is ground but not a compound term:
+|        ``type_error(compound,Request)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+
+| **See also:**
+|    :ref:`crypto_pkcs10/0::pkcs10_verify/1`
+|    :ref:`crypto_pkcs10/0::pkcs10_create/5`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`x509_pkcs10 <x509_pkcs10/0>`, :ref:`crypto_x509 <crypto_x509/0>`, :ref:`crypto_key_der <crypto_key_der/0>`
+

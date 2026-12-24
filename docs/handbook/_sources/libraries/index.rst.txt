@@ -328,6 +328,7 @@ directory in the ``NOTES.md`` file.
    sampling_protocols
    sat
    schulze_ranker
+   secure_random
    sequential_pattern_mining_protocols
    sets
    sgd_classifier

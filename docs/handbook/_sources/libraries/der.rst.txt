@@ -74,6 +74,19 @@ example encodes an RSA algorithm identifier with a NULL parameter.
 Value representation
 --------------------
 
+``generate/2`` accepts an atom or a list of character codes for ``Text``
+in character string and time terms. Both forms produce the same bytes.
+``parse/2`` and ``parse/3`` always return code lists for these fields,
+so decoding arbitrary input does not create atoms from its text.
+
+::
+
+   | ?- der::generate(printable_string('ABC'), Bytes),
+        der::parse(Bytes, Term).
+   Bytes = [19,3,65,66,67]
+   Term = printable_string([65,66,67])
+   yes
+
 - ``null``, ``boolean(false)``, and ``boolean(true)`` represent NULL and
   BOOLEAN.
 - ``integer(N)`` represents a signed integer. ``enumerated(N)`` takes a
@@ -85,15 +98,15 @@ Value representation
 - ``oid(Arcs)`` holds at least two non-negative integer arcs. The first
   is 0, 1, or 2. For 0 and 1, the second is at most 39.
   ``relative_oid(Arcs)`` takes one or more non-negative arcs.
-- ``utf8_string(Codes)`` takes Unicode scalar values.
-  ``numeric_string(Codes)``, ``printable_string(Codes)``,
-  ``ia5_string(Codes)``, and ``visible_string(Codes)`` take character
-  codes in the corresponding ASN.1 character sets.
-- ``utc_time(Codes)`` uses ``YYMMDDhhmmssZ`` with years interpreted as
-  1950 through 2049. ``generalized_time(Codes)`` uses
-  ``YYYYMMDDhhmmssZ`` and also accepts fractional seconds such as
-  ``20260301120000.125Z``. Both use character codes. Seconds range from
-  00 to 59.
+- ``utf8_string(Text)`` takes Unicode scalar values.
+  ``numeric_string(Text)``, ``printable_string(Text)``,
+  ``ia5_string(Text)``, and ``visible_string(Text)`` use the
+  corresponding ASN.1 character sets.
+- ``utc_time(Text)`` uses ``YYMMDDhhmmssZ`` with years interpreted as
+  1950 through 2049. ``generalized_time(Text)`` uses ``YYYYMMDDhhmmssZ``
+  and also accepts fractional seconds as in
+  ``generalized_time('20260301120000.125Z')``. Seconds range from 00 to
+  59.
 - ``sequence(Terms)`` preserves element order. ``set_of(Terms)`` sorts
   by complete DER encodings on generation and preserves duplicates.
 - ``tagged(Class, Number, primitive(Bytes))`` and

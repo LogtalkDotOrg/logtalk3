@@ -1,0 +1,328 @@
+.. index:: single: crypto_x509_crl
+.. _crypto_x509_crl/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_x509_crl``
+===================
+
+X.509 CRL signing, verification, and direct issuer revocation checks. Requires unbounded integers.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:3
+| **Date:** 2026-12-24
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: x509_crl_verify_signature/2
+.. _crypto_x509_crl/0::x509_crl_verify_signature/2:
+
+``x509_crl_verify_signature/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies the CRL signature using the subject public key of IssuerCertificate. Fails for malformed CRLs, unsupported or mismatched embedded algorithms, invalid issuer keys, or invalid signatures. Checks only the signature. Does not check names, dates, extensions, or trust.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_verify_signature(CRL,IssuerCertificate)``
+| **Mode and number of proofs:**
+|    ``x509_crl_verify_signature(@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``IssuerCertificate`` is ground but not a compound term:
+|        ``type_error(compound,IssuerCertificate)``
+
+| **See also:**
+|    :ref:`crypto_x509_crl/0::x509_crl_verify_signature/3`
+
+
+------------
+
+.. index:: x509_crl_verify_signature/3
+.. _crypto_x509_crl/0::x509_crl_verify_signature/3:
+
+``x509_crl_verify_signature/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies the signature over the DER TBSCertList using the expected issuer algorithm and raw public key. Fails for a malformed CRL, an unsupported or mismatched embedded algorithm, an invalid key, or an invalid signature. Does not establish trust in the issuer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_verify_signature(CRL,Algorithm,IssuerPublicKey)``
+| **Mode and number of proofs:**
+|    ``x509_crl_verify_signature(@compound,@atom,@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``IssuerPublicKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+|    ``IssuerPublicKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),IssuerPublicKey)``
+|    An element ``Byte`` of the ``IssuerPublicKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``IssuerPublicKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+| **See also:**
+|    :ref:`crypto_x509_crl/0::x509_crl_verify_signature/2`
+|    :ref:`crypto_x509_crl/0::x509_crl_sign/4`
+
+
+------------
+
+.. index:: x509_crl_sign/4
+.. _crypto_x509_crl/0::x509_crl_sign/4:
+
+``x509_crl_sign/4``
+^^^^^^^^^^^^^^^^^^^
+
+Signs the DER encoding of a complete ``tbs_crl/7`` term using the raw issuer private key and returns a CRL. Fails if the signature identifier differs from the selected algorithm. The caller is responsible for CRL issuance policy.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_sign(TBS,Algorithm,IssuerPrivateKey,CRL)``
+| **Mode and number of proofs:**
+|    ``x509_crl_sign(@compound,@atom,@list(byte),-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``TBS`` is not ground:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``IssuerPrivateKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``TBS`` is ground but not a compound term:
+|        ``type_error(compound,TBS)``
+|    ``TBS`` is a ground compound term but not a supported TBSCertList:
+|        ``domain_error(x509_tbs_crl,TBS)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+|    ``IssuerPrivateKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),IssuerPrivateKey)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The ML-DSA mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **See also:**
+|    :ref:`crypto_x509_crl/0::x509_crl_verify_signature/3`
+
+
+------------
+
+.. index:: x509_crl_issue/7
+.. _crypto_x509_crl/0::x509_crl_issue/7:
+
+``x509_crl_issue/7``
+^^^^^^^^^^^^^^^^^^^^
+
+Issues a complete direct version 2 CRL with an authority key identifier and CRL number. Fails for an unsuitable CA, a mismatched seed, unsupported entries, or an update interval that is reversed or exceeds the issuer validity period.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_issue(IssuerCertificate,IssuerPrivateKey,Number,ThisUpdate,NextUpdate,Entries,CRL)``
+| **Mode and number of proofs:**
+|    ``x509_crl_issue(@compound,@list(byte),@compound,@compound,@compound,@list(compound),-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``IssuerCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerPrivateKey`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Number`` is not ground:
+|        ``instantiation_error``
+|    ``ThisUpdate`` is not ground:
+|        ``instantiation_error``
+|    ``NextUpdate`` is not ground:
+|        ``instantiation_error``
+|    ``Entries`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerCertificate`` is ground but not a compound term:
+|        ``type_error(compound,IssuerCertificate)``
+|    ``IssuerPrivateKey`` is neither a partial list nor a list:
+|        ``type_error(list(byte),IssuerPrivateKey)``
+|    ``IssuerPrivateKey`` is a byte list whose length differs from the size ``Size`` required by the issuer algorithm:
+|        ``type_error(list(byte,Size),IssuerPrivateKey)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Number`` is ground but not a compound term:
+|        ``type_error(compound,Number)``
+|    ``ThisUpdate`` is ground but not a compound term:
+|        ``type_error(compound,ThisUpdate)``
+|    ``NextUpdate`` is ground but not a compound term:
+|        ``type_error(compound,NextUpdate)``
+|    ``Entries`` is ground but not a list:
+|        ``type_error(list(compound),Entries)``
+|    An element ``Entry`` of ``Entries`` is not a compound term:
+|        ``type_error(compound,Entry)``
+|    A revoked certificate serial number ``Serial`` is ground but not a compound term:
+|        ``type_error(compound,Serial)``
+|    The ``Extensions`` argument of a revocation entry is ground but not a list:
+|        ``type_error(list(compound),Extensions)``
+|    An element ``Extension`` of a revocation entry extension list is not a compound term:
+|        ``type_error(compound,Extension)``
+|    A revocation date ``Time`` in ``Entries`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Number`` is a ground compound term but not a non-negative DER integer with at most 20 content octets:
+|        ``domain_error(x509_extension_value,crl_number(Number))``
+|    A ground compound term ``Entry`` in ``Entries`` does not have the form ``revoked(Serial, Date, Extensions)``:
+|        ``domain_error(x509_crl_entry,Entry)``
+|    A revoked certificate serial number ``Serial`` is a ground compound term but not a positive DER integer with at most 20 content octets:
+|        ``domain_error(x509_serial,Serial)``
+|    A revocation entry extension list ``Extensions`` has a malformed extension structure or duplicate identifier:
+|        ``domain_error(x509_extensions,Extensions)``
+|    A CRL reason or invalidity date extension ``Extension`` has a malformed value:
+|        ``domain_error(x509_extension,Extension)``
+|    An update or revocation time ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The ML-DSA mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **Remarks:**
+
+    - Number: Supply a non-negative DER integer of at most 20 content octets. The caller must allocate increasing numbers for each issuer.
+    - Times: Update and revocation times accept ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using atoms or character code lists.
+    - Entries: Supply a list of ``revoked(Serial, Date, Extensions)`` terms. The predicate decodes recognized extension values across all entries before applying CRL policy. The caller must maintain the complete set of revoked serial numbers.
+
+| **See also:**
+|    :ref:`crypto_x509_crl/0::x509_crl_verify/3`
+|    :ref:`crypto_x509_crl/0::x509_crl_sign/4`
+
+
+------------
+
+.. index:: x509_crl_verify/3
+.. _crypto_x509_crl/0::x509_crl_verify/3:
+
+``x509_crl_verify/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Verifies a current, complete, direct version 2 CRL against the supplied CA certificate at an explicit UTC instant. Time terms accept atoms or character code lists. Fails for invalid, expired or unsupported lists and unauthorized issuers. The caller establishes trust in the CA.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_verify(CRL,IssuerCertificate,Time)``
+| **Mode and number of proofs:**
+|    ``x509_crl_verify(@compound,@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``IssuerCertificate`` is ground but not a compound term:
+|        ``type_error(compound,IssuerCertificate)``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **See also:**
+|    :ref:`crypto_x509_crl/0::x509_crl_verify_signature/2`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: x509_crl_check/4
+.. _crypto_x509_crl/0::x509_crl_check/4:
+
+``x509_crl_check/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Requires current direct CRL coverage and checks the serial against the highest authenticated CRL number.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_crl_check(CRLs,IssuerCertificate,Time,Serial)``
+| **Mode and number of proofs:**
+|    ``x509_crl_check(@list(compound),@compound,@compound,@compound)`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`x509_crl <x509_crl/0>`, :ref:`crypto_x509 <crypto_x509/0>`, :ref:`crypto_x509_validation <crypto_x509_validation/0>`
+

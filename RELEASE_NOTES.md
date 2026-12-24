@@ -83,14 +83,14 @@ twice.
 option, or the list tail was only bound at runtime. The compiler could bind
 that variable prematurely while looking for the `ignore_ops/1` option.
 
-* FIXED: Compiler bug where, with the `portability` flag is set to `warning`,
-only the first non-standard option in calls to the `open/4`, `read_term/2-3`,
-and `write_term/2-3` predicates would be reported.
+* FIXED: Compiler bug where, with the `portability` flag set to `warning`,
+only the first non-standard option in calls to the `open/4`,
+`read_term/2-3`, and `write_term/2-3` predicates would be reported.
 
-* FIXED: Runtime bug where a failed call a term input or output predicate from
-an entity defining local operators could leave those operators in effect, and
-an exception could remove a pre-existing operator declaration. The runtime now
-restores the previous operator declarations in both cases.
+* FIXED: Runtime bug where a failed call to a term input or output predicate
+from an entity defining local operators could leave those operators in
+effect, and an exception could remove a pre-existing operator declaration.
+The runtime now restores the previous operator declarations in both cases.
 
 * FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
 goals could change the session's linter flags or be ignored when combined with
@@ -127,9 +127,6 @@ source location output was enabled.
 Library
 -------
 
-* CHANGED: The Gravatar, HTTP, WebSockets, MQTT, OpenAI, OTP, REST, and S3
-libraries to also support backends with bounded integers.
-
 * CHANGED: The `http_core` predicates `parse_body/4`, `encode_body/4`, and
 `decode_body/4` now take the options list as their last argument. The same
 order applies to the body codec protocol and to `http_multipart::parse/4`.
@@ -147,34 +144,170 @@ in unsigned mode now throws a `consistency_error/3`. The
 
 * CHANGED: The `s3` library defaults to region `eu-west-2` (Europe, London).
 Supply `region('us-east-1')` to keep targeting the previous default region.
-Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
-option now also applies to explicit `request_time/1` values.
+The `utc_offset_seconds/1` option now also applies to explicit
+`request_time/1` values. Its default remains zero (UTC).
+
+* CHANGED: The `s3` library verifies server certificates and endpoint
+identities by default for HTTPS. When constructing AWS endpoints, it
+defaults to path-style addressing for dotted bucket names.
+
+* CHANGED: The `open_id` library verifies HTTPS peers by default. It
+restricts ID tokens to RS256 and ES256 and requires explicit trust for
+additional audiences using `trusted_audiences/1`.
+
+* CHANGED: Removed 58 retired operations from the `open_ai` catalog,
+including 23 Assistants, 13 self-serve fine-tuning, 12 Evals, and 10 Videos
+operations. The client, server routes, and generated OpenAPI documents now
+expose 103 operations, down from 161 in Logtalk 3.104.0.
+
+* ADDED: The `secure_random` library provides `bytes/2`, `available/0`, and
+`source/1`. It reads `/dev/urandom` on Unix-like systems. On Windows it
+uses `crypto_n_random_bytes/2` with SWI-Prolog and Trealla Prolog and
+calls .NET through PowerShell 7.3 or later on other supported backends.
+
+* ADDED: Binary serialization of offers, responses, and encrypted records
+for all three versions of the `crypto` library's authenticated channel.
+Use `authenticated_channel_encode/2` and `authenticated_channel_decode/2`
+for single frames and `authenticated_channel_frame_size/2` and
+`authenticated_channel_decode/3` for byte streams.
+
+* ADDED: X.509 certificate revocation lists (CRLs). The `x509` library
+reads and writes DER and PEM CRLs and looks up revoked serial numbers.
+The `crypto` library issues and verifies complete direct CRLs and adds
+optional offline revocation checks to `x509_validate_path/4` using
+`crls(CRLs)`.
+
+* ADDED: The `crypto` library's `x509_issue/8` predicate issues X.509
+version 3 end-entity and intermediate CA certificates from verified
+PKCS #10 requests. It checks the issuer key and CA constraints, requires
+an approved subject and extensions, and generates both key identifiers.
+
+* ADDED: PKCS #10 certificate signing requests. The `x509` library
+reads and writes DER and PEM requests and exposes attributes and
+requested extensions. The `crypto` library creates and verifies requests
+using Ed25519, ML-DSA-65, and composite ML-DSA-65 with Ed25519.
+
+* ADDED: Mutual X.509 authentication for version 3 of the `crypto` library's
+authenticated channel. The `authenticated_channel_initiate_x509/6` and
+`authenticated_channel_accept_x509/6` predicates validate peer paths, DNS or
+IP identities, and role-specific key usages. Either side can require offline
+revocation checks for the peer's leaf and intermediates using
+`peer(Name, TrustAnchors, Time, crls(CRLs))`. The handshake binds both
+composite leaf certificates.
+
+* ADDED: The `grammars` library's `ip_grammars/1` object provides an
+`ip_address//1` non-terminal that parses IPv4 and IPv6 addresses into lists
+of 4 and 16 bytes, respectively, in network order.
+
+* ADDED: The `crypto` library's `x509_build_path/5` and `x509_build_path/6`
+predicates build and validate a leaf-first certificate path from unordered
+issuer candidates and separate trust anchors. The six-argument form accepts
+the same options as `x509_validate_path/4`.
+
+* ADDED: The `crypto` library's `x509_validate_path/3` and
+`x509_validate_path/4` predicates check ordered X.509 certificate
+paths against explicit trust anchors at a supplied UTC instant.
+`x509_validate_path/4` also supports key usage and purpose requirements,
+offline revocation checks with `crls(CRLs)`, and leaf DNS or IP address
+matching with `identity(Identity)`. The new `x509_verify_identity/2`
+predicate checks a certificate's Subject Alternative Name independently.
+Version 3 of the authenticated channel uses the same identity checks.
+Expected DNS names and IP addresses must be atoms. Times accept atoms
+or character code lists.
+
+* ADDED: The `crypto` library's `crypto_x509` category extracts subject
+public keys and signs and verifies X.509 certificates using Ed25519,
+ML-DSA-65, or composite ML-DSA-65 with Ed25519. Signature verification
+does not validate certification paths.
 
 * ADDED: New `x509` library for parsing and generating X.509 certificates
 in DER and PEM formats, reading and writing PEM certificate bundles, and
 accessing certificate fields, extensions, and the signed bytes. The
-`x509_extensions` category encodes and decodes Basic Constraints, Key
-Usage, Extended Key Usage, Subject Alternative Name, Subject Key
-Identifier, and Authority Key Identifier.
+`extension/2` and `crl_extension/2` predicates enumerate complete extension
+terms for use with `decode_extension/2`. The `x509_extensions` category
+encodes and decodes Basic Constraints, Key Usage, Extended Key Usage,
+Subject Alternative Name, Subject Key Identifier, and Authority Key
+Identifier. Textual names and times accept atoms or character code lists
+on input and decode to code lists. The `check_time/1` predicate validates
+a UTC instant independently of a certificate or CRL. The `x509_serial`,
+`x509_name`, and `x509_extensions` types check individual fields. IP
+addresses accept atoms or byte lists on input and decode to byte lists
+in network order.
 
-* ADDED: New `pem` library for parsing and generating individual PEM
-blocks and ordered bundles using atoms, character lists, code lists,
-text streams, or files.
+* ADDED: New `pem` library for parsing and generating individual PEM blocks
+and ordered bundles using atoms, character lists, code lists, text streams,
+or files. The `pem_sink` type validates output destinations without opening
+files.
 
 * ADDED: New `der` library for parsing and generating byte lists using
 the ASN.1 Distinguished Encoding Rules (DER). The `parse/2`, `parse/3`,
 and `generate/2` predicates support common types used in keys, signatures,
-and certificates, including large integers on bounded backends.
+and certificates, including large integers on bounded backends. Character
+strings and times accept atoms or code lists and decode to code lists.
 
-ADDED: New `grammars` library `ip_address//1` non-terminal for parsing IPv4
-and IPv6 addresses into lists of, respectively, 4 and 16 bytes in network
-order. Also updated the `ipv6//1` non-terminal to support compressed IPv6
-addresses (e.g., `2001:db8::1`) and IPv6 addresses with an embedded IPv4
-address (e.g., `::ffff:192.0.2.1`).
+* ADDED: The `crypto` library's `public_key_der/3` and `private_key_der/3`
+predicates import and export DER SubjectPublicKeyInfo and unencrypted
+PKCS #8 keys for Ed25519, X25519, ML-KEM-768, ML-DSA-65, composite
+ML-DSA-65 with Ed25519, and X-Wing. ML-KEM and ML-DSA use seed-only
+private keys.
 
-* ADDED: The `hashes` library's SHAKE128 and SHAKE256 objects implement the
-new `hash_xof_protocol`. Use `digest/2` for raw bytes or `final_xof_state/2`
-and `squeeze/4` to read successive chunks of output.
+* ADDED: The `crypto` library imports and exports PEM public keys and
+unencrypted PKCS #8 private keys using `read_public_key_pem/3`,
+`write_public_key_pem/3`, `read_private_key_pem/3`, and
+`write_private_key_pem/3`.
+
+* ADDED: The `crypto` library reads and writes encrypted PKCS #8 private
+keys in DER and PEM formats using PBES2 with PBKDF2-HMAC-SHA-256 and
+AES-256-CBC. Use `encrypted_private_key_der/4-5`,
+`read_encrypted_private_key_pem/4-5`, and
+`write_encrypted_private_key_pem/4-5`.
+
+* ADDED: Version 3 of the `crypto` library's authenticated channel combines
+X-Wing with composite ML-DSA-65 and Ed25519 identity signatures. Use
+`[kem(xwing), signature(mldsa65_ed25519)]` on both peers with fresh
+composite identities. The version 1 message format is unchanged.
+
+* ADDED: The `crypto` library's `mldsa65_ed25519` object implements
+`signature_protocol` for RFC 10073 composite ML-DSA-65 and Ed25519
+signatures with SHA-512. Both components must verify. The object supports
+application contexts and optional deterministic signing on backends with
+unbounded integers.
+
+* ADDED: Pure ML-DSA-65 signatures (FIPS 204) to the `crypto` library on
+backends with unbounded integers. The `mldsa65` object implements
+`signature_protocol` with 32-byte private seeds. Signing is hedged by
+default. The `sign/4` and `verify/4` predicates support application
+contexts, and `sign/4` also supports deterministic signing.
+
+* ADDED: The `crypto` library's `signature_protocol` defines a common
+interface for key generation, public key derivation, signing, verification,
+and key and signature sizes. The new `ed25519` object implements this
+protocol on backends with unbounded integers.
+
+* ADDED: Version 2 of the `crypto` library's authenticated channel uses
+ephemeral X-Wing key establishment, Ed25519 signatures, and mutual key
+confirmation. Pass `[kem(xwing)]` to both `authenticated_channel_initiate/5`
+and `authenticated_channel_accept/6`. The original arities and the new
+arities with an empty options list select version 1.
+
+* ADDED: The `crypto` library's `kem_protocol` defines a common interface for
+key generation, public key derivation, encapsulation, decapsulation, and
+queries about key, ciphertext, and shared secret sizes in bytes. The
+`mlkem768` and `xwing` objects implement this protocol on backends with
+unbounded integers.
+
+* ADDED: Standalone ML-KEM-768 support to the `crypto` object through
+`mlkem768_keypair/2`, `mlkem768_public_key/2`, `mlkem768_encapsulate/3`,
+and `mlkem768_decapsulate/3`. Private keys are 64-byte seeds.
+
+* ADDED: X-Wing hybrid key encapsulation to the `crypto` library on backends
+with unbounded integers. The new `xwing_keypair/2`, `xwing_public_key/2`,
+`xwing_encapsulate/3`, and `xwing_decapsulate/3` predicates combine
+ML-KEM-768 and X25519.
+
+* ADDED: The `hashes` library's `shake128/1` and `shake256/1` objects
+implement the new `hash_xof_protocol`. Use `digest/2` for raw bytes or
+`final_xof_state/2` and `squeeze/4` to read successive chunks of output.
 
 * ADDED: New `multioptions` library for handling multiple named sets of
 options for object predicates.
@@ -192,23 +325,28 @@ SPARQL queries to remote endpoints and returning decoded SPARQL Results JSON.
 * ADDED: New `sparql_engine` library providing a parser and algebra evaluator
 over `rdf_store` objects for local queries and updates.
 
-* ADDED: New `rdf_store_estimate_protocol` optional protocol to the
-`rdf_protocols` library for estimating triple and quad pattern cardinalities.
-Also updated the `rdf_term_protocol` protocol to document and accept using the
-selected atom, character-list, or code-list representation for literal lexical
-forms.
+* ADDED: The `rdf_protocols` library's optional
+`rdf_store_estimate_protocol` provides `estimate/2` for estimating triple
+and quad pattern cardinalities.
 
 * ADDED: New `rdf_store_atomic_protocol` protocol to the `rdf_protocols`
 library and its implementation in the `rdf_store` library, providing
 consistent snapshots, grouped changes, and transactions with rollback and
 isolation from concurrent store protocol reads and updates.
 
-* ADDED: Support for running W3C tests to the `rdf_json_ld` library.
+* ADDED: W3C test suites with separate `tester_w3c.lgt` drivers for the
+`json_ld` and `rdf_json_ld` libraries.
 
 * ADDED: The `http_core` library supports deferred response bodies backed
 by chunk producers. The `http_server_core` library writes and flushes each
 chunk as it becomes available, using chunked framing for HTTP/1.1 and close
 delimiting for HTTP/1.0. HEAD responses write only the headers.
+
+* ADDED: Deferred HTTP response producers can supply a cleanup callback. The
+HTTP server passes it the latest producer state on completion or abort,
+including after a disconnect. HTTP dispatch, routing, middleware, REST
+validation, OpenAPI inference and examples, and OpenAI media negotiation
+also release deferred bodies they discard or replace.
 
 * ADDED: The `http_sse::response_body/3` predicate builds a deferred HTTP
 response body from an SSE service handler.
@@ -219,9 +357,14 @@ file payload and derives the full file range from its size.
 * ADDED: The `http_client` and `http_client_core` libraries support
 file-backed downloads for fixed-length, chunked, and close-delimited
 responses. The transport stages the download in the destination's parent
-directory and replaces the destination after a successful transfer. The parent
-directory must exist and be writable even when replacing a writable file.
-Buffered error responses use media-type decoding by default.
+directory and replaces the destination after a successful transfer. The
+directory must exist and be writable. The response retains derived
+properties without keeping the downloaded bytes in memory. Buffered error
+responses use media-type decoding by default.
+
+* ADDED: The `s3` library supports the HTTP `response_file/1` property for
+downloads. It rejects conflicting destinations and requires buffered
+responses for bucket listings, object listings, and copies.
 
 * ADDED: The `http_client_core` library's `exchange/4` predicate supports
 the `response_body(raw)` request property to keep buffered response payloads
@@ -244,35 +387,129 @@ provides `authority_endpoint/4` and `ip_literal_host/1` protected predicates
 for extracting a host and optional port from a URL authority and detecting
 IP-literal hosts.
 
-* ADDED: The `http_client_core` predicates `response_body_cursor/2` and
-`read_body_byte/4` consume fixed-length, chunked, and close-delimited
-response bodies incrementally. The `read_response_entity/3` predicate
-reads a complete response body after its headers.
+* ADDED: The `http_client_core` library's `response_body_cursor/2`,
+`read_body_byte/4`, and `read_body_line/6` predicates consume fixed-length,
+chunked, and close-delimited responses incrementally. Conflicting
+`Content-Length` headers are rejected before opening the body. The
+`read_response_entity/3` predicate reads a complete response body after its
+headers.
 
-* ADDED: The `http_client` library predicates `open_sse/6` and `open/5`
+* ADDED: The `http_client::open_sse/6` and `http_sse::open/5` predicates
 open an SSE stream with an explicit HTTP method and request body. The
-`http_sse` library also provides `parse_event/2` and `generate_event/2`
-for individual SSE records.
+`http_sse` library also provides `parse_event/2` and `generate_event/2` for
+individual SSE records.
 
 * ADDED: The `jwt(Representation)` and `open_id(Representation)` objects
-support `atom`, `chars`, and `codes` for JSON text. The existing objects
-default to atoms. All three OpenID representations share the JWKS cache
-and validate options in the caller's representation.
+support `atom`, `chars`, and `codes` for JSON text. The existing objects use
+atoms. All three OpenID representations share the JWKS cache. Header and
+claim names must use the selected representation.
 
-* IMPROVED: The RDF libraries with representation-parametric term, graph,
-dataset, store, syntax, isomorphism, and canonicalization implementations.
-Literal lexical forms can use atoms, character lists, or Unicode scalar code
-lists; the existing non-parametric interfaces continue to use atoms. Explicit
-UTF-8 conversion supports code-list literals containing U+0000 on backends
-without Unicode support. Added a `rdf_text` object for literal text validation
-and conversion between representations and native document codes. Also added
-representation-aware RDF types and generators and tests for the supported
-representations.
+* ADDED: The `jwt_jwks::validate/2` predicate returns a JWK Set with
+unusable keys removed. The `validate/3` predicate also prepares eligible
+RS256 and ES256 public keys in set order.
 
-* IMPROVED: The `rdf_store` library dynamic storage to maintain per-key
-cardinality counts and select the most selective available index for
-matching. It implements the new estimate protocol and supports indexing
-literals represented using codes(Codes).
+* ADDED: The `jwt::verify_with_key_source/5` and
+`open_id_jwt(Representation)::verify_id_token_with_key_source/5` predicates
+accept trusted callbacks that select verification keys. Callbacks can return
+a list of keys, `jwks(Representation, Keys)`, or
+`public_keys(Algorithm, PEMs)` for prepared public keys.
+
+* ADDED: Representation parameters for the RDF term, graph, dataset, store,
+syntax, isomorphism, and canonicalization implementations. Literal lexical
+forms can use atoms, character lists, or Unicode scalar code lists. The
+existing non-parametric interfaces continue to use atoms. The new
+`rdf_text/1` object validates and converts literal text. RDF types and
+generators also support the selected representation.
+Explicit UTF-8 conversion supports code-list literals containing U+0000
+on backends without Unicode support.
+
+* ADDED: The `xsd_datatypes` library provides predicates for subtype checks,
+numeric promotion, integer and decimal arithmetic, floating-point arithmetic
+including infinities, NaN, and signed zero, and `dateTime` timezone
+adjustment.
+
+* ADDED: Selectable atom, character-list, and code-list representations for
+decoded body text and form values in the HTTP core, client, server, socket
+and process transports, and multipart libraries. The `http_sse` library
+offers the same choices for event data and outbound comments. The existing
+non-parametric objects use atoms. Empty form values supplied as lists are
+preserved on backends that also treat the empty list as an atom. Use ASCII
+text on backends without Unicode support.
+
+* ADDED: Selectable representations for WebSocket text messages and close
+reasons in direct and callback-driven sessions, including registry-backed
+broadcasts. The `send_text/2` predicate accepts the selected representation.
+The existing non-parametric objects use atoms.
+
+* ADDED: The WebSocket `max_message_length/1` option limits the total
+payload of a text or binary message across all fragments, independently of
+the per-frame limit. The `http_websocket_messages` library provides
+`read_message/3` for reads with explicit options.
+
+* ADDED: The `rest` library's protected `endpoint_route/3` predicate allows
+route enumeration from a validated catalog.
+
+* ADDED: The `open_api` validator accepts normalized multipart requests and
+file-backed or deferred responses for media types with unconstrained schemas.
+
+* ADDED: The `open_ai_client` object's `request/6` predicate accepts a
+caller-managed HTTP connection or pool. Its `open_stream/5` predicate opens
+an incremental Server-Sent Events stream over GET or POST and preserves HTTP
+error response bodies in exceptions. It supports chunked, fixed-length, and
+close-delimited responses.
+
+* ADDED: The `open_ai` client streams file-backed uploads and supports
+`response_file(Path)` to download successful responses directly to disk.
+
+* ADDED: The `open_ai` server accepts `event_stream(Handler, InitialState)`
+from backends and sends Server-Sent Events as they are produced. It checks
+the negotiated media type before starting the stream.
+
+* ADDED: The `s3` library follows continuation tokens when listing buckets
+and accepts `max_buckets/1` to set the page size. On AWS endpoints, the
+default is 1000 buckets per page.
+
+* ADDED: The `open_id` library's `expected_subject/1` option lets callers
+check the UserInfo subject against the subject of a verified ID token.
+
+* ADDED: The `http_process_transport` library's `verify_peer(true)` option
+checks the server certificate chain and endpoint hostname or IP address for
+TLS connections and pools. It defaults to `false`. Requesting peer
+verification with explicit or default TCP transport raises a consistency
+error.
+
+* ADDED: The `http_core` library decodes `application/n-triples`,
+`application/n-quads`, `application/trig`, and `application/rdf+xml` message
+bodies as text.
+
+* ADDED: The `http_core` codecs support the audio, ZIP, and SDP media types
+used by the `open_ai` catalog. Audio and ZIP bodies preserve the original
+bytes. SDP text defaults to UTF-8.
+
+* ADDED: The `http_sse` library accepts an initial UTF-8 byte order mark and
+excludes it from the first field's byte limit.
+
+* ADDED: The `open_api_provider_protocol` protocol defines an optional
+`validation_operations/2` predicate for looking up operation descriptors by
+identifier.
+
+* ADDED: Generated `open_ai` OpenAPI documents include query parameters from
+the pinned specification, including pagination, filters, and Responses
+streaming options.
+
+* IMPROVED: Extended support for bounded-integer backends in the Gravatar,
+HTTP, WebSocket, MQTT, OpenAI, REST, and S3 libraries. Availability depends
+on backend support for the required hashes and sockets.
+
+* IMPROVED: The `ipv6//1` non-terminal of the `grammars` library's
+`ip_grammars/1` object accepts groups of one to four hexadecimal digits,
+compressed addresses (e.g., `2001:db8::1`), and addresses with an embedded
+IPv4 address (e.g., `::ffff:192.0.2.1`).
+
+* IMPROVED: The `rdf_store` library's dynamic storage maintains per-key
+cardinality counts and selects the most selective available index for
+matching. It implements `rdf_store_estimate_protocol` and indexes literal
+text in all three representations.
 
 * IMPROVED: The `rdf_syntax` library with shared grammar rules for prefixed
 names and support for the updated RDF literal text representation. Fixed
@@ -302,12 +539,11 @@ labels, and relative IRIs on backends without Unicode support, with tests for
 these cases and syntax error columns.
 
 * IMPROVED: The `json_ld` library to preserve code-list string values that
-cannot be represented as atoms during JSON-LD processing, and to decode UTF-8
-explicitly when loading documents on backends without Unicode support. Fixed
-JSON literal handling, empty flattened graphs, and framing nodes with indexes
-across graphs. Optimized value accumulation, graph assembly, prefix lookup,
-and context reuse. Added W3C test suites and separate `tester_w3c.lgt` drivers
-for the `json_ld` and `rdf_json_ld` libraries.
+cannot be represented as atoms during JSON-LD processing, and to decode
+UTF-8 explicitly when loading documents on backends without Unicode support.
+Fixed JSON literal handling, empty flattened graphs, and framing nodes with
+indexes across graphs. Optimized value accumulation, graph assembly, prefix
+lookup, and context reuse.
 
 * IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
 and SHA-512 on bounded-integer backends with sufficient integer range. The
@@ -315,24 +551,16 @@ SHA-384 and SHA-512 implementations use pairs of 32-bit words. Also fixed
 32-bit rotation operations to avoid overflowing intermediate values and added
 tests for standard vectors, padding boundaries, and incremental hashing.
 
-* IMPROVED: The `hmac` library tests with RFC 4231 SHA-384 and SHA-512
-test vectors. These algorithms are also available for HMAC on additional
-bounded-integer backends through the hashes library changes.
+* IMPROVED: The `hmac` library tests now include RFC 4231 SHA-384 and
+SHA-512 vectors. The `hashes` library changes extend HMAC support to more
+bounded-integer backends. On these backends, the `otp` library can use
+SHA-1, SHA-256, and SHA-512 for HOTP and TOTP.
 
-* IMPROVED: The `xsd_datatypes` library with subtype checks, numeric type
-promotion, integer and decimal arithmetic, floating-point arithmetic
-including infinities, NaN, and signed zero, and dateTime timezone
-adjustment. Also improved single-precision rounding and XSD duration
-comparison, and expanded the tests for numeric and temporal operations.
+* IMPROVED: Single-precision rounding and XSD duration comparison in the
+`xsd_datatypes` library. Expanded the numeric and temporal tests.
 
-* IMPROVED: Portability of the `dates`, `dictionaries`, and `uuid` libraries.
-
-* IMPROVED: The HTTP core, client, server, socket and process transports, and
-multipart libraries now support selectable atom, character-list, and code-list
-representations for decoded body text and form values. The `http_sse` library
-provides the same choices for event data and outbound comments and validates
-each complete event before writing it. The existing non-parametric objects
-use atoms. Use ASCII text on backends without Unicode support.
+* IMPROVED: Portability of the `dates`, `dictionaries`, and `uuid` libraries
+on backends without the `div` arithmetic function.
 
 * IMPROVED: The `http_client_core` and `http_server_core` stream readers
 parse start lines, headers, and chunk framing once and pass the body bytes
@@ -349,75 +577,43 @@ multipart file parts to binary output streams. It computes multipart
 content lengths without reading the file contents into memory.
 
 * IMPROVED: The `http_core` and `http_server_core` libraries stream chunked
-file-backed responses without buffering the file. The `http_sse` reader
-uses the `http_client_core` body line reader to reduce overhead on fixed
-and chunked streams while delivering records as they arrive.
+file-backed responses without buffering the file. The `http_sse` reader uses
+the `http_client_core` body line reader for fixed-length and chunked streams
+and delivers records as they arrive.
 
 * IMPROVED: The socket and process transports reserve a pool slot before
 opening a connection outside the pool lock and release the reservation if
 the open fails. Socket listener pools accept the next connection as soon as
 any worker finishes.
 
-* IMPROVED: The `http_websocket` and `http_websocket_service` libraries now
-support selectable representations for text messages and close reasons in
-direct and callback-driven sessions, including registry-backed broadcasts.
-The `send_text/2` convenience accepts the selected payload representation.
-The existing convenience objects use atoms.
-
-* IMPROVED: WebSocket message, session, and service reads support an
-independent `max_message_length/1` option for the total payload of a text
-or binary message, including all fragments. Live reads reuse validated frame
-data and carry the byte count across interleaved control messages. Message
-reassembly skips empty continuation payloads. Outbound messages are validated
-and encoded once before writes or broadcasts. Frame writers stream validated
-payloads, and registry queues append entries without rewriting pending
-messages.
-
-* IMPROVED: The `options` library linter check to only apply when the
-`options` category is imported or extended.
+* IMPROVED: WebSocket reads reuse validated frame data and keep the message
+byte count across interleaved control messages. Reassembly skips empty
+continuation payloads. Outbound messages are validated and encoded once
+before writes or broadcasts. Frame writers stream validated payloads, and
+registry queues append entries without rewriting pending messages.
 
 * IMPROVED: The `rest` library enumerates the catalog once when deriving
 routes and checking endpoint identifiers for duplicates. Lookups by identifier
 check only the matching descriptors, reducing the cost of request dispatch
 and OpenAPI operation derivation.
 
-* IMPROVED: The `rest` library accepts route enumeration from a validated
-catalog. The `open_ai` server checks catalog identifiers when the catalog
+* IMPROVED: The `open_ai` server checks catalog identifiers when the catalog
 loads and matches incoming requests directly against its route facts.
 
 * IMPROVED: The `open_api` validator avoids copying raw request bodies and
 reuses binary byte lists during schema validation.
 
-* IMPROVED: The `open_api` validator accepts deferred response bodies for
-declared media types with unconstrained schemas without calling the producer.
-
-* IMPROVED: The `open_ai` client supports caller-managed HTTP connections
-and pools and incremental Server-Sent Events over GET and POST. SSE readers
-handle chunked, fixed-length, and close-delimited response bodies.
-
-* IMPROVED: The `open_ai` client streams file-backed uploads and supports
-`response_file(Path)` for downloading successful responses directly to disk.
-
-* IMPROVED: The `open_ai` server accepts `event_stream(Handler, InitialState)`
-from backends and sends Server-Sent Events as they are produced.
-
-* IMPROVED: The `s3` library's default HTTPS transport verifies server
-certificates and endpoint identities. When constructing AWS endpoints, the
-client defaults to path-style addressing for dotted bucket names. Bucket
-listings follow continuation tokens, use 1000 buckets per page by default
-on AWS endpoints, and accept `max_buckets/1` to set the page size. The client
-handles UTF-8 keys and query values, decodes URL-encoded object listings, and
-improves S3 XML parsing. It normalizes signed header values and reports HTTP
-status and available S3 error details, including errors embedded in HTTP 200
-copy responses.
+* IMPROVED: The `s3` library handles UTF-8 keys and query values, decodes
+URL-encoded object listings, and improves S3 XML parsing. It normalizes
+signed header values and reports HTTP status and available S3 error details,
+including errors embedded in HTTP 200 copy responses.
 
 * IMPROVED: The `s3` library's `get_object/5` streams object bytes to disk
 with the standard HTTP transports and replaces the destination after the
 transfer succeeds. The destination's parent directory must exist and be
-writable even when replacing an existing writable file. `put_object/6` honors
-an explicit `Content-Type`. S3 signing hashes `file(Path)` and
-`file(Path, Offset, Length)` payloads in bounded chunks.
-See the [S3 limitations](library/s3/NOTES.md#current-limitations) for path
+writable. S3 signing hashes `file(Path)` and `file(Path, Offset, Length)`
+payloads in bounded chunks. See the
+[S3 limitations](library/s3/NOTES.md#current-limitations) for path
 expansion, destination symlinks, and file permissions.
 
 * IMPROVED: The `s3` library's sessions reuse HTTP connections and keep up
@@ -425,7 +621,7 @@ to eight idle pools available for reuse. They close the least recently
 used idle pool while other sessions continue to run. Each later pooled
 exchange retries at most one failed pool closure. When the transport reports
 a disconnected pooled connection, the session can retry a `GET` or `HEAD`
-exchange once. `s3_session::close/1` throws
+exchange once. `s3_session(HTTPTransport)::close/1` throws
 `permission_error(close, s3_session, Session)` while the session has an active
 HTTP exchange or is closing an idle pool. The session remains open, and callers
 can retry once the operation finishes.
@@ -444,11 +640,28 @@ up each listed extension. Both changes avoid quadratic scans.
 
 * IMPROVED: The `open_id` library decodes each ID token once, including
 during key rotation. Its bounded JWKS cache shares concurrent fetches for
-matching requests and limits refreshes triggered by unknown keys.
+matching requests, prepares public keys once per entry, and limits refreshes
+triggered by unknown keys.
 
-* IMPROVED: The `open_id` library prepares public keys once per JWKS cache
-entry and verifies tokens against caller-supplied key sets in their original
-text representation. Uncached JWKS retrieval skips PEM generation.
+* IMPROVED: The `open_ai` catalog validates required request bodies and
+describes multipart, binary, audio, and event-stream media types.
+
+* UPDATED: The `crypto` library's `random_bytes/2` uses `secure_random` when
+available. At load time, it seeds the independent `crypto_random` fallback
+generator using BLAKE2s, eight timing samples, and the process ID when
+available. Post-quantum operations and PBES2 encryption that require secure
+randomness never use this fallback.
+
+* UPDATED: Renamed the `crypto` library's `ed25519` category to
+`crypto_ed25519`. The `crypto::ed25519_*` predicates retain their names and
+arities.
+
+* UPDATED: The `http_websocket_session` library uses the new `multioptions`
+library to handle named sets of options.
+
+* UPDATED: The `rdf_protocols` library's `rdf_term_protocol` now accepts
+literal lexical forms in the text representation selected by the
+implementation.
 
 * UPDATED: Refactored the `jwt` library to use the new `der` library to
 encode RSA and P-256 public keys and convert raw ES256 signatures for
@@ -465,6 +678,20 @@ and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
 exceptions they propagate from `http_core` request validation and from
 `http_process_transport` connection and pool setup.
 
+* FIXED: The `crypto` library's `authenticated_channel_accept/5` and
+`authenticated_channel_finalize/3` predicates could bind an unbound
+version field to `1` when processing an offer or response.
+
+* FIXED: The `crypto` library's `ed25519_verify/3` predicate now fails for
+malformed byte lists. Previously, a non-integer element could cause an
+arithmetic error.
+
+* FIXED: The `options` library linter could report warnings for entities
+that neither imported nor extended the `options` category.
+
+* FIXED: The `s3` library's `put_object/6` now honors an explicit
+`Content-Type`.
+
 * FIXED: The `gravatar` library now hashes the UTF-8 bytes of email addresses,
 producing the correct hashes for addresses with non-ASCII characters. Email
 normalization trims ASCII whitespace and lowercases only ASCII letters.
@@ -474,9 +701,10 @@ for invalid Base64URL segment lengths or invalid UTF-8 in the header or claims.
 Both `decode/3` and `decode/5` reject padding and invalid Base64URL characters
 in the signature segment.
 
-* FIXED: The `jwt` library rejects failed signature checks, malformed key IDs,
-and public keys of the wrong type for the signature algorithm. Tokens expire
-at the exact expiration boundary, including clock skew.
+* FIXED: The `jwt` library could report success after OpenSSL signature
+verification failed. It now also rejects malformed key IDs and public keys
+of the wrong type for the signature algorithm. Tokens expire at the exact
+expiration boundary, including clock skew.
 
 * FIXED: The `jwt` library checks each `claim_policy/1` rule before decoding
 the token and requires every `openssl_arguments/1` element to be an atom.
@@ -491,38 +719,28 @@ check registered string and audience types before applying policies.
 `validate_claim/3` also validates options and applies the default clock skew.
 
 * FIXED: The `jwt` and `open_id` libraries distinguish the JSON strings
-`"{}"` and `"[]"` from empty objects and arrays when validating key IDs,
-key types, discovery metadata, OpenID claims, and token responses.
-Existing predicates still return strings as atoms.
+`"{}"` and `"[]"` from empty objects and arrays when validating key IDs, key
+types, discovery metadata, OpenID claims, and token responses.
 
 * FIXED: When signing with atoms, `jwt` encodes `kid`, `iss`, `sub`, and
-`jti` as strings even for `'{}'` and `'[]'`. Signing rejects mixed text
-representations for header and claim names to prevent duplicate JSON names.
+`jti` as JSON strings even for `'{}'` and `'[]'`.
 
 * FIXED: The `jwt` library rejects duplicate JWK Set members and filters
 out undersized `HS256` keys, keys with non-string `kid`, `alg`, or `use`
 members, and keys with invalid or repeated `key_ops` values. Key selection
 matches IDs exactly and honors `use` and `key_ops`.
 
-* FIXED: The `jwt` library rejects unbound or incorrectly represented member
-names in supplied headers and JWK Sets. Member lookup no longer binds
-variables in member names.
+* FIXED: The `jwt` library rejects unbound member names in supplied headers
+and JWK Sets. Member lookup no longer binds variables in member names.
 
-* FIXED: The `open_id` library verifies HTTPS peers by default and tightens
-discovery, authorization callback, PKCE, and token validation. It accepts
-only `RS256` and `ES256` ID tokens, requires explicit trust for additional
-audiences, and rejects duplicate members in discovery metadata, token
-responses, and UserInfo responses.
-It checks that subjects and tokens, including optional ID and refresh
-tokens, are nonempty strings. It can match the UserInfo subject against
-the verified ID token.
+* FIXED: The `open_id` library tightens discovery, authorization callback,
+PKCE, and token validation. It rejects duplicate members in discovery
+metadata, token responses, and UserInfo responses. It checks that subjects
+and tokens, including optional ID and refresh tokens, are nonempty strings.
 
 * FIXED: The `open_id` library reports malformed JSON and invalid UTF-8
 in successful HTTP responses as `domain_error(open_id_json_response, Body)`,
 preserving the original response body.
-
-* FIXED: OpenID verification preserves the key representation and prepared
-PEM keys returned by trusted callbacks using `jwks/2` or `public_keys/2`.
 
 * FIXED: The `http_core` library emits explicit `binary(Bytes)` body
 payloads byte for byte, regardless of the declared media type.
@@ -530,18 +748,12 @@ payloads byte for byte, regardless of the declared media type.
 * FIXED: The `http_core` library now raises a consistency error when chunked
 transfer encoding is specified for an outgoing HTTP/1.0 request.
 
-* FIXED: The `http_process_transport` library now raises a consistency error
-when a connection or pool requests `verify_peer(true)` with explicit or default
-TCP transport.
-
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`
 property. When a form has no declared charset, each field name or value that
 fails UTF-8 decoding falls back to its percent-decoded octets. Unsupported
 declared charsets are rejected. Invalid or truncated percent escapes and
-malformed text in a supported declared charset raise a syntax error. Empty
-form values supplied as lists are preserved on backends that also treat the
-empty list as an atom.
+malformed text in a supported declared charset raise a syntax error.
 
 * FIXED: HTTP serialization to reject start lines, headers, and bodies that
 cannot be serialized as bytes before writing any part of the message to a
@@ -563,10 +775,10 @@ terminating chunk on chunked `205` responses.
 and serves the full representation when `If-Range` supplies a weak validator,
 including the generated `Last-Modified` timestamp.
 
-* FIXED: The `http_sse` library to accept lone carriage returns as line
-endings and normalize outbound event data and comments to line feeds. When
-receiving malformed UTF-8, the library closes the handle and raises a syntax
-error.
+* FIXED: The `http_sse` library accepts lone carriage returns as line
+endings and normalizes outbound event data and comments to line feeds. It
+validates each complete event before writing it. On receipt of malformed
+UTF-8 it closes the handle and raises a syntax error.
 
 * FIXED: The `http_multipart` library to retain empty fields and zero-byte
 file uploads when extracting values from parsed multipart form data.
@@ -589,112 +801,56 @@ their documented session-opening and serving predicates.
 * FIXED: WebSocket frame reads and rolling socket listener shutdown to
 complete deterministically on XVM.
 
-* FIXED: The `http_core` library to interpret `application/n-triples`,
-`application/n-quads`, `application/trig`, and `application/rdf+xml` message
-bodies as text when parsing HTTP messages.
-
-* FIXED: The `http_core` codecs handle the audio, ZIP, and SDP media types
-declared by the `open_ai` catalog. Audio and ZIP bodies preserve the original
-bytes. SDP text defaults to UTF-8.
-
-* FIXED: The `http_server_core` library applies chunked framing to deferred
-and file-backed responses for both text and token-list forms of the
-`Transfer-Encoding` header, regardless of token case.
+* FIXED: The `http_server_core` library recognizes chunked framing for
+file-backed responses with either text or token-list `Transfer-Encoding`
+header values, regardless of token case.
 
 * FIXED: The `http_client_core` library reports malformed response headers
-and chunk trailers as stream errors so SSE clients close the connection.
-File-backed downloads now retain derived response properties without
-keeping the entity bytes in memory.
+and chunk trailers as stream errors. It also rejects conflicting
+`Content-Length` headers in HEAD responses.
 
-* FIXED: The `http_sse` parser preserves the literal event name `none`
-when reading events, including those generated by `open_ai`.
-
-* FIXED: The `http_core`, `http_server_core`, and `http_sse` libraries
-support optional cleanup callbacks for deferred response producers. The
-HTTP server calls them with the latest producer state on completion or
-abort, including after a client disconnects.
+* FIXED: The `http_sse` parser preserves the literal event name `none` and
+treats an empty event name as the default event type.
 
 * FIXED: The `http_router` library uses the most specific matching
 `Accept` range to determine each media type's quality and honors explicit
 `q=0` exclusions when a wildcard also matches.
 
-* FIXED: The `http_client_core` library rejects conflicting
-`Content-Length` headers before opening an incremental response body or
-returning a HEAD response.
-
-* FIXED: The `http_router` library releases deferred bodies returned by
-OpenAPI inference probes. The `http_router` and `rest` libraries release
-deferred bodies when middleware or a validation hook returns an invalid
-replacement response.
-
-* FIXED: The `http_sse` library removes an initial UTF-8 byte order mark
-before applying the first field's byte limit.
-
 * FIXED: The `http_client` library preserves HTTP error response bodies in
-exceptions raised when opening an SSE stream. The `http_sse` parser treats
-an empty event name as the default event type and accepts an initial UTF-8
-byte order mark.
+exceptions raised when opening an SSE stream. SSE clients close the
+connection on malformed response headers or chunk trailers.
 
 * FIXED: The `http_router` library derives the matching OpenAPI descriptor
 for request and response validation without calling route handlers to infer
-schemas. The `open_api` validator also accepts normalized multipart
-requests and file-backed responses for media types with unconstrained
 schemas.
 
 * FIXED: The `open_ai` library generates valid local OpenAPI documents and
 keeps Bearer security declarations consistent with the server authentication
-policy. The catalog validates required request bodies and covers multipart,
-binary, audio, and event-stream media types. The client encodes path
-parameters and rejects ambiguous credential headers. The catalog excludes
-retired self-serve fine-tuning operations.
+policy. The client encodes path parameters and rejects ambiguous credential
+headers.
 
 * FIXED: The `open_ai` server decodes percent-encoded path parameters before
-dispatching to the backend and rejects successful responses with the wrong
-media type when Server-Sent Events are negotiated. The streaming client
-preserves HTTP error response bodies in stream-opening exceptions.
-
-* FIXED: Removed 45 retired Assistants, Evals, and Videos operations from
-the `open_ai` catalog. The client, server routes, and generated OpenAPI
-documents now expose the remaining 103 operations.
-
-* FIXED: Generated `open_ai` OpenAPI documents include query parameters
-from the pinned specification, including pagination, filters, and Responses
-streaming options.
-
-* FIXED: The `open_ai` server rejects successful backend responses whose
-media type the client excludes, including SSE responses to JSON-only
-requests.
-
-* FIXED: The `rest` and `open_ai` libraries release deferred response
-resources when OpenAPI validation or media negotiation discards the body.
-The `rest` library also releases the body if a validation hook throws.
-The `http_router` library releases deferred bodies discarded by response
-middleware.
+dispatching to the backend and rejects successful responses whose media type
+the client excludes.
 
 * FIXED: The `rest` library now reports an invalid REST result when an action
 succeeds without binding its result. Path parameter lookup consistently uses
 the first occurrence of a repeated name. The JSON body helpers reject malformed
 object members and open arrays without binding the request payload.
 
-* FIXED: OpenAPI response examples release deferred bodies after use.
-HTTP dispatch, REST normalization, request middleware, and route
-authorization release deferred bodies in rejected responses. The
-`open_ai` server also releases deferred bodies when SSE response
-construction or media negotiation fails.
+* FIXED: On backends without Unicode support, the `rdf` library now decodes
+UTF-8 atom contents before validating IRIs, datatype IRIs, and blank-node
+labels.
 
-* FIXED: The `rdf` library to decode UTF-8 atom contents before validating
-IRIs, datatype IRIs, and blank-node labels on backends without Unicode
-support. 
-
-* FIXED: The `s3` library rejects mismatches between an AWS regional endpoint
-and the signing region, and rejects virtual-hosted addressing for IP endpoints
-or dotted buckets on AWS HTTPS endpoints. Listing and copy operations require
-buffered responses. Downloads reject conflicting destinations, and copies reject
+* FIXED: The `s3` library rejects mismatches between an AWS regional
+endpoint and the signing region, and rejects virtual-hosted addressing for
+IP endpoints or dotted buckets on AWS HTTPS endpoints. Copy requests reject
 a caller-supplied `x-amz-copy-source` header.
 
-* FIXED: On Windows, the `os` library predicate `resolve_command_path/2` now
-tries the extensions in the `PATHEXT` environment variable only for commands
-without an extension.
+* FIXED: On Windows, the `os` library's `resolve_command_path/2` predicate
+now tries extensions from `PATHEXT` only for commands without an extension.
+It can also resolve commands by their exact names when `PATHEXT` is
+undefined.
 
 Tools
 -----
@@ -709,9 +865,9 @@ PlantUML 1.2026.3 or later.
 applicable styles in Graphviz DOT and D2 SVG files for publishing or copying
 without requiring the `diagrams.css` file.
 
-* UPDATED: The `lgt2svg.sh` and `lgt2svg.ps1` to also convert PlantUML `.puml`
-files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
-`-f` option selects other formats supported by PlantUML.
+* ADDED: The `lgt2svg.sh` and `lgt2svg.ps1` scripts convert PlantUML `.puml`
+files using PlantUML 1.2026.3 or later. SVG is interactive by default, and
+the `-f` option selects other formats supported by PlantUML.
 
 * FIXED: The `diagrams` tool D2 exporter now quotes empty group labels and
 tooltips so D2 can render diagrams with unnamed groups.

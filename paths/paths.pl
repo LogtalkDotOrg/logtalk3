@@ -407,6 +407,7 @@ logtalk_library_path(s3, library('s3/')).
 logtalk_library_path(sampling_protocols, library('sampling_protocols/')).
 logtalk_library_path(sat, library('sat/')).
 logtalk_library_path(schulze_ranker, library('schulze_ranker/')).
+logtalk_library_path(secure_random, library('secure_random/')).
 logtalk_library_path(sequential_pattern_mining_protocols, library('sequential_pattern_mining_protocols/')).
 logtalk_library_path(sets, library('sets/')).
 logtalk_library_path(sgd_classifier, library('sgd_classifier/')).

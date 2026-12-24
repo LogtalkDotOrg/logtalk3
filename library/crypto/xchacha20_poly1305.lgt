@@ -146,7 +146,7 @@
 		append(Ciphertext, Tag, CiphertextAndTag),
 		xchacha20_subkey_and_nonce(Key, Nonce, SubkeyWords, ChachaNonceWords),
 		aead_chacha20poly1305_compute_tag(SubkeyWords, ChachaNonceWords, AAD, Ciphertext, ComputedTag),
-		@constant_time_equal(ComputedTag, Tag),
+		::constant_time_equal(ComputedTag, Tag),
 		chacha20_encrypt(SubkeyWords, 1, ChachaNonceWords, Ciphertext, Plaintext).
 
 	xchacha20_poly1305_encrypt(Key, Nonce, AAD, Plaintext, CiphertextAndTag) :-

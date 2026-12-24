@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-21,
+		date is 2026-12-21,
 		comment is 'Unit tests for the "crypto" library implementation of Ed25519.'
 	]).
 
@@ -46,6 +46,7 @@
 	]).
 
 	cover(crypto).
+	cover(crypto_ed25519).
 	cover(ed25519).
 
 	setup :-
@@ -56,6 +57,74 @@
 
 	cleanup :-
 		retractall(ed25519_test_vector_(_, _)).
+
+	% signature_protocol tests
+
+	test(crypto_ed25519_category, true) :-
+		complements_object(crypto_ed25519, crypto).
+
+	test(crypto_ed25519_protocol, deterministic(Sizes == sizes(32, 32, 64))) :-
+		conforms_to_protocol(ed25519, signature_protocol),
+		ed25519::private_key_size(Private),
+		ed25519::public_key_size(Public),
+		ed25519::signature_size(Signature),
+		Sizes = sizes(Private, Public, Signature).
+
+	test(crypto_ed25519_protocol_vector, deterministic) :-
+		% RFC 8032 section 7.1, TEST 1
+		ed25519_test_vector(ExpectedKey, ExpectedSignature),
+		hex_bytes('9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60', Seed),
+		ed25519::public_key(Seed, PublicKey),
+		PublicKey == ExpectedKey,
+		ed25519::sign(Seed, [], Signature),
+		Signature == ExpectedSignature,
+		ed25519::verify(PublicKey, [], Signature).
+
+	test(crypto_ed25519_protocol_round_trip, deterministic) :-
+		ed25519::keypair(Seed, PublicKey),
+		length(Seed, 32),
+		ed25519_public_key(Seed, Derived),
+		Derived == PublicKey,
+		ed25519::sign(Seed, [0,128,255], Signature),
+		ed25519_verify(PublicKey, [0,128,255], Signature).
+
+	test(crypto_ed25519_protocol_reverse_round_trip, deterministic) :-
+		ed25519_keypair(Seed, PublicKey),
+		ed25519_sign(Seed, [72,105], Signature),
+		ed25519::verify(PublicKey, [72,105], Signature),
+		\+ ed25519::verify(PublicKey, [72,106], Signature).
+
+	test(crypto_ed25519_protocol_bad_seed, error(type_error(list(byte, 32), []))) :-
+		ed25519::public_key([], _).
+
+	test(crypto_ed25519_protocol_bad_message, error(domain_error(byte, 256))) :-
+		hex_bytes('9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60', Seed),
+		ed25519::sign(Seed, [256], _).
+
+	test(crypto_ed25519_protocol_malformed_inputs, deterministic) :-
+		ed25519_test_vector(PublicKey, Signature),
+		\+ ed25519::verify([], [], Signature),
+		\+ ed25519::verify(PublicKey, [], []),
+		\+ ed25519::verify(PublicKey, [256], Signature),
+		PublicKey = [_| KeyTail],
+		\+ ed25519::verify([foo| KeyTail], [], Signature),
+		Signature = [_| SignatureTail],
+		\+ ed25519::verify([_| KeyTail], [], Signature),
+		\+ ed25519::verify(PublicKey, [], [-1| SignatureTail]).
+
+	test(crypto_ed25519_verify_malformed_bytes, deterministic) :-
+		ed25519_test_vector(PublicKey, Signature),
+		PublicKey = [_| KeyTail],
+		Signature = [_| SignatureTail],
+		\+ ed25519_verify([bad| KeyTail], [], Signature),
+		\+ ed25519_verify(PublicKey, [bad], Signature),
+		\+ ed25519_verify(PublicKey, [], [bad| SignatureTail]),
+		\+ ed25519_verify(PublicKey, [_], Signature),
+		\+ ed25519_verify(PublicKey, [], [256| SignatureTail]).
+
+	test(crypto_ed25519_sign_context, true(Caught == true)) :-
+		catch(ed25519::sign([], [], _),
+			error(type_error(list(byte, 32), []), logtalk(sign([], [], _), _)), Caught = true).
 
 	% ed25519_keypair/2, ed25519_public_key/2 tests
 

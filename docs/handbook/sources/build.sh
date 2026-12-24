@@ -378,6 +378,7 @@ sed '1,19d' ../../../library/s3/NOTES.md | pandoc -f gfm -t rst -o libraries/s3.
 sed '1,19d' ../../../library/sampling_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/sampling_protocols.rst
 sed '1,19d' ../../../library/sat/NOTES.md | pandoc -f gfm -t rst -o libraries/sat.rst
 sed '1,19d' ../../../library/schulze_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/schulze_ranker.rst
+sed '1,19d' ../../../library/secure_random/NOTES.md | pandoc -f gfm -t rst -o libraries/secure_random.rst
 sed '1,19d' ../../../library/sequential_pattern_mining_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/sequential_pattern_mining_protocols.rst
 sed '1,19d' ../../../library/sets/NOTES.md | pandoc -f gfm -t rst -o libraries/sets.rst
 sed '1,19d' ../../../library/sgd_classifier/NOTES.md | pandoc -f gfm -t rst -o libraries/sgd_classifier.rst

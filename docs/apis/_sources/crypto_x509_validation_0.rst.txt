@@ -1,0 +1,466 @@
+.. index:: single: crypto_x509_validation
+.. _crypto_x509_validation/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_x509_validation``
+==========================
+
+Peer identity verification and offline building and validation of X.509 certificate paths for end entities using explicit CA trust anchors. Implements a restricted profile of RFC 5280 section 6.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:4:4
+| **Date:** 2026-12-24
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`ip_grammars(Format) <ip_grammars/1>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: x509_verify_identity/2
+.. _crypto_x509_validation/0::x509_verify_identity/2:
+
+``x509_verify_identity/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Matches a reference identity against the certificate Subject Alternative Name extension. Fails for a malformed certificate or extension, an absent extension, or no match. Does not verify signatures, dates, usage, revocation, or trust.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_verify_identity(Certificate,Identity)``
+| **Mode and number of proofs:**
+|    ``x509_verify_identity(@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Identity`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Identity`` is ground but not a compound term:
+|        ``type_error(compound,Identity)``
+|    ``Identity`` is a ground compound term but not a supported DNS name or IP address:
+|        ``domain_error(x509_identity,Identity)``
+
+| **Remarks:**
+
+    - DNS names: Use ``dns_name(Name)`` with an atom. Use ASCII letters, digits, hyphens, and dots separating nonempty labels. Labels must start and end with a letter or digit and contain at most 63 characters. The full name must contain a letter and at most 253 characters. Matching ignores ASCII case. Wildcards and subject common names are never used.
+    - IP addresses: Use ``ip_address(Address)`` with an IPv4 or IPv6 atom. Matching compares the address bytes, including for compressed IPv6 input.
+
+| **See also:**
+|    :ref:`crypto_x509_validation/0::x509_validate_path/4`
+
+
+------------
+
+.. index:: x509_validate_path/3
+.. _crypto_x509_validation/0::x509_validate_path/3:
+
+``x509_validate_path/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates an ordered end-entity path at an explicit UTC instant against separately trusted CA certificates. Equivalent to x509_validate_path/4 with an empty options list. Fails for an empty path, no matching anchor, or an invalid or unsupported path. Does not check revocation, match peer identities, or process certificate policies.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_validate_path(Path,TrustAnchors,Time)``
+| **Mode and number of proofs:**
+|    ``x509_validate_path(@list(compound),@list(compound),@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Path`` is not ground:
+|        ``instantiation_error``
+|    ``TrustAnchors`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Path`` is ground but not a list:
+|        ``type_error(list(compound),Path)``
+|    ``TrustAnchors`` is ground but not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``Path`` or ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **Remarks:**
+
+    - Path order: Supply the leaf first, followed by its intermediates. Omit the trust anchor. The selected CA anchor must also be in date and satisfy CA constraints.
+    - Validation time: Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.
+
+| **See also:**
+|    :ref:`crypto_x509_validation/0::x509_validate_path/4`
+|    :ref:`crypto_x509_validation/0::x509_build_path/5`
+
+
+------------
+
+.. index:: x509_validate_path/4
+.. _crypto_x509_validation/0::x509_validate_path/4:
+
+``x509_validate_path/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates an ordered end-entity path at an explicit UTC instant against separately trusted CA certificates. Enforces the requested leaf identity, key usage, and purpose. Fails for an empty path, no matching anchor, or an invalid or unsupported path. The optional crls/1 list enables revocation checking for each non-anchor certificate. Does not process certificate policies.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_validate_path(Path,TrustAnchors,Time,Options)``
+| **Mode and number of proofs:**
+|    ``x509_validate_path(@list(compound),@list(compound),@compound,@list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Path`` is not ground:
+|        ``instantiation_error``
+|    ``TrustAnchors`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``Path`` is ground but not a list:
+|        ``type_error(list(compound),Path)``
+|    ``TrustAnchors`` is ground but not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``Path`` or ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of ``Options`` is not a compound term:
+|        ``type_error(compound,Option)``
+|    ``Options`` is a list of compound terms but contains an unsupported, invalid, or repeated option:
+|        ``domain_error(x509_validation_options,Options)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **Remarks:**
+
+    - Path order: Supply the leaf first, followed by its intermediates. Omit the trust anchor. The selected CA anchor must also be in date and satisfy CA constraints.
+    - Validation time: Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.
+    - Option ``identity(Identity)``: Use ``dns_name(Name)`` or ``ip_address(Address)`` with an atom. The leaf must match the identity using the rules of ``x509_verify_identity/2``.
+    - Option ``key_usage(Usage)``: Requires the leaf Key Usage extension to assert the specified flag.
+    - Option ``extended_key_usage(Purpose)``: Requires a specific purpose permitted by the leaf Extended Key Usage extension and any issuer purpose restrictions.
+    - Option ``crls(CRLs)``: Requires a current, verified, complete direct CRL for each issuer. The highest CRL number takes precedence.
+
+| **See also:**
+|    :ref:`crypto_x509_validation/0::x509_validate_path/3`
+|    :ref:`crypto_x509_validation/0::x509_build_path/6`
+|    :ref:`crypto_x509_validation/0::x509_verify_identity/2`
+
+
+------------
+
+.. index:: x509_build_path/5
+.. _crypto_x509_validation/0::x509_build_path/5:
+
+``x509_build_path/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Builds one valid path from Leaf through zero or more unordered candidate CA certificates to a separately trusted CA at Time. Returns the leaf first and omits the trust anchor. Equivalent to calling ``x509_build_path/6`` with an empty options list. Fails if no path validates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_build_path(Leaf,Candidates,TrustAnchors,Time,Path)``
+| **Mode and number of proofs:**
+|    ``x509_build_path(@compound,@list(compound),@list(compound),@compound,-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Leaf`` is not ground:
+|        ``instantiation_error``
+|    ``Candidates`` is not ground:
+|        ``instantiation_error``
+|    ``TrustAnchors`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Leaf`` is ground but not a compound term:
+|        ``type_error(compound,Leaf)``
+|    ``Candidates`` is ground but not a list:
+|        ``type_error(list(compound),Candidates)``
+|    ``TrustAnchors`` is ground but not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``Candidates`` or ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **See also:**
+|    :ref:`crypto_x509_validation/0::x509_build_path/6`
+|    :ref:`crypto_x509_validation/0::x509_validate_path/3`
+
+
+------------
+
+.. index:: x509_build_path/6
+.. _crypto_x509_validation/0::x509_build_path/6:
+
+``x509_build_path/6``
+^^^^^^^^^^^^^^^^^^^^^
+
+Builds the first path from Leaf to a separately trusted CA that satisfies the checks and options of ``x509_validate_path/4``. Returns the leaf followed by its intermediates in issuer order, omitting the trust anchor. Fails if no path validates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_build_path(Leaf,Candidates,TrustAnchors,Time,Path,Options)``
+| **Mode and number of proofs:**
+|    ``x509_build_path(@compound,@list(compound),@list(compound),@compound,-list(compound),@list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Leaf`` is not ground:
+|        ``instantiation_error``
+|    ``Candidates`` is not ground:
+|        ``instantiation_error``
+|    ``TrustAnchors`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``Leaf`` is ground but not a compound term:
+|        ``type_error(compound,Leaf)``
+|    ``Candidates`` is ground but not a list:
+|        ``type_error(list(compound),Candidates)``
+|    ``TrustAnchors`` is ground but not a list:
+|        ``type_error(list(compound),TrustAnchors)``
+|    An element ``Certificate`` of ``Candidates`` or ``TrustAnchors`` is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of ``Options`` is not a compound term:
+|        ``type_error(compound,Option)``
+|    ``Options`` is a list of compound terms but contains an unsupported, invalid, or repeated option:
+|        ``domain_error(x509_validation_options,Options)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **Remarks:**
+
+    - Search order: At each step, tries the trust anchors first, then explores candidate issuers depth first in input order. Skips unusable certificates and repeated issuer and serial number pairs on the current path.
+    - Validation time: Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.
+    - Options: Use ``identity/1``, ``key_usage/1``, ``extended_key_usage/1``, and ``crls/1`` as for ``x509_validate_path/4``.
+
+| **See also:**
+|    :ref:`crypto_x509_validation/0::x509_build_path/5`
+|    :ref:`crypto_x509_validation/0::x509_validate_path/4`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: x509_reference_name/2
+.. _crypto_x509_validation/0::x509_reference_name/2:
+
+``x509_reference_name/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates a DNS name or IP address and folds ASCII uppercase letters in DNS names to lowercase.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_reference_name(Identity,Normalized)``
+| **Mode and number of proofs:**
+|    ``x509_reference_name(@compound,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: x509_check_path/5
+.. _crypto_x509_validation/0::x509_check_path/5:
+
+``x509_check_path/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks a path using a validated instant, validated requirements and a normalized reference identity. In building mode only the leaf is supplied.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_check_path(Path,Mode,TrustAnchors,Time,Requirements)``
+| **Mode and number of proofs:**
+|    ``x509_check_path(?list,@nonvar,@list(compound),@compound,@compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: authority_matches/3
+.. _crypto_x509_validation/0::authority_matches/3:
+
+``authority_matches/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the authority key identifier and optional issuer name and serial against the signing certificate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authority_matches(Values,IssuerAndSerial,ParentValues)``
+| **Mode and number of proofs:**
+|    ``authority_matches(@list(compound),@compound,@list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: x509_extensions/2
+.. _crypto_x509_validation/0::x509_extensions/2:
+
+``x509_extensions/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Decodes supported extensions and checks criticality. The caller checks the permitted purposes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_extensions(Extensions,Values)``
+| **Mode and number of proofs:**
+|    ``x509_extensions(@list(compound),-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: x509_decode_extensions/4
+.. _crypto_x509_validation/0::x509_decode_extensions/4:
+
+``x509_decode_extensions/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes recognized certificate or CRL entry extensions into a difference list of criticality and value pairs. Retains unknown identifiers for policy checks.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_decode_extensions(Kind,Extensions,Values,Tail)``
+| **Mode and number of proofs:**
+|    ``x509_decode_extensions(@atom,@list(compound),-list(compound),?list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    A recognized extension ``Extension`` has a malformed value:
+|        ``domain_error(x509_extension,Extension)``
+
+
+------------
+
+.. index:: x509_approved_extensions/2
+.. _crypto_x509_validation/0::x509_approved_extensions/2:
+
+``x509_approved_extensions/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks certificate extension policy and returns the recognized values.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_approved_extensions(Decoded,Approved)``
+| **Mode and number of proofs:**
+|    ``x509_approved_extensions(@list(compound),-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: x509_ca_constraints/2
+.. _crypto_x509_validation/0::x509_ca_constraints/2:
+
+``x509_ca_constraints/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the CA flag, path length limit, and certificate signing usage.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_ca_constraints(Values,NonSelfIssuedCAsBelow)``
+| **Mode and number of proofs:**
+|    ``x509_ca_constraints(@list(compound),@non_negative_integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: x509_target_constraints/4
+.. _crypto_x509_validation/0::x509_target_constraints/4:
+
+``x509_target_constraints/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks end-entity constraints and compatibility between the key, usage, and purpose.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_target_constraints(Algorithm,Values,Usage,Purpose)``
+| **Mode and number of proofs:**
+|    ``x509_target_constraints(@atom,@list(compound),@atom,@atom)`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`crypto_x509 <crypto_x509/0>`, :ref:`x509 <x509/0>`, :ref:`x509_extensions <x509_extensions/0>`
+

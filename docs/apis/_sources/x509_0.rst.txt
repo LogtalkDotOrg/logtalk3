@@ -14,8 +14,8 @@ X.509 certificate syntax and field access (RFC 5280). Does not verify signatures
 |    ``logtalk_load(x509(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-22
+| **Version:** 1:4:0
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -25,6 +25,9 @@ X.509 certificate syntax and field access (RFC 5280). Does not verify signatures
 |    ``public`` :ref:`x509_extensions <x509_extensions/0>`
 |    ``public`` :ref:`x509_crl <x509_crl/0>`
 |    ``public`` :ref:`x509_pkcs10 <x509_pkcs10/0>`
+| **Provides:**
+|    :ref:`type::type/1 <type/0::type/1>`
+|    :ref:`type::check/2 <type/0::check/2>`
 | **Uses:**
 |    :ref:`der <der/0>`
 |    :ref:`list <list/0>`
@@ -32,10 +35,11 @@ X.509 certificate syntax and field access (RFC 5280). Does not verify signatures
 |    :ref:`type <type/0>`
 
 | **Remarks:**
-|    (none)
+
+   - Provided types: The ``x509_serial``, ``x509_name`` and ``x509_extensions`` types check a certificate serial number, distinguished name and list of extension structures, respectively.
 
 | **Inherited public predicates:**
-|     :ref:`x509_extensions/0::authority_key_identifier/2`  :ref:`x509_extensions/0::basic_constraints/3`  :ref:`x509_crl/0::crl_entries/2`  :ref:`x509_crl/0::crl_entry/4`  :ref:`x509_crl/0::crl_extension/3`  :ref:`x509_crl/0::crl_issuer/2`  :ref:`x509_crl/0::crl_signature/3`  :ref:`x509_crl/0::crl_updates/3`  :ref:`x509_crl/0::crl_valid_at/2`  :ref:`x509_crl/0::crl_version/2`  :ref:`x509_extensions/0::decode_extension/2`  :ref:`x509_extensions/0::encode_extension/3`  :ref:`x509_extensions/0::extended_key_usage/2`  :ref:`x509_crl/0::generate_crl/2`  :ref:`x509_pkcs10/0::generate_request/2`  :ref:`x509_pkcs10/0::generate_request_info/2`  :ref:`x509_crl/0::generate_tbs_crl/2`  :ref:`x509_extensions/0::key_usage/2`  :ref:`x509_crl/0::parse_crl/2`  :ref:`x509_pkcs10/0::parse_request/2`  :ref:`x509_crl/0::read_crl/2`  :ref:`x509_pkcs10/0::read_request/2`  :ref:`x509_pkcs10/0::request_attributes/2`  :ref:`x509_pkcs10/0::request_extensions/2`  :ref:`x509_pkcs10/0::request_info/2`  :ref:`x509_pkcs10/0::request_signature/3`  :ref:`x509_pkcs10/0::request_subject/2`  :ref:`x509_pkcs10/0::request_subject_public_key_info/2`  :ref:`x509_extensions/0::subject_alternative_names/2`  :ref:`x509_extensions/0::subject_key_identifier/2`  :ref:`x509_crl/0::tbs_crl/2`  :ref:`x509_crl/0::write_crl/2`  :ref:`x509_pkcs10/0::write_request/2`  
+|     :ref:`x509_extensions/0::authority_key_identifier/2`  :ref:`x509_extensions/0::basic_constraints/3`  :ref:`x509_crl/0::crl_entries/2`  :ref:`x509_crl/0::crl_entry/4`  :ref:`x509_crl/0::crl_extension/2`  :ref:`x509_crl/0::crl_extension/3`  :ref:`x509_crl/0::crl_issuer/2`  :ref:`x509_crl/0::crl_signature/3`  :ref:`x509_crl/0::crl_updates/3`  :ref:`x509_crl/0::crl_valid_at/2`  :ref:`x509_crl/0::crl_version/2`  :ref:`x509_extensions/0::decode_extension/2`  :ref:`x509_extensions/0::encode_extension/3`  :ref:`x509_extensions/0::extended_key_usage/2`  :ref:`x509_crl/0::generate_crl/2`  :ref:`x509_pkcs10/0::generate_request/2`  :ref:`x509_pkcs10/0::generate_request_info/2`  :ref:`x509_crl/0::generate_tbs_crl/2`  :ref:`x509_extensions/0::key_usage/2`  :ref:`x509_crl/0::parse_crl/2`  :ref:`x509_pkcs10/0::parse_request/2`  :ref:`x509_crl/0::read_crl/2`  :ref:`x509_pkcs10/0::read_request/2`  :ref:`x509_pkcs10/0::request_attributes/2`  :ref:`x509_pkcs10/0::request_extensions/2`  :ref:`x509_pkcs10/0::request_info/2`  :ref:`x509_pkcs10/0::request_signature/3`  :ref:`x509_pkcs10/0::request_subject/2`  :ref:`x509_pkcs10/0::request_subject_public_key_info/2`  :ref:`x509_extensions/0::subject_alternative_names/2`  :ref:`x509_extensions/0::subject_key_identifier/2`  :ref:`x509_crl/0::tbs_crl/2`  :ref:`x509_crl/0::write_crl/2`  :ref:`x509_pkcs10/0::write_request/2`  
 
 .. contents::
    :local:
@@ -284,7 +288,7 @@ Reads one or more ``CERTIFICATE`` blocks from a PEM text source in order, preser
 ``write_certificate/2``
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Writes one ``CERTIFICATE`` block to a PEM text sink.
+Writes one ``CERTIFICATE`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -292,7 +296,7 @@ Writes one ``CERTIFICATE`` block to a PEM text sink.
 | **Template:**
 |    ``write_certificate(Sink,Certificate)``
 | **Mode and number of proofs:**
-|    ``write_certificate(+compound,@compound)`` - ``one_or_error``
+|    ``write_certificate(+compound,@compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:
@@ -353,7 +357,7 @@ Writes one ``CERTIFICATE`` block to a PEM text sink.
 ``write_certificates/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing.
+Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -361,7 +365,7 @@ Writes a non-empty list of certificates to a PEM text sink in order. Checks all 
 | **Template:**
 |    ``write_certificates(Sink,Certificates)``
 | **Mode and number of proofs:**
-|    ``write_certificates(+compound,@list(compound))`` - ``one_or_error``
+|    ``write_certificates(+compound,@list(compound))`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:
@@ -555,13 +559,43 @@ Returns the inclusive validity interval as two DER time terms.
 
 ------------
 
+.. index:: check_time/1
+.. _x509/0::check_time/1:
+
+``check_time/1``
+^^^^^^^^^^^^^^^^
+
+Checks an X.509 UTC instant independently of a certificate or CRL. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_time(Time)``
+| **Mode and number of proofs:**
+|    ``check_time(@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **See also:**
+|    :ref:`x509/0::valid_at/2`
+
+
+------------
+
 .. index:: valid_at/2
 .. _x509/0::valid_at/2:
 
 ``valid_at/2``
 ^^^^^^^^^^^^^^
 
-Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Time must be a DER ``utc_time(Codes)`` or ``generalized_time(Codes)`` term with whole seconds.
+Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.
 
 | **Compilation flags:**
 |    ``static``
@@ -587,6 +621,7 @@ Succeeds when the supplied UTC instant falls within the inclusive validity inter
 
 | **See also:**
 |    :ref:`x509/0::validity/3`
+|    :ref:`x509/0::check_time/1`
 
 
 ------------
@@ -618,6 +653,36 @@ Returns the complete DER encoding of the SubjectPublicKeyInfo, including the alg
 
 ------------
 
+.. index:: extension/2
+.. _x509/0::extension/2:
+
+``extension/2``
+^^^^^^^^^^^^^^^
+
+Enumerates complete ``extension(OID, Critical, Bytes)`` terms in certificate order. Each term can be passed directly to ``decode_extension/2``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extension(Certificate,Extension)``
+| **Mode and number of proofs:**
+|    ``extension(@compound,?compound)`` - ``zero_or_more_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+| **See also:**
+|    :ref:`x509/0::extension/3`
+
+
+------------
+
 .. index:: extension/3
 .. _x509/0::extension/3:
 
@@ -641,6 +706,9 @@ Enumerates, in certificate order, extension OID arc lists and ``extension(Critic
 |        ``type_error(compound,Certificate)``
 |    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
 |        ``domain_error(x509_certificate,Certificate)``
+
+| **See also:**
+|    :ref:`x509/0::extension/2`
 
 
 ------------
@@ -765,6 +833,52 @@ Encodes a DER term, failing for unsupported representations.
 
 ------------
 
+.. index:: text_codes/2
+.. _x509/0::text_codes/2:
+
+``text_codes/2``
+^^^^^^^^^^^^^^^^
+
+Accepts atoms or code lists on input and preserves code lists when decoding.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``text_codes(Text,Codes)``
+| **Mode and number of proofs:**
+|    ``text_codes(?term,?list(integer))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: check_time/3
+.. _x509/0::check_time/3:
+
+``check_time/3``
+^^^^^^^^^^^^^^^^
+
+Checks an X.509 UTC instant and returns its comparison key in the caller context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_time(Time,Instant,Context)``
+| **Mode and number of proofs:**
+|    ``check_time(@compound,-list(integer),@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+
+------------
+
 .. index:: time_key/2
 .. _x509/0::time_key/2:
 
@@ -784,21 +898,40 @@ Expands a DER UTC time to a comparable four-digit year and whole seconds.
 
 ------------
 
-.. index:: serial/1
-.. _x509/0::serial/1:
+.. index:: serial/2
+.. _x509/0::serial/2:
 
-``serial/1``
+``serial/2``
 ^^^^^^^^^^^^
 
-Checks the encoding, sign and length of a certificate serial number.
+Checks a positive certificate serial number and returns its DER encoding.
 
 | **Compilation flags:**
 |    ``static``
 
 | **Template:**
-|    ``serial(Serial)``
+|    ``serial(Serial,Bytes)``
 | **Mode and number of proofs:**
-|    ``serial(@compound)`` - ``zero_or_one``
+|    ``serial(@compound,-list(byte))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: non_negative_number/2
+.. _x509/0::non_negative_number/2:
+
+``non_negative_number/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes a non-negative DER integer with at most 20 content octets for a certificate serial or CRL number.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``non_negative_number(Number,Bytes)``
+| **Mode and number of proofs:**
+|    ``non_negative_number(@compound,-list(byte))`` - ``zero_or_one``
 
 
 ------------
@@ -829,5 +962,5 @@ Operators
 
 .. seealso::
 
-   :ref:`der <der/0>`, :ref:`pem <pem/0>`, :ref:`x509_extensions <x509_extensions/0>`, :ref:`x509_crl <x509_crl/0>`, :ref:`x509_pkcs10 <x509_pkcs10/0>`
+   :ref:`der <der/0>`, :ref:`pem <pem/0>`, :ref:`x509_extensions <x509_extensions/0>`, :ref:`x509_crl <x509_crl/0>`, :ref:`x509_pkcs10 <x509_pkcs10/0>`, :ref:`type <type/0>`
 

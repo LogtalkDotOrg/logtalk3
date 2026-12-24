@@ -22,9 +22,9 @@
 :- category(x509_crl).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'X.509 certificate revocation lists (RFC 5280 section 5). Decoding and serial number lookup do not authenticate a CRL.',
 		see_also is [x509, x509_extensions, der, pem]
 	]).
@@ -104,9 +104,9 @@
 	]).
 
 	:- public(write_crl/2).
-	:- mode(write_crl(+compound, @compound), one_or_error).
+	:- mode(write_crl(+compound, @compound), zero_or_one_or_error).
 	:- info(write_crl/2, [
-		comment is 'Writes one ``X509 CRL`` block to a PEM text sink.',
+		comment is 'Writes one ``X509 CRL`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'CRL'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -163,7 +163,7 @@
 	:- public(crl_updates/3).
 	:- mode(crl_updates(@compound, -compound, -nonvar), one_or_error).
 	:- info(crl_updates/3, [
-		comment is 'Returns thisUpdate and nextUpdate as DER times. An absent nextUpdate is represented by none.',
+		comment is 'Returns ``ThisUpdate`` and ``NextUpdate`` as DER times. An absent ``NextUpdate`` is represented by none.',
 		argnames is ['CRL', 'ThisUpdate', 'NextUpdate'],
 		exceptions is [
 			'``CRL`` is not ground' - instantiation_error,
@@ -175,7 +175,7 @@
 	:- public(crl_valid_at/2).
 	:- mode(crl_valid_at(@compound, @compound), zero_or_one_or_error).
 	:- info(crl_valid_at/2, [
-		comment is 'Checks only the update interval. Succeeds at or after thisUpdate and strictly before nextUpdate. Fails when nextUpdate is absent.',
+		comment is 'Checks only the update interval. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list. Succeeds at or after ``ThisUpdate`` and strictly before ``NextUpdate``. Fails when ``NextUpdate`` is absent.',
 		argnames is ['CRL', 'Time'],
 		see_also is [crl_updates/3],
 		exceptions is [
@@ -188,11 +188,25 @@
 		]
 	]).
 
+	:- public(crl_extension/2).
+	:- mode(crl_extension(@compound, ?compound), zero_or_more_or_error).
+	:- info(crl_extension/2, [
+		comment is 'Enumerates complete ``extension(OID, Critical, Bytes)`` terms in CRL order. Each term can be passed directly to ``decode_extension/2``.',
+		argnames is ['CRL', 'Extension'],
+		see_also is [crl_extension/3],
+		exceptions is [
+			'``CRL`` is not ground' - instantiation_error,
+			'``CRL`` is ground but not a compound term' - type_error(compound, 'CRL'),
+			'``CRL`` is a ground compound term but not a supported X.509 CRL' - domain_error(x509_crl, 'CRL')
+		]
+	]).
+
 	:- public(crl_extension/3).
 	:- mode(crl_extension(@compound, ?list(non_negative_integer), ?compound), zero_or_more_or_error).
 	:- info(crl_extension/3, [
 		comment is 'Enumerates, in CRL order, extension OID arc lists and ``extension(Critical, Bytes)`` terms. The bytes are the contents of the extnValue OCTET STRING.',
 		argnames is ['CRL', 'OID', 'Extension'],
+		see_also is [crl_extension/2],
 		exceptions is [
 			'``CRL`` is not ground' - instantiation_error,
 			'``CRL`` is ground but not a compound term' - type_error(compound, 'CRL'),
@@ -227,7 +241,7 @@
 	:- public(crl_entries/2).
 	:- mode(crl_entries(@compound, -list(compound)), one_or_error).
 	:- info(crl_entries/2, [
-		comment is 'Returns the list of revoked(Serial, Date, Extensions) terms in CRL order.',
+		comment is 'Returns the list of ``revoked(Serial, Date, Extensions)`` terms in CRL order.',
 		argnames is ['CRL', 'Entries'],
 		exceptions is [
 			'``CRL`` is not ground' - instantiation_error,
@@ -272,7 +286,7 @@
 		context(Context),
 		check(ground(compound), TBS, Context),
 		(	list_term(TBS, Term, _),
-			@encode_term(Term, Encoding) ->
+			::encode_term(Term, Encoding) ->
 			Bytes = Encoding
 		;	domain_error(x509_tbs_crl, TBS)
 		).
@@ -288,7 +302,7 @@
 
 	write_crl(Sink, CRL) :-
 		context(Context),
-		check(compound, Sink, Context),
+		check(pem_sink, Sink, Context),
 		encode_crl(CRL, Bytes, Context),
 		catch(pem::generate(Sink, 'X509 CRL', Bytes), error(Error, logtalk(_, _)), throw(error(Error, Context))).
 
@@ -306,22 +320,24 @@
 
 	crl_valid_at(CRL, Time) :-
 		context(Context),
-		check(ground(compound), Time, Context),
-		(	@time_key(Time, Instant),
-			@encode_term(Time, _) ->
-			true
-		;	domain_error(x509_time, Time)
-		),
+		::check_time(Time, Instant, Context),
 		fields(CRL, tbs_crl(_,_,_,Start,End,_,_), Context),
 		End \== none,
-		@time_key(Start, First),
-		@time_key(End, Last),
+		::time_key(Start, First),
+		::time_key(End, Last),
 		First @=< Instant, Instant @< Last.
+
+	crl_extension(CRL, Extension) :-
+		context(Context),
+		crl_extension_term(CRL, Extension, Context).
 
 	crl_extension(CRL, OID, extension(Critical, Bytes)) :-
 		context(Context),
+		crl_extension_term(CRL, extension(OID, Critical, Bytes), Context).
+
+	crl_extension_term(CRL, Extension, Context) :-
 		fields(CRL, tbs_crl(_,_,_,_,_,_,Extensions), Context),
-		member(extension(OID,Critical,Bytes), Extensions).
+		member(Extension, Extensions).
 
 	crl_signature(CRL, Algorithm, Signature) :-
 		context(Context),
@@ -332,8 +348,8 @@
 		context(Context),
 		check(ground(compound), CRL, Context),
 		(	crl_term(CRL, sequence([TBS,_,Signature])),
-			@encode_term(Signature, _),
-			@encode_term(TBS, Encoding) ->
+			::encode_term(Signature, _),
+			::encode_term(TBS, Encoding) ->
 			Bytes = Encoding
 		;	domain_error(x509_crl, CRL)
 		).
@@ -346,8 +362,8 @@
 		context(Context),
 		fields(CRL, tbs_crl(_,_,_,_,_,Entries,_), Context),
 		check(ground(compound), Serial, Context),
-		(	@serial(Serial) ->
-			der::generate(Serial, DER)
+		(	::serial(Serial, DER) ->
+			true
 		;	domain_error(x509_serial, Serial)
 		),
 		once((member(revoked(Number, Date, Extensions), Entries), der::generate(Number, DER))).
@@ -365,7 +381,7 @@
 
 	encode_crl(CRL, Bytes, Context) :-
 		check(ground(compound), CRL, Context),
-		(	crl_term(CRL, Term), @encode_term(Term, Encoding) ->
+		(	crl_term(CRL, Term), ::encode_term(Term, Encoding) ->
 			Bytes = Encoding
 		;	throw(error(domain_error(x509_crl, CRL), Context))
 		).
@@ -377,10 +393,10 @@
 
 	list_term(tbs_crl(Version,Algorithm,Issuer,Start,End,Entries,Extensions), sequence(Fields), Algorithm) :-
 		version_field(Version, Fields, [Algorithm,Issuer,Start| Optional]),
-		@algorithm(Algorithm),
+		::algorithm(Algorithm),
 		Issuer = sequence([_| _]),
-		@name(Issuer),
-		@time_key(Start, First),
+		::name(Issuer),
+		::time_key(Start, First),
 		next_update(End, First, Optional, Rest),
 		revoked_entries(Entries, Version, First, Rest, Final),
 		crl_extensions(Extensions, Version, Final).
@@ -390,7 +406,7 @@
 
 	next_update(none, _, Fields, Fields).
 	next_update(End, First, [End| Fields], Fields) :-
-		@time_key(End, Last),
+		::time_key(End, Last),
 		First @< Last.
 
 	revoked_entries([], _, _, Fields, Fields).
@@ -402,19 +418,18 @@
 
 	entries([], _, _, [], []).
 	entries([revoked(Serial,Date,Extensions)| Entries], Version, First, [sequence([Serial,Date| Rest])| Terms], [DER| Serials]) :-
-		@serial(Serial),
-		der::generate(Serial, DER),
-		@time_key(Date, Instant),
+		::serial(Serial, DER),
+		::time_key(Date, Instant),
 		Instant @=< First,
 		entry_extensions(Extensions, Version, Rest),
 		entries(Entries, Version, First, Terms, Serials).
 
 	entry_extensions([], _, []).
 	entry_extensions([Extension| Extensions], v2, [sequence(Values)]) :-
-		@extensions([Extension| Extensions], Values, []).
+		::extensions([Extension| Extensions], Values, []).
 
 	crl_extensions([], _, []).
 	crl_extensions([Extension| Extensions], v2, [tagged(context,0,constructed([sequence(Values)]))]) :-
-		@extensions([Extension| Extensions], Values, []).
+		::extensions([Extension| Extensions], Values, []).
 
 :- end_category.

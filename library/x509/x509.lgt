@@ -23,11 +23,14 @@
 	imports((x509_extensions, x509_crl, x509_pkcs10))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'X.509 certificate syntax and field access (RFC 5280). Does not verify signatures or validate certification paths.',
-		see_also is [der, pem, x509_extensions, x509_crl, x509_pkcs10]
+		remarks is [
+			'Provided types' - 'The ``x509_serial``, ``x509_name`` and ``x509_extensions`` types check a certificate serial number, distinguished name and list of extension structures, respectively.'
+		],
+		see_also is [der, pem, x509_extensions, x509_crl, x509_pkcs10, type]
 	]).
 
 	:- public(parse/2).
@@ -140,9 +143,9 @@
 	]).
 
 	:- public(write_certificate/2).
-	:- mode(write_certificate(+compound, @compound), one_or_error).
+	:- mode(write_certificate(+compound, @compound), zero_or_one_or_error).
 	:- info(write_certificate/2, [
-		comment is 'Writes one ``CERTIFICATE`` block to a PEM text sink.',
+		comment is 'Writes one ``CERTIFICATE`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'Certificate'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -173,9 +176,9 @@
 	]).
 
 	:- public(write_certificates/2).
-	:- mode(write_certificates(+compound, @list(compound)), one_or_error).
+	:- mode(write_certificates(+compound, @list(compound)), zero_or_one_or_error).
 	:- info(write_certificates/2, [
-		comment is 'Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing.',
+		comment is 'Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing. Fails if the generated PEM differs from the text supplied in the sink.',
 		argnames is ['Sink', 'Certificates'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -267,12 +270,25 @@
 		]
 	]).
 
+	:- public(check_time/1).
+	:- mode(check_time(@compound), one_or_error).
+	:- info(check_time/1, [
+		comment is 'Checks an X.509 UTC instant independently of a certificate or CRL. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.',
+		argnames is ['Time'],
+		see_also is [valid_at/2],
+		exceptions is [
+			'``Time`` is not ground' - instantiation_error,
+			'``Time`` is ground but not a compound term' - type_error(compound, 'Time'),
+			'``Time`` is a ground compound term but not a supported X.509 time' - domain_error(x509_time, 'Time')
+		]
+	]).
+
 	:- public(valid_at/2).
 	:- mode(valid_at(@compound, @compound), zero_or_one_or_error).
 	:- info(valid_at/2, [
-		comment is 'Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Time must be a DER ``utc_time(Codes)`` or ``generalized_time(Codes)`` term with whole seconds.',
+		comment is 'Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list.',
 		argnames is ['Certificate', 'Time'],
-		see_also is [validity/3],
+		see_also is [validity/3, check_time/1],
 		exceptions is [
 			'``Certificate`` is not ground' - instantiation_error,
 			'``Time`` is not ground' - instantiation_error,
@@ -295,11 +311,25 @@
 		]
 	]).
 
+	:- public(extension/2).
+	:- mode(extension(@compound, ?compound), zero_or_more_or_error).
+	:- info(extension/2, [
+		comment is 'Enumerates complete ``extension(OID, Critical, Bytes)`` terms in certificate order. Each term can be passed directly to ``decode_extension/2``.',
+		argnames is ['Certificate', 'Extension'],
+		see_also is [extension/3],
+		exceptions is [
+			'``Certificate`` is not ground' - instantiation_error,
+			'``Certificate`` is ground but not a compound term' - type_error(compound, 'Certificate'),
+			'``Certificate`` is a ground compound term but not a supported X.509 certificate' - domain_error(x509_certificate, 'Certificate')
+		]
+	]).
+
 	:- public(extension/3).
 	:- mode(extension(@compound, ?list(non_negative_integer), ?compound), zero_or_more_or_error).
 	:- info(extension/3, [
 		comment is 'Enumerates, in certificate order, extension OID arc lists and ``extension(Critical, Bytes)`` terms. The bytes are the contents of the extnValue OCTET STRING.',
 		argnames is ['Certificate', 'OID', 'Extension'],
+		see_also is [extension/2],
 		exceptions is [
 			'``Certificate`` is not ground' - instantiation_error,
 			'``Certificate`` is ground but not a compound term' - type_error(compound, 'Certificate'),
@@ -353,6 +383,25 @@
 		argnames is ['Term', 'Bytes']
 	]).
 
+	:- private(text_codes/2).
+	:- mode(text_codes(?term, ?list(integer)), zero_or_one).
+	:- info(text_codes/2, [
+		comment is 'Accepts atoms or code lists on input and preserves code lists when decoding.',
+		argnames is ['Text', 'Codes']
+	]).
+
+	:- private(check_time/3).
+	:- mode(check_time(@compound, -list(integer), @compound), one_or_error).
+	:- info(check_time/3, [
+		comment is 'Checks an X.509 UTC instant and returns its comparison key in the caller context.',
+		argnames is ['Time', 'Instant', 'Context'],
+		exceptions is [
+			'``Time`` is not ground' - instantiation_error,
+			'``Time`` is ground but not a compound term' - type_error(compound, 'Time'),
+			'``Time`` is a ground compound term but not a supported X.509 time' - domain_error(x509_time, 'Time')
+		]
+	]).
+
 	:- private(time_key/2).
 	:- mode(time_key(@compound, -list(integer)), zero_or_one).
 	:- info(time_key/2, [
@@ -360,11 +409,18 @@
 		argnames is ['Time', 'Key']
 	]).
 
-	:- private(serial/1).
-	:- mode(serial(@compound), zero_or_one).
-	:- info(serial/1, [
-		comment is 'Checks the encoding, sign and length of a certificate serial number.',
-		argnames is ['Serial']
+	:- private(serial/2).
+	:- mode(serial(@compound, -list(byte)), zero_or_one).
+	:- info(serial/2, [
+		comment is 'Checks a positive certificate serial number and returns its DER encoding.',
+		argnames is ['Serial', 'Bytes']
+	]).
+
+	:- private(non_negative_number/2).
+	:- mode(non_negative_number(@compound, -list(byte)), zero_or_one).
+	:- info(non_negative_number/2, [
+		comment is 'Encodes a non-negative DER integer with at most 20 content octets for a certificate serial or CRL number.',
+		argnames is ['Number', 'Bytes']
 	]).
 
 	:- private(name/1).
@@ -381,6 +437,29 @@
 	:- uses(type, [
 		check/3
 	]).
+
+	% Standalone field checks use the same syntax and DER rules as the codecs.
+	:- multifile(type::type/1).
+	type::type(x509_serial).
+	type::type(x509_name).
+	type::type(x509_extensions).
+
+	:- multifile(type::check/2).
+	type::check(x509_serial, Serial) :-
+		type::check(ground(compound), Serial),
+		(	serial(Serial, _) -> true
+		;	throw(domain_error(x509_serial, Serial))
+		).
+	type::check(x509_name, Name) :-
+		type::check(ground(compound), Name),
+		(	name(Name), encode_term(Name, _) -> true
+		;	throw(domain_error(x509_name, Name))
+		).
+	type::check(x509_extensions, Extensions) :-
+		type::check(ground(list(compound)), Extensions),
+		(	extensions(Extensions, Values, []), encode_term(sequence(Values), _) -> true
+		;	throw(domain_error(x509_extensions, Extensions))
+		).
 
 	parse(Bytes, Certificate) :-
 		context(Context),
@@ -414,14 +493,14 @@
 
 	write_certificate(Sink, Certificate) :-
 		context(Context),
-		check(compound, Sink, Context),
+		check(pem_sink, Sink, Context),
 		check(ground(compound), Certificate, Context),
 		encode(Certificate, Bytes, Context),
 		catch(pem::generate(Sink, 'CERTIFICATE', Bytes), error(Error, logtalk(_, _)), throw(error(Error, Context))).
 
 	write_certificates(Sink, Certificates) :-
 		context(Context),
-		check(compound, Sink, Context),
+		check(pem_sink, Sink, Context),
 		check(ground(list(compound)), Certificates, Context),
 		(	Certificates == [] ->
 			domain_error(x509_certificates, [])
@@ -471,7 +550,7 @@
 		TBS = tbs(Version, Serial, Algorithm, Issuer, validity(Start, End), Subject, SPKI, IssuerID, SubjectID, Extensions),
 		version_field(Version, Fields, Required),
 		Required = [Serial, Algorithm, Issuer, sequence([Start, End]), Subject, SPKI| Optional],
-		serial(Serial),
+		serial(Serial, _),
 		algorithm(Algorithm),
 		Issuer = sequence([_| _]),
 		name(Issuer),
@@ -503,19 +582,14 @@
 
 	% check the signed DER contents, including any leading sign octet;
 	% the serial number may exceed the backend integer range
-	serial(Serial) :-
-		(	Serial = integer(_) ->
-			true
-		;	Serial = integer_bytes(_) ->
-			true
-		;	Serial = unsigned_integer(_)
-		),
-		encode_term(Serial, [2,Length,First| Rest]),
-		Length =< 20, First < 128,
-		(	First =:= 0 ->
-			Rest \== []
-		;	true
-		).
+	serial(Serial, Bytes) :-
+		non_negative_number(Serial, Bytes),
+		Bytes \== [2,1,0].
+
+	non_negative_number(Number, Bytes) :-
+		encode_term(Number, Bytes),
+		Bytes = [2,Length,First| _],
+		Length =< 20, First < 128.
 
 	algorithm(sequence([oid(_)])).
 	algorithm(sequence([oid(_), _])).
@@ -532,15 +606,24 @@
 	attributes([sequence([oid(_), _])| Attributes]) :-
 		attributes(Attributes).
 
+	text_codes(Text, Codes) :-
+		(	Text \== [], atom(Text) ->
+			atom_codes(Text, Codes)
+		;	Codes = Text
+		).
+
 	% DER checks calendar dates and the Z suffix; compare complete
 	% timestamps after expanding the two-digit UTCTime year
-	time_key(utc_time([A,B| Rest]), [C,D,A,B| Rest]) :-
+	time_key(utc_time(Text), [C,D,A,B| Rest]) :-
+		text_codes(Text, Codes),
+		Codes = [A,B| Rest],
 		integer(A),
 		(	A < 0'5 ->
 			C = 0'2, D = 0'0
 		;	C = 0'1, D = 0'9
 		).
-	time_key(generalized_time(Codes), Codes) :-
+	time_key(generalized_time(Text), Codes) :-
+		text_codes(Text, Codes),
 		Codes = [_,_,_,_,_,_,_,_,_,_,_,_,_,_,90].
 
 	% unique identifiers are implicitly tagged BIT STRINGs
@@ -583,13 +666,20 @@
 		context(Context),
 		fields(Certificate, tbs(_, _, _, _, validity(Start, End), _, _, _, _, _), Context).
 
-	valid_at(Certificate, Time) :-
+	check_time(Time) :-
 		context(Context),
+		check_time(Time, _, Context).
+
+	check_time(Time, Instant, Context) :-
 		check(ground(compound), Time, Context),
 		(	time_key(Time, Instant), encode_term(Time, _) ->
 			true
-		;	domain_error(x509_time, Time)
-		),
+		;	throw(error(domain_error(x509_time, Time), Context))
+		).
+
+	valid_at(Certificate, Time) :-
+		context(Context),
+		check_time(Time, Instant, Context),
 		fields(Certificate, tbs(_, _, _, _, validity(Start, End), _, _, _, _, _), Context),
 		time_key(Start, First),
 		time_key(End, Last),
@@ -600,10 +690,17 @@
 		fields(Certificate, tbs(_, _, _, _, _, _, SPKI, _, _, _), Context),
 		der::generate(SPKI, Bytes).
 
+	extension(Certificate, Extension) :-
+		context(Context),
+		extension_term(Certificate, Extension, Context).
+
 	extension(Certificate, OID, extension(Critical, Bytes)) :-
 		context(Context),
+		extension_term(Certificate, extension(OID, Critical, Bytes), Context).
+
+	extension_term(Certificate, Extension, Context) :-
 		fields(Certificate, tbs(_, _, _, _, _, _, _, _, _, Extensions), Context),
-		member(extension(OID, Critical, Bytes), Extensions).
+		member(Extension, Extensions).
 
 	signature(Certificate, Algorithm, Signature) :-
 		context(Context),

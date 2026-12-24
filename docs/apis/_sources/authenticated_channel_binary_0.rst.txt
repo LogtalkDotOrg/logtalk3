@@ -1,0 +1,191 @@
+.. index:: single: authenticated_channel_binary
+.. _authenticated_channel_binary/0:
+
+.. rst-class:: right
+
+**category**
+
+``authenticated_channel_binary``
+================================
+
+Binary framing of authenticated channel offers, responses, and encrypted records for versions 1 to 3. Requires unbounded integers.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`byte_order <byte_order/0>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: authenticated_channel_encode/2
+.. _authenticated_channel_binary/0::authenticated_channel_encode/2:
+
+``authenticated_channel_encode/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes one public authenticated channel message as a binary frame. Fails for pending or channel states, malformed messages, and unsupported versions or suites.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_encode(Message,Bytes)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_encode(@compound,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Message`` is not ground:
+|        ``instantiation_error``
+|    ``Message`` is ground but not a compound term:
+|        ``type_error(compound,Message)``
+
+| **See also:**
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/2`
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/3`
+
+
+------------
+
+.. index:: authenticated_channel_decode/2
+.. _authenticated_channel_binary/0::authenticated_channel_decode/2:
+
+``authenticated_channel_decode/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes exactly one public authenticated channel message. Fails for incomplete or malformed frames and trailing bytes. The caller must authenticate the decoded message using the corresponding channel operation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_decode(Bytes,Message)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_decode(@list(byte),-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+| **See also:**
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_encode/2`
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/3`
+
+
+------------
+
+.. index:: authenticated_channel_decode/3
+.. _authenticated_channel_binary/0::authenticated_channel_decode/3:
+
+``authenticated_channel_decode/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes the first complete frame and returns the remaining bytes. Fails for an incomplete or malformed first frame. Decoding does not authenticate the message.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_decode(Bytes,Message,Rest)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_decode(@list(byte),-compound,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+| **See also:**
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/2`
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_frame_size/2`
+
+
+------------
+
+.. index:: authenticated_channel_frame_size/2
+.. _authenticated_channel_binary/0::authenticated_channel_frame_size/2:
+
+``authenticated_channel_frame_size/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks an eight-byte frame header and returns the declared total size in bytes, including the header. Fails for unsupported headers or impossible lengths. Enforce local size limits before reading the payload.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authenticated_channel_frame_size(Header,Size)``
+| **Mode and number of proofs:**
+|    ``authenticated_channel_frame_size(@list(byte),-positive_integer)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Header`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Header`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Header)``
+|    An element ``Byte`` of the ``Header`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Header`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+| **See also:**
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/2`
+|    :ref:`authenticated_channel_binary/0::authenticated_channel_decode/3`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`authenticated_channel <authenticated_channel/0>`, :ref:`byte_order <byte_order/0>`, :ref:`x509 <x509/0>`
+

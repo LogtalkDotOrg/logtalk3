@@ -1,0 +1,285 @@
+.. index:: single: crypto_x509
+.. _crypto_x509/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_x509``
+===============
+
+X.509 subject public key extraction, certificate signing, and signature verification. Requires unbounded integers. Does not validate certification paths.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:3
+| **Date:** 2026-12-23
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`type <type/0>`
+|    :ref:`x509 <x509/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: x509_public_key/3
+.. _crypto_x509/0::x509_public_key/3:
+
+``x509_public_key/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Extracts the raw subject public key from the certificate subjectPublicKeyInfo field. Supply the expected algorithm or leave it unbound to discover it. Fails for a malformed certificate, an unsupported or mismatched encoded algorithm, or an invalid key. Does not authenticate the key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_public_key(Certificate,Algorithm,PublicKey)``
+| **Mode and number of proofs:**
+|    ``x509_public_key(@compound,?atom,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+
+
+------------
+
+.. index:: x509_verify_signature/2
+.. _crypto_x509/0::x509_verify_signature/2:
+
+``x509_verify_signature/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies the certificate signature using the subject public key of IssuerCertificate. Fails for malformed certificates, unsupported or mismatched embedded algorithms, invalid issuer keys, or invalid signatures. Checks only the signature. Does not check names, dates, extensions, or trust.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_verify_signature(Certificate,IssuerCertificate)``
+| **Mode and number of proofs:**
+|    ``x509_verify_signature(@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``IssuerCertificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``IssuerCertificate`` is ground but not a compound term:
+|        ``type_error(compound,IssuerCertificate)``
+
+| **See also:**
+|    :ref:`crypto_x509/0::x509_verify_signature/3`
+
+
+------------
+
+.. index:: x509_verify_signature/3
+.. _crypto_x509/0::x509_verify_signature/3:
+
+``x509_verify_signature/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verifies the signature over the DER TBSCertificate using the expected issuer algorithm and raw public key. Fails for a malformed certificate, an unsupported or mismatched embedded algorithm, an invalid key, or an invalid signature. Does not establish trust in the issuer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_verify_signature(Certificate,Algorithm,IssuerPublicKey)``
+| **Mode and number of proofs:**
+|    ``x509_verify_signature(@compound,@atom,@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``IssuerPublicKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+|    ``IssuerPublicKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),IssuerPublicKey)``
+|    An element ``Byte`` of the ``IssuerPublicKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``IssuerPublicKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+| **See also:**
+|    :ref:`crypto_x509/0::x509_verify_signature/2`
+|    :ref:`crypto_x509/0::x509_sign/4`
+
+
+------------
+
+.. index:: x509_sign/4
+.. _crypto_x509/0::x509_sign/4:
+
+``x509_sign/4``
+^^^^^^^^^^^^^^^
+
+Signs the DER encoding of a complete ``tbs/10`` term using the raw issuer private key and returns a certificate. Fails if the signature identifier differs from the selected algorithm. The caller is responsible for certificate issuance policy.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``x509_sign(TBS,Algorithm,IssuerPrivateKey,Certificate)``
+| **Mode and number of proofs:**
+|    ``x509_sign(@compound,@atom,@list(byte),-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``TBS`` is not ground:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``IssuerPrivateKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``TBS`` is ground but not a compound term:
+|        ``type_error(compound,TBS)``
+|    ``TBS`` is a ground compound term but not a supported TBSCertificate:
+|        ``domain_error(x509_tbs_certificate,TBS)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+|    ``IssuerPrivateKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),IssuerPrivateKey)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``IssuerPrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The ML-DSA mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+| **See also:**
+|    :ref:`crypto_x509/0::x509_verify_signature/3`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: check_signature_algorithm/3
+.. _crypto_x509/0::check_signature_algorithm/3:
+
+``check_signature_algorithm/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks a caller-supplied signature algorithm and returns its object identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_signature_algorithm(Algorithm,OID,Context)``
+| **Mode and number of proofs:**
+|    ``check_signature_algorithm(@atom,-list(non_negative_integer),@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Algorithm`` is an atom but not a supported signature algorithm:
+|        ``domain_error(signature_algorithm,Algorithm)``
+
+
+------------
+
+.. index:: check_x509_time/2
+.. _crypto_x509/0::check_x509_time/2:
+
+``check_x509_time/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks an X.509 instant in the caller context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_x509_time(Time,Context)``
+| **Mode and number of proofs:**
+|    ``check_x509_time(@compound,@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+
+------------
+
+.. index:: signature_oid/2
+.. _crypto_x509/0::signature_oid/2:
+
+``signature_oid/2``
+^^^^^^^^^^^^^^^^^^^
+
+Relates a supported X.509 or PKCS #10 signature scheme to its object identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``signature_oid(Algorithm,OID)``
+| **Mode and number of proofs:**
+|    ``signature_oid(@atom,-list(non_negative_integer))`` - ``zero_or_one``
+|    ``signature_oid(-atom,@list(non_negative_integer))`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`x509 <x509/0>`, :ref:`crypto_key_der <crypto_key_der/0>`, :ref:`signature_protocol <signature_protocol/0>`
+

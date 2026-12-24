@@ -1,0 +1,254 @@
+.. index:: single: crypto_mlkem768
+.. _crypto_mlkem768/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_mlkem768``
+===================
+
+ML-KEM-768 key encapsulation (FIPS 203) with 64-byte private seeds. Requires unbounded integers. This portable implementation is not constant-time.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`secure_random <secure_random/0>`
+|    :ref:`sha3_256 <sha3_256/0>`
+|    :ref:`sha3_512 <sha3_512/0>`
+|    :ref:`shake128(OutputBytes) <shake128/1>`
+|    :ref:`shake256(OutputBytes) <shake256/1>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: mlkem768_keypair/2
+.. _crypto_mlkem768/0::mlkem768_keypair/2:
+
+``mlkem768_keypair/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Generates a fresh 64-byte private seed and the corresponding 1184-byte public encapsulation key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_keypair(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``mlkem768_keypair(-list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: mlkem768_public_key/2
+.. _crypto_mlkem768/0::mlkem768_public_key/2:
+
+``mlkem768_public_key/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Derives the 1184-byte ML-KEM-768 public key from the 64-byte private seed (d followed by z).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_public_key(PrivateKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``mlkem768_public_key(+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+.. index:: mlkem768_encapsulate/3
+.. _crypto_mlkem768/0::mlkem768_encapsulate/3:
+
+``mlkem768_encapsulate/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the 1184-byte public key and encapsulates a fresh 32-byte shared secret, producing a 1088-byte ciphertext.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_encapsulate(PublicKey,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``mlkem768_encapsulate(+list(byte),-list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PublicKey`` is a partial list or a list of length 1184 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PublicKey`` is neither a partial list nor a list of length 1184:
+|        ``type_error(list(byte,1184),PublicKey)``
+|    An element ``Byte`` of the ``PublicKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``PublicKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``PublicKey`` contains a non-canonical coefficient:
+|        ``domain_error(mlkem768_public_key,PublicKey)``
+|    Secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: mlkem768_decapsulate/3
+.. _crypto_mlkem768/0::mlkem768_decapsulate/3:
+
+``mlkem768_decapsulate/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decapsulates a 1088-byte ciphertext using the 64-byte private seed. Implicit rejection returns a replacement secret if the ciphertext fails the internal consistency check.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_decapsulate(PrivateKey,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``mlkem768_decapsulate(+list(byte),+list(byte),-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Ciphertext`` is a partial list or a list of length 1088 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    ``Ciphertext`` is neither a partial list nor a list of length 1088:
+|        ``type_error(list(byte,1088),Ciphertext)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Ciphertext`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of ``PrivateKey`` or ``Ciphertext`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: mlkem768_expand_key/3
+.. _crypto_mlkem768/0::mlkem768_expand_key/3:
+
+``mlkem768_expand_key/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Expands a 64-byte seed into an opaque decapsulation key and the 1184-byte encoded public key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_expand_key(Seed,ExpandedKey,PublicKey)``
+| **Mode and number of proofs:**
+|    ``mlkem768_expand_key(+list(byte),-compound,-list(byte))`` - ``one``
+
+
+------------
+
+.. index:: mlkem768_decode_key/2
+.. _crypto_mlkem768/0::mlkem768_decode_key/2:
+
+``mlkem768_decode_key/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes a 1184-byte public key into an opaque encapsulation key. Fails if a coefficient is non-canonical.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_decode_key(PublicKey,DecodedKey)``
+| **Mode and number of proofs:**
+|    ``mlkem768_decode_key(+list(byte),-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: mlkem768_encapsulate_derand/4
+.. _crypto_mlkem768/0::mlkem768_encapsulate_derand/4:
+
+``mlkem768_encapsulate_derand/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encapsulates using a decoded public key and 32 bytes of caller-supplied randomness.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_encapsulate_derand(DecodedKey,Message,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``mlkem768_encapsulate_derand(+compound,+list(byte),-list(byte),-list(byte))`` - ``one``
+
+
+------------
+
+.. index:: mlkem768_decapsulate_expanded/3
+.. _crypto_mlkem768/0::mlkem768_decapsulate_expanded/3:
+
+``mlkem768_decapsulate_expanded/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decapsulates a 1088-byte ciphertext using the expanded private key with implicit rejection.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mlkem768_decapsulate_expanded(ExpandedKey,Ciphertext,SharedSecret)``
+| **Mode and number of proofs:**
+|    ``mlkem768_decapsulate_expanded(+compound,+list(byte),-list(byte))`` - ``one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

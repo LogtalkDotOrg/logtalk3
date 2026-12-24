@@ -1,0 +1,146 @@
+.. index:: single: mldsa65_ed25519
+.. _mldsa65_ed25519/0:
+
+.. rst-class:: right
+
+**object**
+
+``mldsa65_ed25519``
+===================
+
+Composite ML-DSA-65 and Ed25519 signatures with SHA-512 (RFC 10073). Delegates to the crypto object. Signing is not constant-time.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`signature_protocol <signature_protocol/0>`
+| **Uses:**
+|    :ref:`crypto <crypto/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`signature_protocol/0::keypair/2`  :ref:`signature_protocol/0::private_key_size/1`  :ref:`signature_protocol/0::public_key/2`  :ref:`signature_protocol/0::public_key_size/1`  :ref:`signature_protocol/0::sign/3`  :ref:`signature_protocol/0::signature_size/1`  :ref:`signature_protocol/0::verify/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: sign/4
+.. _mldsa65_ed25519/0::sign/4:
+
+``sign/4``
+^^^^^^^^^^
+
+Signs with optional context(Bytes) and deterministic(Boolean). Defaults to an empty context and hedged signing using 32 fresh random bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sign(PrivateKey,Message,Signature,Options)``
+| **Mode and number of proofs:**
+|    ``sign(+list(byte),+list(byte),-list(byte),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PrivateKey`` is a partial list or a list of length 64 with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Message`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``PrivateKey`` is neither a partial list nor a list of length 64:
+|        ``type_error(list(byte,64),PrivateKey)``
+|    ``Message`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Message)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is not a list:
+|        ``type_error(list(byte),Bytes)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Byte`` of ``PrivateKey``, ``Message``, or ``Bytes`` is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Options`` is a list of compound terms but contains an unsupported or repeated option:
+|        ``domain_error(mldsa65_options,Options)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is a list of more than 255 bytes:
+|        ``domain_error(mldsa65_context,Bytes)``
+|    An element ``Byte`` of ``PrivateKey``, ``Message``, or ``Bytes`` is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Required secure random bytes are unavailable:
+|        ``resource_error(secure_random)``
+|    The mask counter is exhausted:
+|        ``resource_error(mldsa65_signing_attempts)``
+
+
+------------
+
+.. index:: verify/4
+.. _mldsa65_ed25519/0::verify/4:
+
+``verify/4``
+^^^^^^^^^^^^
+
+Verifies a signature with optional context(Bytes). Invalid signatures and malformed byte inputs fail. Invalid options raise an error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``verify(PublicKey,Message,Signature,Options)``
+| **Mode and number of proofs:**
+|    ``verify(+list(byte),+list(byte),+list(byte),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is not ground:
+|        ``instantiation_error``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is not a list:
+|        ``type_error(list(byte),Bytes)``
+|    ``Options`` is ground but not a list:
+|        ``type_error(list(compound),Options)``
+|    An element ``Option`` of the ``Options`` list is not a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Byte`` of the ``Bytes`` list is not an integer:
+|        ``type_error(integer,Byte)``
+|    ``Options`` is a list of compound terms but contains an unsupported or repeated option:
+|        ``domain_error(mldsa65_options,Options)``
+|    ``Bytes`` in a ``context(Bytes)`` option of ``Options`` is a list of more than 255 bytes:
+|        ``domain_error(mldsa65_context,Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`crypto <crypto/0>`, :ref:`mldsa65 <mldsa65/0>`, :ref:`ed25519 <ed25519/0>`
+

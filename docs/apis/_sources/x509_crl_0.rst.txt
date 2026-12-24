@@ -14,8 +14,8 @@ X.509 certificate revocation lists (RFC 5280 section 5). Decoding and serial num
 |    ``logtalk_load(x509(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-22
+| **Version:** 1:1:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static``
@@ -207,7 +207,7 @@ Reads exactly one ``X509 CRL`` block from a PEM text source.
 ``write_crl/2``
 ^^^^^^^^^^^^^^^
 
-Writes one ``X509 CRL`` block to a PEM text sink.
+Writes one ``X509 CRL`` block to a PEM text sink. Fails if the generated PEM differs from the text supplied in the sink.
 
 | **Compilation flags:**
 |    ``static``
@@ -215,7 +215,7 @@ Writes one ``X509 CRL`` block to a PEM text sink.
 | **Template:**
 |    ``write_crl(Sink,CRL)``
 | **Mode and number of proofs:**
-|    ``write_crl(+compound,@compound)`` - ``one_or_error``
+|    ``write_crl(+compound,@compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
 |    ``Sink`` is a variable:
@@ -330,7 +330,7 @@ Returns the CRL issuer distinguished name.
 ``crl_updates/3``
 ^^^^^^^^^^^^^^^^^
 
-Returns thisUpdate and nextUpdate as DER times. An absent nextUpdate is represented by none.
+Returns ``ThisUpdate`` and ``NextUpdate`` as DER times. An absent ``NextUpdate`` is represented by none.
 
 | **Compilation flags:**
 |    ``static``
@@ -357,7 +357,7 @@ Returns thisUpdate and nextUpdate as DER times. An absent nextUpdate is represen
 ``crl_valid_at/2``
 ^^^^^^^^^^^^^^^^^^
 
-Checks only the update interval. Succeeds at or after thisUpdate and strictly before nextUpdate. Fails when nextUpdate is absent.
+Checks only the update interval. Supply ``utc_time(Text)`` or ``generalized_time(Text)`` with whole seconds, using an atom or a character code list. Succeeds at or after ``ThisUpdate`` and strictly before ``NextUpdate``. Fails when ``NextUpdate`` is absent.
 
 | **Compilation flags:**
 |    ``static``
@@ -387,6 +387,36 @@ Checks only the update interval. Succeeds at or after thisUpdate and strictly be
 
 ------------
 
+.. index:: crl_extension/2
+.. _x509_crl/0::crl_extension/2:
+
+``crl_extension/2``
+^^^^^^^^^^^^^^^^^^^
+
+Enumerates complete ``extension(OID, Critical, Bytes)`` terms in CRL order. Each term can be passed directly to ``decode_extension/2``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_extension(CRL,Extension)``
+| **Mode and number of proofs:**
+|    ``crl_extension(@compound,?compound)`` - ``zero_or_more_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+| **See also:**
+|    :ref:`x509_crl/0::crl_extension/3`
+
+
+------------
+
 .. index:: crl_extension/3
 .. _x509_crl/0::crl_extension/3:
 
@@ -410,6 +440,9 @@ Enumerates, in CRL order, extension OID arc lists and ``extension(Critical, Byte
 |        ``type_error(compound,CRL)``
 |    ``CRL`` is a ground compound term but not a supported X.509 CRL:
 |        ``domain_error(x509_crl,CRL)``
+
+| **See also:**
+|    :ref:`x509_crl/0::crl_extension/2`
 
 
 ------------
@@ -474,7 +507,7 @@ Returns the DER encoding of the TBSCertList covered by the signature.
 ``crl_entries/2``
 ^^^^^^^^^^^^^^^^^
 
-Returns the list of revoked(Serial, Date, Extensions) terms in CRL order.
+Returns the list of ``revoked(Serial, Date, Extensions)`` terms in CRL order.
 
 | **Compilation flags:**
 |    ``static``

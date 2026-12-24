@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'X.509 certificate revocation list syntax and lookup tests.'
 	]).
 
@@ -73,6 +73,22 @@
 		x509::decode_extension(Reason, crl_reason(key_compromise)),
 		\+ x509::crl_entry(CRL, integer(3), _, _).
 
+	test(crl_extension_terms, deterministic) :-
+		fixture(CRL),
+		CRL = crl(tbs_crl(_,_,_,_,_,_,Expected),_),
+		findall(Extension, x509::crl_extension(CRL, Extension), Extensions),
+		^^assertion(Extensions == Expected),
+		Number = extension([2,5,29,20],false,_),
+		once(x509::crl_extension(CRL, Number)),
+		x509::decode_extension(Number, crl_number(integer(7))).
+
+	test(crl_extension_absent, fail) :-
+		fixture(CRL),
+		x509::crl_extension(CRL, extension([1,2,3],_,_)).
+
+	test(crl_extension_invalid_crl, error(domain_error(x509_crl,bad(1)))) :-
+		x509::crl_extension(bad(1), _).
+
 	test(crl_interval, deterministic) :-
 		fixture(CRL),
 		x509::crl_updates(CRL, First, Last),
@@ -110,7 +126,16 @@
 
 	test(crl_number_zero, deterministic) :-
 		x509::encode_extension(crl_number(integer(0)), false, E),
+		x509::encode_extension(crl_number(integer_bytes([0])), false, E),
+		x509::encode_extension(crl_number(unsigned_integer([0])), false, E),
+		x509::encode_extension(crl_number(unsigned_integer([0,0])), false, E),
 		x509::decode_extension(E, crl_number(integer(0))).
+
+	test(crl_number_nonminimal_signed, error(domain_error(x509_extension_value, _))) :-
+		x509::encode_extension(crl_number(integer_bytes([0,0])), false, _).
+
+	test(crl_number_overlong, error(domain_error(x509_extension_value, _))) :-
+		x509::encode_extension(crl_number(unsigned_integer([128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])), false, _).
 
 	test(crl_invalid_reason, error(domain_error(x509_extension, _))) :-
 		x509::decode_extension(extension([2,5,29,21],false,[10,1,7]), _).

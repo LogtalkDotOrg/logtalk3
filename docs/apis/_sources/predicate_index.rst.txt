@@ -1751,6 +1751,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``authenticated_channel_accept/6``
+   ----------------------------------
+
+   * :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_accept/6>`
+
+.. only:: latex
+
+   * ``authenticated_channel_accept/6`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_accept/6>`
+
+.. only:: not latex
+
+   ``authenticated_channel_accept_x509/6``
+   ---------------------------------------
+
+   * :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_accept_x509/6>`
+
+.. only:: latex
+
+   * ``authenticated_channel_accept_x509/6`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_accept_x509/6>`
+
+.. only:: not latex
+
+   ``authenticated_channel_decode/2``
+   ----------------------------------
+
+   * :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_decode/2>`
+
+.. only:: latex
+
+   * ``authenticated_channel_decode/2`` - :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_decode/2>`
+
+.. only:: not latex
+
+   ``authenticated_channel_decode/3``
+   ----------------------------------
+
+   * :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_decode/3>`
+
+.. only:: latex
+
+   * ``authenticated_channel_decode/3`` - :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_decode/3>`
+
+.. only:: not latex
+
    ``authenticated_channel_decrypt/5``
    -----------------------------------
 
@@ -1759,6 +1803,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``authenticated_channel_decrypt/5`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_decrypt/5>`
+
+.. only:: not latex
+
+   ``authenticated_channel_encode/2``
+   ----------------------------------
+
+   * :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_encode/2>`
+
+.. only:: latex
+
+   * ``authenticated_channel_encode/2`` - :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_encode/2>`
 
 .. only:: not latex
 
@@ -1784,6 +1839,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``authenticated_channel_frame_size/2``
+   --------------------------------------
+
+   * :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_frame_size/2>`
+
+.. only:: latex
+
+   * ``authenticated_channel_frame_size/2`` - :ref:`authenticated_channel_binary <authenticated_channel_binary/0::authenticated_channel_frame_size/2>`
+
+.. only:: not latex
+
    ``authenticated_channel_initiate/4``
    ------------------------------------
 
@@ -1792,6 +1858,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``authenticated_channel_initiate/4`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_initiate/4>`
+
+.. only:: not latex
+
+   ``authenticated_channel_initiate/5``
+   ------------------------------------
+
+   * :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_initiate/5>`
+
+.. only:: latex
+
+   * ``authenticated_channel_initiate/5`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_initiate/5>`
+
+.. only:: not latex
+
+   ``authenticated_channel_initiate_x509/6``
+   -----------------------------------------
+
+   * :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_initiate_x509/6>`
+
+.. only:: latex
+
+   * ``authenticated_channel_initiate_x509/6`` - :ref:`authenticated_channel <authenticated_channel/0::authenticated_channel_initiate_x509/6>`
 
 .. only:: not latex
 
@@ -1925,10 +2013,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ---------------
 
    * :ref:`packs <packs/0::available/0>`
+   * :ref:`secure_random <secure_random/0::available/0>`
 
 .. only:: latex
 
-   * ``available/0`` - :ref:`packs <packs/0::available/0>`
+   * ``available/0`` - :ref:`packs <packs/0::available/0>`, :ref:`secure_random <secure_random/0::available/0>`
 
 .. only:: not latex
 
@@ -2984,6 +3073,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``byte_count/1`` - :ref:`ieee_754_fields_protocol <ieee_754_fields_protocol/0::byte_count/1>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::byte_count/1>`
+
+.. only:: not latex
+
+   ``bytes/2``
+   -----------
+
+   * :ref:`secure_random <secure_random/0::bytes/2>`
+
+.. only:: latex
+
+   * ``bytes/2`` - :ref:`secure_random <secure_random/0::bytes/2>`
 
 .. only:: not latex
 
@@ -4105,6 +4205,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``check_time/1``
+   ----------------
+
+   * :ref:`x509 <x509/0::check_time/1>`
+
+.. only:: latex
+
+   * ``check_time/1`` - :ref:`x509 <x509/0::check_time/1>`
+
+.. only:: not latex
+
    ``check_valuation/1``
    ---------------------
 
@@ -4334,6 +4445,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``chr_trace/0`` - :ref:`toychrdb <toychrdb/0::chr_trace/0>`
+
+.. only:: not latex
+
+   ``ciphertext_size/1``
+   ---------------------
+
+   * :ref:`kem_protocol <kem_protocol/0::ciphertext_size/1>`
+
+.. only:: latex
+
+   * ``ciphertext_size/1`` - :ref:`kem_protocol <kem_protocol/0::ciphertext_size/1>`
 
 .. only:: not latex
 
@@ -6645,6 +6767,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``crl_extension/2``
+   -------------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_extension/2>`
+
+.. only:: latex
+
+   * ``crl_extension/2`` - :ref:`x509_crl <x509_crl/0::crl_extension/2>`
+
+.. only:: not latex
+
    ``crl_extension/3``
    -------------------
 
@@ -7288,6 +7421,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``debugging/1`` - :ref:`debuggerp <debuggerp/0::debugging/1>`
+
+.. only:: not latex
+
+   ``decapsulate/3``
+   -----------------
+
+   * :ref:`kem_protocol <kem_protocol/0::decapsulate/3>`
+
+.. only:: latex
+
+   * ``decapsulate/3`` - :ref:`kem_protocol <kem_protocol/0::decapsulate/3>`
 
 .. only:: not latex
 
@@ -10282,44 +10426,44 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``ed25519_keypair/2``
    ---------------------
 
-   * :ref:`ed25519 <ed25519/0::ed25519_keypair/2>`
+   * :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_keypair/2>`
 
 .. only:: latex
 
-   * ``ed25519_keypair/2`` - :ref:`ed25519 <ed25519/0::ed25519_keypair/2>`
+   * ``ed25519_keypair/2`` - :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_keypair/2>`
 
 .. only:: not latex
 
    ``ed25519_public_key/2``
    ------------------------
 
-   * :ref:`ed25519 <ed25519/0::ed25519_public_key/2>`
+   * :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_public_key/2>`
 
 .. only:: latex
 
-   * ``ed25519_public_key/2`` - :ref:`ed25519 <ed25519/0::ed25519_public_key/2>`
+   * ``ed25519_public_key/2`` - :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_public_key/2>`
 
 .. only:: not latex
 
    ``ed25519_sign/3``
    ------------------
 
-   * :ref:`ed25519 <ed25519/0::ed25519_sign/3>`
+   * :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_sign/3>`
 
 .. only:: latex
 
-   * ``ed25519_sign/3`` - :ref:`ed25519 <ed25519/0::ed25519_sign/3>`
+   * ``ed25519_sign/3`` - :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_sign/3>`
 
 .. only:: not latex
 
    ``ed25519_verify/3``
    --------------------
 
-   * :ref:`ed25519 <ed25519/0::ed25519_verify/3>`
+   * :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_verify/3>`
 
 .. only:: latex
 
-   * ``ed25519_verify/3`` - :ref:`ed25519 <ed25519/0::ed25519_verify/3>`
+   * ``ed25519_verify/3`` - :ref:`crypto_ed25519 <crypto_ed25519/0::ed25519_verify/3>`
 
 .. only:: not latex
 
@@ -10614,6 +10758,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``encapsulate/3``
+   -----------------
+
+   * :ref:`kem_protocol <kem_protocol/0::encapsulate/3>`
+
+.. only:: latex
+
+   * ``encapsulate/3`` - :ref:`kem_protocol <kem_protocol/0::encapsulate/3>`
+
+.. only:: not latex
+
    ``encode/2``
    ------------
 
@@ -10780,6 +10935,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``encrypt_prepared_block/3`` - :ref:`block_cipher_prepared_key_protocol <block_cipher_prepared_key_protocol/0::encrypt_prepared_block/3>`
+
+.. only:: not latex
+
+   ``encrypted_private_key_der/4``
+   -------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::encrypted_private_key_der/4>`
+
+.. only:: latex
+
+   * ``encrypted_private_key_der/4`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::encrypted_private_key_der/4>`
+
+.. only:: not latex
+
+   ``encrypted_private_key_der/5``
+   -------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::encrypted_private_key_der/5>`
+
+.. only:: latex
+
+   * ``encrypted_private_key_der/5`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::encrypted_private_key_der/5>`
 
 .. only:: not latex
 
@@ -12055,6 +12232,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``extension/1`` - :ref:`proto_hierarchyp <proto_hierarchyp/0::extension/1>`
+
+.. only:: not latex
+
+   ``extension/2``
+   ---------------
+
+   * :ref:`x509 <x509/0::extension/2>`
+
+.. only:: latex
+
+   * ``extension/2`` - :ref:`x509 <x509/0::extension/2>`
 
 .. only:: not latex
 
@@ -18697,6 +18885,18 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``keypair/2``
+   -------------
+
+   * :ref:`kem_protocol <kem_protocol/0::keypair/2>`
+   * :ref:`signature_protocol <signature_protocol/0::keypair/2>`
+
+.. only:: latex
+
+   * ``keypair/2`` - :ref:`kem_protocol <kem_protocol/0::keypair/2>`, :ref:`signature_protocol <signature_protocol/0::keypair/2>`
+
+.. only:: not latex
+
    ``keys/2``
    ----------
 
@@ -22551,6 +22751,182 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``missing_status/3`` - :ref:`tptp_prover_protocol <tptp_prover_protocol/0::missing_status/3>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_keypair/2``
+   -----------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_keypair/2>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_keypair/2`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_keypair/2>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_public_key/2``
+   --------------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_public_key/2>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_public_key/2`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_public_key/2>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_sign/3``
+   --------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/3>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_sign/3`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/3>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_sign/4``
+   --------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/4>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_sign/4`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/4>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_verify/3``
+   ----------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/3>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_verify/3`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/3>`
+
+.. only:: not latex
+
+   ``mldsa65_ed25519_verify/4``
+   ----------------------------
+
+   * :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/4>`
+
+.. only:: latex
+
+   * ``mldsa65_ed25519_verify/4`` - :ref:`crypto_mldsa65_ed25519 <crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/4>`
+
+.. only:: not latex
+
+   ``mldsa65_keypair/2``
+   ---------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_keypair/2>`
+
+.. only:: latex
+
+   * ``mldsa65_keypair/2`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_keypair/2>`
+
+.. only:: not latex
+
+   ``mldsa65_public_key/2``
+   ------------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_public_key/2>`
+
+.. only:: latex
+
+   * ``mldsa65_public_key/2`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_public_key/2>`
+
+.. only:: not latex
+
+   ``mldsa65_sign/3``
+   ------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_sign/3>`
+
+.. only:: latex
+
+   * ``mldsa65_sign/3`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_sign/3>`
+
+.. only:: not latex
+
+   ``mldsa65_sign/4``
+   ------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_sign/4>`
+
+.. only:: latex
+
+   * ``mldsa65_sign/4`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_sign/4>`
+
+.. only:: not latex
+
+   ``mldsa65_verify/3``
+   --------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_verify/3>`
+
+.. only:: latex
+
+   * ``mldsa65_verify/3`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_verify/3>`
+
+.. only:: not latex
+
+   ``mldsa65_verify/4``
+   --------------------
+
+   * :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_verify/4>`
+
+.. only:: latex
+
+   * ``mldsa65_verify/4`` - :ref:`crypto_mldsa65 <crypto_mldsa65/0::mldsa65_verify/4>`
+
+.. only:: not latex
+
+   ``mlkem768_decapsulate/3``
+   --------------------------
+
+   * :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_decapsulate/3>`
+
+.. only:: latex
+
+   * ``mlkem768_decapsulate/3`` - :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_decapsulate/3>`
+
+.. only:: not latex
+
+   ``mlkem768_encapsulate/3``
+   --------------------------
+
+   * :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_encapsulate/3>`
+
+.. only:: latex
+
+   * ``mlkem768_encapsulate/3`` - :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_encapsulate/3>`
+
+.. only:: not latex
+
+   ``mlkem768_keypair/2``
+   ----------------------
+
+   * :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_keypair/2>`
+
+.. only:: latex
+
+   * ``mlkem768_keypair/2`` - :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_keypair/2>`
+
+.. only:: not latex
+
+   ``mlkem768_public_key/2``
+   -------------------------
+
+   * :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_public_key/2>`
+
+.. only:: latex
+
+   * ``mlkem768_public_key/2`` - :ref:`crypto_mlkem768 <crypto_mlkem768/0::mlkem768_public_key/2>`
 
 .. only:: not latex
 
@@ -27566,6 +27942,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``pkcs10_create/5``
+   -------------------
+
+   * :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_create/5>`
+
+.. only:: latex
+
+   * ``pkcs10_create/5`` - :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_create/5>`
+
+.. only:: not latex
+
+   ``pkcs10_verify/1``
+   -------------------
+
+   * :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_verify/1>`
+
+.. only:: latex
+
+   * ``pkcs10_verify/1`` - :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_verify/1>`
+
+.. only:: not latex
+
+   ``pkcs10_verify/3``
+   -------------------
+
+   * :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_verify/3>`
+
+.. only:: latex
+
+   * ``pkcs10_verify/3`` - :ref:`crypto_pkcs10 <crypto_pkcs10/0::pkcs10_verify/3>`
+
+.. only:: not latex
+
    ``plausibility/3``
    ------------------
 
@@ -28939,6 +29348,29 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``private_key_der/3``
+   ---------------------
+
+   * :ref:`crypto_key_der <crypto_key_der/0::private_key_der/3>`
+
+.. only:: latex
+
+   * ``private_key_der/3`` - :ref:`crypto_key_der <crypto_key_der/0::private_key_der/3>`
+
+.. only:: not latex
+
+   ``private_key_size/1``
+   ----------------------
+
+   * :ref:`kem_protocol <kem_protocol/0::private_key_size/1>`
+   * :ref:`signature_protocol <signature_protocol/0::private_key_size/1>`
+
+.. only:: latex
+
+   * ``private_key_size/1`` - :ref:`kem_protocol <kem_protocol/0::private_key_size/1>`, :ref:`signature_protocol <signature_protocol/0::private_key_size/1>`
+
+.. only:: not latex
+
    ``probability/3``
    -----------------
 
@@ -29578,6 +30010,29 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``public_key/2``
+   ----------------
+
+   * :ref:`kem_protocol <kem_protocol/0::public_key/2>`
+   * :ref:`signature_protocol <signature_protocol/0::public_key/2>`
+
+.. only:: latex
+
+   * ``public_key/2`` - :ref:`kem_protocol <kem_protocol/0::public_key/2>`, :ref:`signature_protocol <signature_protocol/0::public_key/2>`
+
+.. only:: not latex
+
+   ``public_key_der/3``
+   --------------------
+
+   * :ref:`crypto_key_der <crypto_key_der/0::public_key_der/3>`
+
+.. only:: latex
+
+   * ``public_key_der/3`` - :ref:`crypto_key_der <crypto_key_der/0::public_key_der/3>`
+
+.. only:: not latex
+
    ``public_key_pem/2``
    --------------------
 
@@ -29588,6 +30043,18 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``public_key_pem/2`` - :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`, :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`, :ref:`open_id_der(Representation) <open_id_der/1::public_key_pem/2>`
+
+.. only:: not latex
+
+   ``public_key_size/1``
+   ---------------------
+
+   * :ref:`kem_protocol <kem_protocol/0::public_key_size/1>`
+   * :ref:`signature_protocol <signature_protocol/0::public_key_size/1>`
+
+.. only:: latex
+
+   * ``public_key_size/1`` - :ref:`kem_protocol <kem_protocol/0::public_key_size/1>`, :ref:`signature_protocol <signature_protocol/0::public_key_size/1>`
 
 .. only:: not latex
 
@@ -30675,6 +31142,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``read_encrypted_private_key_pem/4``
+   ------------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::read_encrypted_private_key_pem/4>`
+
+.. only:: latex
+
+   * ``read_encrypted_private_key_pem/4`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::read_encrypted_private_key_pem/4>`
+
+.. only:: not latex
+
+   ``read_encrypted_private_key_pem/5``
+   ------------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::read_encrypted_private_key_pem/5>`
+
+.. only:: latex
+
+   * ``read_encrypted_private_key_pem/5`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::read_encrypted_private_key_pem/5>`
+
+.. only:: not latex
+
    ``read_file/2``
    ---------------
 
@@ -30865,6 +31354,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``read_only_device_path/1`` - :ref:`osp <osp/0::read_only_device_path/1>`
+
+.. only:: not latex
+
+   ``read_private_key_pem/3``
+   --------------------------
+
+   * :ref:`crypto_key_pem <crypto_key_pem/0::read_private_key_pem/3>`
+
+.. only:: latex
+
+   * ``read_private_key_pem/3`` - :ref:`crypto_key_pem <crypto_key_pem/0::read_private_key_pem/3>`
+
+.. only:: not latex
+
+   ``read_public_key_pem/3``
+   -------------------------
+
+   * :ref:`crypto_key_pem <crypto_key_pem/0::read_public_key_pem/3>`
+
+.. only:: latex
+
+   * ``read_public_key_pem/3`` - :ref:`crypto_key_pem <crypto_key_pem/0::read_public_key_pem/3>`
 
 .. only:: not latex
 
@@ -35441,6 +35952,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``shared_secret_size/1``
+   ------------------------
+
+   * :ref:`kem_protocol <kem_protocol/0::shared_secret_size/1>`
+
+.. only:: latex
+
+   * ``shared_secret_size/1`` - :ref:`kem_protocol <kem_protocol/0::shared_secret_size/1>`
+
+.. only:: not latex
+
    ``shell/1``
    -----------
 
@@ -35562,14 +36084,27 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``sign/3``
+   ----------
+
+   * :ref:`signature_protocol <signature_protocol/0::sign/3>`
+
+.. only:: latex
+
+   * ``sign/3`` - :ref:`signature_protocol <signature_protocol/0::sign/3>`
+
+.. only:: not latex
+
    ``sign/4``
    ----------
 
+   * :ref:`mldsa65 <mldsa65/0::sign/4>`
+   * :ref:`mldsa65_ed25519 <mldsa65_ed25519/0::sign/4>`
    * :ref:`paseto <paseto/0::sign/4>`
 
 .. only:: latex
 
-   * ``sign/4`` - :ref:`paseto <paseto/0::sign/4>`
+   * ``sign/4`` - :ref:`mldsa65 <mldsa65/0::sign/4>`, :ref:`mldsa65_ed25519 <mldsa65_ed25519/0::sign/4>`, :ref:`paseto <paseto/0::sign/4>`
 
 .. only:: not latex
 
@@ -35638,6 +36173,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``signature/3`` - :ref:`x509 <x509/0::signature/3>`
+
+.. only:: not latex
+
+   ``signature_size/1``
+   --------------------
+
+   * :ref:`signature_protocol <signature_protocol/0::signature_size/1>`
+
+.. only:: latex
+
+   * ``signature_size/1`` - :ref:`signature_protocol <signature_protocol/0::signature_size/1>`
 
 .. only:: not latex
 
@@ -36185,6 +36731,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``soundex_match/2`` - :ref:`string_distance(Representation) <string_distance/1::soundex_match/2>`
+
+.. only:: not latex
+
+   ``source/1``
+   ------------
+
+   * :ref:`secure_random <secure_random/0::source/1>`
+
+.. only:: latex
+
+   * ``source/1`` - :ref:`secure_random <secure_random/0::source/1>`
 
 .. only:: not latex
 
@@ -41690,10 +42247,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`http_authenticate_verifier_protocol <http_authenticate_verifier_protocol/0::verify/3>`
    * :ref:`http_oauth_verifier_protocol <http_oauth_verifier_protocol/0::verify/3>`
+   * :ref:`signature_protocol <signature_protocol/0::verify/3>`
 
 .. only:: latex
 
-   * ``verify/3`` - :ref:`http_authenticate_verifier_protocol <http_authenticate_verifier_protocol/0::verify/3>`, :ref:`http_oauth_verifier_protocol <http_oauth_verifier_protocol/0::verify/3>`
+   * ``verify/3`` - :ref:`http_authenticate_verifier_protocol <http_authenticate_verifier_protocol/0::verify/3>`, :ref:`http_oauth_verifier_protocol <http_oauth_verifier_protocol/0::verify/3>`, :ref:`signature_protocol <signature_protocol/0::verify/3>`
 
 .. only:: not latex
 
@@ -41701,11 +42259,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------
 
    * :ref:`jwt(Representation) <jwt/1::verify/4>`
+   * :ref:`mldsa65 <mldsa65/0::verify/4>`
+   * :ref:`mldsa65_ed25519 <mldsa65_ed25519/0::verify/4>`
    * :ref:`paseto <paseto/0::verify/4>`
 
 .. only:: latex
 
-   * ``verify/4`` - :ref:`jwt(Representation) <jwt/1::verify/4>`, :ref:`paseto <paseto/0::verify/4>`
+   * ``verify/4`` - :ref:`jwt(Representation) <jwt/1::verify/4>`, :ref:`mldsa65 <mldsa65/0::verify/4>`, :ref:`mldsa65_ed25519 <mldsa65_ed25519/0::verify/4>`, :ref:`paseto <paseto/0::verify/4>`
 
 .. only:: not latex
 
@@ -42468,6 +43028,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``write_encrypted_private_key_pem/4``
+   -------------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::write_encrypted_private_key_pem/4>`
+
+.. only:: latex
+
+   * ``write_encrypted_private_key_pem/4`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::write_encrypted_private_key_pem/4>`
+
+.. only:: not latex
+
+   ``write_encrypted_private_key_pem/5``
+   -------------------------------------
+
+   * :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::write_encrypted_private_key_pem/5>`
+
+.. only:: latex
+
+   * ``write_encrypted_private_key_pem/5`` - :ref:`crypto_key_pbes2 <crypto_key_pbes2/0::write_encrypted_private_key_pem/5>`
+
+.. only:: not latex
+
    ``write_file/3``
    ----------------
 
@@ -42556,6 +43138,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``write_message/5`` - :ref:`http_websocket_session(Role,Representation) <http_websocket_session/2::write_message/5>`
+
+.. only:: not latex
+
+   ``write_private_key_pem/3``
+   ---------------------------
+
+   * :ref:`crypto_key_pem <crypto_key_pem/0::write_private_key_pem/3>`
+
+.. only:: latex
+
+   * ``write_private_key_pem/3`` - :ref:`crypto_key_pem <crypto_key_pem/0::write_private_key_pem/3>`
+
+.. only:: not latex
+
+   ``write_public_key_pem/3``
+   --------------------------
+
+   * :ref:`crypto_key_pem <crypto_key_pem/0::write_public_key_pem/3>`
+
+.. only:: latex
+
+   * ``write_public_key_pem/3`` - :ref:`crypto_key_pem <crypto_key_pem/0::write_public_key_pem/3>`
 
 .. only:: not latex
 
@@ -42715,6 +43319,171 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``x509_build_path/5``
+   ---------------------
+
+   * :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_build_path/5>`
+
+.. only:: latex
+
+   * ``x509_build_path/5`` - :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_build_path/5>`
+
+.. only:: not latex
+
+   ``x509_build_path/6``
+   ---------------------
+
+   * :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_build_path/6>`
+
+.. only:: latex
+
+   * ``x509_build_path/6`` - :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_build_path/6>`
+
+.. only:: not latex
+
+   ``x509_crl_issue/7``
+   --------------------
+
+   * :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_issue/7>`
+
+.. only:: latex
+
+   * ``x509_crl_issue/7`` - :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_issue/7>`
+
+.. only:: not latex
+
+   ``x509_crl_sign/4``
+   -------------------
+
+   * :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_sign/4>`
+
+.. only:: latex
+
+   * ``x509_crl_sign/4`` - :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_sign/4>`
+
+.. only:: not latex
+
+   ``x509_crl_verify/3``
+   ---------------------
+
+   * :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify/3>`
+
+.. only:: latex
+
+   * ``x509_crl_verify/3`` - :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify/3>`
+
+.. only:: not latex
+
+   ``x509_crl_verify_signature/2``
+   -------------------------------
+
+   * :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify_signature/2>`
+
+.. only:: latex
+
+   * ``x509_crl_verify_signature/2`` - :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify_signature/2>`
+
+.. only:: not latex
+
+   ``x509_crl_verify_signature/3``
+   -------------------------------
+
+   * :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify_signature/3>`
+
+.. only:: latex
+
+   * ``x509_crl_verify_signature/3`` - :ref:`crypto_x509_crl <crypto_x509_crl/0::x509_crl_verify_signature/3>`
+
+.. only:: not latex
+
+   ``x509_issue/8``
+   ----------------
+
+   * :ref:`crypto_x509_issuance <crypto_x509_issuance/0::x509_issue/8>`
+
+.. only:: latex
+
+   * ``x509_issue/8`` - :ref:`crypto_x509_issuance <crypto_x509_issuance/0::x509_issue/8>`
+
+.. only:: not latex
+
+   ``x509_public_key/3``
+   ---------------------
+
+   * :ref:`crypto_x509 <crypto_x509/0::x509_public_key/3>`
+
+.. only:: latex
+
+   * ``x509_public_key/3`` - :ref:`crypto_x509 <crypto_x509/0::x509_public_key/3>`
+
+.. only:: not latex
+
+   ``x509_sign/4``
+   ---------------
+
+   * :ref:`crypto_x509 <crypto_x509/0::x509_sign/4>`
+
+.. only:: latex
+
+   * ``x509_sign/4`` - :ref:`crypto_x509 <crypto_x509/0::x509_sign/4>`
+
+.. only:: not latex
+
+   ``x509_validate_path/3``
+   ------------------------
+
+   * :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_validate_path/3>`
+
+.. only:: latex
+
+   * ``x509_validate_path/3`` - :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_validate_path/3>`
+
+.. only:: not latex
+
+   ``x509_validate_path/4``
+   ------------------------
+
+   * :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_validate_path/4>`
+
+.. only:: latex
+
+   * ``x509_validate_path/4`` - :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_validate_path/4>`
+
+.. only:: not latex
+
+   ``x509_verify_identity/2``
+   --------------------------
+
+   * :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_verify_identity/2>`
+
+.. only:: latex
+
+   * ``x509_verify_identity/2`` - :ref:`crypto_x509_validation <crypto_x509_validation/0::x509_verify_identity/2>`
+
+.. only:: not latex
+
+   ``x509_verify_signature/2``
+   ---------------------------
+
+   * :ref:`crypto_x509 <crypto_x509/0::x509_verify_signature/2>`
+
+.. only:: latex
+
+   * ``x509_verify_signature/2`` - :ref:`crypto_x509 <crypto_x509/0::x509_verify_signature/2>`
+
+.. only:: not latex
+
+   ``x509_verify_signature/3``
+   ---------------------------
+
+   * :ref:`crypto_x509 <crypto_x509/0::x509_verify_signature/3>`
+
+.. only:: latex
+
+   * ``x509_verify_signature/3`` - :ref:`crypto_x509 <crypto_x509/0::x509_verify_signature/3>`
+
+.. only:: not latex
+
    ``xchacha20/4``
    ---------------
 
@@ -42789,6 +43558,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``xor64/3`` - :ref:`hash_common_64 <hash_common_64/0::xor64/3>`
+
+.. only:: not latex
+
+   ``xwing_decapsulate/3``
+   -----------------------
+
+   * :ref:`crypto_xwing <crypto_xwing/0::xwing_decapsulate/3>`
+
+.. only:: latex
+
+   * ``xwing_decapsulate/3`` - :ref:`crypto_xwing <crypto_xwing/0::xwing_decapsulate/3>`
+
+.. only:: not latex
+
+   ``xwing_encapsulate/3``
+   -----------------------
+
+   * :ref:`crypto_xwing <crypto_xwing/0::xwing_encapsulate/3>`
+
+.. only:: latex
+
+   * ``xwing_encapsulate/3`` - :ref:`crypto_xwing <crypto_xwing/0::xwing_encapsulate/3>`
+
+.. only:: not latex
+
+   ``xwing_keypair/2``
+   -------------------
+
+   * :ref:`crypto_xwing <crypto_xwing/0::xwing_keypair/2>`
+
+.. only:: latex
+
+   * ``xwing_keypair/2`` - :ref:`crypto_xwing <crypto_xwing/0::xwing_keypair/2>`
+
+.. only:: not latex
+
+   ``xwing_public_key/2``
+   ----------------------
+
+   * :ref:`crypto_xwing <crypto_xwing/0::xwing_public_key/2>`
+
+.. only:: latex
+
+   * ``xwing_public_key/2`` - :ref:`crypto_xwing <crypto_xwing/0::xwing_public_key/2>`
 
 .. only:: not latex
 

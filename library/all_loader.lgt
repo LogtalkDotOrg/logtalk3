@@ -76,6 +76,7 @@
 		meta(loader),
 		loops(loader),
 		random(loader),
+		secure_random(loader),
 		statistics(loader),
 		univariate_distributions(loader),
 		multivariate_distributions(loader),

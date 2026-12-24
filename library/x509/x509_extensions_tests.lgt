@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'Tests for typed X.509 certificate extensions.'
 	]).
 
@@ -103,6 +103,51 @@
 	test(x509_extensions_purposes, deterministic) :-
 		round_trip(extended_key_usage([any_extended_key_usage,server_auth,client_auth,code_signing,
 			email_protection,time_stamping,ocsp_signing,oid([1,2,3,4])])).
+
+	test(x509_extension_text_atoms, deterministic) :-
+		Names = [dns_name('example.org'),rfc822_name('ca@example.org'),uri('https://example.org/'),
+			edi_party_name(utf8_string('B'),printable_string('A'))],
+		x509::encode_extension(subject_alternative_names(Names), false, SAN),
+		atom_codes('example.org', DNS),
+		atom_codes('ca@example.org', Email),
+		atom_codes('https://example.org/', URI),
+		Expected = subject_alternative_names([dns_name(DNS),rfc822_name(Email),uri(URI),
+			edi_party_name(utf8_string([66]),printable_string([65]))]),
+		x509::decode_extension(SAN, Decoded),
+		Decoded == Expected,
+		x509::encode_extension(Expected, false, SAN).
+
+	test(x509_extension_time_atom, deterministic) :-
+		x509::encode_extension(invalidity_date(generalized_time('20270101000000Z')), false, Extension),
+		atom_codes('20270101000000Z', Codes),
+		x509::decode_extension(Extension, invalidity_date(generalized_time(Codes))).
+
+	test(x509_extension_invalid_atom, error(domain_error(x509_extension_value,_))) :-
+		x509::encode_extension(subject_alternative_names([dns_name('bad name')]), false, _).
+
+	test(x509_extension_ip_atoms, deterministic) :-
+		Names = [ip_address('192.0.2.1'),ip_address('2001:DB8::1'),ip_address('::ffff:192.0.2.1')],
+		x509::encode_extension(subject_alternative_names(Names), false, SAN),
+		Expected = subject_alternative_names([
+			ip_address([192,0,2,1]),
+			ip_address([32,1,13,184,0,0,0,0,0,0,0,0,0,0,0,1]),
+			ip_address([0,0,0,0,0,0,0,0,0,0,255,255,192,0,2,1])
+		]),
+		x509::decode_extension(SAN, Decoded),
+		Decoded == Expected,
+		x509::encode_extension(Expected, false, SAN).
+
+	test(x509_extension_ip_authority, deterministic) :-
+		Authority = authority_key_identifier(none,[ip_address('::1')],integer(1)),
+		x509::encode_extension(Authority, false, Extension),
+		x509::decode_extension(Extension, authority_key_identifier(none,[ip_address(Bytes)],integer(1))),
+		Bytes == [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1].
+
+	test(x509_extension_invalid_ipv4, error(domain_error(x509_extension_value,_))) :-
+		x509::encode_extension(subject_alternative_names([ip_address('192.0.2.256')]), false, _).
+
+	test(x509_extension_invalid_ipv6, error(domain_error(x509_extension_value,_))) :-
+		x509::encode_extension(subject_alternative_names([ip_address('2001::db8::1')]), false, _).
 
 	test(x509_extensions_general_names, deterministic) :-
 		round_trip(subject_alternative_names([

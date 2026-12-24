@@ -1,0 +1,62 @@
+.. index:: single: mlkem768
+.. _mlkem768/0:
+
+.. rst-class:: right
+
+**object**
+
+``mlkem768``
+============
+
+ML-KEM-768 key encapsulation with 64-byte private seeds. Delegates to the crypto object.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`kem_protocol <kem_protocol/0>`
+| **Uses:**
+|    :ref:`crypto <crypto/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`kem_protocol/0::ciphertext_size/1`  :ref:`kem_protocol/0::decapsulate/3`  :ref:`kem_protocol/0::encapsulate/3`  :ref:`kem_protocol/0::keypair/2`  :ref:`kem_protocol/0::private_key_size/1`  :ref:`kem_protocol/0::public_key/2`  :ref:`kem_protocol/0::public_key_size/1`  :ref:`kem_protocol/0::shared_secret_size/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`crypto <crypto/0>`, :ref:`xwing <xwing/0>`
+

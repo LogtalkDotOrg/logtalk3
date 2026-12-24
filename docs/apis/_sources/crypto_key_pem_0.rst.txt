@@ -1,0 +1,513 @@
+.. index:: single: crypto_key_pem
+.. _crypto_key_pem/0:
+
+.. rst-class:: right
+
+**category**
+
+``crypto_key_pem``
+==================
+
+PEM import and export of public keys and unencrypted private keys.
+
+| **Availability:** 
+|    ``logtalk_load(crypto(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:1
+| **Date:** 2026-12-23
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Complements:**
+|    :ref:`crypto <crypto/0>`
+| **Uses:**
+|    :ref:`pem <pem/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: read_public_key_pem/3
+.. _crypto_key_pem/0::read_public_key_pem/3:
+
+``read_public_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads one ``PUBLIC KEY`` block containing a DER SubjectPublicKeyInfo. Supply the expected algorithm or leave it unbound to discover it. Fails if the label or the encoded key does not match the requested key format or algorithm.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_public_key_pem(Source,Algorithm,PublicKey)``
+| **Mode and number of proofs:**
+|    ``read_public_key_pem(@compound,?atom,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+|    The length ``Length`` of the DER payload exceeds 2005 bytes:
+|        ``domain_error(maximum_der_key_length(2005),Length)``
+|    The DER payload within the size limit is malformed or contains trailing data:
+|        ``representation_error(der)``
+
+| **See also:**
+|    :ref:`crypto_key_pem/0::write_public_key_pem/3`
+
+
+------------
+
+.. index:: write_public_key_pem/3
+.. _crypto_key_pem/0::write_public_key_pem/3:
+
+``write_public_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes a DER SubjectPublicKeyInfo as one ``PUBLIC KEY`` block. Checks the algorithm and key before writing to the sink. Fails if the generated PEM differs from the text supplied in the sink.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_public_key_pem(Sink,Algorithm,PublicKey)``
+| **Mode and number of proofs:**
+|    ``write_public_key_pem(+compound,@atom,@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``PublicKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``PublicKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),PublicKey)``
+|    An element ``Byte`` of the ``PublicKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    An element ``Byte`` of the ``PublicKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    ``PublicKey`` has the required size but an invalid encoding for ``Algorithm``:
+|        ``domain_error(public_key(Algorithm),PublicKey)``
+
+| **See also:**
+|    :ref:`crypto_key_pem/0::read_public_key_pem/3`
+
+
+------------
+
+.. index:: read_private_key_pem/3
+.. _crypto_key_pem/0::read_private_key_pem/3:
+
+``read_private_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads one ``PRIVATE KEY`` block containing an unencrypted DER PKCS #8 PrivateKeyInfo. Supply the expected algorithm or leave it unbound to discover it. Fails if the label or the encoded key does not match the requested key format or algorithm.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_private_key_pem(Source,Algorithm,PrivateKey)``
+| **Mode and number of proofs:**
+|    ``read_private_key_pem(@compound,?atom,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+|    The length ``Length`` of the DER payload exceeds 86 bytes:
+|        ``domain_error(maximum_der_key_length(86),Length)``
+|    The DER payload within the size limit is malformed or contains trailing data:
+|        ``representation_error(der)``
+
+| **See also:**
+|    :ref:`crypto_key_pem/0::write_private_key_pem/3`
+
+
+------------
+
+.. index:: write_private_key_pem/3
+.. _crypto_key_pem/0::write_private_key_pem/3:
+
+``write_private_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes an unencrypted DER PKCS #8 PrivateKeyInfo as one ``PRIVATE KEY`` block. Checks the algorithm and key before writing to the sink. Fails if the generated PEM differs from the text supplied in the sink.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_private_key_pem(Sink,Algorithm,PrivateKey)``
+| **Mode and number of proofs:**
+|    ``write_private_key_pem(+compound,@atom,@list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Algorithm`` is a variable:
+|        ``instantiation_error``
+|    ``PrivateKey`` is a partial list or a list of the required length with a variable element:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Algorithm`` is neither a variable nor an atom:
+|        ``type_error(atom,Algorithm)``
+|    ``PrivateKey`` is neither a partial list nor a list of the length ``Size`` required by ``Algorithm``:
+|        ``type_error(list(byte,Size),PrivateKey)``
+|    An element ``Byte`` of the ``PrivateKey`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    An element ``Byte`` of the ``PrivateKey`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    ``Algorithm`` is an atom but not a supported key algorithm:
+|        ``domain_error(key_algorithm,Algorithm)``
+
+| **See also:**
+|    :ref:`crypto_key_pem/0::read_private_key_pem/3`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: read_key_block/4
+.. _crypto_key_pem/0::read_key_block/4:
+
+``read_key_block/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Reads exactly one PEM block with the expected label. Fails for a different label. Reports PEM errors in the caller context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_key_block(Source,Label,DER,Context)``
+| **Mode and number of proofs:**
+|    ``read_key_block(@compound,@atom,-list(byte),@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: write_key_block/4
+.. _crypto_key_pem/0::write_key_block/4:
+
+``write_key_block/4``
+^^^^^^^^^^^^^^^^^^^^^
+
+Writes a validated DER encoding using the supplied key label. Reports PEM argument errors in the caller context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_key_block(Sink,Label,DER,Context)``
+| **Mode and number of proofs:**
+|    ``write_key_block(+compound,@atom,@list(byte),@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`crypto_key_der <crypto_key_der/0>`, :ref:`pem <pem/0>`
+

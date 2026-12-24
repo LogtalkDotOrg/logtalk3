@@ -378,6 +378,7 @@ Foreach-Object {
 (Get-Content ../../../library/sampling_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sampling_protocols.rst
 (Get-Content ../../../library/sat/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sat.rst
 (Get-Content ../../../library/schulze_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/schulze_ranker.rst
+(Get-Content ../../../library/secure_random/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/secure_random.rst
 (Get-Content ../../../library/sequential_pattern_mining_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sequential_pattern_mining_protocols.rst
 (Get-Content ../../../library/sets/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sets.rst
 (Get-Content ../../../library/sgd_classifier/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sgd_classifier.rst

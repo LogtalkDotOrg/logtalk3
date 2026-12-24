@@ -1,0 +1,123 @@
+.. index:: single: secure_random
+.. _secure_random/0:
+
+.. rst-class:: right
+
+**object**
+
+``secure_random``
+=================
+
+Cryptographically secure random bytes from the operating system or a trusted backend provider.
+
+| **Availability:** 
+|    ``logtalk_load(secure_random(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: bytes/2
+.. _secure_random/0::bytes/2:
+
+``bytes/2``
+^^^^^^^^^^^
+
+Returns exactly Count secure random bytes. A zero count returns the empty list without accessing a provider.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bytes(Count,Bytes)``
+| **Mode and number of proofs:**
+|    ``bytes(+non_negative_integer,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Count`` is a variable:
+|        ``instantiation_error``
+|    ``Count`` is neither a variable nor an integer:
+|        ``type_error(integer,Count)``
+|    ``Count`` is a negative integer:
+|        ``domain_error(non_negative_integer,Count)``
+|    ``Count`` is positive and the provider cannot supply the requested number of secure random bytes:
+|        ``resource_error(secure_random)``
+
+
+------------
+
+.. index:: available/0
+.. _secure_random/0::available/0:
+
+``available/0``
+^^^^^^^^^^^^^^^
+
+Succeeds if a secure random byte can be obtained now.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``available`` - ``zero_or_one``
+
+
+------------
+
+.. index:: source/1
+.. _secure_random/0::source/1:
+
+``source/1``
+^^^^^^^^^^^^
+
+Returns the provider that supplied a probe byte. Possible values are dev_urandom, crypto_n_random_bytes, and powershell. Fails if no provider is available.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``source(Source)``
+| **Mode and number of proofs:**
+|    ``source(-atom)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`random <random/0>`, :ref:`fast_random <fast_random/0>`, :ref:`backend_random <backend_random/0>`
+

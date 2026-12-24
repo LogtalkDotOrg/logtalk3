@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-08-05,
+		date is 2026-12-23,
 		comment is 'Unit tests for the "crypto" library.'
 	]).
 
@@ -39,6 +39,23 @@
 	]).
 
 	cover(crypto).
+	cover(crypto_random).
+
+	test(crypto_kem_protocol, deterministic(Predicates == Expected)) :-
+		protocol_property(kem_protocol, public(Public)),
+		sort(Public, Predicates),
+		sort([
+			keypair/2, public_key/2, encapsulate/3, decapsulate/3,
+			private_key_size/1, public_key_size/1, ciphertext_size/1, shared_secret_size/1
+		], Expected).
+
+	test(crypto_signature_protocol, deterministic(Predicates == Expected)) :-
+		protocol_property(signature_protocol, public(Public)),
+		sort(Public, Predicates),
+		sort([
+			keypair/2, public_key/2, sign/3, verify/3,
+			private_key_size/1, public_key_size/1, signature_size/1
+		], Expected).
 
 	% random_bytes/2 tests
 
@@ -58,6 +75,48 @@
 
 	test(crypto_random_bytes_2_05, error(domain_error(non_negative_integer, -1))) :-
 		random_bytes(-1, _).
+
+	test(crypto_random_bytes_successive_calls, deterministic) :-
+		random_bytes(32, First),
+		random_bytes(32, Second),
+		type::valid(list(byte, 32), First),
+		type::valid(list(byte, 32), Second),
+		First \== Second.
+
+	test(crypto_random_bytes_independent, deterministic) :-
+		fast_random(xoshiro128pp)::get_seed(FastBefore),
+		random(xoshiro128pp)::get_seed(Before),
+		random_bytes(32, _),
+		random(xoshiro128pp)::get_seed(After),
+		fast_random(xoshiro128pp)::get_seed(FastAfter),
+		Before == After,
+		FastBefore == FastAfter.
+
+	test(crypto_random_independent, deterministic) :-
+		random(xoshiro128pp)::get_seed(Before),
+		crypto_random::get_seed(Seed),
+		crypto_random::sequence(32, 0, 255, Bytes),
+		type::valid(list(byte, 32), Bytes),
+		crypto_random::get_seed(NextSeed),
+		Seed \== NextSeed,
+		random(xoshiro128pp)::get_seed(After),
+		Before == After.
+
+	test(crypto_random_seed_size, deterministic) :-
+		crypto_random << seed_size(255, 0, 1),
+		crypto_random << seed_size(65534, 0, 1),
+		crypto_random << seed_size(65535, 0, 2),
+		crypto_random << seed_size(65535, 15, 16).
+
+	test(crypto_fallback_sample_digest, deterministic(Bytes == [132,61,196,81,219,225,108,77,146,155,104,142,11,70,142,215])) :-
+		crypto_random << mix_fallback_sample([49,50], 3, 45, Bytes).
+
+	test(crypto_fallback_sample_precision, deterministic) :-
+		crypto_random << mix_fallback_sample([49,50], 1.0001, 2.0001, First),
+		crypto_random << mix_fallback_sample([49,50], 1.0002, 2.0001, Second),
+		crypto_random << mix_fallback_sample([49,50], 1.0001, 2.0002, Third),
+		First \== Second,
+		First \== Third.
 
 	% token_hex/2 tests
 
@@ -431,6 +490,10 @@
 		password_hash(bcrypt, Password, PasswordHash, [cost(4), salt(Salt)]).
 
 	% password_hash/4 tests
+
+	test(crypto_generated_salt, deterministic) :-
+		password_hash(md5, [112], pbkdf2(md5, 1, Salt, _), [iterations(1)]),
+		type::valid(list(byte, 16), Salt).
 
 	test(crypto_password_hash_4_02, error(domain_error(password_hash_option, rounds(2)))) :-
 		password_hash(md5, [112,97,115,115], _PasswordHash, [rounds(2)]).

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-23,
 		comment is 'Unit tests for the "pem" library.'
 	]).
 
@@ -44,6 +44,28 @@
 		vector('TEST', [0], '-----BEGIN TEST-----\nAA==\n-----END TEST-----\n'),
 		vector('X-509', [251,255], '-----BEGIN X-509-----\n+/8=\n-----END X-509-----\n'),
 		vector('TEST 1', [1,2,3], '-----BEGIN TEST 1-----\nAQID\n-----END TEST 1-----\n').
+
+	test(pem_sink_validation, deterministic) :-
+		once(type::type(pem_sink)),
+		type::valid(pem_sink, atom(Text)),
+		var(Text),
+		type::valid(pem_sink, chars([a])),
+		type::valid(pem_sink, codes([65])),
+		type::valid(pem_sink, file('test_output.pem')),
+		current_output(Output),
+		type::valid(pem_sink, stream(Output)),
+		\+ type::valid(pem_sink, file(42)),
+		\+ type::valid(pem_sink, unsupported(_)).
+
+	test(pem_bound_atom, deterministic) :-
+		pem::generate(atom('-----BEGIN DATA-----\nAQ==\n-----END DATA-----\n'), 'DATA', [1]),
+		\+ pem::generate(atom(wrong), 'DATA', [1]).
+
+	test(pem_bound_chars, fail) :-
+		pem::generate(chars([a]), 'DATA', [1]).
+
+	test(pem_bound_bundle, fail) :-
+		pem::generate_all(codes([65]), [pem('DATA',[1])]).
 
 	test(pem_codes, deterministic) :-
 		atom_codes('-----BEGIN DATA-----\nZg==\n-----END DATA-----\n', Expected),

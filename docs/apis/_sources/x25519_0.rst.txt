@@ -46,7 +46,7 @@ Public predicates
 ``x25519_keypair/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Generates a fresh random 32-byte PrivateKey and derives the corresponding 32-byte PublicKey. Available only on backends with unbounded integer arithmetic.
+Generates a fresh random 32-byte PrivateKey and derives the corresponding 32-byte PublicKey. Uses ``random_bytes/2``, including its non-cryptographic fallback. Available only on backends with unbounded integer arithmetic.
 
 | **Compilation flags:**
 |    ``static``

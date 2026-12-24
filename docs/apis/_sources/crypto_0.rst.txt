@@ -14,8 +14,8 @@ Transport-neutral cryptographic helper predicates.
 |    ``logtalk_load(crypto(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:3:0
-| **Date:** 2026-10-12
+| **Version:** 1:5:0
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static, context_switching_calls, complements(restrict)``
@@ -23,18 +23,18 @@ Transport-neutral cryptographic helper predicates.
 
 | **Uses:**
 |    :ref:`base64url_no_padding <base64url_no_padding/0>`
-|    :ref:`fast_random(Algorithm) <fast_random/1>`
+|    :ref:`crypto_random <crypto_random/0>`
 |    :ref:`hmac <hmac/0>`
 |    :ref:`list <list/0>`
 |    :ref:`md5 <md5/0>`
-|    :ref:`os <os/0>`
+|    :ref:`secure_random <secure_random/0>`
 |    :ref:`type <type/0>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`authenticated_channel/0::authenticated_channel_accept/5`  :ref:`authenticated_channel/0::authenticated_channel_decrypt/5`  :ref:`authenticated_channel/0::authenticated_channel_encrypt/5`  :ref:`authenticated_channel/0::authenticated_channel_finalize/3`  :ref:`authenticated_channel/0::authenticated_channel_initiate/4`  :ref:`xchacha20_poly1305/0::chacha20_block/4`  :ref:`xchacha20_poly1305/0::chacha20_encrypt/5`  :ref:`ed25519/0::ed25519_keypair/2`  :ref:`ed25519/0::ed25519_public_key/2`  :ref:`ed25519/0::ed25519_sign/3`  :ref:`ed25519/0::ed25519_verify/3`  :ref:`x25519/0::x25519_keypair/2`  :ref:`x25519/0::x25519_public_key/2`  :ref:`x25519/0::x25519_shared_secret/3`  :ref:`xchacha20_poly1305/0::xchacha20/4`  :ref:`xchacha20_poly1305/0::xchacha20_poly1305_decrypt/5`  :ref:`xchacha20_poly1305/0::xchacha20_poly1305_encrypt/5`  :ref:`xchacha20_poly1305/0::xchacha20_subkey_and_nonce/4`  
+|     :ref:`authenticated_channel/0::authenticated_channel_accept/5`  :ref:`authenticated_channel/0::authenticated_channel_accept/6`  :ref:`authenticated_channel/0::authenticated_channel_accept_x509/6`  :ref:`authenticated_channel_binary/0::authenticated_channel_decode/2`  :ref:`authenticated_channel_binary/0::authenticated_channel_decode/3`  :ref:`authenticated_channel/0::authenticated_channel_decrypt/5`  :ref:`authenticated_channel_binary/0::authenticated_channel_encode/2`  :ref:`authenticated_channel/0::authenticated_channel_encrypt/5`  :ref:`authenticated_channel/0::authenticated_channel_finalize/3`  :ref:`authenticated_channel_binary/0::authenticated_channel_frame_size/2`  :ref:`authenticated_channel/0::authenticated_channel_initiate/4`  :ref:`authenticated_channel/0::authenticated_channel_initiate/5`  :ref:`authenticated_channel/0::authenticated_channel_initiate_x509/6`  :ref:`xchacha20_poly1305/0::chacha20_block/4`  :ref:`xchacha20_poly1305/0::chacha20_encrypt/5`  :ref:`crypto_ed25519/0::ed25519_keypair/2`  :ref:`crypto_ed25519/0::ed25519_public_key/2`  :ref:`crypto_ed25519/0::ed25519_sign/3`  :ref:`crypto_ed25519/0::ed25519_verify/3`  :ref:`crypto_key_pbes2/0::encrypted_private_key_der/4`  :ref:`crypto_key_pbes2/0::encrypted_private_key_der/5`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_keypair/2`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_public_key/2`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/3`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_sign/4`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/3`  :ref:`crypto_mldsa65_ed25519/0::mldsa65_ed25519_verify/4`  :ref:`crypto_mldsa65/0::mldsa65_keypair/2`  :ref:`crypto_mldsa65/0::mldsa65_public_key/2`  :ref:`crypto_mldsa65/0::mldsa65_sign/3`  :ref:`crypto_mldsa65/0::mldsa65_sign/4`  :ref:`crypto_mldsa65/0::mldsa65_verify/3`  :ref:`crypto_mldsa65/0::mldsa65_verify/4`  :ref:`crypto_mlkem768/0::mlkem768_decapsulate/3`  :ref:`crypto_mlkem768/0::mlkem768_encapsulate/3`  :ref:`crypto_mlkem768/0::mlkem768_keypair/2`  :ref:`crypto_mlkem768/0::mlkem768_public_key/2`  :ref:`crypto_pkcs10/0::pkcs10_create/5`  :ref:`crypto_pkcs10/0::pkcs10_verify/1`  :ref:`crypto_pkcs10/0::pkcs10_verify/3`  :ref:`crypto_key_der/0::private_key_der/3`  :ref:`crypto_key_der/0::public_key_der/3`  :ref:`crypto_key_pbes2/0::read_encrypted_private_key_pem/4`  :ref:`crypto_key_pbes2/0::read_encrypted_private_key_pem/5`  :ref:`crypto_key_pem/0::read_private_key_pem/3`  :ref:`crypto_key_pem/0::read_public_key_pem/3`  :ref:`crypto_key_pbes2/0::write_encrypted_private_key_pem/4`  :ref:`crypto_key_pbes2/0::write_encrypted_private_key_pem/5`  :ref:`crypto_key_pem/0::write_private_key_pem/3`  :ref:`crypto_key_pem/0::write_public_key_pem/3`  :ref:`x25519/0::x25519_keypair/2`  :ref:`x25519/0::x25519_public_key/2`  :ref:`x25519/0::x25519_shared_secret/3`  :ref:`crypto_x509_validation/0::x509_build_path/5`  :ref:`crypto_x509_validation/0::x509_build_path/6`  :ref:`crypto_x509_crl/0::x509_crl_issue/7`  :ref:`crypto_x509_crl/0::x509_crl_sign/4`  :ref:`crypto_x509_crl/0::x509_crl_verify/3`  :ref:`crypto_x509_crl/0::x509_crl_verify_signature/2`  :ref:`crypto_x509_crl/0::x509_crl_verify_signature/3`  :ref:`crypto_x509_issuance/0::x509_issue/8`  :ref:`crypto_x509/0::x509_public_key/3`  :ref:`crypto_x509/0::x509_sign/4`  :ref:`crypto_x509_validation/0::x509_validate_path/3`  :ref:`crypto_x509_validation/0::x509_validate_path/4`  :ref:`crypto_x509_validation/0::x509_verify_identity/2`  :ref:`crypto_x509/0::x509_verify_signature/2`  :ref:`crypto_x509/0::x509_verify_signature/3`  :ref:`xchacha20_poly1305/0::xchacha20/4`  :ref:`xchacha20_poly1305/0::xchacha20_poly1305_decrypt/5`  :ref:`xchacha20_poly1305/0::xchacha20_poly1305_encrypt/5`  :ref:`xchacha20_poly1305/0::xchacha20_subkey_and_nonce/4`  :ref:`crypto_xwing/0::xwing_decapsulate/3`  :ref:`crypto_xwing/0::xwing_encapsulate/3`  :ref:`crypto_xwing/0::xwing_keypair/2`  :ref:`crypto_xwing/0::xwing_public_key/2`  
 
 .. contents::
    :local:
@@ -49,7 +49,7 @@ Public predicates
 ``random_bytes/2``
 ^^^^^^^^^^^^^^^^^^
 
-Returns a list with the requested number of random bytes. It tries ``/dev/urandom`` first and falls back to a pseudo-random generator when necessary.
+Returns a list with the requested number of random bytes. If ``secure_random::bytes/2`` cannot supply them, uses the independent pseudo-random generator in the ``crypto_random`` object. The fallback bytes are not cryptographically secure.
 
 | **Compilation flags:**
 |    ``static``
@@ -76,7 +76,7 @@ Returns a list with the requested number of random bytes. It tries ``/dev/urando
 ``token_hex/2``
 ^^^^^^^^^^^^^^^
 
-Returns a lowercase hexadecimal token generated from the requested number of random bytes.
+Returns a lowercase hexadecimal token generated using ``random_bytes/2``, including its non-cryptographic fallback.
 
 | **Compilation flags:**
 |    ``static``
@@ -103,7 +103,7 @@ Returns a lowercase hexadecimal token generated from the requested number of ran
 ``token_urlsafe/2``
 ^^^^^^^^^^^^^^^^^^^
 
-Returns an unpadded Base64URL token generated from the requested number of random bytes.
+Returns an unpadded Base64URL token generated using ``random_bytes/2``, including its non-cryptographic fallback.
 
 | **Compilation flags:**
 |    ``static``
@@ -130,7 +130,7 @@ Returns an unpadded Base64URL token generated from the requested number of rando
 ``random_below/2``
 ^^^^^^^^^^^^^^^^^^
 
-Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound.
+Returns a uniformly distributed random integer greater than or equal to zero and less than the given exclusive upper bound. Uses ``random_bytes/2``, including its non-cryptographic fallback.
 
 | **Compilation flags:**
 |    ``static``
@@ -689,6 +689,25 @@ Protected predicates
 
 Private predicates
 ------------------
+
+.. index:: constant_time_difference/4
+.. _crypto/0::constant_time_difference/4:
+
+``constant_time_difference/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Accumulates the bitwise OR of all byte differences.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``constant_time_difference(Expected,Candidate,Initial,Difference)``
+| **Mode and number of proofs:**
+|    ``constant_time_difference(+list(byte),+list(byte),+byte,-byte)`` - ``one``
+
+
+------------
 
 .. index:: xor_bytes/3
 .. _crypto/0::xor_bytes/3:

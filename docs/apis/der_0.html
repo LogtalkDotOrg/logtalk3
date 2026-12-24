@@ -389,6 +389,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sat"><span class="xref std std-ref">sat</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sbom"><span class="xref std std-ref">sbom</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#schulze-ranker"><span class="xref std std-ref">schulze_ranker</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#secure-random"><span class="xref std std-ref">secure_random</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sequential-pattern-mining-protocols"><span class="xref std std-ref">sequential_pattern_mining_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sets"><span class="xref std std-ref">sets</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#sgd-classifier"><span class="xref std std-ref">sgd_classifier</span></a></li>
@@ -521,8 +522,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-21</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-23</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -568,7 +569,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="parse-2">
 <span id="der-0-parse-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">parse/2</span></code></a><a class="headerlink" href="#parse-2" title="Link to this heading"></a></h3>
-<p>Decodes exactly one DER value. Rejects trailing bytes.</p>
+<p>Decodes exactly one DER value. Returns character strings and times as code lists. Rejects trailing bytes.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -614,7 +615,7 @@
 </section>
 <section id="parse-3">
 <span id="der-0-parse-3"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">parse/3</span></code></a><a class="headerlink" href="#parse-3" title="Link to this heading"></a></h3>
-<p>Decodes one DER value from the start of Bytes and returns the unconsumed byte list.</p>
+<p>Decodes one DER value from the start of Bytes and returns the unconsumed byte list. Returns character strings and times as code lists.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -660,7 +661,7 @@
 </section>
 <section id="generate-2">
 <span id="der-0-generate-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">generate/2</span></code></a><a class="headerlink" href="#generate-2" title="Link to this heading"></a></h3>
-<p>Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by their complete encodings.</p>
+<p>Encodes one ground ASN.1 value as a DER byte list. Character string and time arguments accept atoms or character code lists. SET OF elements are sorted by their complete encodings.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">

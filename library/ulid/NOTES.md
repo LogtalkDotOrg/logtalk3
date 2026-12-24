@@ -30,10 +30,11 @@ Note that most backends provide time stamps with lower granularity than
 required (i.e., seconds but not milliseconds). Also note that, per spec,
 within the same millisecond, monotonic sort order is not guaranteed.
 
-The generation of ULIDs uses the `/dev/urandom` random number generator
-when available. This includes macOS, Linux, *BSD, and other POSIX
-operating-systems. On Windows, a pseudo-random generator is used, but
-randomized using the current wall time. 
+Identifier generation uses `crypto::random_bytes/2`. When the
+[`secure_random` library](../secure_random/NOTES.md) cannot supply bytes,
+[`crypto`](../crypto/NOTES.md) uses a generator seeded from CPU time and,
+when available, the process ID and wall time. This fallback is not
+cryptographically secure.
 
 ULIDs can be generated as atoms, lists of characters, or lists of
 character codes.
