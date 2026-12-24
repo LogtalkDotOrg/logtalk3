@@ -113,12 +113,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <polygon fill="white" stroke="none" points="-4,4 -4,-869 1227,-869 1227,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object sha256</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 12:42</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 16:36</text>
 <g id="clust1" class="cluster">
 <title>cluster_sha256_object</title>
 <g id="a_clust1"><a xlink:title="sha256">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1203,-46 1203,-46 1209,-46 1215,-52 1215,-58 1215,-58 1215,-845 1215,-845 1215,-851 1209,-857 1203,-857 1203,-857 20,-857 20,-857 14,-857 8,-851 8,-845 8,-845 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L154">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="20" y="-841.46" font-family="monospace" font-size="10.00" fill="dimgray">sha256</text>
 </a>
 </g>
@@ -130,7 +130,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>digest/2</title>
 <polygon fill="cornsilk" stroke="black" points="649.81,-704 570.19,-704 570.19,-668 649.81,-668 649.81,-704"/>
 <text xml:space="preserve" text-anchor="start" x="578.19" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="583.6" y="-687.71" font-family="monospace" font-size="11.00">digest/2</text>
 </a>
 </g>
@@ -144,7 +144,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_consume_blocks/4</title>
 <polygon fill="cornsilk" stroke="black" points="471.31,-587 292.69,-587 292.69,-551 471.31,-551 471.31,-587"/>
 <text xml:space="preserve" text-anchor="start" x="300.69" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210">
+<g id="a_node8_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="306.09" y="-570.71" font-family="monospace" font-size="11.00">sha256_consume_blocks/4</text>
 </a>
 </g>
@@ -156,12 +156,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- digest/2&#45;&gt;sha256_consume_blocks/4 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_digest_44_2_41__93_&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_">
 <title>digest/2&#45;&gt;sha256_consume_blocks/4</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M575.37,-667.53C535.58,-647.47 470.19,-614.48 426.61,-592.5"/>
 <polygon fill="black" stroke="black" points="428.44,-589.5 417.93,-588.12 425.28,-595.75 428.44,-589.5"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="502.84" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -171,7 +171,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_blocks/3</title>
 <polygon fill="cornsilk" stroke="black" points="614.91,-587 489.09,-587 489.09,-551 614.91,-551 614.91,-587"/>
 <text xml:space="preserve" text-anchor="start" x="497.09" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L219" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L219">
+<g id="a_node9_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L219" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L219">
 <text xml:space="preserve" text-anchor="start" x="502.49" y="-570.71" font-family="monospace" font-size="11.00">sha256_blocks/3</text>
 </a>
 </g>
@@ -183,12 +183,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- digest/2&#45;&gt;sha256_blocks/3 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_digest_44_2_41__93_&#45;_91__47__40_sha256_95_blocks_44_3_41__93_">
 <title>digest/2&#45;&gt;sha256_blocks/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M601.19,-667.53C591.81,-648.94 576.84,-619.24 565.87,-597.5"/>
 <polygon fill="black" stroke="black" points="569.01,-595.96 561.38,-588.6 562.76,-599.11 569.01,-595.96"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="582.74" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -198,7 +198,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>state_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="981.31,-587 868.69,-587 868.69,-551 981.31,-551 981.31,-587"/>
 <text xml:space="preserve" text-anchor="start" x="876.69" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L287" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L287">
+<g id="a_node17_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L287" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L287">
 <text xml:space="preserve" text-anchor="start" x="882.09" y="-570.71" font-family="monospace" font-size="11.00">state_bytes/2</text>
 </a>
 </g>
@@ -210,12 +210,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- digest/2&#45;&gt;state_bytes/2 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_digest_44_2_41__93_&#45;_91__47__40_state_95_bytes_44_2_41__93_">
 <title>digest/2&#45;&gt;state_bytes/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M650.01,-667.75C680.48,-654.83 723.59,-637.06 762,-623 793.23,-611.57 828.26,-600.02 857.83,-590.63"/>
 <polygon fill="black" stroke="black" points="858.53,-594.08 867.01,-587.73 856.42,-587.4 858.53,-594.08"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="762" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -237,12 +237,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- digest/2&#45;&gt;list::length/2 -->
 <g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_digest_44_2_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>digest/2&#45;&gt;list::length/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M569.95,-673.34C503.32,-653.94 368.82,-614.78 285.87,-590.63"/>
 <polygon fill="black" stroke="black" points="287.05,-587.33 276.47,-587.9 285.09,-594.05 287.05,-587.33"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="424.34" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -264,12 +264,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- digest/2&#45;&gt;hash_common_32::pad_md_tail/5 -->
 <g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_digest_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_pad_95_md_95_tail_44_5_41__41__93_">
 <title>digest/2&#45;&gt;hash_common_32::pad_md_tail/5</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M630.05,-667.53C652.37,-648.09 688.62,-616.51 713.79,-594.57"/>
 <polygon fill="black" stroke="black" points="715.81,-597.46 721.05,-588.25 711.22,-592.18 715.81,-597.46"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L177">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="679.96" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -279,7 +279,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>digest_size/1</title>
 <polygon fill="cornsilk" stroke="black" points="349.31,-821 236.69,-821 236.69,-785 349.31,-785 349.31,-821"/>
 <text xml:space="preserve" text-anchor="start" x="244.69" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L184" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L184">
+<g id="a_node2_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L184" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L184">
 <text xml:space="preserve" text-anchor="start" x="250.09" y="-804.71" font-family="monospace" font-size="11.00">digest_size/1</text>
 </a>
 </g>
@@ -293,7 +293,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>block_size/1</title>
 <polygon fill="cornsilk" stroke="black" points="746.01,-821 639.99,-821 639.99,-785 746.01,-785 746.01,-821"/>
 <text xml:space="preserve" text-anchor="start" x="647.99" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L186">
+<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L186">
 <text xml:space="preserve" text-anchor="start" x="653.39" y="-804.71" font-family="monospace" font-size="11.00">block_size/1</text>
 </a>
 </g>
@@ -307,7 +307,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>hash/2</title>
 <polygon fill="cornsilk" stroke="black" points="967.2,-821 900.8,-821 900.8,-785 967.2,-785 967.2,-821"/>
 <text xml:space="preserve" text-anchor="start" x="908.8" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188">
+<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="914.2" y="-804.71" font-family="monospace" font-size="11.00">hash/2</text>
 </a>
 </g>
@@ -319,12 +319,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- hash/2&#45;&gt;digest/2 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_hash_44_2_41__93_&#45;_91__47__40_digest_44_2_41__93_">
 <title>hash/2&#45;&gt;digest/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188" xlink:title="calls">
 <path fill="none" stroke="black" d="M900.55,-790.13C843.65,-769.93 727.71,-728.78 660.77,-705.02"/>
 <polygon fill="black" stroke="black" points="662.08,-701.77 651.49,-701.73 659.74,-708.37 662.08,-701.77"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="781.71" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -346,12 +346,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- hash/2&#45;&gt;hash_common_32::bytes_hex/2 -->
 <g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_hash_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_bytes_95_hex_44_2_41__41__93_">
 <title>hash/2&#45;&gt;hash_common_32::bytes_hex/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188" xlink:title="calls">
 <path fill="none" stroke="black" d="M946.63,-784.56C975.83,-744.24 1048.16,-644.35 1082.85,-596.45"/>
 <polygon fill="black" stroke="black" points="1085.54,-598.7 1088.57,-588.55 1079.87,-594.6 1085.54,-598.7"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L188">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="1029.17" y="-683.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -361,7 +361,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>new_hash_state/1</title>
 <polygon fill="cornsilk" stroke="black" points="1202.21,-821 1069.79,-821 1069.79,-785 1202.21,-785 1202.21,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1077.79" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L196">
+<g id="a_node5_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1083.19" y="-804.71" font-family="monospace" font-size="11.00">new_hash_state/1</text>
 </a>
 </g>
@@ -375,7 +375,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>update_hash_state/3</title>
 <polygon fill="cornsilk" stroke="black" points="291.11,-704 138.89,-704 138.89,-668 291.11,-668 291.11,-704"/>
 <text xml:space="preserve" text-anchor="start" x="146.89" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198">
+<g id="a_node6_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="152.29" y="-687.71" font-family="monospace" font-size="11.00">update_hash_state/3</text>
 </a>
 </g>
@@ -387,12 +387,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- update_hash_state/3&#45;&gt;sha256_consume_blocks/4 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_update_95_hash_95_state_44_3_41__93_&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_">
 <title>update_hash_state/3&#45;&gt;sha256_consume_blocks/4</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M240.36,-667.53C268.89,-647.89 315.39,-615.87 347.28,-593.91"/>
 <polygon fill="black" stroke="black" points="349.17,-596.85 355.43,-588.3 345.2,-591.09 349.17,-596.85"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="303.51" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -400,12 +400,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- update_hash_state/3&#45;&gt;list::length/2 -->
 <g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_update_95_hash_95_state_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>update_hash_state/3&#45;&gt;list::length/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M215,-667.53C215,-649.28 215,-620.33 215,-598.7"/>
 <polygon fill="black" stroke="black" points="218.5,-598.77 215,-588.77 211.5,-598.77 218.5,-598.77"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="215" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -427,12 +427,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- update_hash_state/3&#45;&gt;list::append/3 -->
 <g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_update_95_hash_95_state_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>update_hash_state/3&#45;&gt;list::append/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M194.19,-667.53C171.02,-648.09 133.41,-616.51 107.28,-594.57"/>
 <polygon fill="black" stroke="black" points="109.62,-591.98 99.71,-588.23 105.12,-597.34 109.62,-591.98"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L198">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="150.61" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -442,7 +442,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>final_hash_state/2</title>
 <polygon fill="cornsilk" stroke="black" points="982.81,-704 837.19,-704 837.19,-668 982.81,-668 982.81,-704"/>
 <text xml:space="preserve" text-anchor="start" x="845.19" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204">
+<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="850.59" y="-687.71" font-family="monospace" font-size="11.00">final_hash_state/2</text>
 </a>
 </g>
@@ -454,12 +454,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- final_hash_state/2&#45;&gt;sha256_blocks/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_final_95_hash_95_state_44_2_41__93_&#45;_91__47__40_sha256_95_blocks_44_3_41__93_">
 <title>final_hash_state/2&#45;&gt;sha256_blocks/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
 <path fill="none" stroke="black" d="M878.38,-667.62C848.8,-651.57 806.61,-629.31 789,-623 721.66,-598.86 699.29,-603.14 626.34,-587.45"/>
 <polygon fill="black" stroke="black" points="627.2,-584.06 616.68,-585.31 625.69,-590.89 627.2,-584.06"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="806.93" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -467,12 +467,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- final_hash_state/2&#45;&gt;state_bytes/2 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_final_95_hash_95_state_44_2_41__93_&#45;_91__47__40_state_95_bytes_44_2_41__93_">
 <title>final_hash_state/2&#45;&gt;state_bytes/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
 <path fill="none" stroke="black" d="M912.28,-667.53C914.67,-649.19 918.47,-620.06 921.3,-598.4"/>
 <polygon fill="black" stroke="black" points="924.73,-599.12 922.55,-588.75 917.79,-598.22 924.73,-599.12"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="917.95" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -480,12 +480,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- final_hash_state/2&#45;&gt;hash_common_32::pad_md_tail/5 -->
 <g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_final_95_hash_95_state_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_pad_95_md_95_tail_44_5_41__41__93_">
 <title>final_hash_state/2&#45;&gt;hash_common_32::pad_md_tail/5</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
 <path fill="none" stroke="black" d="M893.42,-667.66C880.24,-654.45 860.94,-636.33 842,-623 826.03,-611.76 807.39,-601.26 790.56,-592.62"/>
 <polygon fill="black" stroke="black" points="792.22,-589.53 781.71,-588.17 789.07,-595.79 792.22,-589.53"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="852.03" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -493,12 +493,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- final_hash_state/2&#45;&gt;hash_common_32::bytes_hex/2 -->
 <g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_final_95_hash_95_state_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_bytes_95_hex_44_2_41__41__93_">
 <title>final_hash_state/2&#45;&gt;hash_common_32::bytes_hex/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="calls">
 <path fill="none" stroke="black" d="M933.23,-667.54C950.86,-654.61 975.93,-636.89 999,-623 1016.86,-612.25 1037.14,-601.52 1054.96,-592.55"/>
 <polygon fill="black" stroke="black" points="1056.38,-595.75 1063.77,-588.16 1053.26,-589.48 1056.38,-595.75"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L204">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="999" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -508,7 +508,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_compress/3</title>
 <polygon fill="cornsilk" stroke="black" points="274.51,-470 135.49,-470 135.49,-434 274.51,-434 274.51,-470"/>
 <text xml:space="preserve" text-anchor="start" x="143.49" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227">
+<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227">
 <text xml:space="preserve" text-anchor="start" x="148.89" y="-453.71" font-family="monospace" font-size="11.00">sha256_compress/3</text>
 </a>
 </g>
@@ -520,12 +520,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_consume_blocks/4&#45;&gt;sha256_compress/3 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_&#45;_91__47__40_sha256_95_compress_44_3_41__93_">
 <title>sha256_consume_blocks/4&#45;&gt;sha256_compress/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
 <path fill="none" stroke="black" d="M355.12,-550.53C324.75,-530.8 275.17,-498.59 241.36,-476.62"/>
 <polygon fill="black" stroke="black" points="243.41,-473.78 233.11,-471.27 239.59,-479.65 243.41,-473.78"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="298.81" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -535,7 +535,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>extend_sha256_words/3</title>
 <polygon fill="cornsilk" stroke="black" points="732.71,-470 567.29,-470 567.29,-434 732.71,-434 732.71,-470"/>
 <text xml:space="preserve" text-anchor="start" x="575.29" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L277">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="580.69" y="-453.71" font-family="monospace" font-size="11.00">extend_sha256_words/3</text>
 </a>
 </g>
@@ -547,12 +547,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_consume_blocks/4&#45;&gt;extend_sha256_words/3 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_&#45;_91__47__40_extend_95_sha256_95_words_44_3_41__93_">
 <title>sha256_consume_blocks/4&#45;&gt;extend_sha256_words/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
 <path fill="none" stroke="black" d="M393.8,-550.69C404.32,-536.59 420.95,-517.23 440,-506 460.05,-494.17 509.83,-481.39 555.9,-471.34"/>
 <polygon fill="black" stroke="black" points="556.36,-474.82 565.41,-469.29 554.89,-467.97 556.36,-474.82"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="440" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -562,7 +562,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>block_words_be/3</title>
 <polygon fill="cornsilk" stroke="black" points="549.21,-470 416.79,-470 416.79,-434 549.21,-434 549.21,-470"/>
 <text xml:space="preserve" text-anchor="start" x="424.79" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L357">
+<g id="a_node19_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L357">
 <text xml:space="preserve" text-anchor="start" x="430.19" y="-453.71" font-family="monospace" font-size="11.00">block_words_be/3</text>
 </a>
 </g>
@@ -574,12 +574,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_consume_blocks/4&#45;&gt;block_words_be/3 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_&#45;_91__47__40_block_95_words_95_be_44_3_41__93_">
 <title>sha256_consume_blocks/4&#45;&gt;block_words_be/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
 <path fill="none" stroke="black" d="M380.26,-550.51C379.83,-537.23 381.23,-519.07 390,-506 398.41,-493.45 410.85,-483.53 423.92,-475.83"/>
 <polygon fill="black" stroke="black" points="425.53,-478.94 432.65,-471.09 422.19,-472.79 425.53,-478.94"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="390" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -601,12 +601,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_consume_blocks/4&#45;&gt;list::take/4 -->
 <g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_consume_95_blocks_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_take_44_4_41__41__93_">
 <title>sha256_consume_blocks/4&#45;&gt;list::take/4</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="calls">
 <path fill="none" stroke="black" d="M363.39,-550.76C354.47,-541.2 344.71,-528.53 340,-515 336.29,-504.35 336.6,-492.09 338.27,-481.3"/>
 <polygon fill="black" stroke="black" points="341.64,-482.29 340.18,-471.79 334.77,-480.9 341.64,-482.29"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L210">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="340" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -614,12 +614,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_blocks/3&#45;&gt;sha256_compress/3 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_blocks_44_3_41__93_&#45;_91__47__40_sha256_95_compress_44_3_41__93_">
 <title>sha256_blocks/3&#45;&gt;sha256_compress/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M533.26,-550.56C516.97,-536.38 492.1,-516.98 467,-506 394.17,-474.15 367.39,-485.66 285.58,-470.22"/>
 <polygon fill="black" stroke="black" points="286.75,-466.88 276.26,-468.38 285.39,-473.75 286.75,-466.88"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="482.32" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -627,12 +627,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_blocks/3&#45;&gt;extend_sha256_words/3 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_blocks_44_3_41__93_&#45;_91__47__40_extend_95_sha256_95_words_44_3_41__93_">
 <title>sha256_blocks/3&#45;&gt;extend_sha256_words/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M568.68,-550.64C578.32,-540.44 590.57,-527.19 601,-515 610.82,-503.51 621.26,-490.43 629.97,-479.26"/>
 <polygon fill="black" stroke="black" points="632.55,-481.64 635.91,-471.59 627.02,-477.36 632.55,-481.64"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="607.92" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -640,12 +640,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_blocks/3&#45;&gt;block_words_be/3 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_blocks_44_3_41__93_&#45;_91__47__40_block_95_words_95_be_44_3_41__93_">
 <title>sha256_blocks/3&#45;&gt;block_words_be/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M562.66,-550.53C569.07,-537.59 574.65,-519.87 567,-506 560.23,-493.73 549.3,-483.91 537.52,-476.22"/>
 <polygon fill="black" stroke="black" points="539.64,-473.4 529.26,-471.28 536.04,-479.41 539.64,-473.4"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="569.91" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -653,12 +653,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_blocks/3&#45;&gt;list::take/4 -->
 <g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_blocks_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_take_44_4_41__41__93_">
 <title>sha256_blocks/3&#45;&gt;list::take/4</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M546.28,-550.62C540.84,-536.67 531.34,-517.56 517,-506 512.56,-502.42 457.03,-485.53 410.44,-471.77"/>
 <polygon fill="black" stroke="black" points="411.47,-468.42 400.88,-468.95 409.49,-475.14 411.47,-468.42"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L220">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="525.26" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -668,7 +668,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_rounds/18</title>
 <polygon fill="cornsilk" stroke="black" points="352.21,-353 219.79,-353 219.79,-317 352.21,-317 352.21,-353"/>
 <text xml:space="preserve" text-anchor="start" x="227.79" y="-337.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L238">
+<g id="a_node11_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="233.19" y="-336.71" font-family="monospace" font-size="11.00">sha256_rounds/18</text>
 </a>
 </g>
@@ -680,12 +680,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_compress/3&#45;&gt;sha256_rounds/18 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_compress_44_3_41__93_&#45;_91__47__40_sha256_95_rounds_44_18_41__93_">
 <title>sha256_compress/3&#45;&gt;sha256_rounds/18</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227" xlink:title="calls">
 <path fill="none" stroke="black" d="M217.3,-433.53C230.58,-414.68 251.89,-384.43 267.26,-362.61"/>
 <polygon fill="black" stroke="black" points="270.08,-364.68 272.98,-354.49 264.36,-360.65 270.08,-364.68"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227">
 <text xml:space="preserve" text-anchor="start" x="247.93" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -707,12 +707,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_compress/3&#45;&gt;hash_common_32::add32/3 -->
 <g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_compress_44_3_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_add32_44_3_41__41__93_">
 <title>sha256_compress/3&#45;&gt;hash_common_32::add32/3</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227" xlink:title="calls">
 <path fill="none" stroke="black" d="M190.88,-433.53C175.49,-414.51 150.72,-383.88 133.05,-362.02"/>
 <polygon fill="black" stroke="black" points="135.91,-360.01 126.9,-354.43 130.47,-364.41 135.91,-360.01"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L227">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L227">
 <text xml:space="preserve" text-anchor="start" x="161.29" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -722,7 +722,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_sigma0/2</title>
 <polygon fill="cornsilk" stroke="black" points="242.91,-209 117.09,-209 117.09,-173 242.91,-173 242.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="125.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L253">
+<g id="a_node12_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="130.49" y="-192.71" font-family="monospace" font-size="11.00">sha256_sigma0/2</text>
 </a>
 </g>
@@ -734,12 +734,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_rounds/18&#45;&gt;sha256_sigma0/2 -->
 <g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_rounds_44_18_41__93_&#45;_91__47__40_sha256_95_sigma0_44_2_41__93_">
 <title>sha256_rounds/18&#45;&gt;sha256_sigma0/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
 <path fill="none" stroke="black" d="M273,-316.59C254.62,-291.97 220.91,-246.8 199.51,-218.14"/>
 <polygon fill="black" stroke="black" points="202.46,-216.24 193.68,-210.32 196.86,-220.43 202.46,-216.24"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240">
 <text xml:space="preserve" text-anchor="start" x="245.61" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -749,7 +749,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_sigma1/2</title>
 <polygon fill="cornsilk" stroke="black" points="386.91,-209 261.09,-209 261.09,-173 386.91,-173 386.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="269.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L259">
+<g id="a_node13_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L259">
 <text xml:space="preserve" text-anchor="start" x="274.49" y="-192.71" font-family="monospace" font-size="11.00">sha256_sigma1/2</text>
 </a>
 </g>
@@ -761,12 +761,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_rounds/18&#45;&gt;sha256_sigma1/2 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_rounds_44_18_41__93_&#45;_91__47__40_sha256_95_sigma1_44_2_41__93_">
 <title>sha256_rounds/18&#45;&gt;sha256_sigma1/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
 <path fill="none" stroke="black" d="M290.66,-316.59C297.1,-292.5 308.81,-248.75 316.5,-220.03"/>
 <polygon fill="black" stroke="black" points="319.83,-221.14 319.03,-210.57 313.06,-219.33 319.83,-221.14"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240">
 <text xml:space="preserve" text-anchor="start" x="309.52" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -776,7 +776,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_k/2</title>
 <polygon fill="cornsilk" stroke="black" points="497.41,-209 404.59,-209 404.59,-173 497.41,-173 497.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="412.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L292" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L292">
+<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L292" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L292">
 <text xml:space="preserve" text-anchor="start" x="417.99" y="-192.71" font-family="monospace" font-size="11.00">sha256_k/2</text>
 </a>
 </g>
@@ -788,12 +788,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_rounds/18&#45;&gt;sha256_k/2 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_rounds_44_18_41__93_&#45;_91__47__40_sha256_95_k_44_2_41__93_">
 <title>sha256_rounds/18&#45;&gt;sha256_k/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="calls">
 <path fill="none" stroke="black" d="M306.23,-316.59C335.38,-291.5 389.33,-245.08 422.5,-216.53"/>
 <polygon fill="black" stroke="black" points="424.42,-219.5 429.71,-210.32 419.85,-214.19 424.42,-219.5"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L240">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L240">
 <text xml:space="preserve" text-anchor="start" x="388.13" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -815,12 +815,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_sigma0/2&#45;&gt;hash_common_32::ror32/3 -->
 <g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_sigma0_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_ror32_44_3_41__41__93_">
 <title>sha256_sigma0/2&#45;&gt;hash_common_32::ror32/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L253" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L253" xlink:title="calls">
 <path fill="none" stroke="black" d="M225.56,-172.53C278.69,-152.17 366.51,-118.5 423.82,-96.54"/>
 <polygon fill="black" stroke="black" points="425,-99.83 433.09,-92.98 422.5,-93.29 425,-99.83"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L253">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="339" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -828,12 +828,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_sigma1/2&#45;&gt;hash_common_32::ror32/3 -->
 <g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_sigma1_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_ror32_44_3_41__41__93_">
 <title>sha256_sigma1/2&#45;&gt;hash_common_32::ror32/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L259" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L259" xlink:title="calls">
 <path fill="none" stroke="black" d="M347.69,-172.53C374.23,-152.97 417.41,-121.14 447.18,-99.19"/>
 <polygon fill="black" stroke="black" points="449.15,-102.09 455.12,-93.34 445,-96.46 449.15,-102.09"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L259">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L259">
 <text xml:space="preserve" text-anchor="start" x="406.68" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -843,7 +843,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_gamma0/2</title>
 <polygon fill="cornsilk" stroke="black" points="726.91,-281 601.09,-281 601.09,-245 726.91,-245 726.91,-281"/>
 <text xml:space="preserve" text-anchor="start" x="609.09" y="-265.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L265">
+<g id="a_node14_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L265">
 <text xml:space="preserve" text-anchor="start" x="614.49" y="-264.71" font-family="monospace" font-size="11.00">sha256_gamma0/2</text>
 </a>
 </g>
@@ -855,12 +855,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_gamma0/2&#45;&gt;hash_common_32::ror32/3 -->
 <g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_gamma0_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_ror32_44_3_41__41__93_">
 <title>sha256_gamma0/2&#45;&gt;hash_common_32::ror32/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L265" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L265" xlink:title="calls">
 <path fill="none" stroke="black" d="M647.02,-244.74C614.51,-211.71 543.35,-139.38 505.25,-100.66"/>
 <polygon fill="black" stroke="black" points="507.78,-98.24 498.27,-93.57 502.79,-103.15 507.78,-98.24"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L265">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L265">
 <text xml:space="preserve" text-anchor="start" x="610.36" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -870,7 +870,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <title>sha256_gamma1/2</title>
 <polygon fill="cornsilk" stroke="black" points="595.91,-281 470.09,-281 470.09,-245 595.91,-245 595.91,-281"/>
 <text xml:space="preserve" text-anchor="start" x="478.09" y="-265.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L271">
+<g id="a_node15_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L271">
 <text xml:space="preserve" text-anchor="start" x="483.49" y="-264.71" font-family="monospace" font-size="11.00">sha256_gamma1/2</text>
 </a>
 </g>
@@ -882,12 +882,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- sha256_gamma1/2&#45;&gt;hash_common_32::ror32/3 -->
 <g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sha256_95_gamma1_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_32_44__47__40_ror32_44_3_41__41__93_">
 <title>sha256_gamma1/2&#45;&gt;hash_common_32::ror32/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L271" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L271" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.11,-244.74C518.96,-212.47 499.19,-142.7 488.05,-103.4"/>
 <polygon fill="black" stroke="black" points="491.46,-102.61 485.37,-93.94 484.73,-104.52 491.46,-102.61"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L271">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L271">
 <text xml:space="preserve" text-anchor="start" x="517.55" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -895,12 +895,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- extend_sha256_words/3&#45;&gt;sha256_gamma0/2 -->
 <g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extend_95_sha256_95_words_44_3_41__93_&#45;_91__47__40_sha256_95_gamma0_44_2_41__93_">
 <title>extend_sha256_words/3&#45;&gt;sha256_gamma0/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M651.29,-433.74C653.7,-401.61 658.89,-332.3 661.84,-292.91"/>
 <polygon fill="black" stroke="black" points="665.32,-293.23 662.58,-283 658.34,-292.71 665.32,-293.23"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="654.36" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -908,12 +908,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- extend_sha256_words/3&#45;&gt;sha256_gamma1/2 -->
 <g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extend_95_sha256_95_words_44_3_41__93_&#45;_91__47__40_sha256_95_gamma1_44_2_41__93_">
 <title>extend_sha256_words/3&#45;&gt;sha256_gamma1/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M639.9,-433.81C634.29,-423.66 627.54,-410.41 623,-398 610.29,-363.28 624.26,-347.93 604,-317 596.49,-305.54 585.62,-295.64 574.62,-287.6"/>
 <polygon fill="black" stroke="black" points="576.9,-284.92 566.68,-282.15 572.94,-290.69 576.9,-284.92"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L279">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="623" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -935,12 +935,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- state_bytes/2&#45;&gt;byte_order::integer_to_bytes/5 -->
 <g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_state_95_bytes_44_2_41__93_&#45;_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_">
 <title>state_bytes/2&#45;&gt;byte_order::integer_to_bytes/5</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L288" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M925,-550.53C925,-532.28 925,-503.33 925,-481.7"/>
 <polygon fill="black" stroke="black" points="928.5,-481.77 925,-471.77 921.5,-481.77 928.5,-481.77"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L288">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="925" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -962,12 +962,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_9
 <!-- block_words_be/3&#45;&gt;byte_order::bytes_to_integer/3 -->
 <g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_block_95_words_95_be_44_3_41__93_&#45;_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_">
 <title>block_words_be/3&#45;&gt;byte_order::bytes_to_integer/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L358" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L358" xlink:title="calls">
 <path fill="none" stroke="black" d="M483,-433.53C483,-415.28 483,-386.33 483,-364.7"/>
 <polygon fill="black" stroke="black" points="486.5,-364.77 483,-354.77 479.5,-364.77 486.5,-364.77"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/hashes/hash_sha_32.lgt#L358">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/hashes/hash_sha_32.lgt#L358">
 <text xml:space="preserve" text-anchor="start" x="483" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

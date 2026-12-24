@@ -22,12 +22,12 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 903,-140 903,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol signature_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 12:42</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 16:36</text>
 <g id="clust1" class="cluster">
 <title>cluster_signature_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="signature_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 879,-46 879,-46 885,-46 891,-52 891,-58 891,-58 891,-116 891,-116 891,-122 885,-128 879,-128 879,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">signature_protocol</text>
 </a>
 </g>
@@ -40,7 +40,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node1"><a xlink:title="Generates a fresh private signing key and the corresponding public verification key.">
 <polygon fill="springgreen" stroke="black" points="104.11,-92 17.89,-92 17.89,-56 104.11,-56 104.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="31.3" y="-75.71" font-family="monospace" font-size="11.00">keypair/2</text>
 </a>
 </g>
@@ -57,7 +57,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node2"><a xlink:title="Derives the public verification key from the private key in the representation returned by keypair/2.">
 <polygon fill="springgreen" stroke="black" points="228.01,-92 121.99,-92 121.99,-56 228.01,-56 228.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="129.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L41">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L41">
 <text xml:space="preserve" text-anchor="start" x="135.39" y="-75.71" font-family="monospace" font-size="11.00">public_key/2</text>
 </a>
 </g>
@@ -74,7 +74,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node3"><a xlink:title="Produces a detached signature of Message using PrivateKey.">
 <polygon fill="springgreen" stroke="black" points="312.2,-92 245.8,-92 245.8,-56 312.2,-56 312.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="253.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L54">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="259.2" y="-75.71" font-family="monospace" font-size="11.00">sign/3</text>
 </a>
 </g>
@@ -91,7 +91,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node4"><a xlink:title="Succeeds if Signature verifies for Message under PublicKey. Fails for invalid signatures or malformed inputs.">
 <polygon fill="springgreen" stroke="black" points="409.81,-92 330.19,-92 330.19,-56 409.81,-56 409.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="338.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L71">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="343.6" y="-75.71" font-family="monospace" font-size="11.00">verify/3</text>
 </a>
 </g>
@@ -108,7 +108,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node5"><a xlink:title="Returns the size in bytes of the private key representation returned by keypair/2.">
 <polygon fill="springgreen" stroke="black" points="573.81,-92 428.19,-92 428.19,-56 573.81,-56 573.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="436.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L78">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L78">
 <text xml:space="preserve" text-anchor="start" x="441.59" y="-75.71" font-family="monospace" font-size="11.00">private_key_size/1</text>
 </a>
 </g>
@@ -125,7 +125,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node6"><a xlink:title="Returns the public verification key size in bytes.">
 <polygon fill="springgreen" stroke="black" points="730.51,-92 591.49,-92 591.49,-56 730.51,-56 730.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="599.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L85">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="604.89" y="-75.71" font-family="monospace" font-size="11.00">public_key_size/1</text>
 </a>
 </g>
@@ -142,7 +142,7 @@ svg:has(.logtalk-svg-node-_91__47__40_signature_95_size_44_1_41__93_:hover) .log
 <g id="a_node7"><a xlink:title="Returns the detached signature size in bytes.">
 <polygon fill="springgreen" stroke="black" points="881.21,-92 748.79,-92 748.79,-56 881.21,-56 881.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="756.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/signature_protocol.lgt#L92">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/crypto/signature_protocol.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="762.19" y="-75.71" font-family="monospace" font-size="11.00">signature_size/1</text>
 </a>
 </g>
