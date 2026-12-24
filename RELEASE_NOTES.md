@@ -22,7 +22,7 @@ RELEASE NOTES
 =============
 
 
-3.105.0 - December ??, 2026
+3.105.0 - December 24, 2026
 ===========================
 
 Logtalk compiler and runtime
