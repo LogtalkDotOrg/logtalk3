@@ -664,6 +664,9 @@ Follows a short description of each included example (in alphabetical order):
 - `slides`  
 	example of using the library list zippers
 
+- `solid`  
+	illustrates the five SOLID design principles using a theatre payroll
+
 - `super_calls`  
 	simple example illustrating that _super_ calls preserve the value
 	of _self_

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 22, 2026
+%  Last updated on December 24, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -656,6 +656,7 @@ logtalk_library_path(shapes_ch, examples('shapes/ch/')).
 logtalk_library_path(shapes_ph, examples('shapes/ph/')).
 logtalk_library_path(sicstus, examples('sicstus/')).
 logtalk_library_path(slides, examples('slides/')).
+logtalk_library_path(solid, examples('solid/')).
 logtalk_library_path(sorting, threads('sorting/')).
 logtalk_library_path(sums, engines('sums/')).
 logtalk_library_path(super_calls, examples('super_calls/')).

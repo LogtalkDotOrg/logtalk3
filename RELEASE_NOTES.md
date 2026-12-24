@@ -878,6 +878,9 @@ from a log file when the file prefix differed from the console prefix.
 Examples
 --------
 
+* ADDED: New `solid` example illustrating the five SOLID design principles
+using a theatre payroll.
+
 * ADDED: New `wikidata_sparql` example illustrating using the `sparql_client`
 library to query Wikidata.
 
