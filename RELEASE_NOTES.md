@@ -124,6 +124,11 @@ could be attributed to the line of a later duplicate or lose their source
 location altogether. This affected tools such as the SWI-Prolog tracer when
 source location output was enabled.
 
+Prolog adapter and integration files
+------------------------------------
+
+* UPDATED: The Ciao Prolog adapter file to require version 1.27.0 or later.
+
 Library
 -------
 

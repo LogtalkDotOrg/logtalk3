@@ -22,7 +22,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- use_package(iso_strict).
+:- use_package(iso).
 
 % % TODO: needed?
 % :- op(600, xfy, ::).
@@ -38,7 +38,8 @@
 
 logtalk_ciao_init :-
 	set_prolog_flag(multi_arity_warnings, off),
-	current_env('LOGTALKHOME', LogtalkHome),
+	getenvstr('LOGTALKHOME', LogtalkHomeString),
+	atom_codes(LogtalkHome, LogtalkHomeString),
 	% load Logtalk core files
 	atom_concat(LogtalkHome, '/adapters/ciao.pl', AdapterFile), ensure_loaded(AdapterFile),
 	atom_concat(LogtalkHome, '/paths/paths.pl', PathsFile), ensure_loaded(PathsFile),
@@ -46,4 +47,3 @@ logtalk_ciao_init :-
 
 %:- initialization(logtalk_ciao_init).
 ?- logtalk_ciao_init.
-

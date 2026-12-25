@@ -28,7 +28,7 @@ integration scripts available from the command-line (you may need to adjust
 your system path):
 
 * B-Prolog (8.1 or later):           `bplgt`
-* Ciao Prolog (1.22.0 or later):     `ciaolgt`    (experimental; first run may require `sudo`)
+* Ciao Prolog (1.27.0 or later):     `ciaolgt`    (experimental; first run may require `sudo`)
 * CxProlog (0.98.1 or later):        `cxlgt`
 * ECLiPSe (6.1#143 or later):        `eclipselgt`
 * GNU Prolog (1.4.5 or later):       `gplgt`

@@ -84,7 +84,7 @@ following table summarizes the availability of these features:
 |  Compiler        |   Tabling   |  Coinduction  |   Unicode   |   Engines   |    Threads    |  Unbound Ints |  Clause Refs |   Sockets   |  
 | :--------------: | :---------: | :-----------: | :---------: | :---------: | :-----------: | :-----------: | :----------: | :---------: |  
 |  B-Prolog        |     yes     |       no      |      no     |      no     |       no      |       no      |       no     |      no     |  
-|  Ciao Prolog     |     yes     |       no      |      no     |      no     |       no      |       no      |      yes     |      no     |   
+|  Ciao Prolog     |     yes     |       no      |     yes     |      no     |       no      |      yes      |      yes     |      no     |   
 |  CxProlog        |      no     |     partial   |     yes     |      no     |       no      |       no      |       no     |      no     |   
 |  ECLiPSe         |      no     |     partial   |      no     |     yes     |     partial   |      yes      |       no     |     yes     |   
 |  GNU Prolog      |      no     |       no      |      no     |      no     |       no      |       no      |       no     |     yes     |   
@@ -157,7 +157,7 @@ On Windows, the environment variable `BPDIR` must be defined and pointing
 to the B-Prolog installation directory for the installer to detect it.
 
 
-Ciao Prolog 1.22.0 and later versions
+Ciao Prolog 1.27.0 and later versions
 -------------------------------------
 
 	ciao.pl
@@ -169,7 +169,7 @@ that checks predicate properties (defined in the adapter file) tries to
 workaround this issue for those predicates, but the solution is fragile.
 There are also several standards compliance issues, notably with multifile
 predicates, that trigger errors with some tools and examples. These issues
-are expected to be solved soon. For the best experience, use the latest
+are expected to be solved eventually. For the best experience, use the latest
 Ciao Prolog git version.
 
 The first run of the `ciaolgt` integration script on POSIX systems may
