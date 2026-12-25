@@ -58,12 +58,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <polygon fill="white" stroke="none" points="-4,4 -4,-725 741,-725 741,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object sparql_client/1</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 16:37</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;25, 21:55</text>
 <g id="clust1" class="cluster">
 <title>cluster_sparql_client_1_object</title>
 <g id="a_clust1"><a xlink:title="sparql_client(Representation)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 717,-46 717,-46 723,-46 729,-52 729,-58 729,-58 729,-701 729,-701 729,-707 723,-713 717,-713 717,-713 20,-713 20,-713 14,-713 8,-707 8,-701 8,-701 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-697.46" font-family="monospace" font-size="10.00" fill="dimgray">sparql_client(Representation)</text>
 </a>
 </g>
@@ -76,7 +76,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <g id="a_node1"><a xlink:title="Posts a query to an endpoint and returns its decoded JSON response. The query can be a single text or a list of lines in the selected representation. Consecutive lines are separated by a single newline.">
 <polygon fill="springgreen" stroke="black" points="348.5,-677 275.5,-677 275.5,-641 348.5,-641 348.5,-677"/>
 <text xml:space="preserve" text-anchor="start" x="283.5" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="288.9" y="-660.71" font-family="monospace" font-size="11.00">query/3</text>
 </a>
 </g>
@@ -93,7 +93,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <g id="a_node3"><a xlink:title="Constructs the URL&#45;encoded form body for a query.">
 <polygon fill="yellow" stroke="black" points="549.01,-560 442.99,-560 442.99,-524 549.01,-524 549.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="450.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L65">
+<g id="a_node3_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="456.39" y="-543.71" font-family="monospace" font-size="11.00">query_body/2</text>
 </a>
 </g>
@@ -107,12 +107,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query/3&#45;&gt;query_body/2 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_44_3_41__93_&#45;_91__47__40_query_95_body_44_2_41__93_">
 <title>query/3&#45;&gt;query_body/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
 <path fill="none" stroke="black" d="M339.95,-640.53C371.65,-620.72 423.5,-588.31 458.65,-566.34"/>
 <polygon fill="black" stroke="black" points="460.18,-569.51 466.81,-561.24 456.47,-563.58 460.18,-569.51"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="409.52" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -134,12 +134,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query/3&#45;&gt;http_core::status/2 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_44_3_41__93_&#45;_91__58__58__40_http_95_core_44__47__40_status_44_2_41__41__93_">
 <title>query/3&#45;&gt;http_core::status/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
 <path fill="none" stroke="black" d="M278.89,-640.53C241.01,-620.55 178.85,-587.76 137.19,-565.78"/>
 <polygon fill="black" stroke="black" points="138.88,-562.72 128.4,-561.15 135.61,-568.91 138.88,-562.72"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="209.54" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -161,12 +161,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query/3&#45;&gt;http_core::body/2 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_44_3_41__93_&#45;_91__58__58__40_http_95_core_44__47__40_body_44_2_41__41__93_">
 <title>query/3&#45;&gt;http_core::body/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
 <path fill="none" stroke="black" d="M303.8,-640.53C295.07,-621.94 281.12,-592.24 270.91,-570.5"/>
 <polygon fill="black" stroke="black" points="274.16,-569.19 266.75,-561.62 267.83,-572.16 274.16,-569.19"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="286.62" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -185,12 +185,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query/3&#45;&gt;::post/3 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_44_3_41__93_&#45;_91__58__58__40__47__40_post_44_3_41__41__93_">
 <title>query/3&#45;&gt;::post/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="calls">
 <path fill="none" stroke="black" d="M323.09,-640.53C335,-621.77 354.09,-591.7 367.92,-569.91"/>
 <polygon fill="black" stroke="black" points="370.83,-571.85 373.24,-561.53 364.92,-568.1 370.83,-571.85"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L72">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="350.69" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -201,7 +201,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <g id="a_node2"><a xlink:title="Posts a prepared query form and returns the HTTP response.">
 <polygon fill="yellow" stroke="black" points="676.2,-677 609.8,-677 609.8,-641 676.2,-641 676.2,-677"/>
 <text xml:space="preserve" text-anchor="start" x="617.8" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L58">
+<g id="a_node2_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L58">
 <text xml:space="preserve" text-anchor="start" x="623.2" y="-660.71" font-family="monospace" font-size="11.00">post/3</text>
 </a>
 </g>
@@ -229,12 +229,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- post/3&#45;&gt;http_client::post/4 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_post_44_3_41__93_&#45;_91__58__58__40_http_95_client_44__47__40_post_44_4_41__41__93_">
 <title>post/3&#45;&gt;http_client::post/4</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L82" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L82" xlink:title="calls">
 <path fill="none" stroke="black" d="M643,-640.53C643,-622.28 643,-593.33 643,-571.7"/>
 <polygon fill="black" stroke="black" points="646.5,-571.77 643,-561.77 639.5,-571.77 646.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L82">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L82">
 <text xml:space="preserve" text-anchor="start" x="643" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -244,7 +244,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <title>query_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="483.31,-443 370.69,-443 370.69,-407 483.31,-407 483.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="378.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="384.09" y="-426.71" font-family="monospace" font-size="11.00">query_codes/2</text>
 </a>
 </g>
@@ -256,12 +256,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_body/2&#45;&gt;query_codes/2 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_body_44_2_41__93_&#45;_91__47__40_query_95_codes_44_2_41__93_">
 <title>query_body/2&#45;&gt;query_codes/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L94" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L94" xlink:title="calls">
 <path fill="none" stroke="black" d="M485.52,-523.53C474.26,-504.77 456.22,-474.7 443.14,-452.91"/>
 <polygon fill="black" stroke="black" points="446.28,-451.33 438.13,-444.55 440.27,-454.93 446.28,-451.33"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L94">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="463.57" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -271,7 +271,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <title>query_lines/1</title>
 <polygon fill="cornsilk" stroke="black" points="237.31,-326 124.69,-326 124.69,-290 237.31,-290 237.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="132.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L111">
+<g id="a_node5_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="138.09" y="-309.71" font-family="monospace" font-size="11.00">query_lines/1</text>
 </a>
 </g>
@@ -283,12 +283,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_codes/2&#45;&gt;query_lines/1 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_codes_44_2_41__93_&#45;_91__47__40_query_95_lines_44_1_41__93_">
 <title>query_codes/2&#45;&gt;query_lines/1</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M389.64,-406.53C346.53,-386.38 275.55,-353.2 228.54,-331.23"/>
 <polygon fill="black" stroke="black" points="230.22,-328.15 219.68,-327.08 227.26,-334.49 230.22,-328.15"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="311.38" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -298,7 +298,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <title>lines_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="368.31,-326 255.69,-326 255.69,-290 368.31,-290 368.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="263.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L121">
+<g id="a_node6_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="269.09" y="-309.71" font-family="monospace" font-size="11.00">lines_codes/2</text>
 </a>
 </g>
@@ -310,12 +310,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_codes/2&#45;&gt;lines_codes/2 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_codes_44_2_41__93_&#45;_91__47__40_lines_95_codes_44_2_41__93_">
 <title>query_codes/2&#45;&gt;lines_codes/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M409.01,-406.97C398.19,-396.65 384.2,-383.18 372,-371 360.08,-359.11 347.07,-345.72 336.22,-334.43"/>
 <polygon fill="black" stroke="black" points="338.89,-332.15 329.44,-327.36 333.83,-337 338.89,-332.15"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="372" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -325,7 +325,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <title>text_codes/3</title>
 <polygon fill="cornsilk" stroke="black" points="457.01,-209 350.99,-209 350.99,-173 457.01,-173 457.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="358.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L130">
+<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="364.39" y="-192.71" font-family="monospace" font-size="11.00">text_codes/3</text>
 </a>
 </g>
@@ -337,12 +337,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_codes/2&#45;&gt;text_codes/3 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_codes_44_2_41__93_&#45;_91__47__40_text_95_codes_44_3_41__93_">
 <title>query_codes/2&#45;&gt;text_codes/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M424.13,-406.7C420.98,-387.16 415.97,-354.37 413,-326 409.2,-289.8 406.69,-247.93 405.31,-220.76"/>
 <polygon fill="black" stroke="black" points="408.81,-220.71 404.82,-210.89 401.82,-221.05 408.81,-220.71"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="413" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -364,12 +364,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_codes/2&#45;&gt;list::memberchk/2 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_codes_44_2_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>query_codes/2&#45;&gt;list::memberchk/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M440.97,-406.53C456.19,-387.51 480.69,-356.88 498.18,-335.02"/>
 <polygon fill="black" stroke="black" points="500.74,-337.43 504.25,-327.44 495.27,-333.06 500.74,-337.43"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="475.76" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -391,12 +391,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- query_codes/2&#45;&gt;type::check/3 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_query_95_codes_44_2_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>query_codes/2&#45;&gt;type::check/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M462.84,-406.53C504.11,-386.42 572.01,-353.34 617.11,-331.36"/>
 <polygon fill="black" stroke="black" points="618.39,-334.63 625.85,-327.1 615.32,-328.34 618.39,-334.63"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L97">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="552.08" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -404,12 +404,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- lines_codes/2&#45;&gt;text_codes/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_lines_95_codes_44_2_41__93_&#45;_91__47__40_text_95_codes_44_3_41__93_">
 <title>lines_codes/2&#45;&gt;text_codes/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122" xlink:title="calls">
 <path fill="none" stroke="black" d="M325.97,-289.53C341.19,-270.51 365.69,-239.88 383.18,-218.02"/>
 <polygon fill="black" stroke="black" points="385.74,-220.43 389.25,-210.44 380.27,-216.06 385.74,-220.43"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="360.76" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -431,12 +431,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- lines_codes/2&#45;&gt;list::append/3 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_lines_95_codes_44_2_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>lines_codes/2&#45;&gt;list::append/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122" xlink:title="calls">
 <path fill="none" stroke="black" d="M306.08,-289.53C299.83,-271.11 289.88,-241.79 282.53,-220.1"/>
 <polygon fill="black" stroke="black" points="285.86,-219.03 279.34,-210.69 279.23,-221.28 285.86,-219.03"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L122">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="293.67" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -446,7 +446,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <title>chars_to_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="470.21,-92 337.79,-92 337.79,-56 470.21,-56 470.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="345.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L136">
+<g id="a_node8_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="351.19" y="-75.71" font-family="monospace" font-size="11.00">chars_to_codes/2</text>
 </a>
 </g>
@@ -458,12 +458,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93
 <!-- text_codes/3&#45;&gt;chars_to_codes/2 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_text_95_codes_44_3_41__93_&#45;_91__47__40_chars_95_to_95_codes_44_2_41__93_">
 <title>text_codes/3&#45;&gt;chars_to_codes/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L132" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L132" xlink:title="calls">
 <path fill="none" stroke="black" d="M404,-172.53C404,-154.28 404,-125.33 404,-103.7"/>
 <polygon fill="black" stroke="black" points="407.5,-103.77 404,-93.77 400.5,-103.77 407.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4670f78cf4daa3f7d53768bf014acc35a31b9f01/library/sparql_client/sparql_client.lgt#L132">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/sparql_client/sparql_client.lgt#L132">
 <text xml:space="preserve" text-anchor="start" x="404" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
