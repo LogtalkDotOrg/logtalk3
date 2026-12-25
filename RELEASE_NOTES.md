@@ -876,6 +876,8 @@ without requiring the `diagrams.css` file.
 files using PlantUML 1.2026.3 or later. SVG is interactive by default, and
 the `-f` option selects other formats supported by PlantUML.
 
+* UPDATED: The `lgtunit` tool for Ciao Prolog 1.27.0.
+
 * FIXED: The `diagrams` tool D2 exporter now quotes empty group labels and
 tooltips so D2 can render diagrams with unnamed groups.
 
