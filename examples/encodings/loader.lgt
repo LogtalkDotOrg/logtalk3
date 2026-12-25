@@ -34,7 +34,7 @@
 	% the mahjong.lgt source file requires up-to-date support for UTF-16
 	:- initialization(logtalk_load([mahjong, asian, babel, latin, mythology])).
 
-:- elif((current_logtalk_flag(prolog_dialect, Dialect), (Dialect == ji; Dialect == tau; Dialect == trealla))).
+:- elif((current_logtalk_flag(prolog_dialect, Dialect), (Dialect == ciao; Dialect == ji; Dialect == tau; Dialect == trealla))).
 
 	% these backends only supported Unicode encoding is UTF-8
 	:- initialization(logtalk_load([babel])).

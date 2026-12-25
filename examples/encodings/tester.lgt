@@ -36,7 +36,7 @@
 			])
 		)).
 
-	:- elif((current_logtalk_flag(prolog_dialect, Dialect), (Dialect == ji; Dialect == tau; Dialect == trealla))).
+	:- elif((current_logtalk_flag(prolog_dialect, Dialect), (Dialect == ciao; Dialect == ji; Dialect == tau; Dialect == trealla))).
 
 		% these backends only supported Unicode encoding is UTF-8
 		:- initialization((

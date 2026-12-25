@@ -889,6 +889,8 @@ using a theatre payroll.
 * ADDED: New `wikidata_sparql` example illustrating using the `sparql_client`
 library to query Wikidata.
 
+* UPDATED: The `encodings` example to support Ciao Prolog.
+
 * FIXED: The `http_rest_open_meteo` example test compares coordinates
 numerically so it accepts equivalent decimal spellings on XVM and other
 backends.
