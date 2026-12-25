@@ -47,7 +47,7 @@
 
 		% Windows tests
 
-		test(process_create_3_01, true(ground(Pid)), [cleanup(catch(kill(Pid), _, true))]) :-
+		test(process_create_3_01, true(nonvar(Pid)), [cleanup(catch(kill(Pid), _, true))]) :-
 			create('cmd.exe', ['/c', 'echo', 'hello'], [process(Pid)]).
 
 		test(process_create_3_02, true, [cleanup(catch(close(Out), _, true))]) :-
@@ -83,7 +83,7 @@
 
 		% POSIX tests
 
-		test(process_create_3_01, true(ground(Pid)), [cleanup(catch(kill(Pid), _, true))]) :-
+		test(process_create_3_01, true(nonvar(Pid)), [cleanup(catch(kill(Pid), _, true))]) :-
 			create('/bin/echo', ['hello'], [process(Pid)]).
 
 		test(process_create_3_02, true, [cleanup(catch(close(Out), _, true))]) :-
@@ -180,13 +180,13 @@
 
 	% auxiliary predicates
 
-		check_exit_code(Code) :-
-			{atomic_concat('exit ', Code, Command)},
-			(	os::operating_system_type(windows) ->
-				create('cmd.exe', ['/d', '/c', Command], [process(Pid)])
-			;	create('/bin/sh', ['-c', Command], [process(Pid)])
-			),
-			wait(Pid, _, ExitStatus),
-			assertion(ExitStatus == exit(Code)).
+	check_exit_code(Code) :-
+		{atomic_concat('exit ', Code, Command)},
+		(	os::operating_system_type(windows) ->
+			create('cmd.exe', ['/d', '/c', Command], [process(Pid)])
+		;	create('/bin/sh', ['-c', Command], [process(Pid)])
+		),
+		wait(Pid, _, ExitStatus),
+		assertion(ExitStatus == exit(Code)).
 
 :- end_object.

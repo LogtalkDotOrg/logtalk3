@@ -19,12 +19,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+
+:- if(current_logtalk_flag(prolog_dialect, ciao)).
+	:- use_module(library(process)).
+:- elif(current_logtalk_flag(prolog_dialect, sicstus)).
+	:- use_module(library(process), []).
+:- elif(current_logtalk_flag(prolog_dialect, shumway)).
+	:- use_module(library(process), []).
+:- elif(current_logtalk_flag(prolog_dialect, swi)).
+	:- use_module(library(process), []).
+:- endif.
+
+
 :- object(process).
 
 	:- info([
-		version is 2:5:0,
+		version is 2:5:1,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-25,
 		comment is 'Portable process handling predicates.',
 		remarks is [
 			'Supported backend Prolog systems' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
@@ -409,7 +421,7 @@
 
 		create(Executable, Arguments, Options) :-
 			translate_options(Options, NativeOptions),
-			{process:process_call(Executable, Arguments, NativeOptions)}.
+			{process:process_call(path(Executable), Arguments, NativeOptions)}.
 
 		translate_options([], []).
 		translate_options([Option| Options], NativeOptions) :-
@@ -419,22 +431,23 @@
 			),
 			translate_options(Options, NativeOptionsTail).
 
-		translate_option(process(Pid), process(Pid)).
+		translate_option(process(Process), background(Process)).
 		translate_option(stdin(Stream), stdin(pipe(Stream))).
 		translate_option(stdout(Stream), stdout(pipe(Stream))).
 		translate_option(stderr(Stream), stderr(pipe(Stream))).
 
-		wait(Pid, Status) :-
+		wait(Process, Status) :-
+			{process:process_pid(Process, Pid)},
 			{system:wait(Pid, Status)}.
 
-		kill(Pid) :-
-			{process:process_send_signal(Pid, 9)}.
+		kill(Process) :-
+			{process:process_send_signal(Process, 9)}.
 
-		kill(Pid, Signal) :-
+		kill(Process, Signal) :-
 			(	atom(Signal) ->
 				signal_number(Signal, Number),
-				{process:process_send_signal(Pid, Number)}
-			;	{process:process_send_signal(Pid, Signal)}
+				{process:process_send_signal(Process, Number)}
+			;	{process:process_send_signal(Process, Signal)}
 			).
 
 	:- endif.
@@ -443,14 +456,25 @@
 		wait(Process, RawStatus),
 		normalize_status(RawStatus, NormalizedStatus).
 
-	normalize_status(exit(Code), ExitStatus) :-
-		integer(Code),
-		!,
-		ExitStatus = exit(Code).
-	normalize_status(killed(Signal), ExitStatus) :-
-		ground(Signal),
-		!,
-		ExitStatus = killed(Signal).
+	:- if(current_logtalk_flag(prolog_dialect, ciao)).
+		normalize_status(Status, ExitStatus) :-
+			integer(Status),
+			!,
+			(	Status < 0 ->
+				Signal is -Status,
+				ExitStatus = killed(Signal)
+			;	ExitStatus = exit(Status)
+			).
+	:- else.
+		normalize_status(exit(Code), ExitStatus) :-
+			integer(Code),
+			!,
+			ExitStatus = exit(Code).
+		normalize_status(killed(Signal), ExitStatus) :-
+			ground(Signal),
+			!,
+			ExitStatus = killed(Signal).
+	:- endif.
 	:- if(current_logtalk_flag(prolog_dialect, xvm)).
 		normalize_status(signal(Signal), ExitStatus) :-
 			integer(Signal),
@@ -480,7 +504,13 @@
 			!,
 			ExitStatus = exit(Status).
 	:- endif.
-	normalize_status(Status, unknown(Status)).
+	:- if(current_logtalk_flag(prolog_dialect, ciao)).
+		normalize_status(Status, unknown(Status)) :-
+			\+ integer(Status),
+			Status \= exit(_).
+	:- else.
+		normalize_status(Status, unknown(Status)).
+	:- endif.
 
 	signal_number(sighup,   1).
 	signal_number(sigint,   2).

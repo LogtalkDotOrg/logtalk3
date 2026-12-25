@@ -4,9 +4,9 @@
 ===========
 
 This library provides a portable abstraction over process handling
-predicates found in some backend Prolog systems. Currently supports
-ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla
-Prolog, and XVM.
+predicates found in some backend Prolog systems. Currently supports Ciao
+Prolog, ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog,
+Trealla Prolog, and XVM.
 
 API documentation
 -----------------

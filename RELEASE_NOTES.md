@@ -857,6 +857,8 @@ now tries extensions from `PATHEXT` only for commands without an extension.
 It can also resolve commands by their exact names when `PATHEXT` is
 undefined.
 
+* FIXED: The `process` library for Ciao Prolog.
+
 Tools
 -----
 
