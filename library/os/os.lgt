@@ -51,9 +51,9 @@
 	implements(osp)).
 
 	:- info([
-		version is 1:105:4,
+		version is 1:105:5,
 		author is 'Paulo Moura',
-		date is 2026-12-23,
+		date is 2026-12-25,
 		comment is 'Portable operating-system access predicates.',
 		remarks is [
 			'File path expansion' - 'To ensure portability, all file paths are expanded before being handed to the backend Prolog system.',
@@ -1179,6 +1179,7 @@
 			}.
 
 		file_permission(File, read) :-
+			!,
 			{absolute_file_name(File, ExpandedPath)},
 			(	{file_exists(ExpandedPath)} ->
 				{file_exists(ExpandedPath, 4)}
@@ -1186,6 +1187,7 @@
 			).
 
 		file_permission(File, write) :-
+			!,
 			{absolute_file_name(File, ExpandedPath)},
 			(	{file_exists(ExpandedPath)} ->
 				{file_exists(ExpandedPath, 2)}
@@ -1244,7 +1246,8 @@
 			current_prolog_flag(argv, Arguments).
 
 		sleep(Seconds) :-
-			{pause(Seconds)}.
+			Integer is ceiling(Seconds),
+			{pause(Integer)}.
 
 	:- elif(current_logtalk_flag(prolog_dialect, cx)).
 

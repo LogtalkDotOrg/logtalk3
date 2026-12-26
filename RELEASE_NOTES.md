@@ -859,6 +859,9 @@ now tries extensions from `PATHEXT` only for commands without an extension.
 It can also resolve commands by their exact names when `PATHEXT` is
 undefined.
 
+* FIXED: The `os` library `file_permission/2` and `sleep/1` predicates for
+Ciao Prolog.
+
 * FIXED: The `process` library for Ciao Prolog.
 
 Tools
