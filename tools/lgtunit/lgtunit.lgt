@@ -28,9 +28,9 @@
 	:- set_logtalk_flag(debug, off).
 
 	:- info([
-		version is 22:12:1,
+		version is 22:12:2,
 		author is 'Paulo Moura',
-		date is 2026-12-25,
+		date is 2026-12-26,
 		comment is 'A unit test framework supporting predicate clause coverage, determinism testing, input/output testing, property-based testing, and multiple test dialects.',
 		remarks is [
 			'Usage' - 'Define test objects as extensions of the ``lgtunit`` object and compile their source files using the compiler option ``hook(lgtunit)``.',
@@ -2867,14 +2867,13 @@
 	quick_check_failed(Goal, _, Test, Depth, Seed, TestSeed) :-
 		throw(quick_check_failed(Goal, Test, Depth, Seed, TestSeed)).
 
-	% definition taken from the SWI-Prolog documentation
 	variant(Term1, Term2) :-
-		% avoid trouble in any shared variables
+		% copy the terms separately as they may share variables
 		copy_term(Term1, Term1Copy),
 		copy_term(Term2, Term2Copy),
-		% ground and compare the term copies
-		numbervars(Term1Copy, 0, N),
-		numbervars(Term2Copy, 0, N),
+		% pair variables in order of first occurrence, leaving literal '$VAR'/1 terms intact
+		term_variables(Term1Copy, Variables),
+		term_variables(Term2Copy, Variables),
 		Term1Copy == Term2Copy.
 
 	benchmark(Goal, Time) :-

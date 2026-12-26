@@ -27,9 +27,9 @@ a(1).
 	extends(lgtunit)).
 
 	:- info([
-		version is 3:5:0,
+		version is 3:6:0,
 		author is 'Paulo Moura',
-		date is 2026-02-28,
+		date is 2026-12-26,
 		comment is 'Unit tests for the "lgtunit" tool utility predicates.'
 	]).
 
@@ -331,6 +331,18 @@ a(1).
 
 	test(variant_2_06, false) :-
 		variant(a(1,_Y), a(_A,2)).
+
+	test(variant_2_07, false) :-
+		variant(a('$VAR'(0), _), a(_, '$VAR'(0))).
+
+	test(variant_2_08, true) :-
+		variant(a('$VAR'(0), X, X), a('$VAR'(0), Y, Y)).
+
+	test(variant_2_09, true((var(X), var(Y), X \== Y))) :-
+		variant(a(X,Y), a(Y,X)).
+
+	test(variant_2_10, false) :-
+		variant(a(X,X,Y), a(Y,X,X)).
 
 	% assertion/1 tests
 

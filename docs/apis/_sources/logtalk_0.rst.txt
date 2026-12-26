@@ -307,7 +307,7 @@ Current active debug handler provider if any. There is at most one active debug 
 | **Template:**
 |    ``active_debug_handler(Provider)``
 | **Mode and number of proofs:**
-|    ``active_debug_handler(?category_identifier)`` - ``zero_or_one``
+|    ``active_debug_handler(?object_identifier)`` - ``zero_or_one``
 |    ``active_debug_handler(?category_identifier)`` - ``zero_or_one``
 
 

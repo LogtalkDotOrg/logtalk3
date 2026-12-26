@@ -899,6 +899,10 @@ tooltips so D2 can render diagrams with unnamed groups.
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 
+* FIXED: The `lgtunit` tool `variant/2` predicate and test outcome could
+mistake a literal `'$VAR'(N)` term for a variable and thus accept terms
+such as `p('$VAR'(0), X)` and `p(Y, '$VAR'(0))` as variants.
+
 Examples
 --------
 
