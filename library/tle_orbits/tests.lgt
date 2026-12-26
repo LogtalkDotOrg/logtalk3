@@ -23,14 +23,18 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-05-20,
+		date is 2026-12-26,
 		comment is 'Unit tests for the "tle_orbits" library.'
 	]).
 
 	:- uses(tle_orbits, [
 		parse/2, parse_lines/4, propagate/3, propagate/4, propagate/5, propagate_state/4, propagate_state/5, ground_track/5, ground_track/6
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	cover(tle_orbits).

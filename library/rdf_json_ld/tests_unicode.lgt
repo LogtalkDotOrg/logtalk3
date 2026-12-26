@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-26,
 		comment is 'Unit tests for the "rdf_json_ld" library requiring full Unicode support (including the normalization tests, which depend on the ``rdf_canonicalization`` library). Printable non-ASCII characters are written as characters and the other ones using their code points.'
 	]).
 
@@ -38,6 +38,10 @@
 
 	:- uses(rdf_isomorphism, [
 		isomorphic/2
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	test(rdf_json_ld_unicode_01, deterministic(Quads == [q(iri('http://e/s'), iri('http://e/p'), literal('café', 'http://www.w3.org/2001/XMLSchema#string'), default)])) :-

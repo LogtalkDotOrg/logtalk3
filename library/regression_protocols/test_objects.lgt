@@ -20,7 +20,11 @@
 
 
 :- object(sample_regressor,
-	imports([options, regressor_common])).
+	imports((options, regressor_common))).
+
+	:- uses(list, [
+		length/2
+	]).
 
 	learn(Dataset, sample_regressor(TargetName, Attributes, Target, Diagnostics), UserOptions) :-
 		^^check_options(UserOptions),

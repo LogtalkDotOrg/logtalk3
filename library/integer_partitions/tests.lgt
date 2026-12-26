@@ -23,10 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:1:0,
+		version is 0:1:1,
 		author is 'Paulo Moura',
-		date is 2026-07-26,
+		date is 2026-12-26,
 		comment is 'Unit tests for the "integer_partitions" library.'
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	cover(integer_partitions).

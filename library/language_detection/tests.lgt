@@ -23,14 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-10-15,
+		date is 2026-12-26,
 		comment is 'tests for the "language_detection" library.'
 	]).
 
 	:- uses(list, [
-		member/2, msort/2
+		length/2, member/2, msort/2
 	]).
 
 	:- uses(lgtunit, [

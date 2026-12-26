@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-19,
+		date is 2026-12-26,
 		comment is 'Unit tests for the "emeans_clusterer" library.',
 		parameters is [
 			'Random' - 'Random generator object and algorithm used by the main test fixture.'
@@ -37,7 +37,7 @@
 	]).
 
 	:- uses(list, [
-		member/2, memberchk/2
+		length/2, member/2, memberchk/2
 	]).
 
 	:- uses(emeans_clusterer(_Random_), [
