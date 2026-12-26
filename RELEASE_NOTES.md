@@ -131,6 +131,9 @@ could be attributed to the line of a later duplicate or lose their source
 location altogether. This affected tools such as the SWI-Prolog tracer when
 source location output was enabled.
 
+* FIXED: When checking whether two terms are variants, the compiler could
+mistake a literal `'$VAR'(N)` term for a variable.
+
 Prolog adapter and integration files
 ------------------------------------
 

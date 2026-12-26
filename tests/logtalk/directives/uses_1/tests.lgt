@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2019-08-06,
+		date is 2026-12-26,
 		comment is 'Unit tests for the uses/1 built-in directive.'
 	]).
 
@@ -56,5 +56,13 @@
 	% defining an alias of an alias is not allowed
 	test(uses_1_08, error(permission_error(create,alias_alias,b))) :-
 		create_object(_, [], [uses([o as a, a as b])], []).
+
+	% a literal '$VAR'(0) must remain distinct from a variable
+	test(uses_1_09, true) :-
+		create_object(Object, [], [uses([o('$VAR'(0), _) as o(_, '$VAR'(0))])], []),
+		abolish_object(Object).
+
+	test(uses_1_10, error(consistency_error(alias_different_from_original, o(X,Y), o(Y,X)))) :-
+		create_object(_, [], [uses([o(X,Y) as o(Y,X)])], []).
 
 :- end_object.

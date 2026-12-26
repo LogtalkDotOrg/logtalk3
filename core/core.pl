@@ -3973,7 +3973,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b02)).
+'$lgt_version_data'(logtalk(3, 105, 0, b03)).
 
 
 
@@ -29169,14 +29169,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 	'$lgt_select'(Head, Tail, Tail2).
 
 
-% definition taken from the SWI-Prolog documentation
 '$lgt_variant'(Term1, Term2) :-
-	% avoid trouble in any shared variables
+	% copy the terms separately as they may share variables
 	copy_term(Term1, Term1Copy),
 	copy_term(Term2, Term2Copy),
-	% ground and compare the term copies
-	numbervars(Term1Copy, 0, N),
-	numbervars(Term2Copy, 0, N),
+	% pair variables in order of first occurrence, leaving literal '$VAR'/1 terms intact
+	term_variables(Term1Copy, Variables),
+	term_variables(Term2Copy, Variables),
 	Term1Copy == Term2Copy.
 
 
