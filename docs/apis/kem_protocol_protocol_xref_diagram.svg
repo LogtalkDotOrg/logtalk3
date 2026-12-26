@@ -23,12 +23,12 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1165,-140 1165,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol kem_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;25, 21:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;26, 01:11</text>
 <g id="clust1" class="cluster">
 <title>cluster_kem_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="kem_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1141,-46 1141,-46 1147,-46 1153,-52 1153,-58 1153,-58 1153,-116 1153,-116 1153,-122 1147,-128 1141,-128 1141,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">kem_protocol</text>
 </a>
 </g>
@@ -41,7 +41,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node1"><a xlink:title="Generates a fresh private decapsulation key and the corresponding public encapsulation key using secure randomness.">
 <polygon fill="springgreen" stroke="black" points="104.11,-92 17.89,-92 17.89,-56 104.11,-56 104.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="31.3" y="-75.71" font-family="monospace" font-size="11.00">keypair/2</text>
 </a>
 </g>
@@ -58,7 +58,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node2"><a xlink:title="Derives the public encapsulation key from the private key in the representation returned by keypair/2.">
 <polygon fill="springgreen" stroke="black" points="228.01,-92 121.99,-92 121.99,-56 228.01,-56 228.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="129.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L41">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L41">
 <text xml:space="preserve" text-anchor="start" x="135.39" y="-75.71" font-family="monospace" font-size="11.00">public_key/2</text>
 </a>
 </g>
@@ -75,7 +75,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node3"><a xlink:title="Uses the recipient public key and fresh secure randomness to produce a ciphertext for the recipient and a shared secret for the sender. The mechanism may reject the public key.">
 <polygon fill="springgreen" stroke="black" points="358.31,-92 245.69,-92 245.69,-56 358.31,-56 358.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="253.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L54">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="259.09" y="-75.71" font-family="monospace" font-size="11.00">encapsulate/3</text>
 </a>
 </g>
@@ -92,7 +92,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node4"><a xlink:title="Recovers the shared secret using the recipient private key and ciphertext. Mechanisms with implicit rejection can return a replacement secret. Success alone does not authenticate the sender or confirm key agreement.">
 <polygon fill="springgreen" stroke="black" points="489.31,-92 376.69,-92 376.69,-56 489.31,-56 489.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="384.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L70">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="390.09" y="-75.71" font-family="monospace" font-size="11.00">decapsulate/3</text>
 </a>
 </g>
@@ -109,7 +109,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node5"><a xlink:title="Returns the size in bytes of the private key representation returned by keypair/2.">
 <polygon fill="springgreen" stroke="black" points="652.81,-92 507.19,-92 507.19,-56 652.81,-56 652.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="515.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L85">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="520.59" y="-75.71" font-family="monospace" font-size="11.00">private_key_size/1</text>
 </a>
 </g>
@@ -126,7 +126,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node6"><a xlink:title="Returns the public encapsulation key size in bytes.">
 <polygon fill="springgreen" stroke="black" points="809.51,-92 670.49,-92 670.49,-56 809.51,-56 809.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="678.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L92">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="683.89" y="-75.71" font-family="monospace" font-size="11.00">public_key_size/1</text>
 </a>
 </g>
@@ -143,7 +143,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node7"><a xlink:title="Returns the ciphertext size in bytes.">
 <polygon fill="springgreen" stroke="black" points="966.51,-92 827.49,-92 827.49,-56 966.51,-56 966.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="835.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L99">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="840.89" y="-75.71" font-family="monospace" font-size="11.00">ciphertext_size/1</text>
 </a>
 </g>
@@ -160,7 +160,7 @@ svg:has(.logtalk-svg-node-_91__47__40_shared_95_secret_95_size_44_1_41__93_:hove
 <g id="a_node8"><a xlink:title="Returns the shared secret size in bytes.">
 <polygon fill="springgreen" stroke="black" points="1143.41,-92 984.59,-92 984.59,-56 1143.41,-56 1143.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="992.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/crypto/kem_protocol.lgt#L106">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/crypto/kem_protocol.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="997.99" y="-75.71" font-family="monospace" font-size="11.00">shared_secret_size/1</text>
 </a>
 </g>

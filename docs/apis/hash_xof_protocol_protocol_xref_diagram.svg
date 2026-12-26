@@ -18,12 +18,12 @@ svg:has(.logtalk-svg-node-_91__47__40_squeeze_44_4_41__93_:hover) .logtalk-svg-n
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 381,-140 381,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol hash_xof_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;25, 21:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;26, 01:11</text>
 <g id="clust1" class="cluster">
 <title>cluster_hash_xof_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="hash_xof_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 357,-46 357,-46 363,-46 369,-52 369,-58 369,-58 369,-116 369,-116 369,-122 363,-128 357,-128 357,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">hash_xof_protocol</text>
 </a>
 </g>
@@ -36,7 +36,7 @@ svg:has(.logtalk-svg-node-_91__47__40_squeeze_44_4_41__93_:hover) .logtalk-svg-n
 <g id="a_node1"><a xlink:title="Returns the same output as hash/2 as a list of bytes, using the output length of this instance.">
 <polygon fill="springgreen" stroke="black" points="97.81,-92 18.19,-92 18.19,-56 97.81,-56 97.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.6" y="-75.71" font-family="monospace" font-size="11.00">digest/2</text>
 </a>
 </g>
@@ -53,7 +53,7 @@ svg:has(.logtalk-svg-node-_91__47__40_squeeze_44_4_41__93_:hover) .logtalk-svg-n
 <g id="a_node2"><a xlink:title="Finishes absorbing input and returns an opaque output state positioned at the first byte. Pass this state only to squeeze/4 on the same object.">
 <polygon fill="springgreen" stroke="black" points="254.51,-92 115.49,-92 115.49,-56 254.51,-56 254.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="123.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L43">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L43">
 <text xml:space="preserve" text-anchor="start" x="128.89" y="-75.71" font-family="monospace" font-size="11.00">final_xof_state/2</text>
 </a>
 </g>
@@ -70,7 +70,7 @@ svg:has(.logtalk-svg-node-_91__47__40_squeeze_44_4_41__93_:hover) .logtalk-svg-n
 <g id="a_node3"><a xlink:title="Reads the next Count bytes and returns the advanced output state. A zero count returns an empty list and leaves the state unchanged. The output length of the instance does not limit cumulative output.">
 <polygon fill="springgreen" stroke="black" points="359.11,-92 272.89,-92 272.89,-56 359.11,-56 359.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="280.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f03d1c6f8bab749da9ec06dbfc5813e2b5a73b09/library/hashes/hash_xof_protocol.lgt#L54">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f7178fdc2857671d510c2a8b2c8a6f4784d850c0/library/hashes/hash_xof_protocol.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="286.3" y="-75.71" font-family="monospace" font-size="11.00">squeeze/4</text>
 </a>
 </g>
