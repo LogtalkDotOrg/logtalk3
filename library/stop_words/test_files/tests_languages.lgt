@@ -25,10 +25,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-05,
+		date is 2026-12-26,
 		comment is 'Unit tests for the stop-word language providers.'
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	test(stopwords_pt_count, deterministic(Count == 560)) :-

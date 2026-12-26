@@ -29,16 +29,12 @@
 		version is 1:0:1,
 		author is 'Paulo Moura',
 		date is 2026-12-26,
-		comment is 'Unit tests for stop-word filtering using an atom representation.'
+		comment is 'Unit tests for stop-word filtering using a character-list representation.'
 	]).
 
 	:- uses([
 		stop_words(chars, stopwords_en) as stop_words,
 		stop_words(chars, tiny_stop_words) as tiny_stop_words
-	]).
-
-	:- uses(list, [
-		length/2
 	]).
 
 	:- include(tests_stop_words).

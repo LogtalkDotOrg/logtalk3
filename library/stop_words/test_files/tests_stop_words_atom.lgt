@@ -37,10 +37,6 @@
 		stop_words(atom, tiny_stop_words) as tiny_stop_words
 	]).
 
-	:- uses(list, [
-		length/2
-	]).
-
 	:- include(tests_stop_words).
 
 :- end_object.

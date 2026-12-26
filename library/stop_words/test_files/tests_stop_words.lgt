@@ -19,6 +19,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+	:- uses(list, [
+		length/2
+	]).
+
 	cover(stop_words(_, _)).
 
 	test(stop_words_stop_word_1_01, deterministic) :-

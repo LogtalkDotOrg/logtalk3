@@ -26,7 +26,7 @@
 	cover(xsd_datatypes(_)).
 
 	:- uses(list, [
-		member/2
+		length/2, member/2
 	]).
 
 	% datatype/1, datatype_iri/2, and base_type/2 tests
