@@ -22,7 +22,7 @@ RELEASE NOTES
 =============
 
 
-3.105.0 - December 24, 2026
+3.105.0 - December ??, 2026
 ===========================
 
 Logtalk compiler and runtime
@@ -52,6 +52,10 @@ when determining the order in which to reload modified files. The sorter now
 scans the loaded entities only once to find file dependencies. It computes
 the initial dependency counts in one pass and updates all affected counts
 together as it selects each file.
+
+* IMPROVED: Compilation performance when using the `duplicated_clauses(warning)`
+option. The compiler now limits comparisons to clauses of the same predicate
+or grammar rules of the same non-terminal.
 
 * FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
 dependency when the three objects called each other in reverse identifier

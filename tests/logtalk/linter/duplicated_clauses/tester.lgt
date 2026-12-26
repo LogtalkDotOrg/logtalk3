@@ -22,6 +22,7 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(lgtunit(loader)),
+	logtalk_load([duplicated_clauses_hook, duplicated_clauses_primary]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run
 )).

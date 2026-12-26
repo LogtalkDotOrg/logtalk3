@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-26,
 		comment is 'Unit tests for the ``duplicated_clauses`` linter flag.'
 	]).
 
@@ -41,7 +41,7 @@
 
 	setup :-
 		cleanup,
-		logtalk_compile(test_entities, [duplicated_clauses(warning)]).
+		logtalk_compile(test_entities, [duplicated_clauses(warning), hook(duplicated_clauses_hook), clean(on)]).
 
 	cleanup :-
 		retractall(duplicated_clause(_, _, _, _, _, _, _)),
@@ -69,11 +69,71 @@
 			setup({current_prolog_flag(logtalk_source_location_data, Previous), set_prolog_flag(logtalk_source_location_data, true)}),
 			cleanup({set_prolog_flag(logtalk_source_location_data, Previous)})
 		]) :-
-			logtalk_load(test_entities, [duplicated_clauses(warning), clean(on), reload(always)]),
+			cleanup,
+			logtalk_load(test_entities, [duplicated_clauses(warning), hook(duplicated_clauses_hook), clean(on), reload(always)]),
 			logtalk::compile_predicate_heads(a(_), duplicated_clauses, Head, _),
 			findall(Line, {nth_clause(Head, _, Ref), clause_property(Ref, line_count(Line))}, Lines).
 
 	:- endif.
+
+	test(duplicated_clauses_linter_flag_07, true) :-
+		% report each variant with its next occurrence, in source order
+		findall(
+			Key-(Original-Duplicate),
+			duplicated_clause(_, _-Duplicate, object, duplicated_clauses, f(Key, _, _), _, _-Original),
+			[z-(A-C), a-(B-D), z-(C-E)]
+		),
+		A < B, B < C, C < D, D < E.
+
+	test(duplicated_clauses_linter_flag_08, false) :-
+		duplicated_clause(_, _, object, duplicated_clauses, g(_, _), _, _).
+
+	test(duplicated_clauses_linter_flag_09, true(Original < Duplicate)) :-
+		% both clauses expanded from the first pair refer to the second pair
+		findall(
+			First-Second,
+			duplicated_clause(_, _-Second, object, duplicated_clauses, pair, _, _-First),
+			[Original-Duplicate, Original-Duplicate]
+		).
+
+	test(duplicated_clauses_linter_flag_10, true(Original < Duplicate)) :-
+		% only the two nil facts match, skipping the bypassed term between them
+		findall(
+			First-Second,
+			duplicated_clause(_, Second, object, duplicated_clauses, nil, _, First),
+			[(_-Original)-(_-Duplicate)]
+		).
+
+	test(duplicated_clauses_linter_flag_11, variant(Fact, duplicated_clauses_primary(X)::p(X))) :-
+		% only the first and last facts share the parameter with the argument
+		findall(
+			Term-(First-Second),
+			duplicated_clause(_, _-Second, object, duplicated_clauses_contributor, Term, _, _-First),
+			[Fact-(Original-Duplicate)]
+		),
+		Original < Duplicate.
+
+	test(duplicated_clauses_linter_flag_12, variant(Rule, (duplicated_clauses_primary(_)::token(X) --> [X]))) :-
+		duplicated_grammar_rule(_, _-Duplicate, object, duplicated_clauses_contributor, Rule, _, _-Original),
+		Original < Duplicate.
+
+	test(duplicated_clauses_linter_flag_13, false) :-
+		duplicated_clause(_, _, object, duplicated_clauses, ({_} :- _), _, _).
+
+	test(duplicated_clauses_linter_flag_14, true(Original < Duplicate), [condition(current_logtalk_flag(modules, supported))]) :-
+		duplicated_clause(_, _-Duplicate, category, duplicated_clauses_modules, ':'(duplicated_clauses_m, p(a)), _, _-Original).
+
+	test(duplicated_clauses_linter_flag_15, false, [condition(current_logtalk_flag(modules, supported))]) :-
+		% the two p(b) facts belong to different modules
+		duplicated_clause(_, _, category, duplicated_clauses_modules, ':'(_, p(b)), _, _).
+
+	test(duplicated_clauses_linter_flag_16, variant((Head :- Body), (':'(duplicated_clauses_m, q(X)) :- atom(X))), [condition(current_logtalk_flag(modules, supported))]) :-
+		duplicated_clause(_, _-Duplicate, category, duplicated_clauses_modules, (Head :- Body), _, _-Original),
+		Original < Duplicate.
+
+	test(duplicated_clauses_linter_flag_17, variant(Rule, (':'(duplicated_clauses_m, token(X)) --> [X])), [condition(current_logtalk_flag(modules, supported))]) :-
+		duplicated_grammar_rule(_, _-Duplicate, category, duplicated_clauses_modules, Rule, _, _-Original),
+		Original < Duplicate.
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).

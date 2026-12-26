@@ -38,4 +38,59 @@
 	d --> [b].
 	e --> [c].
 
+	f(z, X, X).
+	f(a, X, X).
+	f(z, _, _).
+	f(z, Y, Y).
+	f(a, Y, Y).
+	f(z, Z, Z).
+
+	g('$VAR'(0), _).
+	g(_, '$VAR'(0)).
+
+	pair.
+	pair.
+
+	nil.
+	{(:- initialization(true))}.
+	nil.
+
+	{duplicated_clauses_bypassed(X)} :- a(X).
+	{duplicated_clauses_bypassed(Y)} :- a(Y).
+
 :- end_object.
+
+
+:- object(duplicated_clauses_contributor).
+
+	:- multifile(duplicated_clauses_primary(_)::p/1).
+	duplicated_clauses_primary(X)::p(X).
+	duplicated_clauses_primary(_)::p(_).
+	duplicated_clauses_primary(Y)::p(Y).
+
+	:- multifile(duplicated_clauses_primary(_)::token//1).
+	duplicated_clauses_primary(_)::token(X) --> [X].
+	duplicated_clauses_primary(_)::token(Y) --> [Y].
+
+:- end_object.
+
+
+:- category(duplicated_clauses_modules).
+
+	:- multifile(':'(duplicated_clauses_m, p/1)).
+	':'(duplicated_clauses_m, p(a)).
+	':'(duplicated_clauses_m, p(a)).
+	':'(duplicated_clauses_m, p(b)).
+
+	:- multifile(':'(duplicated_clauses_n, p/1)).
+	':'(duplicated_clauses_n, p(b)).
+
+	:- multifile(':'(duplicated_clauses_m, q/1)).
+	':'(duplicated_clauses_m, q(X)) :- atom(X).
+	':'(duplicated_clauses_m, q(Y)) :- atom(Y).
+
+	:- multifile(':'(duplicated_clauses_m, token//1)).
+	':'(duplicated_clauses_m, token(X)) --> [X].
+	':'(duplicated_clauses_m, token(Y)) --> [Y].
+
+:- end_category.

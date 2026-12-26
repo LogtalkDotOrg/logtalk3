@@ -3973,7 +3973,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, stable)).
+'$lgt_version_data'(logtalk(3, 105, 0, b02)).
 
 
 
@@ -23241,16 +23241,22 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% unification in the retract/1 goal otherwise we could skip terms
 	retract('$lgt_pp_entity_term_'(Term, SourceData, TermLines)),
 	(	SourceData = sd(Original, _, _, OriginalFile, OriginalLines),
-		% exclude directives
+		% exclude directives and rules with bypassed heads
 		Original \= (:- _),
+		Original \= ({_} :- _),
 		'$lgt_internal_term_template'(Term, Template),
+		term_variables(Original, Variables),
 		'$lgt_pp_entity_term_'(Template, sd(Duplicate, _, _, DuplicateFile, DuplicateLines), _),
-		% logical update semantics can enumerate the entity clause we just retracted
+		% skip the retracted clause if still visible and any other
+		% clauses expanded from the same source term
 		(	DuplicateFile == OriginalFile ->
 			DuplicateLines \== OriginalLines
 		;	true
 		),
-		'$lgt_variant'(Original, Duplicate) ->
+		% the two terms, Original and Duplicate, come from separate database calls
+		% and thus have disjoint variables; pair them in order of first occurrence
+		term_variables(Duplicate, Variables),
+		Original == Duplicate ->
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_pp_entity_'(Type, Entity, _),
 		(	Original = (_ --> _) ->
@@ -23306,19 +23312,20 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_predicate_calls'(_, _).
 
 
-% auxiliary predicate used when checking for duplicated clauses
+% all internal clause representations have the compiled head as their first
+% argument (including for Logtalk multifile predicates); restrict the search
+% to clauses of the same predicate before comparing the original source terms
 
-'$lgt_internal_term_template'(srule(_,_,_), srule(_,_,_)).
-
-'$lgt_internal_term_template'(dsrule(_,_,_,_), dsrule(_,_,_,_)).
-
-'$lgt_internal_term_template'(drule(_,_,_,_), drule(_,_,_,_)).
-
-'$lgt_internal_term_template'(ddrule(_,_,_,_,_), ddrule(_,_,_,_,_)).
-
-'$lgt_internal_term_template'(fact(_,_), fact(_,_)).
-
-'$lgt_internal_term_template'(dfact(_,_,_), dfact(_,_,_)).
+'$lgt_internal_term_template'(Term, Template) :-
+	Term \= {_},
+	'$lgt_term_template'(Term, Template),
+	arg(1, Term, Head),
+	arg(1, Template, HeadTemplate),
+	(	Head = ':'(Module, Predicate) ->
+		HeadTemplate = ':'(Module, PredicateTemplate),
+		'$lgt_term_template'(Predicate, PredicateTemplate)
+	;	'$lgt_term_template'(Head, HeadTemplate)
+	).
 
 
 % '$lgt_compile_predicate_calls'(+callable, +compound, +atom, -callable)
