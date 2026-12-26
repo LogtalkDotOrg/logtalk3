@@ -3449,14 +3449,7 @@ logtalk_make(Target) :-
 	sort(Files, FilesSorted),
 	ground(FilesSorted),
 	(	FilesSorted = [_,_| _] ->
-		findall(
-			File-Dependency,
-			(	'$lgt_member'(File, FilesSorted),
-				'$lgt_file_dependency'(File, Dependency),
-				'$lgt_memberchk'(Dependency, FilesSorted)
-			),
-			Dependencies0
-		),
+		findall(File-Dependency, '$lgt_file_dependency'(FilesSorted, File, Dependency), Dependencies0),
 		sort(Dependencies0, Dependencies),
 		'$lgt_topological_sort'(FilesSorted, Dependencies, TopSorted)
 	;	TopSorted = FilesSorted
@@ -3464,42 +3457,22 @@ logtalk_make(Target) :-
 
 
 '$lgt_topological_sort'(Files, Dependencies, Sorted) :-
-	% initialize in-degree counts for all files
-	'$lgt_init_counts'(Files, Counts0),
-	% count incoming edges (dependencies) for each file
-	'$lgt_count_dependencies'(Dependencies, Files, Counts0, Counts),
-	% select files with zero in-degree (no dependencies)
-	'$lgt_select_zeros'(Counts, Files, Zeros),
-	% perform topological sort
+	% both lists are sorted by file, so we can count dependencies and
+	% select files with no dependencies in a single pass
+	'$lgt_count_dependencies'(Files, Dependencies, 0, Counts, Zeros),
 	'$lgt_topological_sort'(Zeros, Sorted, Dependencies, Files, Counts).
 
 
-'$lgt_init_counts'([], []).
-'$lgt_init_counts'([_| Files], [0| Counts]) :-
-	'$lgt_init_counts'(Files, Counts).
-
-
-'$lgt_count_dependencies'([], _, Counts, Counts).
-'$lgt_count_dependencies'([Dependent-_| Dependencies], Files, Counts0, Counts) :-
-	'$lgt_increment_count'(Files, Dependent, Counts0, Counts1),
-	'$lgt_count_dependencies'(Dependencies, Files, Counts1, Counts).
-
-
-'$lgt_increment_count'([], _, [], []).
-'$lgt_increment_count'([File| Files], Dependent, [Count0 |Counts0], [Count| Counts]) :-
-	(	File == Dependent ->
-		Count is Count0 + 1
-	;	Count = Count0
-	),
-	'$lgt_increment_count'(Files, Dependent, Counts0, Counts).
-
-
-'$lgt_select_zeros'([], [], []).
-'$lgt_select_zeros'([0| Counts], [File| Files], [File| Zeros]) :-
+'$lgt_count_dependencies'([], [], _, [], []).
+'$lgt_count_dependencies'([File| Files], [File-_| Dependencies], Count0, Counts, Zeros) :-
 	!,
-	'$lgt_select_zeros'(Counts, Files, Zeros).
-'$lgt_select_zeros'([_| Counts], [_| Files], Zeros) :-
-	'$lgt_select_zeros'(Counts, Files, Zeros).
+	Count is Count0 + 1,
+	'$lgt_count_dependencies'([File| Files], Dependencies, Count, Counts, Zeros).
+'$lgt_count_dependencies'([File| Files], Dependencies, 0, [0| Counts], [File| Zeros]) :-
+	!,
+	'$lgt_count_dependencies'(Files, Dependencies, 0, Counts, Zeros).
+'$lgt_count_dependencies'([_| Files], Dependencies, Count, [Count| Counts], Zeros) :-
+	'$lgt_count_dependencies'(Files, Dependencies, 0, Counts, Zeros).
 
 
 '$lgt_topological_sort'([], Remaining, _, Files, Counts) :-
@@ -3508,7 +3481,8 @@ logtalk_make(Target) :-
 '$lgt_topological_sort'([File| Zeros], [File| Sorted], Dependencies, Files, Counts0) :-
 	% find all files that depend on the current file
 	findall(Dependent, '$lgt_member'(Dependent-File, Dependencies), Dependents),
-	% decrement counts for dependent files and collect new zeros
+	% the dependents are in file order; update their counts in a single
+	% pass, sharing the remaining counts after the last dependent
 	'$lgt_decrement_counts'(Dependents, Files, Counts0, Counts, Zeros, NewZeros),
 	% continue with updated zeros
 	'$lgt_topological_sort'(NewZeros, Sorted, Dependencies, Files, Counts).
@@ -3523,41 +3497,35 @@ logtalk_make(Target) :-
 	'$lgt_collect_remaining'(Files, Counts, Remaining).
 
 
-'$lgt_decrement_counts'([], _, Counts, Counts, Zeros, Zeros).
-'$lgt_decrement_counts'([Dependent| Dependents], Files, Counts0, Counts, Zeros0, Zeros) :-
-	'$lgt_decrement_count'(Files, Dependent, Counts0, Counts1, Zeros0, Zeros1),
-	'$lgt_decrement_counts'(Dependents, Files, Counts1, Counts, Zeros1, Zeros).
-
-
-'$lgt_decrement_count'([], _, [], [], Zeros, Zeros).
-'$lgt_decrement_count'([File| Files], Dependent, [Count0| Counts0], [Count| Counts], Zeros0, Zeros) :-
-	(	File == Dependent ->
-		Count is Count0 - 1,
-		(	Count =:= 0 ->
-			Zeros1 = [File| Zeros0]
-		;	Zeros1 = Zeros0
-		)
-	;	Count = Count0,
-		Zeros1 = Zeros0
+'$lgt_decrement_counts'([], _, Counts, Counts, Zeros, Zeros) :-
+	!.
+'$lgt_decrement_counts'([File| Dependents], [File| Files], [Count0| Counts0], [Count| Counts], Zeros0, Zeros) :-
+	!,
+	Count is Count0 - 1,
+	(	Count =:= 0 ->
+		Zeros1 = [File| Zeros0]
+	;	Zeros1 = Zeros0
 	),
-	'$lgt_decrement_count'(Files, Dependent, Counts0, Counts, Zeros1, Zeros).
+	'$lgt_decrement_counts'(Dependents, Files, Counts0, Counts, Zeros1, Zeros).
+'$lgt_decrement_counts'(Dependents, [_| Files], [Count| Counts0], [Count| Counts], Zeros0, Zeros) :-
+	'$lgt_decrement_counts'(Dependents, Files, Counts0, Counts, Zeros0, Zeros).
 
 
-'$lgt_file_dependency'(File, Dependency) :-
-	'$lgt_decompose_file_name'(File, Directory, Name, Extension),
-	atom_concat(Name, Extension, Basename),
-	'$lgt_file_referenced_entity'(Basename, Directory, Other),
+% enumerate the entities defined in the requested files only once
+
+'$lgt_file_dependency'(Files, File, Dependency) :-
+	'$lgt_entity_property_'(Entity, file_lines(Basename, Directory, _, _)),
+	atom_concat(Directory, Basename, File),
+	'$lgt_memberchk'(File, Files),
+	'$lgt_file_referenced_entity'(Entity, Other),
 	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
-	(	OtherDirectory \== Directory ->
-		true
-	;	OtherBasename \== Basename
-	),
-	atom_concat(OtherDirectory, OtherBasename, Dependency).
+	atom_concat(OtherDirectory, OtherBasename, Dependency),
+	File \== Dependency,
+	'$lgt_memberchk'(Dependency, Files).
 
 
-'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
+'$lgt_file_referenced_entity'(Object, Other) :-
 	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
-	'$lgt_entity_property_'(Object, file_lines(Basename, Directory, _, _)),
 	(	'$lgt_implements_protocol_'(Object, Other, _)
 	;	'$lgt_imports_category_'(Object, Other, _)
 	;	'$lgt_extends_object_'(Object, Other, _)
@@ -3572,9 +3540,8 @@ logtalk_make(Target) :-
 		)
 	).
 
-'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
+'$lgt_file_referenced_entity'(Category, Other) :-
 	'$lgt_current_category_'(Category, _, _, _, _, _),
-	'$lgt_entity_property_'(Category, file_lines(Basename, Directory, _, _)),
 	(	'$lgt_implements_protocol_'(Category, Other, _)
 	;	'$lgt_extends_category_'(Category, Other, _)
 	;	'$lgt_entity_property_calls'(Category, Other::_, _),
@@ -3586,14 +3553,13 @@ logtalk_make(Target) :-
 		)
 	).
 
-'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
+'$lgt_file_referenced_entity'(Protocol, Other) :-
 	'$lgt_current_protocol_'(Protocol, _, _, _, _),
-	'$lgt_entity_property_'(Protocol, file_lines(Basename, Directory, _, _)),
 	'$lgt_extends_protocol_'(Protocol, Other, _).
 
 
-% with the exeption of GNU Prolog, which represents a file modification time
-% stamp uisng a dt/6 compound term, all other supported backends use a number
+% with the exception of GNU Prolog, which represents a file modification time
+% stamp using a dt/6 compound term, all other supported backends use a number
 
 '$lgt_decrement_file_time_stamp'(TimeStamp, DecrementedTimeStamp) :-
 	(	number(TimeStamp) ->
@@ -7780,7 +7746,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_object_file_names'(+atom, +atom, +atom, -atom)
+% '$lgt_object_file_names'(+atom, +atom, +atom, -atom, -atom)
 %
 % converts a source file full path into two object file full paths: one that
 % includes the process identifier for use when the clean flag is turned on
@@ -7937,7 +7903,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_check_for_encoding_directive'(?term, +atom, +pair(integer), @stream, -stream, +list, -list)
+% '$lgt_check_for_encoding_directive'(?term, +atom, +pair(integer,integer), @stream, -stream, +list, -list)
 %
 % encoding/1 directives must be used during entity compilation and for the
 % encoding of the generated Prolog files; a BOM present in the source file
@@ -8039,7 +8005,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_compile_file_term'(@term, +list, +pair(integer), +atom, @stream)
+% '$lgt_compile_file_term'(@term, +list, +pair(integer,integer), +atom, @stream)
 
 '$lgt_compile_file_term'((-), _, _, _, _) :-
 	% catch variables
@@ -8581,7 +8547,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_compiler_error_handler'(+atom, +atom, +pair(integer), @compound)
+% '$lgt_compiler_error_handler'(+atom, +atom, +pair(integer,integer), @compound)
 %
 % closes the streams being used for reading and writing terms, restores
 % the operator table, reports the compilation error found, and, finally,
@@ -8630,7 +8596,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_compiler_first_term_error_handler'(+atom, +pair(integer), @compound)
+% '$lgt_compiler_first_term_error_handler'(+atom, +pair(integer,integer), @compound)
 %
 % closes the stream being used for reading, restores the operator table,
 % reports the compilation error found, and, finally, fails in order to
@@ -9065,17 +9031,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % preserves the catchall clauses so concurrent callers can resolve cache misses
 
 '$lgt_clean_lookup_caches' :-
-	(	'$lgt_prolog_feature'(threads, supported) ->
-		(	'$lgt_runtime_initialization_completed_' ->
-			with_mutex('$lgt_caches', '$lgt_clean_lookup_caches_unguarded')
-		;	'$lgt_clean_lookup_caches_unguarded'
-		)
-	;	'$lgt_clean_lookup_caches_unguarded'
-	).
-
-
-'$lgt_clean_lookup_caches_unguarded' :-
-	'$lgt_clean_lookup_caches_unguarded'(_).
+    '$lgt_clean_lookup_caches'(_).
 
 
 
@@ -9223,7 +9179,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_activate_entity_operators'(+integer, +operator_specifier, +atom_or_atom_list, +scope, +atom, +pair(integer), +compilation_mode)
+% '$lgt_activate_entity_operators'(+integer, +operator_specifier, +atom_or_atom_list, +scope, +atom, +pair(integer,integer), +compilation_mode)
 %
 % activates local entity operator definitions
 %
@@ -11161,7 +11117,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % auxiliary predicate for compiling scope directives
 %
 % note that the clause order ensures that instantiation errors will be caught
-% by the call to the '$lgt_compile_scope_directive_resource'/1 predicate
+% by the call to the '$lgt_compile_scope_directive_resource'/5 predicate
 
 '$lgt_compile_scope_directive'([Resource| Resources], Scope, File, Lines, Ctx) :-
 	'$lgt_compile_scope_directive_resource'(Resource, Scope, File, Lines, Ctx),
@@ -11171,7 +11127,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_compile_scope_directive_resource'(@term, @scope, +integer, +compilation_context)
+% '$lgt_compile_scope_directive_resource'(@term, @scope, +atom, +pair(integer,integer), +compilation_context)
 %
 % auxiliary predicate for compiling scope directive resources
 
@@ -18463,7 +18419,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 		true
 	;	'$lgt_pp_category_'(Entity, _, _, Def, _, _)
 	),
-	% add a def clause to ensure that we don't loose track of the auxiliary clause
+	% add a def clause to ensure that we don't lose track of the auxiliary clause
 	Arity is N + 2,
 	'$lgt_length'(TemplateArgs, 0, Arity),
 	ExtHelperTemplate =.. [HelperFunctor| TemplateArgs],
@@ -20415,7 +20371,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % '$lgt_fold_left_unifications'(+goal, -goal)
 %
 % folds left unifications; right unifications cannot be folded otherwise
-% we may loose steadfastness; the left unifications are typically produced
+% we may lose steadfastness; the left unifications are typically produced
 % when compiling grammar rules to clauses
 %
 % as the clauses containing the goals being simplified will be asserted

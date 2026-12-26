@@ -178,7 +178,7 @@
 	]).
 
 	:- public(active_debug_handler/1).
-	:- mode(active_debug_handler(?category_identifier), zero_or_one).
+	:- mode(active_debug_handler(?object_identifier), zero_or_one).
 	:- mode(active_debug_handler(?category_identifier), zero_or_one).
 	:- info(active_debug_handler/1, [
 		comment is 'Current active debug handler provider if any. There is at most one active debug handler provider at any given moment.',

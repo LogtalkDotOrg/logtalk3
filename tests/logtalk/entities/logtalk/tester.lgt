@@ -22,7 +22,7 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(lgtunit(loader)),
-	logtalk_load([sort_b, sort_c, sort_a], [source_data(on), unknown_entities(silent)]),
+	logtalk_load([sort_b, sort_c, sort_a, sort_d], [source_data(on), unknown_entities(silent)]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run
 )).

@@ -25,3 +25,8 @@
 	p :- sort_b::p.
 
 :- end_object.
+
+
+:- protocol(sort_c_protocol).
+
+:- end_protocol.

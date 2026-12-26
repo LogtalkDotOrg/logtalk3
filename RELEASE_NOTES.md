@@ -47,8 +47,11 @@ This avoids generating chains such as `S0 = S1, S1 = S` after the cut in
 compiler now skips a pairwise scan of the clause head arguments. An existing
 early check already requires all head arguments to be distinct variables.
 
-* IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals by
-using a faster file dependency order sorter.
+* IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals
+when determining the order in which to reload modified files. The sorter now
+scans the loaded entities only once to find file dependencies. It computes
+the initial dependency counts in one pass and updates all affected counts
+together as it selects each file.
 
 * FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
 dependency when the three objects called each other in reverse identifier
