@@ -39,8 +39,8 @@
 		date is 2026-12-25,
 		comment is 'Portable process handling predicates.',
 		remarks is [
-			'Supported backend Prolog systems' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
-			'Option ``type/1`` limitation' - 'This option is ignored on ECLiPSe, GNU Prolog, and XVM.'
+			'Supported backend Prolog systems' - 'Ciao Prolog, ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
+			'Option ``type/1`` limitation' - 'This option is ignored on Ciao Prolog, ECLiPSe, GNU Prolog, and XVM.'
 		],
 		see_also is [os]
 	]).

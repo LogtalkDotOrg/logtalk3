@@ -19,16 +19,31 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+
+:- if(current_logtalk_flag(prolog_dialect, ciao)).
+	:- use_module(library(sockets)).
+	:- use_module(engine(stream_basic)).
+:- elif(current_logtalk_flag(prolog_dialect, sicstus)).
+	:- use_module(library(sockets), []).
+:- elif(current_logtalk_flag(prolog_dialect, shumway)).
+	:- use_module(library(sockets), []).
+:- elif(current_logtalk_flag(prolog_dialect, swi)).
+	:- use_module(library(socket), []).
+:- elif(current_logtalk_flag(prolog_dialect, trealla)).
+	:- use_module(library(sockets), []).
+:- endif.
+
+
 :- object(socket,
 	imports(options)).
 
 	:- info([
-		version is 0:14:2,
+		version is 0:15:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-25,
 		comment is 'Portable abstraction over TCP sockets. Provides a high-level API for client and server socket operations that works with selected backend Prolog systems.',
 		remarks is [
-			'Supported backends' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
+			'Supported backends' - 'Ciao Prolog, ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
 			'Design rationale' - 'Some backends (notably SICStus Prolog) do not provide low-level socket creation predicates that can be separated from binding or connecting. This library therefore provides a higher-level API with ``client_open/5`` and ``server_open/3`` that abstracts over these differences.',
 			'Stream handling' - 'Predicates ``client_open/5`` and ``server_accept/5`` return separate input and output streams opened in binary mode. For backends where the same stream is used for bidirectional communication, the same stream handle is returned in both arguments. Use standard stream predicates (``put_byte/2``, ``get_byte/2``, ``read/2``, ``write/2``, etc.) to communicate.',
 			'Options' - 'Currently options are only defined for the ``server_open/3`` predicate. This is expected to change in future versions for the other predicates that have an options argument.'
@@ -591,6 +606,35 @@
 
 	current_host_(Host) :-
 		host_name(Host).
+
+	:- elif(current_logtalk_flag(prolog_dialect, ciao)).
+
+	:- uses(list, [
+		memberchk/2
+	]).
+
+	client_open_(Host, Port, Stream, Stream, Options) :-
+		{sockets:connect_to_socket(Host, Port, Stream)},
+		memberchk(type(Type), Options),
+		{stream_basic:set_stream(Stream, type(Type))}.
+
+	server_open_(Host, Port, server_socket(Socket, Host:Port), Options) :-
+		memberchk(backlog(N), Options),
+		{sockets:bind_socket(Port, N, Socket)}.
+
+	server_open_(Port, server_socket(Socket, _:Port), Options) :-
+		memberchk(backlog(N), Options),
+		{sockets:bind_socket(Port, N, Socket)}.
+
+	server_accept_(server_socket(Socket, _), Stream, Stream, client(_), Options) :-
+		{sockets:socket_accept(Socket, Stream)},
+		memberchk(type(Type), Options),
+		{stream_basic:set_stream(Stream, type(Type))}.
+
+	server_close_(server_socket(_, _)).
+
+	current_host_(Host) :-
+		{system:current_host(Host)}.
 
 	:- endif.
 

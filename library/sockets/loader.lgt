@@ -21,16 +21,6 @@
 
 :- if(current_logtalk_flag(sockets, supported)).
 
-	:- if(current_logtalk_flag(prolog_dialect, sicstus)).
-		:- use_module(library(sockets), []).
-	:- elif(current_logtalk_flag(prolog_dialect, shumway)).
-		:- use_module(library(sockets), []).
-	:- elif(current_logtalk_flag(prolog_dialect, swi)).
-		:- use_module(library(socket), []).
-	:- elif(current_logtalk_flag(prolog_dialect, trealla)).
-		:- use_module(library(sockets), []).
-	:- endif.
-
 	:- initialization((
 		logtalk_load(basic_types(loader)),
 		logtalk_load(options(loader)),

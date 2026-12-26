@@ -272,7 +272,7 @@
 '$lgt_prolog_feature'(prolog_compatible_version, @>=(v(1,27,0))).
 
 '$lgt_prolog_feature'(encoding_directive, source).
-'$lgt_prolog_feature'(sockets, unsupported).
+'$lgt_prolog_feature'(sockets, supported).
 '$lgt_prolog_feature'(tabling, supported).
 '$lgt_prolog_feature'(engines, unsupported).
 '$lgt_prolog_feature'(threads, unsupported).

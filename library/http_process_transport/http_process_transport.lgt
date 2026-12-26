@@ -19,14 +19,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+:- if(current_logtalk_flag(prolog_dialect, ciao)).
+	:- use_module(engine(stream_basic)).
+:- endif.
+
+
 :- object(http_process_transport(_Representation_),
 	implements(http_transport_protocol),
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:7:1,
+		version is 1:8:0,
 		author is 'Paulo Moura',
-		date is 2026-12-20,
+		date is 2026-12-25,
 		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -637,6 +642,12 @@
 				{set_stream_type(Input, Type)},
 				{set_stream_type(Output, Type)}.
 		:- endif.
+
+	:- elif(current_logtalk_flag(prolog_dialect, ciao)).
+
+		setup_process_connection_streams(Type, Input, Output) :-
+			{stream_basic:set_stream(Input, type(Type))},
+			{stream_basic:set_stream(Output, type(Type))}.
 
 	:- endif.
 

@@ -502,6 +502,8 @@ identifier.
 the pinned specification, including pagination, filters, and Responses
 streaming options.
 
+* ADDED: Support to the `sockets` library for Ciao Prolog.
+
 * IMPROVED: Extended support for bounded-integer backends in the Gravatar,
 HTTP, WebSocket, MQTT, OpenAI, REST, and S3 libraries. Availability depends
 on backend support for the required hashes and sockets.

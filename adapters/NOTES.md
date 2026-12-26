@@ -84,7 +84,7 @@ following table summarizes the availability of these features:
 |  Compiler        |   Tabling   |  Coinduction  |   Unicode   |   Engines   |    Threads    |  Unbound Ints |  Clause Refs |   Sockets   |  
 | :--------------: | :---------: | :-----------: | :---------: | :---------: | :-----------: | :-----------: | :----------: | :---------: |  
 |  B-Prolog        |     yes     |       no      |      no     |      no     |       no      |       no      |       no     |      no     |  
-|  Ciao Prolog     |     yes     |       no      |     yes     |      no     |       no      |      yes      |      yes     |      no     |   
+|  Ciao Prolog     |     yes     |       no      |     yes     |      no     |       no      |      yes      |      yes     |     yes     |   
 |  CxProlog        |      no     |     partial   |     yes     |      no     |       no      |       no      |       no     |      no     |   
 |  ECLiPSe         |      no     |     partial   |      no     |     yes     |     partial   |      yes      |       no     |     yes     |   
 |  GNU Prolog      |      no     |       no      |      no     |      no     |       no      |       no      |       no     |     yes     |   
