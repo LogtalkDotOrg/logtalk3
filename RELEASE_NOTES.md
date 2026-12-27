@@ -62,6 +62,10 @@ dependency when the three objects called each other in reverse identifier
 order. The check now follows recorded calls and reports each directed cycle
 starting at its smallest object identifier.
 
+* FIXED: `logtalk_make(circular)` could attribute a message sent from an
+included file to the file defining the object. It now reports the included
+file and the line range of the call.
+
 * FIXED: Removed an optimal-mode rewrite of an `X = Y, Y = Z` chain as `X = Z`
 in the middle or at the end of a clause body as `Y` was not guaranteed to be
 local to the chain, thus risking changes to the clause semantics (the cost of

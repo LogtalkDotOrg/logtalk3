@@ -32,7 +32,7 @@
 :- object(ring_c).
 
 	:- public(p/0).
-	p :- ring_b::p.
+	:- include('ring_cb.pl').
 	p :- ring_d::p.
 
 :- end_object.

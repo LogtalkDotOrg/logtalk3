@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:10:0,
+		version is 0:11:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
 	]).
 
@@ -158,6 +158,14 @@
 			)
 		).
 
+	test(logtalk_make_1_circular_06) :-
+		ring_cycles(References),
+		^^file_path('ring_cb.pl', Path),
+		call_site(ring_c, ring_b, Path-Lines),
+		list::member((ring_b-ring_c)-references([_, Path-Lines]), References),
+		list::member((ring_b-ring_d-ring_c)-references([_, _, Path-Lines]), References),
+		list::member((ring_a-ring_c-ring_b-ring_d)-references([_, Path-Lines, _, _]), References).
+
 	test(logtalk_make_1_documentation_01) :-
 		logtalk_make(documentation).
 
@@ -177,13 +185,16 @@
 
 	% auxiliary predicates
 
-	four_object_cycles(References) :-
+	ring_cycles(References) :-
 		^^file_path('ring_ac.lgt', FileAC),
 		^^file_path('ring_bd.lgt', FileBD),
 		logtalk_load([FileAC, FileBD], [source_data(on), unknown_entities(silent)]),
 		retractall(circular_references_(_)),
 		logtalk_make(circular),
-		circular_references_(AllReferences),
+		circular_references_(References).
+
+	four_object_cycles(References) :-
+		ring_cycles(AllReferences),
 		findall(
 			(A-B-C-D)-Sites,
 			(	list::member((A-B-C-D)-references(Sites), AllReferences),
@@ -193,9 +204,12 @@
 		).
 
 	call_site(Caller, Callee, Path-(Start-End)) :-
-		object_property(Caller, file(Path)),
 		object_property(Caller, calls(Callee::p/0, Properties)),
 		list::member(caller(p/0), Properties),
+		(	list::member(include(Path), Properties) ->
+			true
+		;	object_property(Caller, file(Path))
+		),
 		list::member(lines(Start, End), Properties).
 
 	main_file(Main) :-

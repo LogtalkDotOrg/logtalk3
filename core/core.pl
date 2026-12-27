@@ -3400,40 +3400,49 @@ logtalk_make(Target) :-
 % find directed cycles of two, three, or four distinct objects for logtalk_make(circular)
 
 '$lgt_circular_reference'(Graph, CircularReference) :-
-	'$lgt_member'(calls(Key1, Object1, Path1, Calls1), Graph),
-	'$lgt_member'(Key2-Line1, Calls1),
+	'$lgt_member'(calls(Key1, Object1, Calls1), Graph),
+	'$lgt_member'(Key2-Site1, Calls1),
 	% start at the smallest identifier to report each cycle once in its call direction
 	Key1 @< Key2,
-	'$lgt_memberchk'(calls(Key2, Object2, Path2, Calls2), Graph),
-	(	'$lgt_memberchk'(Key1-Line2, Calls2),
-		CircularReference = (Object1-Object2)-references([Path1-Line1,Path2-Line2])
-	;	'$lgt_member'(Key3-Line2, Calls2),
+	'$lgt_memberchk'(calls(Key2, Object2, Calls2), Graph),
+	(	'$lgt_memberchk'(Key1-Site2, Calls2),
+		CircularReference = (Object1-Object2)-references([Site1,Site2])
+	;	'$lgt_member'(Key3-Site2, Calls2),
 		Key1 @< Key3,
 		Key2 \== Key3,
-		'$lgt_memberchk'(calls(Key3, Object3, Path3, Calls3), Graph),
-		(	'$lgt_memberchk'(Key1-Line3, Calls3),
-			CircularReference = (Object1-Object2-Object3)-references([Path1-Line1,Path2-Line2,Path3-Line3])
-		;	'$lgt_member'(Key4-Line3, Calls3),
+		'$lgt_memberchk'(calls(Key3, Object3, Calls3), Graph),
+		(	'$lgt_memberchk'(Key1-Site3, Calls3),
+			CircularReference = (Object1-Object2-Object3)-references([Site1,Site2,Site3])
+		;	'$lgt_member'(Key4-Site3, Calls3),
 			Key1 @< Key4,
 			Key2 \== Key4,
 			Key3 \== Key4,
-			'$lgt_memberchk'(calls(Key4, Object4, Path4, Calls4), Graph),
-			'$lgt_memberchk'(Key1-Line4, Calls4),
-			CircularReference = (Object1-Object2-Object3-Object4)-references([Path1-Line1,Path2-Line2,Path3-Line3,Path4-Line4])
+			'$lgt_memberchk'(calls(Key4, Object4, Calls4), Graph),
+			'$lgt_memberchk'(Key1-Site4, Calls4),
+			CircularReference = (Object1-Object2-Object3-Object4)-references([Site1,Site2,Site3,Site4])
 		)
 	).
 
 
-'$lgt_object_calls'(calls(Functor/Arity, Object, Path, Calls)) :-
+'$lgt_object_calls'(calls(Functor/Arity, Object, Calls)) :-
 	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
-	% group calls by receiver and keep the first call site for each directed edge
-	findall(Callee-Line, bagof(Site, '$lgt_object_call_site'(Object, Callee, Site), [Line| _]), Calls),
-	Calls \== [],
-	functor(Object, Functor, Arity),
 	(	'$lgt_entity_property_'(Object, file_lines(File, Directory, _, _)) ->
-		atom_concat(Directory, File, Path)
-	;	Path = ''
-	).
+		atom_concat(Directory, File, MainFile)
+	;	MainFile = ''
+	),
+	% keep the file and lines of the first call to each receiver
+	findall(
+		Callee-(Path-Lines),
+		(	bagof(Site, '$lgt_object_call_site'(Object, Callee, Site), [First| _]),
+			(	First = include(Path, Lines) ->
+				true
+			;	Path = MainFile, Lines = First
+			)
+		),
+		Calls
+	),
+	Calls \== [],
+	functor(Object, Functor, Arity).
 
 '$lgt_object_call_site'(Object, Functor/Arity, Site) :-
 	'$lgt_entity_property_'(Object, calls(Callee::_, _, _, _, Site)),
@@ -3973,7 +3982,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b03)).
+'$lgt_version_data'(logtalk(3, 105, 0, b04)).
 
 
 
