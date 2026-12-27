@@ -1613,10 +1613,18 @@ abolish_object(Obj) :-
 	(	'$lgt_current_object_'(Obj, _, Dcl, Def, Super, IDcl, IDef, DDcl, DDef, Rnm, Flags) ->
 		(	Flags /\ 2 =:= 2 ->
 			% dynamic object
-			% remove handlers for all parameter values before abolishing their predicates
-			'$lgt_term_template'(Obj, Monitor),
-			retractall('$lgt_before_event_'(_, _, _, Monitor, _)),
-			retractall('$lgt_after_event_'(_, _, _, Monitor, _)),
+			% engines and event handlers can be registered for different parameter values
+			'$lgt_term_template'(Obj, Template),
+			% destroy each engine in its owner's context while the object queue is still accessible
+			forall(
+				'$lgt_current_engine_'(Template, Engine, _, _),
+				(	'$lgt_execution_context'(ObjExCtx, Template, Template, Template, Template, [], []),
+					'$lgt_threaded_engine_destroy'(Engine, ObjExCtx)
+				)
+			),
+			% remove event handlers for all parameter values before abolishing their predicates
+			retractall('$lgt_before_event_'(_, _, _, Template, _)),
+			retractall('$lgt_after_event_'(_, _, _, Template, _)),
 			'$lgt_abolish_entity_predicates'(Def),
 			'$lgt_abolish_entity_predicates'(DDef),
 			abolish(Dcl/4),
@@ -1637,10 +1645,6 @@ abolish_object(Obj) :-
 			retractall('$lgt_specializes_class_'(Obj, _, _)),
 			retractall('$lgt_implements_protocol_'(Obj, _, _)),
 			retractall('$lgt_imports_category_'(Obj, _, _)),
-			forall(
-				'$lgt_current_engine_'(Obj, Engine, _, _),
-				'$lgt_threaded_engine_destroy'(Engine, ExCtx)
-			),
 			'$lgt_clean_lookup_caches'
 		;	throw(error(permission_error(modify, static_object, Obj), logtalk(abolish_object(Obj), ExCtx)))
 		)
@@ -3991,7 +3995,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b06)).
+'$lgt_version_data'(logtalk(3, 105, 0, b07)).
 
 
 

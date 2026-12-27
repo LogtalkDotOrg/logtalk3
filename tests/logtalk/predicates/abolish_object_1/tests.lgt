@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
 		date is 2026-12-27,
 		comment is 'Unit tests for the abolish_object/1 built-in predicate.'
@@ -82,5 +82,42 @@
 		current_event(before, foo, bar, baz, Other),
 		current_event(after, foo, bar, baz, Other),
 		abolish_object(Other).
+
+	:- if(current_logtalk_flag(engines, supported)).
+
+		:- threaded.
+
+		succeeds(abolish_object_1_9) :-
+			create_object(worker(_), [], [threaded], []),
+			worker(two)<<threaded_engine_create(none, repeat, tag),
+			worker(two)<<threaded_engine_next(tag, none),
+			abolish_object(worker(one)),
+			check_engines_destroyed(worker(_)).
+
+		succeeds(abolish_object_1_10) :-
+			create_object(owner(_), [], [threaded], []),
+			owner(one)<<threaded_engine_create(one, repeat, tag),
+			owner(two)<<threaded_engine_create(two, repeat, tag),
+			abolish_object(owner(one)),
+			check_engines_destroyed(owner(_)).
+
+		succeeds(abolish_object_1_11) :-
+			create_object(Object, [], [threaded], []),
+			threaded_engine_create(caller, true, tag),
+			Object<<threaded_engine_create(none, repeat, tag),
+			abolish_object(Object),
+			threaded_engine_next(tag, caller),
+			threaded_engine_destroy(tag),
+			check_engines_destroyed(Object).
+
+		% recreate the object to check for stale registrations and pending messages
+		check_engines_destroyed(Object) :-
+			create_object(Object, [], [threaded], []),
+			\+ (Object<<threaded_engine(_)),
+			logtalk::entity_prefix(Object, Prefix),
+			\+ thread_peek_message(Prefix, _),
+			abolish_object(Object).
+
+	:- endif.
 
 :- end_object.

@@ -93,6 +93,11 @@ twice.
 event registrations. Previously, sending a matching message could raise
 an existence error when the runtime tried to call the abolished handler.
 
+* FIXED: `abolish_object/1` now destroys all threaded engines owned by the
+object, including those created with different parameter values. Previously,
+it could leave engines running, raise an engine existence error, or destroy
+an engine belonging to the caller if both objects used the same engine name.
+
 * FIXED: In an object or category defining local operators, calls to the
 `write_term/2-3` predicates could fail when the options list, an individual
 option, or the list tail was only bound at runtime. The compiler could bind
