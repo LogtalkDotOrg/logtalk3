@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the ``duplicated_directives`` linter flag.'
 	]).
 
@@ -78,6 +78,20 @@
 		protected(op(500, xfx, op_c)), private(op(500, xfx, op_e))
 	])) :-
 		findall(Directive, duplicated_directive(_, _, object, duplicated_operator_scope_directive, Directive, _, _), Directives).
+
+	test(duplicated_directives_linter_flag_12, true) :-
+		create_object(Object, [], [
+			set_logtalk_flag(duplicated_directives, warning),
+			public(p/1), public(p/1),
+			protected(q//1), protected(q//1),
+			dynamic(p/1), dynamic(p/1),
+			discontiguous(p/1), discontiguous(p/1),
+			multifile(r/1), multifile(r/1),
+			meta_predicate(m(0)), meta_predicate(m(0)),
+			meta_non_terminal(n(0)), meta_non_terminal(n(0))
+		], []),
+		abolish_object(Object),
+		\+ duplicated_directive(_, _, object, Object, _, _, _).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).

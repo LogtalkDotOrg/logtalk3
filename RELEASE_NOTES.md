@@ -107,18 +107,9 @@ from an entity defining local operators could leave those operators in
 effect, and an exception could remove a pre-existing operator declaration.
 The runtime now restores the previous operator declarations in both cases.
 
-* FIXED: Calls to `create_object/4`, `create_category/4`, and `create_protocol/3`
-could remove a global operator when declaring a local operator with the same
-name. The runtime now restores the global operator table and clears compilation
-data even when creation fails or raises an exception.
-
-* FIXED: When an initialization goal of a dynamically created object called
-`create_object/4`, the runtime could also run that goal for the new object.
-The second attempt to create the same object raised a permission error.
-
-* FIXED: Repeated directives could cause dynamic entity creation to fail
-when the `duplicated_directives` flag was set to `warning` and no source
-file information was available to report the warning.
+* FIXED: Repeated directives would cause dynamic entity creation to fail
+when the `duplicated_directives` flag was set to `warning` due to the lack
+of source file information was available to report the warning.
 
 * FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
 goals could change the session's linter flags or be ignored when combined with

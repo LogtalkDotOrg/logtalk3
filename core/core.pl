@@ -11231,8 +11231,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 		;	Scope == protected, '$lgt_pp_protected_'(Functor, Arity, OriginalFile, OriginalLines)
 		;	Scope == (private), '$lgt_pp_private_'(Functor, Arity, OriginalFile, OriginalLines)
 		) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
+		(	'$lgt_compiler_flag'(duplicated_directives, warning),
+			'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 			Directive =.. [Scope, Functor/Arity],
 			'$lgt_increment_compiling_warnings_counter',
 			'$lgt_print_message'(
@@ -11254,8 +11254,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 		;	Scope == protected, '$lgt_pp_protected_'(Functor, ExtArity, OriginalFile, OriginalLines)
 		;	Scope == (private), '$lgt_pp_private_'(Functor, ExtArity, OriginalFile, OriginalLines)
 		) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
+		(	'$lgt_compiler_flag'(duplicated_directives, warning),
+			'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 			Directive =.. [Scope, Functor//Arity],
 			'$lgt_increment_compiling_warnings_counter',
 			'$lgt_print_message'(
@@ -11415,8 +11415,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_dynamic_directive'(Head, PI) :-
 	(	'$lgt_pp_dynamic_'(Head, _, OriginalFile, OriginalLines),
-		'$lgt_compiler_flag'(duplicated_directives, warning) ->
-		'$lgt_source_file_context'(File, Lines, Type, Entity),
+		'$lgt_compiler_flag'(duplicated_directives, warning),
+		'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(duplicated_directives),
@@ -11550,8 +11550,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_discontiguous_directive'(Head, PI) :-
 	(	'$lgt_pp_discontiguous_'(Head, OriginalFile, OriginalLines),
-		'$lgt_compiler_flag'(duplicated_directives, warning) ->
-		'$lgt_source_file_context'(File, Lines, Type, Entity),
+		'$lgt_compiler_flag'(duplicated_directives, warning),
+		'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(duplicated_directives),
@@ -11614,8 +11614,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_meta_predicate_directive'(Template, Meta) :-
 	(	'$lgt_pp_meta_predicate_'(Template, Meta, OriginalFile, OriginalLines) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
+		(	'$lgt_compiler_flag'(duplicated_directives, warning),
+			'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 			'$lgt_increment_compiling_warnings_counter',
 			'$lgt_print_message'(
 				warning(duplicated_directives),
@@ -11701,8 +11701,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_meta_non_terminal_directive'(Template, ExtendedMeta, Meta) :-
 	(	'$lgt_pp_meta_predicate_'(Template, ExtendedMeta, OriginalFile, OriginalLines) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
+		(	'$lgt_compiler_flag'(duplicated_directives, warning),
+			'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 			'$lgt_increment_compiling_warnings_counter',
 			'$lgt_print_message'(
 				warning(duplicated_directives),
@@ -11875,8 +11875,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_multifile_directive'(Head, PI) :-
 	(	'$lgt_pp_multifile_'(Head, _, OriginalFile, OriginalLines),
-		'$lgt_compiler_flag'(duplicated_directives, warning) ->
-		'$lgt_source_file_context'(File, Lines, Type, Entity),
+		'$lgt_compiler_flag'(duplicated_directives, warning),
+		'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(duplicated_directives),
@@ -12682,8 +12682,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_check_for_duplicated_directive'(TDirective, Directive) :-
 	(	'$lgt_pp_directive_'(TDirective),
-		'$lgt_compiler_flag'(duplicated_directives, warning) ->
-		'$lgt_source_file_context'(File, Lines, Type, Entity),
+		'$lgt_compiler_flag'(duplicated_directives, warning),
+		'$lgt_source_file_context'(File, Lines, Type, Entity) ->
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(duplicated_directives),
