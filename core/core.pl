@@ -3991,7 +3991,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b05)).
+'$lgt_version_data'(logtalk(3, 105, 0, b06)).
 
 
 
@@ -9201,7 +9201,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 %
 % activates local entity operator definitions
 %
-% any conflicting file operator is saved so that it can be restored later
+% any conflicting file or global operator is saved so that it can be restored later
 
 '$lgt_activate_entity_operators'(_, _, [], _, _, _, _) :-
 	!.
@@ -9240,12 +9240,14 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% declarations
 	!.
 
-'$lgt_activate_entity_operator'(Priority, Specifier, Operator, Scope, File, Lines, _) :-
+'$lgt_activate_entity_operator'(Priority, Specifier, Operator, Scope, File, Lines, Mode) :-
 	(	current_op(OriginalPriority, OriginalSpecifier, Operator),
 		'$lgt_same_operator_class'(Specifier, OriginalSpecifier),
 		\+ '$lgt_pp_entity_operator_'(OriginalPriority, OriginalSpecifier, Operator, _, _, _) ->
-		% assume and save a file scoped operator to be restored after compiling the current entity
-		assertz('$lgt_pp_file_operator_'(OriginalPriority, OriginalSpecifier, Operator))
+		(	Mode == runtime ->
+			assertz('$lgt_pp_global_operator_'(OriginalPriority, OriginalSpecifier, Operator))
+		;	assertz('$lgt_pp_file_operator_'(OriginalPriority, OriginalSpecifier, Operator))
+		)
 	;	% no clash with an existing operator or the highly unlikely case of the same
 		% operator being redefined within the same entity
 		true

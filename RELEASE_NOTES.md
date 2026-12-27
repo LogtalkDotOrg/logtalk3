@@ -117,6 +117,11 @@ directives. Previously, an opening directive could trigger a misleading
 error about a missing closing directive, and a closing directive could
 cause the call to fail silently.
 
+* FIXED: Dynamically creating an object, category, or protocol that redefined
+a global operator could remove the global declaration. The runtime now
+restores the previous operator table even if entity creation fails or
+raises an exception.
+
 * FIXED: Creating another entity from an `initialization/1` directive of a
 dynamically created object could register the outer object more than once.
 A nested `create_object/4` call could also repeat the outer object's

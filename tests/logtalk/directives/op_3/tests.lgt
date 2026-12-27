@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the op/3 built-in directive.'
 	]).
 
@@ -114,6 +114,53 @@
 			private(op(500, xfx, op_3_private)),
 			public(op(500, xfx, [op_3_public, op_3_private]))
 		], []).
+
+	test(op_3_18, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		create_object(Object, [], [public(op(600, xfx, [op_3_shadowed, op_3_local]))], []),
+		Object::current_op(600, xfx, op_3_shadowed),
+		abolish_object(Object),
+		check_global_operators.
+
+	test(op_3_19, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		create_category(Category, [], [op(600, xfx, [op_3_shadowed, op_3_local])], []),
+		abolish_category(Category),
+		check_global_operators.
+
+	test(op_3_20, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		create_protocol(Protocol, [], [public(op(600, xfx, [op_3_shadowed, op_3_local]))]),
+		abolish_protocol(Protocol),
+		check_global_operators.
+
+	test(op_3_21, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		Directives = [op(600, xfx, [op_3_shadowed, op_3_local]), invalid_directive],
+		catch(
+			(create_object(_, [], Directives, []), fail),
+			error(domain_error(directive, invalid_directive/0), logtalk(create_object(_, [], Directives, []), _)),
+			true
+		),
+		check_global_operators.
+
+	test(op_3_22, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		\+ create_object(op_3_failed, [], [op(600, xfx, [op_3_shadowed, op_3_local]), initialization(fail)], []),
+		abolish_object(op_3_failed),
+		check_global_operators,
+		% the failed initialization must not be repeated when creating another object
+		create_object(Object, [], [], []),
+		abolish_object(Object).
+
+	test(op_3_23, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		Directives = [op(600, xfx, [op_3_shadowed, op_3_local]), initialization(start)],
+		Clauses = [(start :- this(This), throw(init_error(This)))],
+		catch(
+			(create_object(_, [], Directives, Clauses), fail),
+			error(init_error(Object), logtalk(create_object(Identifier, [], _, _), _)),
+			true
+		),
+		abolish_object(Object),
+		var(Identifier),
+		check_global_operators.
+
+	% auxiliary predicates
 
 	set_global_operator :-
 		op(500, xfy, op_3_shadowed).
