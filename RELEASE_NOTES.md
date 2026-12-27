@@ -115,6 +115,10 @@ compilation.
 `logtalk::message_prefix_file/6` hook predicate specified a different line
 prefix from the one used for console output.
 
+* FIXED: An exception while printing a message to a log file could leave
+the file stream open. The runtime now closes the stream before rethrowing
+the exception.
+
 * FIXED: With an explicit `relative_to/1` option, `logtalk_compile/2` could
 ignore the first compiler option and `logtalk_load/2` omitted it from the
 file's `flags/1` property. A file with `optimize(on)` as its first option
@@ -902,6 +906,9 @@ tooltips so D2 can render diagrams with unnamed groups.
 
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
+
+* FIXED: The `tutor` tool could leave the log file stream open if an
+exception occurred while logging a message and its explanation.
 
 * FIXED: The `lgtunit` tool `variant/2` predicate and test outcome could
 mistake a literal `'$VAR'(N)` term for a variable and thus accept terms

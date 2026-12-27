@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:13:0,
+		version is 1:14:0,
 		author is 'Paulo Moura',
-		date is 2026-12-26,
+		date is 2026-12-27,
 		comment is 'Unit tests for the "logtalk" built-in object.'
 	]).
 
@@ -241,17 +241,29 @@
 		^^file_path('message_log.txt', File),
 		^^create_text_file(File, ''),
 		^^set_text_output(message_output, ''),
-		logtalk::print_message(information, file_prefix_test(File), [first, second]),
+		logtalk::print_message(information, file_log_test(File, 'FILE '), [first, second]),
 		^^check_text_output(message_output, '% - first\n% - second\n'),
 		^^text_file_assertion(File, 'FILE - first\nFILE - second\n', Assertion).
 
+	test(logtalk_35, true(Error == file_logging_error), [cleanup((^^clean_text_output, ^^clean_file('message_log.txt')))]) :-
+		^^file_path('message_log.txt', File),
+		^^set_text_output(message_output, ''),
+		catch(logtalk::print_message(information, file_log_test(File, 'THROW '), @message), Error, true),
+		\+ stream_property(_, file_name(File)),
+		^^check_text_output(message_output, '% message\n').
+
 	:- multifile(logtalk::message_prefix_stream/4).
 	:- dynamic(logtalk::message_prefix_stream/4).
-	logtalk::message_prefix_stream(information, file_prefix_test(_), '% ', message_output).
+	logtalk::message_prefix_stream(information, file_log_test(_, _), '% ', message_output).
 
 	:- multifile(logtalk::message_prefix_file/6).
 	:- dynamic(logtalk::message_prefix_file/6).
-	logtalk::message_prefix_file(information, file_prefix_test(File), 'FILE ', File, append, []).
+	logtalk::message_prefix_file(information, file_log_test(File, Prefix), Prefix, File, append, []).
+
+	:- multifile(logtalk::print_message_token/4).
+	:- dynamic(logtalk::print_message_token/4).
+	logtalk::print_message_token(_, 'THROW ', end(_), _) :-
+		throw(file_logging_error).
 
 	% auxiliary predicates
 

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:1:0,
+		version is 0:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the "tutor" tool.'
 	]).
 
@@ -37,7 +37,7 @@
 		^^file_path('tutor_log.txt', File),
 		^^create_text_file(File, ''),
 		^^set_text_output(tutor_output, ''),
-		logtalk::print_message(warning(tutor_test(File)), lgtunit, tests_run_differ_from_tests_total(1, 2)),
+		logtalk::print_message(warning(tutor_test(File, 'FILE ')), lgtunit, tests_run_differ_from_tests_total(1, 2)),
 		atomic_list_concat([
 			'FILE number of tests run is 1 but the number of defined tests is 2',
 			'FILE A number of tests run different from the total number of defined tests',
@@ -47,12 +47,23 @@
 		], '\n', Expected),
 		^^text_file_assertion(File, Expected, Assertion).
 
+	test(tutor_file_exception, true(Error == file_logging_error), [cleanup((^^clean_text_output, ^^clean_file('tutor_log.txt')))]) :-
+		^^file_path('tutor_log.txt', File),
+		^^set_text_output(tutor_output, ''),
+		catch(logtalk::print_message(warning(tutor_test(File, 'THROW ')), lgtunit, tests_run_differ_from_tests_total(1, 2)), Error, true),
+		\+ stream_property(_, file_name(File)).
+
 	:- multifile(logtalk::message_prefix_stream/4).
 	:- dynamic(logtalk::message_prefix_stream/4).
-	logtalk::message_prefix_stream(warning(tutor_test(_)), lgtunit, 'CONSOLE ', tutor_output).
+	logtalk::message_prefix_stream(warning(tutor_test(_, _)), lgtunit, 'CONSOLE ', tutor_output).
 
 	:- multifile(logtalk::message_prefix_file/6).
 	:- dynamic(logtalk::message_prefix_file/6).
-	logtalk::message_prefix_file(warning(tutor_test(File)), lgtunit, 'FILE ', File, append, []).
+	logtalk::message_prefix_file(warning(tutor_test(File, Prefix)), lgtunit, Prefix, File, append, []).
+
+	:- multifile(logtalk::print_message_token/4).
+	:- dynamic(logtalk::print_message_token/4).
+	logtalk::print_message_token(_, 'THROW ', end(_), _) :-
+		throw(file_logging_error).
 
 :- end_object.
