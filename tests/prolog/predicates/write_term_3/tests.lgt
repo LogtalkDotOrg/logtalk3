@@ -21,7 +21,9 @@
 
 % for testing the ~p control sequence
 :- multifile(portray/1).
-:- dynamic(portray/1).
+:- if(\+ current_logtalk_flag(prolog_dialect, ciao)).
+	:- dynamic(portray/1).
+:- endif.
 
 portray(Atom) :-
 	atom(Atom),
