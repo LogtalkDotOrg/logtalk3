@@ -22,15 +22,15 @@
 :- object(baseball_elimination).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-16,
+		date is 2026-12-26,
 		comment is 'Baseball elimination with ties for first allowed, using a maximum-flow reduction.',
 		see_also is [flow_network(_), project_selection, image_segmentation]
 	]).
 
 	:- uses(list, [
-		memberchk/2, append/3
+		length/2, memberchk/2, append/3
 	]).
 
 	:- public(analyze/4).
