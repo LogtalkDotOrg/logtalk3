@@ -922,6 +922,8 @@ library to query Wikidata.
 numerically so it accepts equivalent decimal spellings on XVM and other
 backends.
 
+* FIXED: Skip the `module_aliases` example when using the Ciao Prolog backend.
+
 
 3.104.0 - December 9, 2026
 ==========================
