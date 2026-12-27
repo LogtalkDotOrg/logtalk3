@@ -23,11 +23,13 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2018-03-26,
+		date is 2026-12-27,
 		comment is 'Unit tests for the abolish_object/1 built-in predicate.'
 	]).
+
+	:- set_logtalk_flag(events, allow).
 
 	throws(abolish_object_1_1, error(instantiation_error, logtalk(abolish_object(_), _))) :-
 		% delay the error to runtime
@@ -56,5 +58,29 @@
 		current_object(a_object),
 		abolish_object(a_object),
 		\+ current_object(a_object).
+
+	succeeds(abolish_object_1_7) :-
+		create_object(Receiver, [], [public(ping/0)], [ping]),
+		create_object(Monitor, [implements(monitoring)], [], [before(_,_,_), (after(_,_,_) :- fail)]),
+		define_events(_, Receiver, ping, _, Monitor),
+		current_event(before, Receiver, ping, _, Monitor),
+		current_event(after, Receiver, ping, _, Monitor),
+		\+ Receiver::ping,
+		abolish_object(Monitor),
+		\+ current_event(_, _, _, _, Monitor),
+		Receiver::ping,
+		abolish_object(Receiver).
+
+	succeeds(abolish_object_1_8) :-
+		create_object(monitor(_), [implements(monitoring)], [], [before(_,_,_), after(_,_,_)]),
+		create_object(Other, [implements(monitoring)], [], [before(_,_,_), after(_,_,_)]),
+		define_events(_, foo, bar, baz, monitor(one)),
+		define_events(_, foo, bar, baz, monitor(two)),
+		define_events(_, foo, bar, baz, Other),
+		abolish_object(monitor(one)),
+		\+ current_event(_, _, _, _, monitor(_)),
+		current_event(before, foo, bar, baz, Other),
+		current_event(after, foo, bar, baz, Other),
+		abolish_object(Other).
 
 :- end_object.

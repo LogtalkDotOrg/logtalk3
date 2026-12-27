@@ -89,6 +89,10 @@ sending the same message after loading completed could then reuse that binding.
 predicate could call each matching `before/3` and `after/3` event handler
 twice.
 
+* FIXED: Abolishing a monitor using `abolish_object/1` now removes all its
+event registrations. Previously, sending a matching message could raise
+an existence error when the runtime tried to call the abolished handler.
+
 * FIXED: In an object or category defining local operators, calls to the
 `write_term/2-3` predicates could fail when the options list, an individual
 option, or the list tail was only bound at runtime. The compiler could bind

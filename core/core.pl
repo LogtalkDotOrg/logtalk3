@@ -1608,6 +1608,10 @@ abolish_object(Obj) :-
 	(	'$lgt_current_object_'(Obj, _, Dcl, Def, Super, IDcl, IDef, DDcl, DDef, Rnm, Flags) ->
 		(	Flags /\ 2 =:= 2 ->
 			% dynamic object
+			% remove handlers for all parameter values before abolishing their predicates
+			'$lgt_term_template'(Obj, Monitor),
+			retractall('$lgt_before_event_'(_, _, _, Monitor, _)),
+			retractall('$lgt_after_event_'(_, _, _, Monitor, _)),
 			'$lgt_abolish_entity_predicates'(Def),
 			'$lgt_abolish_entity_predicates'(DDef),
 			abolish(Dcl/4),
