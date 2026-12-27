@@ -3400,49 +3400,49 @@ logtalk_make(Target) :-
 % find directed cycles of two, three, or four distinct objects for logtalk_make(circular)
 
 '$lgt_circular_reference'(Graph, CircularReference) :-
-	'$lgt_member'(calls(Key1, Object1, Calls1), Graph),
-	'$lgt_member'(Key2-Site1, Calls1),
+	'$lgt_member'(calls(Key1, Object1, Path1, Calls1), Graph),
+	'$lgt_member'(Key2-Location1, Calls1),
 	% start at the smallest identifier to report each cycle once in its call direction
 	Key1 @< Key2,
-	'$lgt_memberchk'(calls(Key2, Object2, Calls2), Graph),
-	(	'$lgt_memberchk'(Key1-Site2, Calls2),
+	'$lgt_memberchk'(calls(Key2, Object2, Path2, Calls2), Graph),
+	(	'$lgt_memberchk'(Key1-Location2, Calls2),
 		CircularReference = (Object1-Object2)-references([Site1,Site2])
-	;	'$lgt_member'(Key3-Site2, Calls2),
+	;	'$lgt_member'(Key3-Location2, Calls2),
 		Key1 @< Key3,
 		Key2 \== Key3,
-		'$lgt_memberchk'(calls(Key3, Object3, Calls3), Graph),
-		(	'$lgt_memberchk'(Key1-Site3, Calls3),
+		'$lgt_memberchk'(calls(Key3, Object3, Path3, Calls3), Graph),
+		(	'$lgt_memberchk'(Key1-Location3, Calls3),
 			CircularReference = (Object1-Object2-Object3)-references([Site1,Site2,Site3])
-		;	'$lgt_member'(Key4-Site3, Calls3),
+		;	'$lgt_member'(Key4-Location3, Calls3),
 			Key1 @< Key4,
 			Key2 \== Key4,
 			Key3 \== Key4,
-			'$lgt_memberchk'(calls(Key4, Object4, Calls4), Graph),
-			'$lgt_memberchk'(Key1-Site4, Calls4),
-			CircularReference = (Object1-Object2-Object3-Object4)-references([Site1,Site2,Site3,Site4])
-		)
-	).
-
-
-'$lgt_object_calls'(calls(Functor/Arity, Object, Calls)) :-
-	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
-	(	'$lgt_entity_property_'(Object, file_lines(File, Directory, _, _)) ->
-		atom_concat(Directory, File, MainFile)
-	;	MainFile = ''
-	),
-	% keep the file and lines of the first call to each receiver
-	findall(
-		Callee-(Path-Lines),
-		(	bagof(Site, '$lgt_object_call_site'(Object, Callee, Site), [First| _]),
-			(	First = include(Path, Lines) ->
-				true
-			;	Path = MainFile, Lines = First
-			)
+			'$lgt_memberchk'(calls(Key4, Object4, Path4, Calls4), Graph),
+			'$lgt_memberchk'(Key1-Location4, Calls4),
+			CircularReference = (Object1-Object2-Object3-Object4)-references([Site1,Site2,Site3,Site4]),
+			'$lgt_circular_reference_site'(Location4, Path4, Site4)
 		),
-		Calls
+		'$lgt_circular_reference_site'(Location3, Path3, Site3)
 	),
+	'$lgt_circular_reference_site'(Location1, Path1, Site1),
+	'$lgt_circular_reference_site'(Location2, Path2, Site2).
+
+
+'$lgt_circular_reference_site'(include(Path, Lines), _, Path-Lines) :-
+	!.
+'$lgt_circular_reference_site'(Lines, Path, Path-Lines).
+
+
+'$lgt_object_calls'(calls(Functor/Arity, Object, Path, Calls)) :-
+	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
+	% group calls by receiver and keep the first call site for each directed edge
+	findall(Callee-Location, bagof(Site, '$lgt_object_call_site'(Object, Callee, Site), [Location| _]), Calls),
 	Calls \== [],
-	functor(Object, Functor, Arity).
+	functor(Object, Functor, Arity),
+	(	'$lgt_entity_property_'(Object, file_lines(File, Directory, _, _)) ->
+		atom_concat(Directory, File, Path)
+	;	Path = ''
+	).
 
 '$lgt_object_call_site'(Object, Functor/Arity, Site) :-
 	'$lgt_entity_property_'(Object, calls(Callee::_, _, _, _, Site)),
