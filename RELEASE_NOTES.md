@@ -117,6 +117,12 @@ directives. Previously, an opening directive could trigger a misleading
 error about a missing closing directive, and a closing directive could
 cause the call to fail silently.
 
+* FIXED: Creating another entity from an `initialization/1` directive of a
+dynamically created object could register the outer object more than once.
+A nested `create_object/4` call could also repeat the outer object's
+initialization goal and raise a permission error when attempting to create
+the inner object again.
+
 * FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
 goals could change the session's linter flags or be ignored when combined with
 `debug(on)` or `optimize(on)`. The option now sets the individual linter flags

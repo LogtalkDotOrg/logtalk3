@@ -1413,11 +1413,10 @@ create_object(Obj, Relations, Directives, Clauses) :-
 	'$lgt_compile_predicate_calls'(runtime),
 	'$lgt_generate_object_clauses',
 	'$lgt_generate_object_directives',
+	'$lgt_generate_object_initialization_goal'(Goal),
 	'$lgt_assert_dynamic_entity'(object),
-	'$lgt_restore_global_operator_table',
-	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_entity_clauses'(object),
-	'$lgt_clean_pp_runtime_clauses'.
+	'$lgt_clean_pp_dynamic_entity'(object),
+	once(Goal).
 
 
 
@@ -1476,12 +1475,13 @@ create_category(Ctg, Relations, Directives, Clauses) :-
 	'$lgt_compile_predicate_calls'(runtime),
 	'$lgt_generate_category_clauses',
 	'$lgt_generate_category_directives',
+	'$lgt_generate_category_initialization_goal'(Goal),
 	'$lgt_assert_dynamic_entity'(category),
-	'$lgt_restore_global_operator_table',
-	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_entity_clauses'(category),
-	'$lgt_clean_pp_runtime_clauses',
-	% complementing categories can invalidate dynamic binding cache entries
+	'$lgt_clean_pp_dynamic_entity'(category),
+	% the initialization goal registers the category for each complemented object;
+	% clearing the lookup caches first would allow a concurrent message to cache
+	% the old binding again before registration
+	once(Goal),
 	(	'$lgt_member'(Relation, Relations),
 		functor(Relation, complements, _) ->
 		'$lgt_clean_lookup_caches'
@@ -1536,10 +1536,7 @@ create_protocol(Ptc, Relations, Directives) :-
 	'$lgt_generate_protocol_clauses',
 	'$lgt_generate_protocol_directives',
 	'$lgt_assert_dynamic_entity'(protocol),
-	'$lgt_restore_global_operator_table',
-	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_entity_clauses'(protocol),
-	'$lgt_clean_pp_runtime_clauses'.
+	'$lgt_clean_pp_dynamic_entity'(protocol).
 
 
 
@@ -1571,6 +1568,14 @@ create_protocol(Ptc, Relations, Directives) :-
 '$lgt_next_integer'(I, K) :-
 	J is I + 1,
 	'$lgt_next_integer'(J, K).
+
+
+
+'$lgt_clean_pp_dynamic_entity'(Type) :-
+	'$lgt_restore_global_operator_table',
+	'$lgt_clean_pp_cc_clauses',
+	'$lgt_clean_pp_entity_clauses'(Type),
+	'$lgt_clean_pp_runtime_clauses'.
 
 
 
@@ -3986,7 +3991,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b04)).
+'$lgt_version_data'(logtalk(3, 105, 0, b05)).
 
 
 
@@ -24060,13 +24065,23 @@ create_logtalk_flag(Flag, Value, Options) :-
 % generates and asserts the initialization goal for the object being compiled
 
 '$lgt_generate_object_initialization_goal' :-
-	'$lgt_pp_entity_'(_, Object, Prefix),
+	'$lgt_generate_object_initialization_goal'(Goal),
+	(	Goal == true ->
+		true
+	;	'$lgt_pp_entity_'(_, Object, _),
+		'$lgt_pp_referenced_object_'(Object, _File, Lines),
+		'$lgt_pp_initialization_order'(Order),
+		assertz('$lgt_pp_file_entity_initialization_'(Object, Goal, Lines, Order))
+	).
+
+'$lgt_generate_object_initialization_goal'(Goal) :-
 	(	'$lgt_prolog_feature'(threads, supported),
 		setof(Mutex, Head^File^Lines^'$lgt_pp_synchronized_'(Head, Mutex, File, Lines), Mutexes) ->
 		Goal1 = '$lgt_create_mutexes'(Mutexes)
 	;	Goal1 = true
 	),
 	(	'$lgt_pp_threaded_' ->
+		'$lgt_pp_entity_'(_, _, Prefix),
 		Goal2 = '$lgt_init_object_message_queue'(Prefix)
 	;	Goal2 = true
 	),
@@ -24075,12 +24090,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 		'$lgt_list_to_conjunction'(ObjectInitGoals, Goal3),
 		'$lgt_remove_redundant_calls'((Goal1, Goal2, Goal3), Goal)
 	;	'$lgt_remove_redundant_calls'((Goal1, Goal2), Goal)
-	),
-	(	Goal == true ->
-		true
-	;	'$lgt_pp_referenced_object_'(Object, _File, Lines),
-		'$lgt_pp_initialization_order'(Order),
-		assertz('$lgt_pp_file_entity_initialization_'(Object, Goal, Lines, Order))
 	).
 
 
@@ -24088,7 +24097,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % generates and asserts the initialization goal for the category being compiled
 
 '$lgt_generate_category_initialization_goal' :-
-	'$lgt_pp_entity_'(_, Category, _),
+	'$lgt_generate_category_initialization_goal'(Goal),
+	(	Goal == true ->
+		true
+	;	'$lgt_pp_entity_'(_, Category, _),
+		'$lgt_pp_referenced_category_'(Category, _File, Lines),
+		'$lgt_pp_initialization_order'(Order),
+		assertz('$lgt_pp_file_entity_initialization_'(Category, Goal, Lines, Order))
+	).
+
+'$lgt_generate_category_initialization_goal'(Goal) :-
 	(	'$lgt_prolog_feature'(threads, supported),
 		setof(Mutex, Head^File^Lines^'$lgt_pp_synchronized_'(Head, Mutex, File, Lines), Mutexes) ->
 		Goal1 = '$lgt_create_mutexes'(Mutexes)
@@ -24099,12 +24117,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 		'$lgt_list_to_conjunction'(CategoryInitGoals, Goal2),
 		'$lgt_remove_redundant_calls'((Goal1, Goal2), Goal)
 	;	Goal = Goal1
-	),
-	(	Goal == true ->
-		true
-	;	'$lgt_pp_referenced_category_'(Category, _File, Lines),
-		'$lgt_pp_initialization_order'(Order),
-		assertz('$lgt_pp_file_entity_initialization_'(Category, Goal, Lines, Order))
 	).
 
 
@@ -24115,8 +24127,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_assert_dynamic_entity'(object) :-
 	'$lgt_pp_object_'(_, _, _, _, _, _, _, _, _, Rnm, _),
-	'$lgt_assert_dynamic_entity'(object, Rnm),
-	'$lgt_call_initialization_goal'(object).
+	'$lgt_assert_dynamic_entity'(object, Rnm).
 
 '$lgt_assert_dynamic_entity'(protocol) :-
 	'$lgt_pp_protocol_'(_, _, _, Rnm, _),
@@ -24124,8 +24135,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_assert_dynamic_entity'(category) :-
 	'$lgt_pp_category_'(_, _, _, _, Rnm, _),
-	'$lgt_assert_dynamic_entity'(category, Rnm),
-	'$lgt_call_initialization_goal'(category).
+	'$lgt_assert_dynamic_entity'(category, Rnm).
 
 
 '$lgt_assert_dynamic_entity'(_, _) :-
@@ -24186,43 +24196,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	fail.
 
 '$lgt_assert_dynamic_entity'(_, _).
-
-
-
-% '$lgt_call_initialization_goal'(+entity_type)
-%
-% calls any defined initialization goals for a dynamically created entity
-
-'$lgt_call_initialization_goal'(object) :-
-	(	'$lgt_prolog_feature'(threads, supported),
-		setof(Mutex, Head^File^Lines^'$lgt_pp_synchronized_'(Head, Mutex, File, Lines), Mutexes) ->
-		'$lgt_create_mutexes'(Mutexes)
-	;	true
-	),
-	(	'$lgt_pp_object_'(_, Prefix, _, _, _, _, _, _, _, _, _),
-		'$lgt_pp_threaded_' ->
-		'$lgt_init_object_message_queue'(Prefix)
-	;	true
-	),
-	% an object may contain multiple initialization/1 directives
-	(	bagof(Goal, Lines^'$lgt_pp_final_object_initialization_'(Goal, Lines), GoalList) ->
-		'$lgt_list_to_conjunction'(GoalList, Goals),
-		once(Goals)
-	;	true
-	).
-
-'$lgt_call_initialization_goal'(category) :-
-	(	'$lgt_prolog_feature'(threads, supported),
-		setof(Mutex, Head^File^Lines^'$lgt_pp_synchronized_'(Head, Mutex, File, Lines), Mutexes) ->
-		'$lgt_create_mutexes'(Mutexes)
-	;	true
-	),
-	% a complementing category requires initialization goals (one per complemented object)
-	(	bagof(Goal, Lines^'$lgt_pp_final_category_initialization_'(Goal, Lines), GoalList) ->
-		'$lgt_list_to_conjunction'(GoalList, Goals),
-		once(Goals)
-	;	true
-	).
 
 
 

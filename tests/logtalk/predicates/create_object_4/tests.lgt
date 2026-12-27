@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:8:0,
 		author is 'Paulo Moura',
 		date is 2026-12-27,
 		comment is 'Unit tests for the create_object/4 built-in predicate.'
@@ -192,6 +192,14 @@
 		create_object(Class, [instantiates(Class)], [], []),
 		% delay the error to runtime
 		{create_object(Object, [extends(Prototype), specializes(Class)], [], [])}.
+
+	succeeds(create_object_4_37) :-
+		Inner = create_object4_inner,
+		create_object(Outer, [], [initialization(create_object(Inner, [], [public(p/0)], [p]))], []),
+		findall(Outer, current_object(Outer), [Outer]),
+		Inner::p,
+		abolish_object(Inner),
+		abolish_object(Outer).
 
 	throws(create_object_4_38, error(domain_error(directive, object/1), logtalk(create_object(_, [], [object(foo)], []), _))) :-
 		{create_object(_, [], [object(foo)], [])}.
