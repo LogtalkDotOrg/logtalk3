@@ -23,9 +23,9 @@
 	implements((expanding, forwarding, monitoring))).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2024-11-11,
+		date is 2026-12-26,
 		comment is 'Pseudo-object representing the plain Prolog database. Can be used as a monitor by defining ``before/3`` and ``after/3`` predicates. Can be used as a hook object by defining ``term_expansion/2`` and ``goal_expansion/2`` multifile and dynamic predicates.'
 	]).
 
@@ -57,25 +57,26 @@
 	after(Object, Message, Sender) :-
 		user::after(Object, Message, Sender).
 
-	% ensure attempts to use this object as monitor without definitions
-	% for the before/3 and after/3 predicates in "user" will not result
-	% in predicate existence errors
-
-	:- multifile(before/3).
-	:- multifile(after/3).
-
-	% ensure that setting the "hook" flag to "user" will not result in
-	% predicate existence errors during compilation of source files as
-	% the expansion predicates are only declared in some of the supported
-	% backend Prolog compilers
-
-	:- multifile(term_expansion/2).
-	:- dynamic(term_expansion/2).
-
-	:- multifile(goal_expansion/2).
-	:- dynamic(goal_expansion/2).
-
 :- end_object.
+
+
+% ensure attempts to use "user" as monitor without definitions
+% for the before/3 and after/3 predicates in "user" will not result
+% in predicate existence errors
+
+:- multifile(before/3).
+:- multifile(after/3).
+
+% ensure that setting the "hook" flag to "user" will not result in
+% predicate existence errors during compilation of source files as
+% the expansion predicates are only declared in some of the supported
+% backend Prolog compilers
+
+:- multifile(term_expansion/2).
+:- dynamic(term_expansion/2).
+
+:- multifile(goal_expansion/2).
+:- dynamic(goal_expansion/2).
 
 
 :- if(current_logtalk_flag(prolog_dialect, gnu)).

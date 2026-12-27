@@ -134,6 +134,10 @@ source location output was enabled.
 * FIXED: When checking whether two terms are variants, the compiler could
 mistake a literal `'$VAR'(N)` term for a variable.
 
+* FIXED: Move the `term_expansion/2`, `goal_expansion/2`, `before/3`, and
+`after/3`  multifile and dynamic directives from the `user` built-in object
+to plain Prolog.
+
 Prolog adapter and integration files
 ------------------------------------
 
