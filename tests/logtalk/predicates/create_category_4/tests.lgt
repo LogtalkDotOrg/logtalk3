@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2024-09-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the create_category/4 built-in predicate.'
 	]).
 
@@ -151,5 +151,14 @@
 		create_object(Object, [], [], []),
 		% delay the error to runtime
 		{create_category(Category, [implements(Object)], [], [])}.
+
+	throws(create_category_4_30, error(domain_error(directive, category/1), logtalk(create_category(_, [], [category(foo)], []), _))) :-
+		{create_category(_, [], [category(foo)], [])}.
+
+	throws(create_category_4_31, error(domain_error(directive, end_category/0), logtalk(create_category(_, [], [end_category], []), _))) :-
+		{create_category(_, [], [end_category], [])}.
+
+	throws(create_category_4_32, error(domain_error(directive, end_category/0), logtalk(create_category(_, [], [], [(:- end_category)]), _))) :-
+		{create_category(_, [], [], [(:- end_category)])}.
 
 :- end_object.

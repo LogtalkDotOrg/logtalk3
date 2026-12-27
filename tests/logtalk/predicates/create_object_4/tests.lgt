@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2024-09-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the create_object/4 built-in predicate.'
 	]).
 
@@ -192,5 +192,14 @@
 		create_object(Class, [instantiates(Class)], [], []),
 		% delay the error to runtime
 		{create_object(Object, [extends(Prototype), specializes(Class)], [], [])}.
+
+	throws(create_object_4_38, error(domain_error(directive, object/1), logtalk(create_object(_, [], [object(foo)], []), _))) :-
+		{create_object(_, [], [object(foo)], [])}.
+
+	throws(create_object_4_39, error(domain_error(directive, end_object/0), logtalk(create_object(_, [], [end_object], []), _))) :-
+		{create_object(_, [], [end_object], [])}.
+
+	throws(create_object_4_40, error(domain_error(directive, module/2), logtalk(create_object(_, [], [], [(:- module(foo, []))]), _))) :-
+		{create_object(_, [], [], [(:- module(foo, []))])}.
 
 :- end_object.

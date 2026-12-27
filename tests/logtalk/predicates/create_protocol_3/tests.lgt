@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2019-01-09,
+		date is 2026-12-27,
 		comment is 'Unit tests for the create_protocol/3 built-in predicate.'
 	]).
 
@@ -122,5 +122,11 @@
 		create_object(Object, [], [], []),
 		% delay the error to runtime
 		{create_protocol(Protocol, [extends(Object)], [])}.
+
+	throws(create_protocol_3_23, error(domain_error(directive, protocol/1), logtalk(create_protocol(_, [], [protocol(foo)]), _))) :-
+		{create_protocol(_, [], [protocol(foo)])}.
+
+	throws(create_protocol_3_24, error(domain_error(directive, end_protocol/0), logtalk(create_protocol(_, [], [end_protocol]), _))) :-
+		{create_protocol(_, [], [end_protocol])}.
 
 :- end_object.

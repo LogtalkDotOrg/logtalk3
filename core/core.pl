@@ -10005,7 +10005,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	).
 
 '$lgt_compile_directive'(Directive, Ctx) :-
-	'$lgt_logtalk_directive'(Directive),
+	'$lgt_logtalk_directive'(Directive, Ctx),
 	!,
 	catch(
 		'$lgt_compile_logtalk_directive'(Directive, Ctx),
@@ -10329,17 +10329,17 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_logtalk_directives'([Directive| Directives], Ctx) :-
 	(	var(Directive) ->
 		throw(instantiation_error)
-	;	'$lgt_logtalk_directive'(Directive) ->
-		'$lgt_compile_logtalk_directive'(Directive, Ctx),
-		% only the compilation context mode and lines should be shared between different directives
-		'$lgt_comp_ctx'(Ctx,    _, _, _, _, _, _, _, _, _, _, Mode, _, Lines, _),
-		'$lgt_comp_ctx'(NewCtx, _, _, _, _, _, _, _, _, _, _, Mode, _, Lines, _),
-		'$lgt_compile_logtalk_directives'(Directives, NewCtx)
+	;	'$lgt_logtalk_directive'(Directive, Ctx) ->
+		'$lgt_compile_logtalk_directive'(Directive, Ctx)
 	;	'$lgt_prolog_meta_directive'(Directive, _) ->
 		'$lgt_compile_directive'(Directive, Ctx)
 	;	functor(Directive, Functor, Arity),
 		throw(domain_error(directive, Functor/Arity))
-	).
+	),
+	% only the compilation context mode and lines should be shared between different directives
+	'$lgt_comp_ctx'(Ctx,    _, _, _, _, _, _, _, _, _, _, Mode, _, Lines, _),
+	'$lgt_comp_ctx'(NewCtx, _, _, _, _, _, _, _, _, _, _, Mode, _, Lines, _),
+	'$lgt_compile_logtalk_directives'(Directives, NewCtx).
 
 '$lgt_compile_logtalk_directives'([], _).
 
@@ -25001,27 +25001,23 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-%'$lgt_logtalk_directive'(@callable)
+% '$lgt_logtalk_directive'(@callable, @compilation_context)
 %
 % valid Logtalk directives; a common subset of Prolog module directives are
 % also included as modules can be compiled as objects (but the specific case
 % of the use_module/1 directive is handled at the Prolog adapter file level)
 
-'$lgt_logtalk_directive'(Directive) :-
-	'$lgt_logtalk_opening_directive'(Directive),
-	!.
+'$lgt_logtalk_directive'(Directive, _) :-
+	'$lgt_logtalk_entity_directive'(Directive).
 
-'$lgt_logtalk_directive'(Directive) :-
-	'$lgt_logtalk_closing_directive'(Directive),
-	!.
+'$lgt_logtalk_directive'(Directive, _) :-
+	'$lgt_logtalk_predicate_directive'(Directive).
 
-'$lgt_logtalk_directive'(Directive) :-
-	'$lgt_logtalk_entity_directive'(Directive),
-	!.
-
-'$lgt_logtalk_directive'(Directive) :-
-	'$lgt_logtalk_predicate_directive'(Directive),
-	!.
+'$lgt_logtalk_directive'(Directive, Ctx) :-
+	'$lgt_comp_ctx_mode'(Ctx, compile(_,_,_)),
+	(	'$lgt_logtalk_opening_directive'(Directive)
+	;	'$lgt_logtalk_closing_directive'(Directive)
+	).
 
 
 % objects

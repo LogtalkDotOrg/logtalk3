@@ -111,6 +111,12 @@ The runtime now restores the previous operator declarations in both cases.
 when the `duplicated_directives` flag was set to `warning` due to the lack
 of source file information was available to report the warning.
 
+* FIXED: The `create_object/4`, `create_category/4`, and `create_protocol/3`
+built-in predicates now raise a domain error for entity opening and closing
+directives. Previously, an opening directive could trigger a misleading
+error about a missing closing directive, and a closing directive could
+cause the call to fail silently.
+
 * FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
 goals could change the session's linter flags or be ignored when combined with
 `debug(on)` or `optimize(on)`. The option now sets the individual linter flags

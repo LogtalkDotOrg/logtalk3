@@ -26,9 +26,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2024-08-05,
+		date is 2026-12-27,
 		comment is 'Unit tests for the include/1 built-in directive.'
 	]).
 
@@ -173,5 +173,8 @@
 
 	test(include_1_32, error(_)) :-
 		create_protocol(_, [], [include('broken.pl')]).
+
+	test(include_1_33, error(domain_error(directive, object/1))) :-
+		create_object(_, [], [include('main.lgt')], []).
 
 :- end_object.
