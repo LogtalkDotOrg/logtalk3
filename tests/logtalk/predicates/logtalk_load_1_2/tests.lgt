@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:8:0,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
@@ -103,6 +103,18 @@
 		retractall(reported_(_)),
 		\+ logtalk_load(clashing_entities),
 		findall(Report, reported_(Report), Reported).
+
+	% sub/loader.lgt loads ../parent.lgt, which in turn loads a2.logtalk
+	test(logtalk_load_1_22, true(Parents == [Loader])) :-
+		^^file_path('sub/loader.lgt', Loader),
+		^^file_path('parent.lgt', File),
+		logtalk_load(Loader),
+		findall(Parent, logtalk::loaded_file_property(File, parent(Parent)), Parents).
+
+	test(logtalk_load_1_23, true(logtalk::loaded_file_property(File, parent(Parent)))) :-
+		^^file_path('parent.lgt', Parent),
+		^^file_path('a2.logtalk', File),
+		logtalk_load('sub/loader').
 
 	% logtalk_load/2
 

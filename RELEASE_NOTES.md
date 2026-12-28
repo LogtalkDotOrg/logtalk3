@@ -157,6 +157,11 @@ file containing the directive.
 or loading, a subsequent attempt to load the same file could raise a
 permission error because the runtime mistook it for a recursive load.
 
+* FIXED: When loading files using paths containing `.` or `..` directory
+segments, the `logtalk::loaded_file_property/2` predicate could omit a
+`parent/1` property or report a parent path that differed from the one
+returned by `logtalk::loaded_file/1`.
+
 * FIXED: Bug in the `logtalk_load/1-2` predicates where an attempt to redefine
 a built-in entity would result in a uncaught exception, leaving intermediate
 compilation artifacts behind.

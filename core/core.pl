@@ -3985,7 +3985,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b12)).
+'$lgt_version_data'(logtalk(3, 105, 0, b13)).
 
 
 
@@ -7769,28 +7769,22 @@ create_logtalk_flag(Flag, Value, Options) :-
 	),
 	(	% file extensions are defined in the Prolog adapter files (there
 		% might be multiple extensions defined for the same type of file)
-		'$lgt_file_extension'(logtalk, Extension0) ->
-		% declared extension for this type of file is present
-		SourceFile = SourceFile0,
-		Name = Name0,
-		Extension = Extension0
-	;	'$lgt_file_extension'(prolog, Extension0) ->
-		% assume Prolog file being compiled as a Logtalk file
-		SourceFile = SourceFile0,
+		(	'$lgt_file_extension'(logtalk, Extension0)
+		;	'$lgt_file_extension'(prolog, Extension0)
+		) ->
 		Name = Name0,
 		Extension = Extension0
 	;	% no Logtalk or Prolog extension for this type of file; generate possible
 		% basenames starting with Logtalk extensions followed by Prolog extensions
+		atom_concat(Name0, Extension0, Name),
 		(	'$lgt_file_extension'(logtalk, Extension)
 		;	'$lgt_file_extension'(prolog, Extension)
-		),
-		atom_concat(SourceFile0, Extension, SourceFile),
-		atom_concat(Name0, Extension0, Name)
-	;	% use basename as-is
-		SourceFile = SourceFile0,
-		atom_concat(Name0, Extension0, Name),
-		Extension = ''
-	).
+		;	% use basename as-is
+			Extension = ''
+		)
+	),
+	atom_concat(Name, Extension, Basename),
+	atom_concat(Directory, Basename, SourceFile).
 
 
 
