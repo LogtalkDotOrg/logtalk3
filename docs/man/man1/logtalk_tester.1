@@ -1,4 +1,4 @@
-.TH logtalk_tester 1 "November 30, 2026" "Logtalk 3.104.0" "Logtalk Documentation"
+.TH logtalk_tester 1 "December 28, 2026" "Logtalk 3.105.0" "Logtalk Documentation"
 
 .SH NAME
 logtalk_tester \- Logtalk script for automating running unit tests
@@ -46,6 +46,8 @@ Output verbosity. Default is \fIverbose\fR. Valid values are \fIverbose\fR, \fIm
 .TP
 .BI \-m
 Compilation mode. Default is \fInormal\fR. Valid values are \fIoptimal\fR, \fInormal\fR, \fIdebug\fR, and \fIall\fR. This option only sets the default compilation mode. Code compiled using an explicit mode is not affected.
+.IP
+With \fIall\fR, each test set runs in optimal, normal, and debug modes in that order. The summary counts each run separately. Log file names include the mode. Reports requested with \fI-f\fR or \fI-c\fR are saved in separate subdirectories of the results directory for each test set and mode.
 .TP
 .BI \-f
 Format for writing the test results. Default is \fIdefault\fR. Valid values are \fIdefault\fR, \fItap\fR, \fIxunit\fR, \fIxunit_net_v2\fR, \fIsubunit_v1\fR, \fIsubunit_v2\fR, and \fIctrf\fR.

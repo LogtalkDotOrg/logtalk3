@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on November 30, 2026
+##   Last updated on December 28, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -32,7 +32,7 @@ function cleanup {
 trap cleanup EXIT
 
 print_version() {
-	echo "$(basename "$0") 45.0"
+	echo "$(basename "$0") 46.0"
 	exit 0
 }
 
@@ -238,6 +238,16 @@ run_testset() {
 	name=${unit////__}
 	# also convert any colon if running on Windows systems so that the derived file name is usable
 	name=${name/:/__}
+	for test_mode in "${modes[@]}" ; do
+		run_testset_mode "$name" "$test_mode"
+	done
+}
+
+run_testset_mode() {
+	local name="$1" test_mode="$2" report_directory="$unit"
+	if [ "$mode" == 'all' ] ; then
+		name="$name.$test_mode"
+	fi
 	report_goal="logtalk_load(lgtunit(automation_report)),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
 	if [ "$prefix" != "" ] ; then
 		flag_goal="set_logtalk_flag(suppress_path_prefix,'$prefix')"
@@ -251,26 +261,24 @@ run_testset() {
 		flag_goal="set_logtalk_flag(tests_base_url,'$url'),$flag_goal"
 	fi
 	if [[ "$format" != "default" || "$coverage" != "none" ]] ; then
-		flag_goal="set_logtalk_flag(tests_report_directory,'$unit/'),$flag_goal"
+		if [ "$mode" == 'all' ] ; then
+			report_directory="$results/$name"
+			mkdir -p "$report_directory" || exit 1
+		fi
+		flag_goal="set_logtalk_flag(tests_report_directory,'$report_directory/'),$flag_goal"
 	fi
-	if [ $mode == 'optimal' ] || [ $mode == 'all' ] ; then
-		run_tests "$name" "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_optimal_goal"
-		tests_exit=$?
-		mode_prefix="% (opt)   "
-	elif [ $mode == 'normal' ] || [ $mode == 'all' ] ; then
-		run_tests "$name" "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_normal_goal"
-		tests_exit=$?
-		mode_prefix="%         "
-	elif [ $mode == 'debug' ] || [ $mode == 'all' ] ; then
-		run_tests "$name" "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_debug_goal"
-		tests_exit=$?
-		mode_prefix="% (debug) "
-	fi
+	case "$test_mode" in
+		optimal) tester_goal="$tester_optimal_goal"; mode_prefix="% (opt)   " ;;
+		normal)  tester_goal="$tester_normal_goal";  mode_prefix="$normal_prefix" ;;
+		debug)   tester_goal="$tester_debug_goal";   mode_prefix="% (debug) " ;;
+	esac
+	run_tests "$name" "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_goal"
+	tests_exit=$?
 
 	if [ "$tests_exit" -eq 0 ] && [ "$output" == 'verbose' ] && grep -q "tests skipped" "$results/$name.results" ; then
-		echo "%         skipped"
+		echo "${mode_prefix}skipped"
 	elif [ "$tests_exit" -eq 0 ] && [ "$output" == 'verbose' ] && grep -q "(not applicable)" "$results/$name.results" ; then
-		echo "%         not applicable"
+		echo "${mode_prefix}not applicable"
 	elif [ "$tests_exit" -eq 0 ] && [ -f "$results/$name.totals" ] && [ "$output" == 'verbose' ] ; then
 		while read -r line ; do
 			IFS=$'\t' read -r row_kind row_object row_total row_skipped row_passed row_failed row_flaky duration row_extra <<< "$line"
@@ -297,29 +305,29 @@ run_testset() {
 		fi
 	elif [ "$tests_exit" -eq 5 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "%         broken"
+			echo "${mode_prefix}broken"
 		fi
-		ensure_format_report "$unit" "$unit_basename" "Broken"
+		ensure_format_report "$report_directory" "$unit_basename" "Broken"
 	elif [ "$tests_exit" -eq 137 ] || [ "$tests_exit" -eq 124 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "%         timeout"
+			echo "${mode_prefix}timeout"
 		fi
 		echo "LOGTALK_TIMEOUT" >> "$results/$name.errors"
-		ensure_format_report "$unit" "$unit_basename" "Timeout"
+		ensure_format_report "$report_directory" "$unit_basename" "Timeout"
 	elif [ "$tests_exit" -ne 0 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "%         crash"
+			echo "${mode_prefix}crash"
 		fi
 		echo "LOGTALK_CRASH" >> "$results/$name.errors"
-		ensure_format_report "$unit" "$unit_basename" "Crash"
+		ensure_format_report "$report_directory" "$unit_basename" "Crash"
 	fi
 	if [ $coverage == 'xml' ] ; then
 		if [ -d "$LOGTALKUSER" ] ; then
-			cp "$LOGTALKUSER/tools/lgtunit/coverage_report.dtd" . || true
-			cp "$LOGTALKUSER/tools/lgtunit/coverage_report.xsl" . || true
+			cp "$LOGTALKUSER/tools/lgtunit/coverage_report.dtd" "$report_directory/" || true
+			cp "$LOGTALKUSER/tools/lgtunit/coverage_report.xsl" "$report_directory/" || true
 		elif [ -d "$LOGTALKHOME" ] ; then
-			cp "$LOGTALKHOME/tools/lgtunit/coverage_report.dtd" . || true
-			cp "$LOGTALKHOME/tools/lgtunit/coverage_report.xsl" . || true
+			cp "$LOGTALKHOME/tools/lgtunit/coverage_report.dtd" "$report_directory/" || true
+			cp "$LOGTALKHOME/tools/lgtunit/coverage_report.xsl" "$report_directory/" || true
 		fi
 	fi
 	return 0
@@ -356,7 +364,7 @@ ensure_format_report() {
 	directory="$1"
 	name="$2"
 	error="$3"
-	short=$(echo "$directory" | $sed "s|^$prefix||")
+	short=$(echo "$unit" | $sed "s|^$prefix||")
 	if [ "$format" == "xunit" ] ; then
 		timestamp=$(date +"%Y-%m-%dT%H:%M:%S")
 		echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" > "$directory/xunit_report.xml"
@@ -781,6 +789,14 @@ fi
 
 versions_goal="logtalk_load(library(tester_versions)),halt$dot"
 
+if [ "$mode" == 'all' ] ; then
+	modes=(optimal normal debug)
+	normal_prefix="% (norm)  "
+else
+	modes=("$mode")
+	normal_prefix="%         "
+fi
+
 tester_optimal_goal="set_logtalk_flag(optimize,on),logtalk_load($driver),halt$dot"
 tester_normal_goal="logtalk_load($driver),halt$dot"
 tester_debug_goal="set_logtalk_flag(debug,on),logtalk_load($driver),halt$dot"
@@ -965,6 +981,8 @@ fi
 rm -f "$drivers_file"
 
 cd "$results" || exit 1
+# Each driver runs its modes sequentially in one worker. Count each run in the summary.
+testsets=$((testsets * ${#modes[@]}))
 read -r testsetskipped timeouts crashed broken < <(awk '
 	kind == "results" {
 		if (/tests skipped/) skipped++

@@ -967,6 +967,11 @@ exception occurred while logging a message and its explanation.
 mistake a literal `'$VAR'(N)` term for a variable and thus accept terms
 such as `p('$VAR'(0), X)` and `p(Y, '$VAR'(0))` as variants.
 
+* FIXED: The `logtalk_tester.sh` and `logtalk_tester.ps1` scripts ran tests
+only in optimal mode when passed the `-m all` option. Both scripts now run
+each test set in optimal, normal, and debug modes and include all three
+runs in the summary and exit status.
+
 Examples
 --------
 

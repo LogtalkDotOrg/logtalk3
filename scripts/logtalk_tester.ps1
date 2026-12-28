@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on November 30, 2026
+##   Last updated on December 28, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -57,7 +57,7 @@ param(
 Function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path "$myFullName" -leaf -Resolve
-	Write-Output "$myName 38.0"
+	Write-Output "$myName 39.0"
 }
 
 Function Format-Decimal {
@@ -175,6 +175,17 @@ param(
 	# convert any forward slashes so that the derived file name is usable
 	# also convert any colon if running on Windows systems so that the derived file name is usable
 	$name = (($unit -replace '/', '__') -replace '\\', '__') -replace ':', '___'
+	foreach ($mode in $modes) {
+		Invoke-TestSetMode $name $mode
+	}
+	Pop-Location
+}
+
+Function Invoke-TestSetMode([string]$name, [string]$mode) {
+	$report_directory = $unit
+	if ($m -eq "all") {
+		$name = "$name.$mode"
+	}
 	$report_goal = "logtalk_load(lgtunit(automation_report)),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
 	if ($s -ne "") {
 		$flag_goal = "set_logtalk_flag(suppress_path_prefix,'$prefix')"
@@ -187,24 +198,24 @@ param(
 	if ($u -ne "") {
 		$flag_goal = "set_logtalk_flag(tests_base_url,'$u'),$flag_goal"
 	}
-	if ($f -ne "default" -and $c -ne "none") {
-		$flag_goal = "set_logtalk_flag(tests_report_directory,'$unit/'),$flag_goal"
+	if ($f -ne "default" -or $c -ne "none") {
+		if ($m -eq "all") {
+			$report_directory = "$results/$name"
+			New-Item -Path $report_directory -ItemType Directory -Force -ErrorAction Stop > $null
+		}
+		$flag_goal = "set_logtalk_flag(tests_report_directory,'$report_directory/'),$flag_goal"
 	}
-	if ($m -eq "optimal" -or $m -eq "all") {
-		$tests_exit = Invoke-Tests $name "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_optimal_goal"
-		$mode_prefix="% (opt)   "
-	} elseif ($m -eq "normal" -or $m -eq "all") {
-		$tests_exit = Invoke-Tests $name "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_normal_goal"
-		$mode_prefix="%         "
-	} elseif ($m -eq "debug" -or $m -eq "all") {
-		$tests_exit = Invoke-Tests $name "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_debug_goal"
-		$mode_prefix="% (debug) "
+	switch ($mode) {
+		"optimal" { $tester_goal = $tester_optimal_goal; $mode_prefix = "% (opt)   " }
+		"normal"  { $tester_goal = $tester_normal_goal;  $mode_prefix = $normal_prefix }
+		"debug"   { $tester_goal = $tester_debug_goal;   $mode_prefix = "% (debug) " }
 	}
+	$tests_exit = Invoke-Tests $name "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_goal"
 
 	if ($tests_exit -eq 0 -and $o -eq "verbose" -and (Select-String -Path "$results/$name.results" -Pattern "tests skipped" -SimpleMatch -Quiet)) {
-		Write-Output "%         skipped"
+		Write-Output "${mode_prefix}skipped"
 	} elseif ($tests_exit -eq 0 -and $o -eq "verbose" -and (Select-String -Path "$results/$name.results" -Pattern "(not applicable)" -SimpleMatch -Quiet)) {
-		Write-Output "%         not applicable"
+		Write-Output "${mode_prefix}not applicable"
 	} elseif ($tests_exit -eq 0 -and (Test-Path "$results/$name.totals") -and $o -eq "verbose") {
 		Get-Content -Path "$results/$name.totals" | Select-String -AllMatches -Pattern '^object' -CaseSensitive -Raw |
 		ForEach-Object {$_.Matches} {
@@ -237,32 +248,31 @@ param(
 		}
 	} elseif ($tests_exit -eq 5) {
 		if ($o -eq "verbose") {
-			Write-Output "%         broken"
+			Write-Output "${mode_prefix}broken"
 		}
-		Write-xUnit-Report $unit (Split-Path -Path $unit -Leaf -Resolve) "Broken"
+		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Broken"
 	} elseif ($tests_exit -eq 137 -or $tests_exit -eq 124) {
 		if ($o -eq "verbose") {
-			Write-Output "%         timeout"
+			Write-Output "${mode_prefix}timeout"
 		}
 		Add-Content -Path $results/$name.errors -Value "LOGTALK_TIMEOUT"
-		Write-xUnit-Report $unit (Split-Path -Path $unit -Leaf -Resolve) "Timeout"
+		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Timeout"
 	} elseif ($tests_exit -ne 0) {
 		if ($o -eq "verbose") {
-			Write-Output "%         crash"
+			Write-Output "${mode_prefix}crash"
 		}
 		Add-Content -Path $results/$name.errors -Value "LOGTALK_CRASH"
-		Write-xUnit-Report $unit (Split-Path -Path $unit -Leaf -Resolve) "Crash"
+		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Crash"
 	}
 	if ($c -eq "xml") {
 		if (Test-Path $env:LOGTALKUSER) {
-			Copy-Item -Path "$env:LOGTALKUSER/tools/lgtunit/coverage_report.dtd" -Destination .
-			Copy-Item -Path "$env:LOGTALKUSER/tools/lgtunit/coverage_report.xsl" -Destination .
+			Copy-Item -Path "$env:LOGTALKUSER/tools/lgtunit/coverage_report.dtd" -Destination $report_directory
+			Copy-Item -Path "$env:LOGTALKUSER/tools/lgtunit/coverage_report.xsl" -Destination $report_directory
 		} elseif (Test-Path $env:LOGTALKHOME) {
-			Copy-Item -Path "$env:LOGTALKHOME/tools/lgtunit/coverage_report.dtd" -Destination .
-			Copy-Item -Path "$env:LOGTALKHOME/tools/lgtunit/coverage_report.xsl" -Destination .
+			Copy-Item -Path "$env:LOGTALKHOME/tools/lgtunit/coverage_report.dtd" -Destination $report_directory
+			Copy-Item -Path "$env:LOGTALKHOME/tools/lgtunit/coverage_report.xsl" -Destination $report_directory
 		}
 	}
-	Pop-Location
 }
 
 Function Invoke-WithTimeout() {
@@ -343,15 +353,10 @@ param(
 		Add-Content -Path "$results/$name.errors" -Value "LOGTALK_BROKEN"
 		return 5
 	} elseif ($LASTEXITCODE -eq 0 -and
-		!(Test-Path "$results/$name.totals" -PathType Leaf) -and
 		!(Select-String -Path "$results/$name.results" -Pattern "(not applicable)" -SimpleMatch -Quiet) -and
-		!(Select-String -Path "$results/$name.results" -Pattern "tests skipped" -SimpleMatch -Quiet)) {
-		Add-Content -Path "$results/$name.errors" -Value "LOGTALK_BROKEN"
-		return 5
-	} elseif ($LASTEXITCODE -eq 0 -and
-		!(Select-String -Path "$results/$name.results" -Pattern "(not applicable)" -SimpleMatch -Quiet) -and
-		!(Select-String -Path "$results/$name.totals" -Pattern "^object" -Quiet) -and
-		!(Select-String -Path "$results/$name.results" -Pattern "tests skipped" -SimpleMatch -Quiet)) {
+		!(Select-String -Path "$results/$name.results" -Pattern "tests skipped" -SimpleMatch -Quiet) -and
+		(!(Test-Path "$results/$name.totals" -PathType Leaf) -or
+		 !(Select-String -Path "$results/$name.totals" -Pattern "^object" -Quiet))) {
 		Add-Content -Path "$results/$name.errors" -Value "LOGTALK_BROKEN"
 		return 5
 	}
@@ -367,10 +372,11 @@ param(
 	[Parameter(Position = 2)]
 	[String]$exception
 )
-	$short = $directory -replace $prefix, ""
+	$short = $unit -replace $prefix, ""
+	$format = $f
 	if ($format -eq "xunit") {
-		$timestamp=$(Get-Date +"%Y-%m-%dT%H:%M:%S")
-		New-Item -Path . -Name "$directory/xunit_report.xml" -ItemType "file" -Force > $null
+		$timestamp = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
+		New-Item -Path "$directory/xunit_report.xml" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<?xml version=`"1.0`" encoding=`"UTF-8`"?>"
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<testsuites>"
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<testsuite package=`"$short/`" name=`"$short/tests.lgt`" tests=`"0`" errors=`"1`" failures=`"0`" skipped=`"0`" time=`"0`" timestamp=`"$timestamp`" id=`"0`">"
@@ -382,7 +388,7 @@ param(
 	} elseif ($format -eq "xunit_net_v2") {
 		$run_date = Get-Date -Format "yyyy-MM-dd"
 		$run_time = Get-Date -Format "HH:mm:ss"
-		New-Item -Path . -Name "$directory/xunit_report.xml" -ItemType "file" -Force > $null
+		New-Item -Path "$directory/xunit_report.xml" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<?xml version=`"1.0`" encoding=`"UTF-8`"?>"
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<assemblies>"
 		Add-Content -Path "$directory/xunit_report.xml" -Value "<assembly name=`"$short/tests.lgt::tests`" config-file=`"$short/tests.lgt`" test-framework=`"lgtunit`" run-date=`"$run_date`" run-time=`"$run_time`" time=`"0`" total=`"0`" errors=`"1`" failures=`"1`" skipped=`"0`">"
@@ -404,12 +410,12 @@ param(
 		Add-Content -Path "$directory/xunit_report.xml" -Value "</assembly>"
 		Add-Content -Path "$directory/xunit_report.xml" -Value "</assemblies>"
 	} elseif ($format -eq "tap") {
-		New-Item -Path . -Name "$directory/tap_report.txt" -ItemType "file" -Force > $null
+		New-Item -Path "$directory/tap_report.txt" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/tap_report.txt" -Value "TAP version 13"
 		Add-Content -Path "$directory/tap_report.txt" -Value "Bail out! $unit $exception"
 	} elseif ($format -eq "ctrf") {
 		$timestamp_ms = [int64]([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
-		New-Item -Path . -Name "$directory/ctrf_report.json" -ItemType "file" -Force > $null
+		New-Item -Path "$directory/ctrf_report.json" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/ctrf_report.json" -Value "{"
 		Add-Content -Path "$directory/ctrf_report.json" -Value "  `"reportFormat`": `"CTRF`","
 		Add-Content -Path "$directory/ctrf_report.json" -Value "  `"specVersion`": `"1.0.0`","
@@ -432,11 +438,11 @@ param(
 		Add-Content -Path "$directory/ctrf_report.json" -Value "  }"
 		Add-Content -Path "$directory/ctrf_report.json" -Value "}"
 	} elseif ($format -eq "subunit_v1") {
-		New-Item -Path . -Name "$directory/subunit_v1_report.txt" -ItemType "file" -Force > $null
+		New-Item -Path "$directory/subunit_v1_report.txt" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/subunit_v1_report.txt" -Value "test: $name [$short/tests.lgt]"
 		Add-Content -Path "$directory/subunit_v1_report.txt" -Value "error: $name [$exception]"
 	} elseif ($format -eq "subunit_v2") {
-		New-Item -Path . -Name "$directory/subunit_v2_report.bin" -ItemType "file" -Force > $null
+		New-Item -Path "$directory/subunit_v2_report.bin" -ItemType "file" -Force > $null
 		Add-Content -Path "$directory/subunit_v2_report.bin" -Value "subunit_v2_error:$($name):$($exception)"
 	}
 }
@@ -826,6 +832,14 @@ if ($p -eq "swipack") {
 
 $versions_goal = "logtalk_load(library(tester_versions)),halt$dot"
 
+if ($m -eq "all") {
+	$modes = @("optimal", "normal", "debug")
+	$normal_prefix = "% (norm)  "
+} else {
+	$modes = @($m)
+	$normal_prefix = "%         "
+}
+
 $tester_optimal_goal = "set_logtalk_flag(optimize,on),logtalk_load($n),halt$dot"
 $tester_normal_goal = "logtalk_load($n),halt$dot"
 $tester_debug_goal = "set_logtalk_flag(debug,on),logtalk_load($n),halt$dot"
@@ -1107,6 +1121,8 @@ if ($max_jobs -eq 1) {
 
 Push-Location $results
 
+# Each driver runs its modes sequentially in one worker. Count each run in the summary.
+$testsets *= $modes.Count
 $testsetskipped = (Get-ChildItem -Path . -Filter *.results | Select-String -Pattern 'tests skipped').count + (Get-ChildItem -Path . -Filter *.results | Select-String -Pattern '(not applicable)').count
 
 $timeouts = (Get-ChildItem -Path . -Filter *.errors | Select-String -Pattern 'LOGTALK_TIMEOUT').count
