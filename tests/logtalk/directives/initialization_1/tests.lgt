@@ -23,11 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2021-05-09,
+		date is 2026-12-28,
 		comment is 'Unit tests for the initialization/1 built-in directive.'
 	]).
+
+	:- private(init_context_/3).
+	:- dynamic(init_context_/3).
 
 	% allow declaring new predicates at runtime
 	:- set_logtalk_flag(dynamic_declarations, allow).
@@ -39,6 +42,11 @@
 	:- initialization(assertz(foo(1))).
 	:- initialization(assertz(foo(2))).
 	:- initialization(assertz(foo(3))).
+
+	:- initialization((
+		this(This), self(Self), sender(Sender),
+		assertz(init_context_(This, Self, Sender))
+	)).
 
 	% verify that the foo/1 predicate is known
 	test(initialization_1_01, true) :-
@@ -63,5 +71,20 @@
 			initialization(assertz(o(1))), initialization(assertz(o(2))), initialization(assertz(o(3)))
 		], []),
 		findall(N, Object::o(N), L).
+
+	test(initialization_1_06, true([This, Self, Sender] == [tests, tests, tests])) :-
+		init_context_(This, Self, Sender).
+
+	test(initialization_1_07, true([This, Self, Sender] == [Object, Object, Object])) :-
+		create_object(Object, [], [
+			public(init_context_/3),
+			dynamic(init_context_/3),
+			initialization((
+				this(T), self(S), sender(R),
+				assertz(init_context_(T, S, R))
+			))
+		], []),
+		Object::init_context_(This, Self, Sender),
+		abolish_object(Object).
 
 :- end_object.

@@ -10659,7 +10659,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	'$lgt_pp_entity_'(Type, Entity, Prefix),
 	(	Type == object ->
 		% MetaVars = [] as we're compiling a local call
-		'$lgt_comp_ctx'(Ctx, (:- initialization(Goal)), _, Entity, Entity, Entity, Entity, Prefix, [], _, ExCtx, _, [], Lines, _),
+		'$lgt_comp_ctx'(Ctx, (:- initialization(Goal)), ExCtx, Entity, Entity, Entity, Entity, Prefix, [], _, ExCtx, _, [], Lines, _),
 		'$lgt_execution_context'(ExCtx, Entity, Entity, Entity, Entity, [], []),
 		% save the source data information for use in the second compiler stage
 		% (where it might be required by calls to the logtalk_load_context/2

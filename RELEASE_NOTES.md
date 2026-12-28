@@ -133,6 +133,11 @@ A nested `create_object/4` call could also repeat the outer object's
 initialization goal and raise a permission error when attempting to create
 the inner object again.
 
+* FIXED: Calls to the `this/1`, `self/1`, and `sender/1` built-in methods
+from an object `initialization/1` goal could leave their arguments unbound.
+All three methods now return the object identifier for both objects loaded
+from source files and objects created using `create_object/4`.
+
 * FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
 goals could change the session's linter flags or be ignored when combined with
 `debug(on)` or `optimize(on)`. The option now sets the individual linter flags
