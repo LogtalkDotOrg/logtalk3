@@ -2883,9 +2883,7 @@ logtalk_load(Files) :-
 
 
 '$lgt_logtalk_load_error_handler'(Error, Files, ExCtx) :-
-	'$lgt_clean_pp_file_clauses',
-	'$lgt_clean_pp_entity_clauses',
-	'$lgt_reset_warnings_counter',
+	'$lgt_clean_up_after_load_error',
 	throw(error(Error, logtalk(logtalk_load(Files), ExCtx))).
 
 
@@ -2933,9 +2931,7 @@ logtalk_load(Files, Flags) :-
 
 
 '$lgt_logtalk_load_error_handler'(Error, Files, Flags, ExCtx) :-
-	'$lgt_clean_pp_file_clauses',
-	'$lgt_clean_pp_entity_clauses',
-	'$lgt_reset_warnings_counter',
+	'$lgt_clean_up_after_load_error',
 	throw(error(Error, logtalk(logtalk_load(Files, Flags), ExCtx))).
 
 
@@ -3995,7 +3991,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b10)).
+'$lgt_version_data'(logtalk(3, 105, 0, b11)).
 
 
 
@@ -7421,7 +7417,11 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% retrieve the backend Prolog specific file loading options
 	'$lgt_compiler_flag'(prolog_loader, DefaultOptions),
 	% check for built-in entity clashes and save the source locations before retracting any runtime clauses
-	findall(Redefinition, '$lgt_redefined_entity'(Redefinition), Redefinitions),
+	catch(
+		findall(Redefinition, '$lgt_redefined_entity'(Redefinition), Redefinitions),
+		permission_error(modify, Type, Entity),
+		'$lgt_redefinition_error_handler'(SourceFile, ObjectFile, Type, Entity)
+	),
 	'$lgt_retract_old_runtime_clauses'(Redefinitions),
 	% loading a file can result in the redefinition of existing entities thus
 	% potentially invalidating cache entries; clear them after retraction and
@@ -7459,6 +7459,17 @@ create_logtalk_flag(Flag, Value, Options) :-
 		'$lgt_delete_intermediate_files'(ObjectFile),
 		fail
 	).
+
+
+'$lgt_redefinition_error_handler'(SourceFile, ObjectFile, Type, Entity) :-
+	(	'$lgt_pp_runtime_clause_'('$lgt_entity_property_'(Entity, file_lines(_, _, Start, End))) ->
+		Lines = Start-End
+	;	Lines = '-'(-1, -1)
+	),
+	'$lgt_print_message'(error, compiler_error(SourceFile, Lines, permission_error(modify, Type, Entity))),
+	'$lgt_clean_up_after_load_error',
+	'$lgt_delete_intermediate_files'(ObjectFile),
+	fail.
 
 
 '$lgt_delete_intermediate_files'(ObjectFile) :-
@@ -8900,6 +8911,15 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	Order is 1
 	),
 	assertz('$lgt_pp_initialization_order_'(Order)).
+
+
+
+% cleans up after a source file loading error
+
+'$lgt_clean_up_after_load_error' :-
+	'$lgt_clean_pp_file_clauses',
+	'$lgt_clean_pp_entity_clauses',
+	'$lgt_reset_warnings_counter'.
 
 
 

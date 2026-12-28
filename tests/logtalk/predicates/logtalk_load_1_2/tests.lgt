@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
@@ -97,6 +97,12 @@
 
 	succeeds(logtalk_load_1_20) :-
 		logtalk_load(a10).
+
+	test(logtalk_load_1_21, true(Reported == [File])) :-
+		^^file_path('clashing_entities.lgt', File),
+		retractall(reported_(_)),
+		\+ logtalk_load(clashing_entities),
+		findall(Report, reported_(Report), Reported).
 
 	% logtalk_load/2
 
@@ -203,17 +209,20 @@
 		setof(Parent, reported_(Parent), Reported).
 
 	% a clash later in the file must leave the earlier object's registration intact
-	throws(logtalk_load_2_30, permission_error(modify, protocol, monitoring)) :-
-		Flags = [reload(always), clean(on)],
-		logtalk_load(static_binding_parents, Flags),
-		catch(
-			(logtalk_load(clashing_entities, Flags), fail),
-			permission_error(modify, protocol, monitoring),
-			true
-		),
+	test(logtalk_load_2_30, true(Reported == [File, File])) :-
+		logtalk_load(static_binding_parents, [reload(always), clean(on)]),
+		^^file_path('clashing_entities.lgt', File),
+		retractall(reported_(_)),
+		current_logtalk_flag(source_data, SourceData),
+		(SourceData == on -> Override = off; Override = on),
+		Flags = [source_data(Override), clean(off)],
+		\+ logtalk_load(clashing_entities, Flags),
+		current_logtalk_flag(source_data, SourceData),
 		current_object(first_parent),
+		{first_parent::value(first)},
 		% retrying must report the same clash
-		logtalk_load(clashing_entities, Flags).
+		\+ logtalk_load(clashing_entities, Flags),
+		findall(Report, reported_(Report), Reported).
 
 	test(logtalk_load_2_31, true(Flags1-Flags2 == Options-Options)) :-
 		object_property(tests, file(_, Directory)),
@@ -246,6 +255,9 @@
 	logtalk::message_hook(compiling_file(_, [clean(on)]), silent(compiling), core, _) :-
 		logtalk_load_context(basename, 'a1.lgt'),
 		throw(compilation_interrupted).
+
+	logtalk::message_hook(compiler_error(File, _, permission_error(modify, protocol, monitoring)), error, core, _) :-
+		assertz(reported_(File)).
 
 	logtalk::message_hook(redefining_entity(object, Parent), comment(loading), core, _) :-
 		(Parent == first_parent; Parent == second_parent),

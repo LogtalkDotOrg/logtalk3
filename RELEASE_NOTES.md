@@ -153,6 +153,10 @@ file containing the directive.
 or loading, a subsequent attempt to load the same file could raise a
 permission error because the runtime mistook it for a recursive load.
 
+* FIXED: Bug in the `logtalk_load/1-2` predicates where an attempt to redefine
+a built-in entity would result in a uncaught exception, leaving intermediate
+compilation artifacts behind.
+
 * FIXED: When a nested `include/1` directive failed, the file containing the
 directive could remain on the loading stack. A subsequent `logtalk_load/1-2`
 goal could then resolve a relative path against that file's directory and

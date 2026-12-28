@@ -22,9 +22,9 @@
 :- category(core_messages).
 
 	:- info([
-		version is 1:150:0,
+		version is 1:150:1,
 		author is 'Paulo Moura',
-		date is 2026-08-10,
+		date is 2026-12-28,
 		comment is 'Logtalk core (compiler and runtime) default message tokenization.'
 	]).
 
@@ -1007,7 +1007,9 @@
 		['  while compiling file ~w'-[File], nl, nl].
 
 	error_message_context(File, Lines) -->
-		(	{Lines == 0-0} ->
+		(	{Lines == '-'(-1, -1)} ->
+			['  in file ~w'-[File], nl, nl]
+		;	{Lines == 0-0} ->
 			['  in auxiliary clause generated for file ~w'-[File], nl, nl]
 		;	{Lines == 1-1} ->
 			['  in file ~w at line 1'-[File], nl, nl]
