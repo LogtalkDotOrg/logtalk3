@@ -177,6 +177,9 @@ meta-messages, `logtalk::print_message/3` could write the lambda expression
 itself to the log file. The printing goal is now called separately for each
 output stream.
 
+* FIXED: Missing `meta_predicate/1` directive for the `logtalk` built-in
+object `default_print_message_token/4` internal predicate.
+
 * FIXED: An exception while printing a message to a log file could leave
 the file stream open. The runtime now closes the stream before rethrowing
 the exception.

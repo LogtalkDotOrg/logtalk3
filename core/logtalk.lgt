@@ -28,7 +28,7 @@
 :- object(logtalk).
 
 	:- info([
-		version is 3:5:3,
+		version is 3:5:4,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Built-in object providing message printing, debugging, library, source file, halt predicates, and hacking methods.',
@@ -517,6 +517,8 @@
 			writeq(Stream, Token)
 		),
 		print_message_tokens_(Tokens, Stream, Prefix).
+
+	:- meta_predicate(default_print_message_token(::, *, *, *)).
 
 	% if a token unifies with (-), assume it's a variable and ignore it
 	default_print_message_token((-), _, _, _).
