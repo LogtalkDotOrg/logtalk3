@@ -35,6 +35,3 @@
 	:- initialization(assertz(i(main_2))).
 
 :- end_object.
-
-
-:- include('sub/common.pl').

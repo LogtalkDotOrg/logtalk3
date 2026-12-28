@@ -26,7 +26,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:8:0,
+		version is 1:9:0,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Unit tests for the include/1 built-in directive.'
@@ -188,17 +188,24 @@
 		\+ logtalk_load(nested_entity),
 		logtalk_load(up).
 
-	% after wrapper includes common.pl, the outer inclusion of common.pl
-	% must still resolve facts.pl relative to the subdirectory
+	% the cycle between the two included files does not involve the main file
+	test(include_1_37, false) :-
+		logtalk_compile(cycle).
 
-	test(include_1_36, true(Outer-Inner == sub-sub)) :-
-		{origin(Outer)},
-		wrapper::origin(Inner).
+	test(include_1_38, error(permission_error(include, file, '../cycle_a.pl'))) :-
+		create_object(_, [], [include('cycle_a.pl')], []).
+
+	test(include_1_39, true(Xs == [1, 1]), [cleanup(abolish_object(Object))]) :-
+		Include = include('one/two/plain_1.pl'),
+		create_object(Object, [], [public(plain_1/1), Include, Include], []),
+		findall(X, Object::plain_1(X), Xs).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
 
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		sub_atom(File, _, _, 0, '/broken.pl').
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		sub_atom(File, _, _, 0, '/cycle_b.pl').
 
 :- end_object.

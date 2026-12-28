@@ -171,6 +171,11 @@ directive could remain on the loading stack. A subsequent `logtalk_load/1-2`
 goal could then resolve a relative path against that file's directory and
 load the wrong file.
 
+* FIXED: A cycle of `include/1` directives between included files could
+cause compilation to loop until resources were exhausted. The compiler
+now reports a permission error even when the cycle does not involve the
+main source file.
+
 * FIXED: Singleton variable warnings for terms in an included file now use
 the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress

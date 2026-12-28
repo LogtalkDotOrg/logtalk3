@@ -3985,7 +3985,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b13)).
+'$lgt_version_data'(logtalk(3, 105, 0, b14)).
 
 
 
@@ -10403,9 +10403,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 		Error,
 		Result = exception(Error)
 	),
-	% pop the innermost entry (and this entry only) also on failure as a syntax
-	% error in a *nested* include is reported without propagating an exception
-	once(retract('$lgt_file_loading_stack_'(Path, Directory))),
+	% pop the entry also on failure as a syntax error in a *nested* include
+	% is reported without propagating an exception
+	retractall('$lgt_file_loading_stack_'(Path, Directory)),
 	(	Result = exception(Error) ->
 		throw(Error)
 	;	Result == success
@@ -29225,14 +29225,11 @@ create_logtalk_flag(Flag, Value, Options) :-
 	),
 	% find the full file name as the extension may be missing
 	(	'$lgt_source_file_name'(ExpandedFile, '.', Directory, _, _, SourceFile),
-		% avoid a loading loop by checking that the file name is different
-		% from the name of the file containing the include/1 directive
-		\+ '$lgt_pp_file_paths_flags_'(_, _, SourceFile, _, _),
 		'$lgt_file_exists'(SourceFile) ->
-		true
-	;	'$lgt_source_file_name'(ExpandedFile, '.', Directory, _, _, SourceFile),
-		'$lgt_pp_file_paths_flags_'(_, _, SourceFile, _, _) ->
-		throw(permission_error(include, file, File))
+		(	'$lgt_file_loading_stack_'(SourceFile, Directory) ->
+			throw(permission_error(include, file, File))
+		;	true
+		)
 	;	throw(existence_error(file, File))
 	),
 	(	Mode = compile(_,_,_) ->
