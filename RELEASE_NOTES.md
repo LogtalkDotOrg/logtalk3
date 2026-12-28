@@ -148,6 +148,11 @@ file containing the directive.
 or loading, a subsequent attempt to load the same file could raise a
 permission error because the runtime mistook it for a recursive load.
 
+* FIXED: When a nested `include/1` directive failed, the file containing the
+directive could remain on the loading stack. A subsequent `logtalk_load/1-2`
+goal could then resolve a relative path against that file's directory and
+load the wrong file.
+
 * FIXED: Singleton variable warnings for terms in an included file now use
 the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress

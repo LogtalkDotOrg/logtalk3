@@ -26,9 +26,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:8:0,
 		author is 'Paulo Moura',
-		date is 2026-12-27,
+		date is 2026-12-28,
 		comment is 'Unit tests for the include/1 built-in directive.'
 	]).
 
@@ -176,5 +176,29 @@
 
 	test(include_1_33, error(domain_error(directive, object/1))) :-
 		create_object(_, [], [include('main.lgt')], []).
+
+	% up.lgt exists only in down/. A failed nested include must not cause
+	% a subsequent logtalk_load(up) call to search that directory
+
+	test(include_1_34, error(existence_error(file, up))) :-
+		\+ logtalk_load(nested_file),
+		logtalk_load(up).
+
+	test(include_1_35, error(existence_error(file, up))) :-
+		\+ logtalk_load(nested_entity),
+		logtalk_load(up).
+
+	% after wrapper includes common.pl, the outer inclusion of common.pl
+	% must still resolve facts.pl relative to the subdirectory
+
+	test(include_1_36, true(Outer-Inner == sub-sub)) :-
+		{origin(Outer)},
+		wrapper::origin(Inner).
+
+	:- multifile(logtalk::message_hook/4).
+	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		sub_atom(File, _, _, 0, '/broken.pl').
 
 :- end_object.

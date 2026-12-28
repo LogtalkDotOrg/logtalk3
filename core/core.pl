@@ -3995,7 +3995,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b09)).
+'$lgt_version_data'(logtalk(3, 105, 0, b10)).
 
 
 
@@ -10184,23 +10184,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % support the Logtalk term-expansion mechanism
 '$lgt_compile_file_directive'(include(File), Ctx) :-
 	!,
-	% read the file terms for compilation
-	'$lgt_comp_ctx'(Ctx, _, _, _, _, _, _, _, _, _, _, Mode, _, Line-_, _),
-	'$lgt_read_file_to_terms'(File, Directory, Path, Terms, Mode),
-	% save the dependency in the main file to support make
-	'$lgt_pp_file_paths_flags_'(MainBasename, MainDirectory, _, _, _),
-	'$lgt_file_modification_time'(Path, TimeStamp),
-	assertz('$lgt_pp_runtime_clause_'('$lgt_included_file_'(Path, Line, MainBasename, MainDirectory, TimeStamp))),
-	% save loading stack to deal with failed compilation
-	retractall('$lgt_file_loading_stack_'(Path, Directory)),
-	asserta('$lgt_file_loading_stack_'(Path, Directory)),
-	% compile the included file terms
-	catch(
-		'$lgt_compile_include_file_terms'(Terms, Path, Ctx),
-		Error,
-		(retract('$lgt_file_loading_stack_'(Path, Directory)), throw(Error))
-	),
-	retractall('$lgt_file_loading_stack_'(Path, Directory)).
+	'$lgt_compile_logtalk_directive'(include(File), Ctx).
 
 '$lgt_compile_file_directive'(initialization(Goal), Ctx) :-
 	!,
@@ -10398,18 +10382,26 @@ create_logtalk_flag(Flag, Value, Options) :-
 		assertz('$lgt_pp_runtime_clause_'('$lgt_included_file_'(Path, Line, MainBasename, MainDirectory, TimeStamp)))
 	),
 	% save loading stack to deal with failed compilation
-	retractall('$lgt_file_loading_stack_'(Path, Directory)),
 	asserta('$lgt_file_loading_stack_'(Path, Directory)),
 	% compile the included file terms
 	catch(
-		(	Mode == runtime ->
-			'$lgt_compile_runtime_include_file_terms'(Terms, Path)
-		;	'$lgt_compile_include_file_terms'(Terms, Path, Ctx)
+		(	(	Mode == runtime ->
+				'$lgt_compile_runtime_include_file_terms'(Terms, Path)
+			;	'$lgt_compile_include_file_terms'(Terms, Path, Ctx)
+			) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		(retract('$lgt_file_loading_stack_'(Path, Directory)), throw(Error))
+		Result = exception(Error)
 	),
-	retractall('$lgt_file_loading_stack_'(Path, Directory)).
+	% pop the innermost entry (and this entry only) also on failure as a syntax
+	% error in a *nested* include is reported without propagating an exception
+	once(retract('$lgt_file_loading_stack_'(Path, Directory))),
+	(	Result = exception(Error) ->
+		throw(Error)
+	;	Result == success
+	).
 
 % object opening and closing directives
 
