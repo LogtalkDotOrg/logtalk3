@@ -3995,7 +3995,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b07)).
+'$lgt_version_data'(logtalk(3, 105, 0, b08)).
 
 
 
@@ -7599,7 +7599,23 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	ObjectFile = ObjectFileDialect
 	),
 	assertz('$lgt_pp_file_paths_flags_'(Basename, Directory, SourceFile, ObjectFile, Flags)),
-	'$lgt_compile_file'(SourceFile, Flags, ObjectFile, compiling),
+	% resolve relative include/1 paths from this file's directory
+	asserta('$lgt_file_loading_stack_'(SourceFile, Directory)),
+	catch(
+		(	'$lgt_compile_file'(SourceFile, Flags, ObjectFile, compiling) ->
+			Result = success
+		;	Result = failure
+		),
+		Error,
+		Result = exception(Error)
+	),
+	% if an initialization/1 goal calls logtalk_compile/1-2 on the file
+	% being loaded, retractall/1 would also remove the entry for that load
+	once(retract('$lgt_file_loading_stack_'(SourceFile, Directory))),
+	(	Result = exception(Error) ->
+		throw(Error)
+	;	Result == success
+	),
 	'$lgt_compile_files'(Files, Flags, BaseDirectory).
 
 '$lgt_compile_files'(File, Flags, BaseDirectory) :-

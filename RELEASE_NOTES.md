@@ -139,6 +139,11 @@ goals could change the session's linter flags or be ignored when combined with
 for the files being compiled. A `set_logtalk_flag(linter, Value)` directive
 sets them for the enclosing file or entity as expected.
 
+* FIXED: When compiling a source file in another directory, `logtalk_compile/1-2`
+could resolve a relative `include/1` path to a file of the same name in the
+working directory. The compiler now looks first in the directory of the
+file containing the directive.
+
 * FIXED: Singleton variable warnings for terms in an included file now use
 the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress

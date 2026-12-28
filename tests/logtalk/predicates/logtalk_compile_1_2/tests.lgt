@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-27,
 		comment is 'Unit tests for the logtalk_compile/1-2 built-in predicates.'
 	]).
 
@@ -94,6 +94,11 @@
 
 	succeeds(logtalk_compile_1_20) :-
 		logtalk_compile(a10).
+
+	test(logtalk_compile_1_21, true(Path == Expected)) :-
+		^^file_path('relative/a3.pl', Expected),
+		logtalk_compile('relative/include_file'),
+		retract(included_(Path)).
 
 	% logtalk_compile/2
 
@@ -184,8 +189,17 @@
 		logtalk_compile(relative_source, Options),
 		retract(compilation_(Optimize, Flags)).
 
+	test(logtalk_compile_2_29, true(Path == Expected)) :-
+		^^file_path(relative, Directory),
+		^^file_path('relative/a3.pl', Expected),
+		logtalk_compile(include_entity, [relative_to(Directory), clean(on)]),
+		retract(included_(Path)).
+
 	:- private(compilation_/2).
 	:- dynamic(compilation_/2).
+
+	:- private(included_/1).
+	:- dynamic(included_/1).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
@@ -195,5 +209,10 @@
 		current_logtalk_flag(optimize, Optimize),
 		logtalk_load_context(flags, Flags),
 		assertz(compilation_(Optimize, Flags)).
+
+	logtalk::message_hook(compiling_file(Path, []), silent(compiling), core, _) :-
+		logtalk_load_context(source, Source),
+		Path \== Source,
+		assertz(included_(Path)).
 
 :- end_object.
