@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-18,
+		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
 	]).
 
@@ -203,7 +203,7 @@
 		setof(Parent, reported_(Parent), Reported).
 
 	% a clash later in the file must leave the earlier object's registration intact
-	succeeds(logtalk_load_2_30) :-
+	throws(logtalk_load_2_30, permission_error(modify, protocol, monitoring)) :-
 		Flags = [reload(always), clean(on)],
 		logtalk_load(static_binding_parents, Flags),
 		catch(
@@ -211,7 +211,9 @@
 			permission_error(modify, protocol, monitoring),
 			true
 		),
-		current_object(first_parent).
+		current_object(first_parent),
+		% retrying must report the same clash
+		logtalk_load(clashing_entities, Flags).
 
 	test(logtalk_load_2_31, true(Flags1-Flags2 == Options-Options)) :-
 		object_property(tests, file(_, Directory)),
@@ -229,8 +231,21 @@
 		^^file_path('a1.lgt', File),
 		logtalk::loaded_file_property(File, flags(Flags)).
 
+	% an exception during compilation must not prevent a subsequent load
+	succeeds(logtalk_load_2_33) :-
+		catch(
+			(logtalk_load(a1, [clean(on)]), fail),
+			compilation_interrupted,
+			true
+		),
+		logtalk_load(a1).
+
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(compiling_file(_, [clean(on)]), silent(compiling), core, _) :-
+		logtalk_load_context(basename, 'a1.lgt'),
+		throw(compilation_interrupted).
 
 	logtalk::message_hook(redefining_entity(object, Parent), comment(loading), core, _) :-
 		(Parent == first_parent; Parent == second_parent),

@@ -144,6 +144,10 @@ could resolve a relative `include/1` path to a file of the same name in the
 working directory. The compiler now looks first in the directory of the
 file containing the directive.
 
+* FIXED: If an exception interrupted `logtalk_load/1-2` during compilation
+or loading, a subsequent attempt to load the same file could raise a
+permission error because the runtime mistook it for a recursive load.
+
 * FIXED: Singleton variable warnings for terms in an included file now use
 the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress

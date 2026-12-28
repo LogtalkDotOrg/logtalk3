@@ -3995,7 +3995,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b08)).
+'$lgt_version_data'(logtalk(3, 105, 0, b09)).
 
 
 
@@ -7374,21 +7374,28 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_failed_file_'(SourceFile)),
 	% save the file loading dependency on a parent file if it exists
 	'$lgt_save_file_loading_dependency'(SourceFile),
-	retractall('$lgt_file_loading_stack_'(SourceFile, Directory)),
 	asserta('$lgt_file_loading_stack_'(SourceFile, Directory)),
-	% compile the source file to an intermediate Prolog file on disk;
-	% a syntax error while reading the terms in a source file results
-	% in a printed message and failure instead of an exception but we
-	% need to pass the failure up to the caller
-	(	'$lgt_compile_file'(SourceFile, Flags, ObjectFile, Action) ->
-		true
-	;	retractall('$lgt_file_loading_stack_'(SourceFile, Directory)),
-		'$lgt_propagate_failure_to_parent_files'(SourceFile),
-		fail
+	% a syntax error while reading a source file results in a printed message
+	% and failure; to allow retries, pop the file from the stack before
+	% propagating either a failure or an exception during compilation or loading
+	catch(
+		(	'$lgt_compile_file'(SourceFile, Flags, ObjectFile, Action),
+			'$lgt_load_compiled_file'(Basename, Directory, SourceFile, ObjectFile) ->
+			Result = success
+		;	Result = failure
+		),
+		Error,
+		Result = exception(Error)
 	),
-	% compile and load the intermediate Prolog file
-	'$lgt_load_compiled_file'(Basename, Directory, SourceFile, ObjectFile),
-	retractall('$lgt_file_loading_stack_'(SourceFile, _)),
+	retractall('$lgt_file_loading_stack_'(SourceFile, Directory)),
+	(	Result == success ->
+		true
+	;	'$lgt_propagate_failure_to_parent_files'(SourceFile),
+		(	Result = exception(Error) ->
+			throw(Error)
+		;	fail
+		)
+	),
 	retractall('$lgt_pp_file_paths_flags_'(_, _, _, _, _)),
 	% cleanup intermediate files if necessary
 	(	'$lgt_compiler_flag'(clean, on) ->
@@ -7448,9 +7455,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 		) ->
 		true
 	;	% loading of the intermediate Prolog file failed
-		retractall('$lgt_file_loading_stack_'(SourceFile, _)),
 		retractall('$lgt_pp_file_paths_flags_'(_, _, _, _, _)),
-		'$lgt_propagate_failure_to_parent_files'(SourceFile),
 		'$lgt_delete_intermediate_files'(ObjectFile),
 		fail
 	).
