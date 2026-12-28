@@ -3000,6 +3000,8 @@ logtalk_make(Target) :-
 	findall(
 		Path-Flags,
 		(	'$lgt_failed_file_'(Path),
+			% retry each chain from its outermost loader
+			\+ ('$lgt_parent_file_'(Path, Parent), '$lgt_failed_file_'(Parent)),
 			(	'$lgt_pp_file_paths_flags_'(_, _, Path, _, Flags) ->
 				true
 			;	% typically a descendant file failure propagated to a parent file
@@ -3991,7 +3993,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b15)).
+'$lgt_version_data'(logtalk(3, 105, 0, b16)).
 
 
 
@@ -7674,9 +7676,15 @@ create_logtalk_flag(Flag, Value, Options) :-
 % attempt
 
 '$lgt_propagate_failure_to_parent_files'(File) :-
+	'$lgt_failed_file_'(File),
+	!.
+
+'$lgt_propagate_failure_to_parent_files'(File) :-
+	% mark every intermediate loader so that reload(changed) won't skip it
+	assertz('$lgt_failed_file_'(File)),
 	(	'$lgt_parent_file_'(File, Parent) ->
 		'$lgt_propagate_failure_to_parent_files'(Parent)
-	;	assertz('$lgt_failed_file_'(File))
+	;	true
 	).
 
 

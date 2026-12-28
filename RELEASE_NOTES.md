@@ -157,6 +157,10 @@ file containing the directive.
 or loading, a subsequent attempt to load the same file could raise a
 permission error because the runtime mistook it for a recursive load.
 
+* FIXED: When a compilation error occurred in a file loaded through nested
+loader files, `logtalk_make` and `logtalk_make(all)` could skip an unchanged
+intermediate loader and thus fail to load the corrected file.
+
 * FIXED: If a modified source file failed to recompile, a subsequent call
 to `logtalk_make` or `logtalk_make(all)` could retry the file more than once
 and report duplicate compilation errors.

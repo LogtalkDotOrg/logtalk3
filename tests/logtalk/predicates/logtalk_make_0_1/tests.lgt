@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:12:0,
+		version is 0:13:0,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -35,6 +35,7 @@
 	:- private(circular_references_/1).
 	:- dynamic(circular_references_/1).
 
+	:- public(record_load/1).
 	:- private(loaded_/1).
 	:- dynamic(loaded_/1).
 
@@ -92,6 +93,36 @@
 		os::sleep(2),
 		update_included_file(_),
 		logtalk_make(all).
+
+	% Only the child changes. Both loaders must run again, in order, and
+	% complete the initialization goals following the failed load.
+	test(logtalk_make_1_all_05, true(Again == []), [
+		setup((current_logtalk_flag(reload, Reload), set_logtalk_flag(reload, always))),
+		cleanup((set_logtalk_flag(reload, Reload), clean_retry_file('retry_child.lgt')))
+	]) :-
+		incomplete_object(retry_child, Child),
+		logtalk_load(retry_outer),
+		set_logtalk_flag(reload, changed),
+		retry_log(First),
+		^^assertion(First == [outer, middle, error]),
+		logtalk_make(all),
+		retry_log(StillBroken),
+		^^assertion(StillBroken == [outer, middle, error]),
+		complete_object(Child),
+		logtalk_make(all),
+		retry_log(Retry),
+		^^assertion(Retry == [outer, middle, done]),
+		^^assertion(current_object(retry_child)),
+		logtalk_make(all),
+		retry_log(Again).
+
+	test(logtalk_make_1_all_06, true(Flags == Options), [cleanup(clean_retry_file('retry_direct.lgt'))]) :-
+		incomplete_object(retry_direct, File),
+		Options = [reload(always), clean(on)],
+		\+ logtalk_load(File, Options),
+		complete_object(File),
+		logtalk_make(all),
+		logtalk::loaded_file_property(File, flags(Flags)).
 
 	test(logtalk_make_1_all_07, true(Retry == [error]), [cleanup(clean_retry_file('retry_modified.lgt'))]) :-
 		incomplete_object(retry_modified, File),
@@ -338,6 +369,12 @@
 		File == Tester,
 		::run.
 
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_child.lgt', Child),
+		File == Child.
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_direct.lgt', Direct),
+		File == Direct.
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('retry_modified.lgt', Modified),
 		File == Modified,
