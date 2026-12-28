@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:14:0,
+		version is 0:14:1,
 		author is 'Paulo Moura',
-		date is 2026-12-20,
+		date is 2026-12-28,
 		comment is 'Unit tests for the "diagrams" tool.'
 	]).
 
@@ -722,9 +722,11 @@
 
 	test(mermaid_zoom_generated_subdiagram, true) :-
 		object_property(d2_graph_language, file(File)),
-		entity_diagram(mermaid)::file(File, [zoom(true)]),
-		os::file_exists('./dot_dias/d2_graph_language_object_xref_diagram.html'),
-		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
+		^^file_path('dot_dias', Directory),
+		entity_diagram(mermaid)::file(File, [zoom(true), output_directory(Directory)]),
+		^^file_path('dot_dias/d2_graph_language_entity_diagram.html', Path),
+		os::file_exists(Path),
+		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
 		close(Stream),
 		atom_chars(Output, Chars),
@@ -732,17 +734,21 @@
 
 	test(mermaid_zoom_explicit_suffix, true) :-
 		object_property(d2_graph_language, file(File)),
-		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom')]),
-		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
+		^^file_path('dot_dias', Directory),
+		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom'), output_directory(Directory)]),
+		^^file_path('dot_dias/d2_graph_language_entity_diagram.html', Path),
+		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
 		close(Stream),
 		atom_chars(Output, Chars),
 		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.custom\' title=\'Zoom\'').
 
 	test(mermaid_zoom_library_subdiagram, true) :-
-		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true)]),
-		os::file_exists('./dot_dias/options_entity_diagram.html'),
-		open('./dot_dias/test_library_dependency_diagram.html', read, Stream),
+		^^file_path('dot_dias', Directory),
+		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true), output_directory(Directory)]),
+		^^file_path('dot_dias/test_library_dependency_diagram.html', Path),
+		os::file_exists(Path),
+		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
 		close(Stream),
 		atom_chars(Output, Chars),
@@ -751,7 +757,7 @@
 	% auxiliary predicates
 
 	hover_diagram_output(Language, Output) :-
-		File = 'hover_diagram_test.tmp',
+		^^file_path('hover_diagram_test.tmp', File),
 		\+ os::file_exists(File),
 		Options = [layout(top_to_bottom), title('Hover test'), description('')],
 		open(File, write, Stream),
@@ -788,7 +794,7 @@
 		sub_atom(Output, _, _, _, Selector).
 
 	d2_graph_output(Label, Options, Output) :-
-		File = 'd2_graph_tooltip_test.tmp',
+		^^file_path('d2_graph_tooltip_test.tmp', File),
 		\+ os::file_exists(File),
 		open(File, write, Stream),
 		d2_graph_language::graph_header(Stream, graph, Label, library, Options),
@@ -801,7 +807,7 @@
 		atom_chars(Output, Chars).
 
 	d2_node_output(Options, Output) :-
-		File = 'd2_node_tooltip_test.tmp',
+		^^file_path('d2_node_tooltip_test.tmp', File),
 		\+ os::file_exists(File),
 		open(File, write, Stream),
 		d2_graph_language::node(Stream, entity, entity, object, [predicate/1], prototype, Options),
@@ -813,7 +819,7 @@
 		atom_chars(Output, Chars).
 
 	cx2_node_output(Options, Output) :-
-		File = 'cx2_node_tooltip_test.tmp',
+		^^file_path('cx2_node_tooltip_test.tmp', File),
 		\+ os::file_exists(File),
 		open(File, write, Stream),
 		cytoscapejs_graph_language::file_header(Stream, test, [title(''), description('')]),
@@ -827,7 +833,7 @@
 		atom_chars(Output, Chars).
 
 	mermaid_graph_output(Label, Options, Output) :-
-		File = 'mermaid_graph_tooltip_test.tmp',
+		^^file_path('mermaid_graph_tooltip_test.tmp', File),
 		\+ os::file_exists(File),
 		open(File, write, Stream),
 		mermaid_graph_language::file_header(Stream, graph, [layout(top_to_bottom)]),
@@ -841,7 +847,7 @@
 		atom_chars(Output, Chars).
 
 	mermaid_node_output(Options, Output) :-
-		File = 'mermaid_node_tooltip_test.tmp',
+		^^file_path('mermaid_node_tooltip_test.tmp', File),
 		\+ os::file_exists(File),
 		open(File, write, Stream),
 		mermaid_graph_language::node(Stream, entity, entity, object, [predicate/1], prototype, Options),
