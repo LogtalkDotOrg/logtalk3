@@ -57,6 +57,10 @@ together as it selects each file.
 option. The compiler now limits comparisons to clauses of the same predicate
 or grammar rules of the same non-terminal.
 
+* FIXED: An exception during `logtalk_make(force)` could leave the session's
+`reload` flag set to `changed`. The previous value is now restored before
+the exception is rethrown.
+
 * FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
 dependency when the three objects called each other in reverse identifier
 order. The check now follows recorded calls and reports each directed cycle

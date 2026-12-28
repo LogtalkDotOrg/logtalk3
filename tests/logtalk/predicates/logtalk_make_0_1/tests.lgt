@@ -51,6 +51,8 @@
 		^^clean_file(Main),
 		included_file(Included),
 		^^clean_file(Included),
+		% logtalk_make(force) can reload retry_outer and its descendants
+		clean_retry_file('retry_child.lgt'),
 		retractall(target_action_(_)),
 		retractall(circular_references_(_)).
 
@@ -98,7 +100,7 @@
 	% complete the initialization goals following the failed load.
 	test(logtalk_make_1_all_05, true(Again == []), [
 		setup((current_logtalk_flag(reload, Reload), set_logtalk_flag(reload, always))),
-		cleanup((set_logtalk_flag(reload, Reload), clean_retry_file('retry_child.lgt')))
+		cleanup(set_logtalk_flag(reload, Reload))
 	]) :-
 		incomplete_object(retry_child, Child),
 		logtalk_load(retry_outer),
@@ -160,8 +162,7 @@
 		logtalk_make(clean).
 
 	test(logtalk_make_1_clean_02) :-
-		set_logtalk_flag(clean, off),
-		logtalk_load(doclet(doclet), [reload(always)]),
+		logtalk_load(doclet(doclet), [clean(off), reload(always)]),
 		object_property(doclet, file(File)),
 		logtalk::loaded_file_property(File, target(Target)),
 		os::file_exists(Target),
@@ -242,6 +243,35 @@
 		logtalk_make(documentation),
 		target_action_(Action),
 		Action == documentation.
+
+	test(logtalk_make_1_force_01, true(Reload == always), [
+		setup((current_logtalk_flag(reload, Previous), current_logtalk_flag(scratch_directory, Directory))),
+		cleanup((set_logtalk_flag(scratch_directory, Directory), set_logtalk_flag(reload, Previous)))
+	]) :-
+		set_logtalk_flag(reload, always),
+		set_logtalk_flag(scratch_directory, missing_scratch_library(tmp)),
+		catch(
+			(logtalk_make(force), fail),
+			error(existence_error(library, missing_scratch_library), _),
+			current_logtalk_flag(reload, Reload)
+		).
+
+	test(logtalk_make_1_force_02, true(Reload == always), [
+		setup(current_logtalk_flag(reload, Previous)),
+		cleanup((set_logtalk_flag(reload, Previous), logtalk_load(object, [clean(on)])))
+	]) :-
+		set_logtalk_flag(reload, always),
+		create_object(Hook, [implements(expanding)], [], [
+			term_expansion((:- end_object), [(:- public(value/1)), value(expanded), (:- end_object)])
+		]),
+		logtalk_load(object, [hook(Hook), reload(always), clean(on)]),
+		abolish_object(Hook),
+		{foo::value(expanded)},
+		catch(
+			(logtalk_make(force), fail),
+			error(existence_error(object, Hook), _),
+			current_logtalk_flag(reload, Reload)
+		).
 
 	- test(logtalk_make_1_debug_01) :-
 		logtalk_make(debug).
@@ -361,10 +391,7 @@
 
 	% running the tests from the tester initialization goal would make the
 	% tester a parent of the failing files and thus a target for reloading
-	logtalk::message_hook(Message, comment(loading), core, _) :-
-		(	Message = loaded_file(File, _)
-		;	Message = reloaded_file(File, _)
-		),
+	logtalk::message_hook(loaded_file(File, _), comment(loading), core, _) :-
 		^^file_path('tester.lgt', Tester),
 		File == Tester,
 		::run.

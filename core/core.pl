@@ -3087,31 +3087,38 @@ logtalk_make(Target) :-
 
 '$lgt_logtalk_make'(force) :-
 	'$lgt_print_message'(comment(make), reload_all_files),
+	findall(
+		file(Path, Flags),
+		(	retract('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, TimeStamp)),
+			% pretend that original source file is newer
+			'$lgt_decrement_file_time_stamp'(TimeStamp, DecrementedTimeStamp),
+			assertz('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, DecrementedTimeStamp)),
+			atom_concat(Directory, Basename, Path)
+		),
+		Files
+	),
 	'$lgt_compiler_flag'(reload, Current),
-	(	'$lgt_set_compiler_flag'(reload, changed),
-		findall(
-			file(Path, Flags),
-			(	retract('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, TimeStamp)),
-				% pretend that original source file is newer
-				'$lgt_decrement_file_time_stamp'(TimeStamp, DecrementedTimeStamp),
-				assertz('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, DecrementedTimeStamp)),
-				atom_concat(Directory, Basename, Path)
-			),
-			Files
-		),
+	'$lgt_set_compiler_flag'(reload, changed),
+	catch(
 		% filter files that will be reloaded by a parent file that will also be reloaded
-		'$lgt_member'(file(Path,Flags), Files),
-		\+ (
-			'$lgt_parent_file_'(Path, Parent),
-			'$lgt_member'(file(Parent,_), Files)
+		(	'$lgt_member'(file(Path,Flags), Files),
+			\+ (
+				'$lgt_parent_file_'(Path, Parent),
+				'$lgt_member'(file(Parent,_), Files)
+			),
+			'$lgt_file_exists'(Path),
+			logtalk_load(Path, Flags),
+			fail
+		;	true
 		),
-		'$lgt_file_exists'(Path),
-		logtalk_load(Path, Flags),
-		fail
-	;	true
+		Error,
+		true
 	),
 	'$lgt_set_compiler_flag'(reload, Current),
-	'$lgt_print_message'(comment(make), all_files_reloaded).
+	(	var(Error) ->
+		'$lgt_print_message'(comment(make), all_files_reloaded)
+	;	throw(Error)
+	).
 
 '$lgt_logtalk_make'(debug) :-
 	'$lgt_print_message'(comment(make), reload_files_in_mode(debug)),
@@ -3993,7 +4000,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b16)).
+'$lgt_version_data'(logtalk(3, 105, 0, b17)).
 
 
 
