@@ -1615,13 +1615,7 @@ abolish_object(Obj) :-
 			% dynamic object
 			% engines and event handlers can be registered for different parameter values
 			'$lgt_term_template'(Obj, Template),
-			% destroy each engine in its owner's context while the object queue is still accessible
-			forall(
-				'$lgt_current_engine_'(Template, Engine, _, _),
-				(	'$lgt_execution_context'(ObjExCtx, Template, Template, Template, Template, [], []),
-					'$lgt_threaded_engine_destroy'(Engine, ObjExCtx)
-				)
-			),
+			'$lgt_destroy_object_engines'(Template),
 			% remove event handlers for all parameter values before abolishing their predicates
 			retractall('$lgt_before_event_'(_, _, _, Template, _)),
 			retractall('$lgt_after_event_'(_, _, _, Template, _)),
@@ -3991,7 +3985,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b11)).
+'$lgt_version_data'(logtalk(3, 105, 0, b12)).
 
 
 
@@ -7558,6 +7552,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 '$lgt_retract_old_runtime_clauses'(object, Entity) :-
+	'$lgt_destroy_object_engines'(Entity),
 	retractall('$lgt_before_event_'(_, _, _, Entity, _)),
 	retractall('$lgt_after_event_'(_, _, _, Entity, _)),
 	retractall('$lgt_current_object_'(Entity, _, _, _, _, _, _, _, _, _, _)),
@@ -7567,8 +7562,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_imports_category_'(Entity, _, _)),
 	retractall('$lgt_instantiates_class_'(Entity, _, _)),
 	retractall('$lgt_specializes_class_'(Entity, _, _)),
-	retractall('$lgt_extends_object_'(Entity, _, _)),
-	retractall('$lgt_current_engine_'(Entity, _, _, _)).
+	retractall('$lgt_extends_object_'(Entity, _, _)).
 
 '$lgt_retract_old_runtime_clauses'(protocol, Entity) :-
 	retractall('$lgt_current_protocol_'(Entity, _, _, _, _)),
@@ -28053,6 +28047,20 @@ create_logtalk_flag(Flag, Value, Options) :-
 		Term \== '$lgt_aborted'
 	;	% engine does not exist
 		fail
+	).
+
+
+
+% '$lgt_destroy_object_engines'(@object_identifier)
+%
+% destroy each engine in its owner's context while the object queue is still accessible
+
+'$lgt_destroy_object_engines'(Template) :-
+	forall(
+		'$lgt_current_engine_'(Template, Engine, _, _),
+		(	'$lgt_execution_context'(ObjExCtx, Template, Template, Template, Template, [], []),
+			'$lgt_threaded_engine_destroy'(Engine, ObjExCtx)
+		)
 	).
 
 

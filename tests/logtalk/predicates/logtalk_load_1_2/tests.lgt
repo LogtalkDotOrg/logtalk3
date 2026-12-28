@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
 		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
@@ -248,6 +248,24 @@
 			true
 		),
 		logtalk_load(a1).
+
+	:- if(current_logtalk_flag(engines, supported)).
+
+		:- threaded.
+
+		% reloading must destroy engines for all parameter values and leave the caller's engine alone
+		test(logtalk_load_2_34, true(Running == []), [cleanup(threaded_engine_destroy(tag))]) :-
+			Flags = [reload(always), clean(on)],
+			logtalk_load(engine_owner, Flags),
+			threaded_engine_create(caller, true, tag),
+			{engine_owner(one)::start(One)},
+			{engine_owner(two)::start(Two)},
+			logtalk_load(engine_owner, Flags),
+			threaded_engine_next(tag, caller),
+			\+ (engine_owner(_)<<threaded_engine(_)),
+			findall(Id, (thread_property(Id, status(running)), (Id == One; Id == Two)), Running).
+
+	:- endif.
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).

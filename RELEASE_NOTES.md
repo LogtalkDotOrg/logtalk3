@@ -98,6 +98,10 @@ object, including those created with different parameter values. Previously,
 it could leave engines running, raise an engine existence error, or destroy
 an engine belonging to the caller if both objects used the same engine name.
 
+* FIXED: Redefining an object when loading a source file could leave its
+threaded engines running. The runtime now destroys the engines before
+replacing the object definition.
+
 * FIXED: In an object or category defining local operators, calls to the
 `write_term/2-3` predicates could fail when the options list, an individual
 option, or the list tail was only bound at runtime. The compiler could bind
