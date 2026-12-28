@@ -722,9 +722,9 @@
 
 	test(mermaid_zoom_generated_subdiagram, true) :-
 		object_property(d2_graph_language, file(File)),
-		^^file_path('dot_dias', Directory),
-		entity_diagram(mermaid)::file(File, [zoom(true), output_directory(Directory)]),
-		^^file_path('dot_dias/d2_graph_language_entity_diagram.html', Path),
+		entity_diagram(mermaid)::file(File, [zoom(true)]),
+		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
+		os::path_concat(ScratchDirectory, 'dot_dias/d2_graph_language_entity_diagram.html', Path),
 		os::file_exists(Path),
 		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
@@ -734,9 +734,9 @@
 
 	test(mermaid_zoom_explicit_suffix, true) :-
 		object_property(d2_graph_language, file(File)),
-		^^file_path('dot_dias', Directory),
-		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom'), output_directory(Directory)]),
-		^^file_path('dot_dias/d2_graph_language_entity_diagram.html', Path),
+		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom')]),
+		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
+		os::path_concat(ScratchDirectory, 'dot_dias/d2_graph_language_entity_diagram.html', Path),
 		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
 		close(Stream),
@@ -744,9 +744,9 @@
 		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.custom\' title=\'Zoom\'').
 
 	test(mermaid_zoom_library_subdiagram, true) :-
-		^^file_path('dot_dias', Directory),
-		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true), output_directory(Directory)]),
-		^^file_path('dot_dias/test_library_dependency_diagram.html', Path),
+		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true)]),
+		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
+		os::path_concat(ScratchDirectory, 'dot_dias/test_library_dependency_diagram.html', Path),
 		os::file_exists(Path),
 		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
