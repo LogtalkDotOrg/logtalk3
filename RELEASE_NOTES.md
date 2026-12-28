@@ -157,6 +157,10 @@ file containing the directive.
 or loading, a subsequent attempt to load the same file could raise a
 permission error because the runtime mistook it for a recursive load.
 
+* FIXED: If a modified source file failed to recompile, a subsequent call
+to `logtalk_make` or `logtalk_make(all)` could retry the file more than once
+and report duplicate compilation errors.
+
 * FIXED: When loading files using paths containing `.` or `..` directory
 segments, the `logtalk::loaded_file_property/2` predicate could omit a
 `parent/1` property or report a parent path that differed from the one

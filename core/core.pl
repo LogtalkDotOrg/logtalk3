@@ -2994,18 +2994,23 @@ logtalk_make(Target) :-
 
 % recompilation of source files that failed to load
 '$lgt_logtalk_make'(all) :-
-	'$lgt_failed_file_'(Path),
-	% the following predicate may no longer be defined depending on what caused the failure
-	'$lgt_pp_file_paths_flags_'(_, _, Path, _, Flags),
-	'$lgt_file_exists'(Path),
-	logtalk_load(Path, Flags),
-	fail.
-'$lgt_logtalk_make'(all) :-
-	'$lgt_failed_file_'(Path),
-	'$lgt_decompose_file_name'(Path, Directory, Name, Extension),
-	atom_concat(Name, Extension, Basename),
-	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, _),
-	% typically a descendant file failure propagated to a parent file
+	% collect the paths and flags before retrying any file as each load
+	% replaces the '$lgt_pp_file_paths_flags_'/5 entry, which may be the
+	% only record of the flags for a file that has never loaded successfully
+	findall(
+		Path-Flags,
+		(	'$lgt_failed_file_'(Path),
+			(	'$lgt_pp_file_paths_flags_'(_, _, Path, _, Flags) ->
+				true
+			;	% typically a descendant file failure propagated to a parent file
+				'$lgt_decompose_file_name'(Path, Directory, Name, Extension),
+				atom_concat(Name, Extension, Basename),
+				'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, _)
+			)
+		),
+		Files
+	),
+	'$lgt_member'(Path-Flags, Files),
 	'$lgt_file_exists'(Path),
 	logtalk_load(Path, Flags),
 	fail.
@@ -3018,6 +3023,7 @@ logtalk_make(Target) :-
 			'$lgt_file_exists'(Path),
 			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
 			TimeStamp @< CurrentTimeStamp,
+			\+ '$lgt_failed_file_'(Path),
 			\+ '$lgt_member'(reload(skip), Flags)
 		),
 		Data
@@ -3985,7 +3991,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b14)).
+'$lgt_version_data'(logtalk(3, 105, 0, b15)).
 
 
 

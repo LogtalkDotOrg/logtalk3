@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:11:0,
+		version is 0:12:0,
 		author is 'Paulo Moura',
-		date is 2026-12-27,
+		date is 2026-12-28,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
 	]).
 
@@ -34,6 +34,12 @@
 
 	:- private(circular_references_/1).
 	:- dynamic(circular_references_/1).
+
+	:- private(loaded_/1).
+	:- dynamic(loaded_/1).
+
+	record_load(File) :-
+		assertz(loaded_(File)).
 
 	setup :-
 		create_main_file(_),
@@ -86,6 +92,38 @@
 		os::sleep(2),
 		update_included_file(_),
 		logtalk_make(all).
+
+	test(logtalk_make_1_all_07, true(Retry == [error]), [cleanup(clean_retry_file('retry_modified.lgt'))]) :-
+		incomplete_object(retry_modified, File),
+		complete_object(File),
+		logtalk_load(File),
+		% Ensure the modified file has a later timestamp than the loaded file.
+		os::sleep(2),
+		incomplete_object(retry_modified, File),
+		logtalk_make(all),
+		retry_log(First),
+		^^assertion(First == [error]),
+		logtalk_make(all),
+		retry_log(Retry),
+		complete_object(File),
+		logtalk_make(all).
+
+	test(logtalk_make_1_all_08, true(Flags == Options), [
+		cleanup((^^clean_file('retry_existing.lgt'), ^^clean_file('retry_new.lgt')))
+	]) :-
+		^^create_text_file('retry_existing.lgt', ''),
+		logtalk_load(retry_existing, [reload(always)]),
+		incomplete_object(retry_existing, Existing),
+		\+ logtalk_load(Existing, [reload(always)]),
+		incomplete_object(retry_new, New),
+		Options = [reload(always), clean(on)],
+		\+ logtalk_load(New, Options),
+		complete_object(Existing),
+		complete_object(New),
+		logtalk_make(all),
+		^^assertion(current_object(retry_existing)),
+		^^assertion(current_object(retry_new)),
+		logtalk::loaded_file_property(New, flags(Flags)).
 
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
@@ -185,6 +223,26 @@
 
 	% auxiliary predicates
 
+	retry_log(Loads) :-
+		findall(Load, retract(loaded_(Load)), Loads).
+
+	incomplete_object(Object, File) :-
+		atom_concat(Object, '.lgt', Basename),
+		^^file_path(Basename, File),
+		open(File, write, Stream),
+		writeq(Stream, (:- object(Object))),
+		write(Stream, '.\n'),
+		close(Stream).
+
+	complete_object(File) :-
+		open(File, append, Stream),
+		write(Stream, ':- end_object.\n'),
+		close(Stream).
+
+	clean_retry_file(File) :-
+		^^clean_file(File),
+		retractall(loaded_(_)).
+
 	ring_cycles(References) :-
 		^^file_path('ring_ac.lgt', FileAC),
 		^^file_path('ring_bd.lgt', FileBD),
@@ -269,6 +327,27 @@
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
+
+	% running the tests from the tester initialization goal would make the
+	% tester a parent of the failing files and thus a target for reloading
+	logtalk::message_hook(Message, comment(loading), core, _) :-
+		(	Message = loaded_file(File, _)
+		;	Message = reloaded_file(File, _)
+		),
+		^^file_path('tester.lgt', Tester),
+		File == Tester,
+		::run.
+
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_modified.lgt', Modified),
+		File == Modified,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_existing.lgt', Existing),
+		File == Existing.
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_new.lgt', New),
+		File == New.
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).
 	logtalk::message_hook(circular_references(References), warning(make), core, _Tokens) :-
