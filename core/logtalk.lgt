@@ -28,9 +28,9 @@
 :- object(logtalk).
 
 	:- info([
-		version is 3:5:2,
+		version is 3:5:3,
 		author is 'Paulo Moura',
-		date is 2026-12-27,
+		date is 2026-12-28,
 		comment is 'Built-in object providing message printing, debugging, library, source file, halt predicates, and hacking methods.',
 		remarks is [
 			'Default message kinds' - '``silent``, ``silent(Key)``, ``banner``, ``help``, ``comment``, ``comment(Key)``, ``information``, ``information(Key)``, ``warning``, ``warning(Key)``, ``error``, ``error(Key)``, ``debug``, ``debug(Key)``, ``question``, and ``question(Key)``.',
@@ -538,10 +538,11 @@
 		{'$lgt_format'(Stream, Format, Arguments)}.
 	default_print_message_token(term(Term, Options), _, Stream, _) :-
 		write_term(Stream, Term, Options).
-	default_print_message_token([Stream, Prefix]>>Goal, _, Stream, Prefix) :-
-		{once(Goal)}.
-	default_print_message_token([Stream]>>Goal, _, Stream, _) :-
-		{once(Goal)}.
+	% undo the bindings so the same lambda expression can also be called for the log file
+	default_print_message_token([StreamVar, PrefixVar]>>Goal, _, Stream, Prefix) :-
+		\+ \+ (StreamVar = Stream, PrefixVar = Prefix, {Goal}).
+	default_print_message_token([StreamVar]>>Goal, _, Stream, _) :-
+		\+ \+ (StreamVar = Stream, {Goal}).
 	% the following tokens were first introduced by SWI-Prolog; we use default definitions
 	% for compatibility when running Logtalk with other backend Prolog compilers
 	default_print_message_token(ansi(_, Format, Arguments), _, Stream, _) :-

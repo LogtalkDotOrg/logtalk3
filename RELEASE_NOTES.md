@@ -172,6 +172,11 @@ compilation.
 `logtalk::message_prefix_file/6` hook predicate specified a different line
 prefix from the one used for console output.
 
+* FIXED: When logging `[Stream]>>Goal` and `[Stream,Prefix]>>Goal`
+meta-messages, `logtalk::print_message/3` could write the lambda expression
+itself to the log file. The printing goal is now called separately for each
+output stream.
+
 * FIXED: An exception while printing a message to a log file could leave
 the file stream open. The runtime now closes the stream before rethrowing
 the exception.

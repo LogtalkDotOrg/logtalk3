@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:14:0,
+		version is 1:15:0,
 		author is 'Paulo Moura',
-		date is 2026-12-27,
+		date is 2026-12-28,
 		comment is 'Unit tests for the "logtalk" built-in object.'
 	]).
 
@@ -251,6 +251,23 @@
 		catch(logtalk::print_message(information, file_log_test(File, 'THROW '), @message), Error, true),
 		\+ stream_property(_, file_name(File)),
 		^^check_text_output(message_output, '% message\n').
+
+	test(logtalk_36, true((FileAssertion, OutputAssertion, var(Stream))), [cleanup((^^clean_text_output, ^^clean_file('message_log.txt')))]) :-
+		^^file_path('message_log.txt', File),
+		^^create_text_file(File, ''),
+		^^set_text_output(message_output, ''),
+		logtalk::print_message(information, file_log_test(File, 'FILE '), [Stream]>>write(Stream, message)),
+		^^text_output_assertion(message_output, '% message\n', OutputAssertion),
+		^^text_file_assertion(File, 'FILE message\n', FileAssertion).
+
+	test(logtalk_37, true((FileAssertion, OutputAssertion, var(Stream), var(Prefix))), [cleanup((^^clean_text_output, ^^clean_file('message_log.txt')))]) :-
+		^^file_path('message_log.txt', File),
+		^^create_text_file(File, ''),
+		^^set_text_output(message_output, ''),
+		Message = [Stream, Prefix]>>(write(Stream, Prefix), write(Stream, message)),
+		logtalk::print_message(information, file_log_test(File, 'FILE '), Message),
+		^^text_output_assertion(message_output, '% message\n', OutputAssertion),
+		^^text_file_assertion(File, 'FILE message\n', FileAssertion).
 
 	:- multifile(logtalk::message_prefix_stream/4).
 	:- dynamic(logtalk::message_prefix_stream/4).
