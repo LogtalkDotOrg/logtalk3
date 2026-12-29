@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:15:0,
+		version is 0:16:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -169,6 +169,52 @@
 		^^assertion(current_object(retry_existing)),
 		^^assertion(current_object(retry_new)),
 		logtalk::loaded_file_property(New, flags(Flags)).
+
+	test(logtalk_make_1_all_09, true(Loads == [parent, child]), [
+		cleanup((
+			^^clean_file('make_parent.lgt'), ^^clean_file('make_child.lgt'), ^^clean_file('make_skipped.lgt'),
+			^^clean_file('shared.pl'), clean_retry_file('extra.pl')
+		))
+	]) :-
+		^^create_text_file('shared.pl', 'shared(1).\n'),
+		^^create_text_file('extra.pl', 'extra(1).\n'),
+		^^create_text_file('make_parent.lgt', [
+			':- object(make_parent).\n:- include(shared).\n:- include(extra).\n:- end_object.\n',
+			':- initialization(tests::record_load(parent)).\n'
+		]),
+		^^create_text_file('make_child.lgt', [
+			':- object(make_child, extends(make_parent)).\n:- include(shared).\n:- end_object.\n',
+			':- initialization(tests::record_load(child)).\n'
+		]),
+		^^create_text_file('make_skipped.lgt', [
+			':- object(make_skipped).\n:- include(shared).\n:- end_object.\n',
+			':- initialization(tests::record_load(skipped)).\n'
+		]),
+		logtalk_load([make_parent, make_child], [reload(changed)]),
+		logtalk_load(make_skipped, [reload(skip)]),
+		retry_log(Initial),
+		^^assertion(Initial == [parent, child, skipped]),
+		os::sleep(2),
+		^^create_text_file('shared.pl', 'shared(2).\n'),
+		^^create_text_file('extra.pl', 'extra(2).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	test(logtalk_make_1_all_10, true(Retry == [error]), [
+		cleanup((^^clean_file('retry_include.lgt'), clean_retry_file('retry_data.pl')))
+	]) :-
+		^^create_text_file('retry_include.lgt', ':- include(retry_data).\n'),
+		^^create_text_file('retry_data.pl', 'item(1).\n'),
+		logtalk_load(retry_include),
+		os::sleep(2),
+		^^create_text_file('retry_data.pl', 'item(1.\n'),
+		logtalk_make(all),
+		retry_log(First),
+		^^assertion(First == [error]),
+		logtalk_make(all),
+		retry_log(Retry),
+		^^create_text_file('retry_data.pl', 'item(2).\n'),
+		logtalk_make(all).
 
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
@@ -445,6 +491,10 @@
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('retry_modified.lgt', Modified),
 		File == Modified,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_data.pl', Included),
+		File == Included,
 		record_load(error).
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('retry_existing.lgt', Existing),

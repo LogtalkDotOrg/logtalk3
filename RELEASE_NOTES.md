@@ -180,6 +180,12 @@ intermediate loader and thus fail to load the corrected file.
 to `logtalk_make` or `logtalk_make(all)` could retry the file more than once
 and report duplicate compilation errors.
 
+* FIXED: When several files included by the same source file changed, the
+`logtalk_make` and `logtalk_make(all)` predicates could reload that source
+file and run its initialization goals more than once. Changes to included
+files could also trigger a second compilation attempt after a failure or
+reload a file loaded with the `reload(skip)` option.
+
 * FIXED: When loading files using paths containing `.` or `..` directory
 segments, the `logtalk::loaded_file_property/2` predicate could omit a
 `parent/1` property or report a parent path that differed from the one

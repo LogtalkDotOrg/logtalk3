@@ -3041,23 +3041,33 @@ logtalk_make(Target) :-
 		logtalk_load(Path, Flags)
 	),
 	fail.
-% recompilation of included source files since last loaded
+% recompile each main file only once even if several of its included files changed
 '$lgt_logtalk_make'(all) :-
-	'$lgt_included_file_'(Path, _, MainBasename, MainDirectory, LoadingTimeStamp),
-	'$lgt_file_exists'(Path),
-	'$lgt_file_modification_time'(Path, CurrentTimeStamp),
-	LoadingTimeStamp @< CurrentTimeStamp,
-	% force reloading by marking the main file loading as failed
-	atom_concat(MainDirectory, MainBasename, MainPath),
-	assertz('$lgt_failed_file_'(MainPath)),
+	findall(
+		MainBasename-MainDirectory,
+		(	'$lgt_included_file_'(Path, _, MainBasename, MainDirectory, LoadingTimeStamp),
+			'$lgt_file_exists'(Path),
+			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
+			LoadingTimeStamp @< CurrentTimeStamp
+		),
+		Files
+	),
+	Files \== [],
+	% enumerate the affected main files in loading order to avoid compilation warnings
 	'$lgt_loaded_file_'(MainBasename, MainDirectory, _, Flags, _, ObjectFile, _),
+	'$lgt_memberchk'(MainBasename-MainDirectory, Files),
+	\+ '$lgt_member'(reload(skip), Flags),
+	atom_concat(MainDirectory, MainBasename, MainPath),
+	\+ '$lgt_failed_file_'(MainPath),
+	'$lgt_file_exists'(MainPath),
+	% force reloading by marking the main file loading as failed
+	assertz('$lgt_failed_file_'(MainPath)),
 	% ensure that the main file is recompiled so that it
 	% includes the contents of the modified include file
 	(	'$lgt_file_exists'(ObjectFile) ->
 		'$lgt_delete_file'(ObjectFile)
 	;	true
 	),
-	'$lgt_file_exists'(MainPath),
 	logtalk_load(MainPath, Flags),
 	fail.
 % recompilation due to a change to the compilation mode (e.g., from "normal" to "debug")
