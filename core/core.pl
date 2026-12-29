@@ -7761,7 +7761,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 % '$lgt_source_file_name'(+atom, +atom, -atom, -atom, -atom, -atom)
 %
 % converts a source file specification into a source file directory, basename,
-% and full path
+% and full path; generates alternatives that are tested for existence by the
+% callers of this predicate
 %
 % the source file specification can be either absolute or relative and may or
 % may not include a file name extension
@@ -7780,19 +7781,19 @@ create_logtalk_flag(Flag, Value, Options) :-
 		) ->
 		% assume full path
 		SourceFile0 = FilePath
-	;	% assume relative path and try possible alternatives
-		(	once('$lgt_file_loading_stack_'(_, ParentDirectory)),
-			% parent file exists; try first a path relative to its directory
-			atom_concat(ParentDirectory, FilePath, SourceFile0)
-		;	BaseDirectory \== '.',	% the working directory is searched below
+	;	% relative path; allow trying different alternatives by backtracking
+		(	% try the base directory first so that an explicit relative_to/1
+			% option takes precedence over the calling file's directory
 			(	sub_atom(BaseDirectory, _, 1, 0, '/') ->
 				atom_concat(BaseDirectory, FilePath, SourceFile0)
 			;	atom_concat(BaseDirectory, '/', BaseDirectorySlash),
 				atom_concat(BaseDirectorySlash, FilePath, SourceFile0)
 			)
-		;	% we may have a relative file path without any parent file
-			% (e.g., when the user changes the working directory to the
-			% directory containing the file to be loaded)
+		;	% try the directory of the parent file
+			once('$lgt_file_loading_stack_'(_, ParentDirectory)),
+			ParentDirectory \== BaseDirectory,
+			atom_concat(ParentDirectory, FilePath, SourceFile0)
+		;	% finally try the working directory
 			'$lgt_expand_path'(FilePath, SourceFile0)
 		)
 	),
@@ -10369,10 +10370,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
+% expand file specs in ensure_loaded/1 and use_module/1-2 directives
+
 '$lgt_expand_module_file_specification'(FileSpec, ExpandedFile) :-
 	(	atom(FileSpec),
-		% try to expand to an existing Prolog file
-		'$lgt_source_file_name'(FileSpec, '.', _, _, Extension, ExpandedFile),
+		% resolve the module file relative to the file containing the directive
+		once('$lgt_file_loading_stack_'(_, BaseDirectory)),
+		'$lgt_source_file_name'(FileSpec, BaseDirectory, _, _, Extension, ExpandedFile),
 		'$lgt_file_extension'(prolog, Extension),
 		'$lgt_file_exists'(ExpandedFile) ->
 		true
@@ -29259,8 +29263,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 		error(FileError, _),
 		throw(FileError)
 	),
-	% find the full file name as the extension may be missing
-	(	'$lgt_source_file_name'(ExpandedFile, '.', Directory, _, _, SourceFile),
+	% the top of the stack identifies the including file even for nested includes
+	(	'$lgt_file_loading_stack_'(_, BaseDirectory) ->
+		true
+	;	% an entity can be created dynamically outside of any file
+		'$lgt_current_directory'(BaseDirectory)
+	),
+	(	'$lgt_source_file_name'(ExpandedFile, BaseDirectory, Directory, _, _, SourceFile),
 		'$lgt_file_exists'(SourceFile) ->
 		(	'$lgt_file_loading_stack_'(SourceFile, Directory) ->
 			throw(permission_error(include, file, File))

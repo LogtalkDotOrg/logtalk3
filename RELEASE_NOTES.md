@@ -221,6 +221,10 @@ object `default_print_message_token/4` internal predicate.
 the file stream open. The runtime now closes the stream before rethrowing
 the exception.
 
+* FIXED: When two files had the same name, the `logtalk_compile/2` and
+`logtalk_load/2` predicates could select the file in the caller's directory
+ignoring a directory explicitly specified using the `relative_to/1` option.
+
 * FIXED: With an explicit `relative_to/1` option, `logtalk_compile/2` could
 ignore the first compiler option and `logtalk_load/2` omitted it from the
 file's `flags/1` property. A file with `optimize(on)` as its first option

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:8:0,
+		version is 1:9:0,
 		author is 'Paulo Moura',
-		date is 2026-12-28,
+		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
 	]).
 
@@ -278,6 +278,22 @@
 			findall(Id, (thread_property(Id, status(running)), (Id == One; Id == Two)), Running).
 
 	:- endif.
+
+	test(logtalk_load_2_35, true(logtalk::loaded_file_property(File, flags(Options)))) :-
+		^^file_path('sub/a1.lgt', File),
+		^^file_path(sub, Directory),
+		Options = [relative_to(Directory), reload(always)],
+		logtalk_load(a1, Options).
+
+	test(logtalk_load_2_36, true(logtalk::loaded_file_property(File, parent(Loader))), [
+		setup(os::working_directory(Previous)),
+		cleanup(os::change_directory(Previous))
+	]) :-
+		^^file_path('a1.lgt', File),
+		^^file_path('sub/load_a1.lgt', Loader),
+		object_property(tests, file(_, Directory)),
+		os::change_directory(Directory),
+		logtalk_load(Loader, [reload(always)]).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
