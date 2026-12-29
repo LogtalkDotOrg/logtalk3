@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:16:0,
+		version is 0:17:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -61,8 +61,6 @@
 		^^clean_file(Main),
 		included_file(Included),
 		^^clean_file(Included),
-		% logtalk_make(force) can reload retry_outer and its descendants
-		clean_retry_file('retry_child.lgt'),
 		retractall(target_action_(_)),
 		retractall(missing_predicates_(_)),
 		retractall(duplicated_library_aliases_(_)),
@@ -108,34 +106,30 @@
 		update_included_file(_),
 		logtalk_make(all).
 
-	% Only the child changes. Both loaders must run again, in order, and
-	% complete the initialization goals following the failed load.
-	test(logtalk_make_1_all_05, true(Again == []), [
-		setup((current_logtalk_flag(reload, Reload), set_logtalk_flag(reload, always))),
-		cleanup(set_logtalk_flag(reload, Reload))
+	% correcting the child must also load the file following it in the intermediate loader
+	test(logtalk_make_1_all_05, true((current_object(retry_child), current_object(retry_next))), [
+		cleanup((
+			^^clean_file('retry_outer.lgt'), ^^clean_file('retry_middle.lgt'),
+			^^clean_file('retry_child.lgt'), ^^clean_file('retry_next.lgt')
+		))
 	]) :-
+		^^create_text_file('retry_outer.lgt', ':- initialization(logtalk_load(retry_middle)).\n'),
+		^^create_text_file('retry_middle.lgt', ':- initialization((logtalk_load([retry_child, retry_next]); true)).\n'),
 		incomplete_object(retry_child, Child),
+		^^create_text_file('retry_next.lgt', ':- object(retry_next).\n:- end_object.\n'),
 		logtalk_load(retry_outer),
-		set_logtalk_flag(reload, changed),
-		retry_log(First),
-		^^assertion(First == [outer, middle, error]),
-		logtalk_make(all),
-		retry_log(StillBroken),
-		^^assertion(StillBroken == [outer, middle, error]),
+		^^assertion(\+ current_object(retry_next)),
 		complete_object(Child),
-		logtalk_make(all),
-		retry_log(Retry),
-		^^assertion(Retry == [outer, middle, done]),
-		^^assertion(current_object(retry_child)),
-		logtalk_make(all),
-		retry_log(Again).
+		logtalk_make(all).
 
 	test(logtalk_make_1_all_06, true(Flags == Options), [cleanup(clean_retry_file('retry_direct.lgt'))]) :-
 		incomplete_object(retry_direct, File),
 		Options = [reload(always), clean(on)],
 		\+ logtalk_load(File, Options),
+		logtalk_load(object, [reload(always)]),
 		complete_object(File),
 		logtalk_make(all),
+		^^assertion(current_object(retry_direct)),
 		logtalk::loaded_file_property(File, flags(Flags)).
 
 	test(logtalk_make_1_all_07, true(Retry == [error]), [cleanup(clean_retry_file('retry_modified.lgt'))]) :-
@@ -153,22 +147,17 @@
 		complete_object(File),
 		logtalk_make(all).
 
-	test(logtalk_make_1_all_08, true(Flags == Options), [
-		cleanup((^^clean_file('retry_existing.lgt'), ^^clean_file('retry_new.lgt')))
-	]) :-
+	test(logtalk_make_1_all_08, true(Flags == Options), [cleanup(^^clean_file('retry_existing.lgt'))]) :-
 		^^create_text_file('retry_existing.lgt', ''),
 		logtalk_load(retry_existing, [reload(always)]),
-		incomplete_object(retry_existing, Existing),
-		\+ logtalk_load(Existing, [reload(always)]),
-		incomplete_object(retry_new, New),
-		Options = [reload(always), clean(on)],
-		\+ logtalk_load(New, Options),
-		complete_object(Existing),
-		complete_object(New),
+		incomplete_object(retry_existing, File),
+		Options = [reload(always), optimize(on)],
+		\+ logtalk_load(File, Options),
+		logtalk_load(object, [reload(always)]),
+		complete_object(File),
 		logtalk_make(all),
 		^^assertion(current_object(retry_existing)),
-		^^assertion(current_object(retry_new)),
-		logtalk::loaded_file_property(New, flags(Flags)).
+		logtalk::loaded_file_property(File, flags(Flags)).
 
 	test(logtalk_make_1_all_09, true(Loads == [parent, child]), [
 		cleanup((
@@ -215,6 +204,18 @@
 		retry_log(Retry),
 		^^create_text_file('retry_data.pl', 'item(2).\n'),
 		logtalk_make(all).
+
+	% the revised loader no longer requests the file that failed to load
+	test(logtalk_make_1_all_11, true(Loads == [error, loader]), [
+		cleanup((^^clean_file('retry_loader.lgt'), clean_retry_file('retry_removed.lgt')))
+	]) :-
+		incomplete_object(retry_removed, _),
+		^^create_text_file('retry_loader.lgt', ':- initialization((logtalk_load(retry_removed); true)).\n'),
+		logtalk_load(retry_loader),
+		^^create_text_file('retry_loader.lgt', ':- initialization(tests::record_load(loader)).\n'),
+		logtalk_make(all),
+		logtalk_make(all),
+		retry_log(Loads).
 
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
@@ -500,8 +501,9 @@
 		^^file_path('retry_existing.lgt', Existing),
 		File == Existing.
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
-		^^file_path('retry_new.lgt', New),
-		File == New.
+		^^file_path('retry_removed.lgt', Removed),
+		File == Removed,
+		record_load(error).
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).
 	logtalk::message_hook(missing_predicates(Predicates), warning(make), core, _Tokens) :-

@@ -180,6 +180,11 @@ intermediate loader and thus fail to load the corrected file.
 to `logtalk_make` or `logtalk_make(all)` could retry the file more than once
 and report duplicate compilation errors.
 
+* FIXED: If a source file failed to load and a subsequent call to
+`logtalk_load/1-2` loaded other files, `logtalk_make` and `logtalk_make(all)`
+could skip the failed file or retry it with the options from its last
+successful load.
+
 * FIXED: When several files included by the same source file changed, the
 `logtalk_make` and `logtalk_make(all)` predicates could reload that source
 file and run its initialization goals more than once. Changes to included

@@ -145,8 +145,8 @@
 % '$lgt_included_file_'(File, Line, MainBasename, MainDirectory, TimeStamp)
 :- multifile('$lgt_included_file_'/5).
 :- dynamic('$lgt_included_file_'/5).
-% '$lgt_failed_file_'(SourceFile)
-:- dynamic('$lgt_failed_file_'/1).
+% '$lgt_failed_file_'(SourceFile, Flags)
+:- dynamic('$lgt_failed_file_'/2).
 % '$lgt_parent_file_'(SourceFile, ParentSourceFile)
 :- dynamic('$lgt_parent_file_'/2).
 % '$lgt_file_loading_stack_'(SourceFile, Directory)
@@ -2994,21 +2994,13 @@ logtalk_make(Target) :-
 
 % recompilation of source files that failed to load
 '$lgt_logtalk_make'(all) :-
-	% collect the paths and flags before retrying any file as each load
-	% replaces the '$lgt_pp_file_paths_flags_'/5 entry, which may be the
-	% only record of the flags for a file that has never loaded successfully
+	% select the loaders before retrying them as reloading a parent
+	% clears its failure and could make its child eligible for a second retry
 	findall(
 		Path-Flags,
-		(	'$lgt_failed_file_'(Path),
+		(	'$lgt_failed_file_'(Path, Flags),
 			% retry each chain from its outermost loader
-			\+ ('$lgt_parent_file_'(Path, Parent), '$lgt_failed_file_'(Parent)),
-			(	'$lgt_pp_file_paths_flags_'(_, _, Path, _, Flags) ->
-				true
-			;	% typically a descendant file failure propagated to a parent file
-				'$lgt_decompose_file_name'(Path, Directory, Name, Extension),
-				atom_concat(Name, Extension, Basename),
-				'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, _)
-			)
+			\+ ('$lgt_parent_file_'(Path, Parent), '$lgt_failed_file_'(Parent, _))
 		),
 		Files
 	),
@@ -3025,7 +3017,7 @@ logtalk_make(Target) :-
 			'$lgt_file_exists'(Path),
 			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
 			TimeStamp @< CurrentTimeStamp,
-			\+ '$lgt_failed_file_'(Path),
+			\+ '$lgt_failed_file_'(Path, _),
 			\+ '$lgt_member'(reload(skip), Flags)
 		),
 		Data
@@ -3058,10 +3050,10 @@ logtalk_make(Target) :-
 	'$lgt_memberchk'(MainBasename-MainDirectory, Files),
 	\+ '$lgt_member'(reload(skip), Flags),
 	atom_concat(MainDirectory, MainBasename, MainPath),
-	\+ '$lgt_failed_file_'(MainPath),
+	\+ '$lgt_failed_file_'(MainPath, _),
 	'$lgt_file_exists'(MainPath),
 	% force reloading by marking the main file loading as failed
-	assertz('$lgt_failed_file_'(MainPath)),
+	assertz('$lgt_failed_file_'(MainPath, Flags)),
 	% ensure that the main file is recompiled so that it
 	% includes the contents of the modified include file
 	(	'$lgt_file_exists'(ObjectFile) ->
@@ -7361,7 +7353,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	throw(error(existence_error(file, File), _))
 	),
 	(	'$lgt_loaded_file_'(Basename, Directory, PreviousMode, PreviousFlags, _, _, LoadingTimeStamp),
-		\+ '$lgt_failed_file_'(SourceFile) ->
+		\+ '$lgt_failed_file_'(SourceFile, _) ->
 		% we're attempting to reload a file
 		(	'$lgt_member'(reload(Reload), PreviousFlags) ->
 			true
@@ -7401,7 +7393,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	ObjectFile = ObjectFileDialect
 	),
 	assertz('$lgt_pp_file_paths_flags_'(Basename, Directory, SourceFile, ObjectFile, Flags)),
-	retractall('$lgt_failed_file_'(SourceFile)),
+	retractall('$lgt_failed_file_'(SourceFile, _)),
 	% save the file loading dependency on a parent file if it exists
 	'$lgt_save_file_loading_dependency'(SourceFile),
 	asserta('$lgt_file_loading_stack_'(SourceFile, Directory)),
@@ -7420,7 +7412,14 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_file_loading_stack_'(SourceFile, Directory)),
 	(	Result == success ->
 		true
-	;	'$lgt_propagate_failure_to_parent_files'(SourceFile),
+	;	% a loader will retry a new file only if it still requests it;
+		% mark previously loaded files so that reload(changed) won't skip them
+		(	'$lgt_file_loading_stack_'(_, _),
+			\+ '$lgt_loaded_file_'(Basename, Directory, _, _, _, _, _) ->
+			true
+		;	assertz('$lgt_failed_file_'(SourceFile, Flags))
+		),
+		'$lgt_propagate_failure_to_parent_files'(SourceFile),
 		(	Result = exception(Error) ->
 			throw(Error)
 		;	fail
@@ -7708,13 +7707,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 % attempt
 
 '$lgt_propagate_failure_to_parent_files'(File) :-
-	'$lgt_failed_file_'(File),
-	!.
-
-'$lgt_propagate_failure_to_parent_files'(File) :-
 	% mark every intermediate loader so that reload(changed) won't skip it
-	assertz('$lgt_failed_file_'(File)),
-	(	'$lgt_parent_file_'(File, Parent) ->
+	(	'$lgt_parent_file_'(File, Parent),
+		\+ '$lgt_failed_file_'(Parent, _),
+		'$lgt_decompose_file_name'(Parent, Directory, _, _),
+		atom_concat(Directory, Basename, Parent),
+		'$lgt_loaded_file_'(Basename, Directory, _, ParentFlags, _, _, _) ->
+		assertz('$lgt_failed_file_'(Parent, ParentFlags)),
 		'$lgt_propagate_failure_to_parent_files'(Parent)
 	;	true
 	).
