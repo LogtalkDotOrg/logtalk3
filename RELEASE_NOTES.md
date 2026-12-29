@@ -58,6 +58,10 @@ local predicates and duplicated library aliases. The first check now looks
 up each called predicate by name and arity. The second groups library path
 definitions by alias.
 
+* IMPROVED: Performance of `logtalk::loaded_file/1` and
+`logtalk::loaded_file_property/2` when called with a bound file path.
+Both predicates now look up the file directly by basename and directory.
+
 * IMPROVED: Compilation performance when using the `duplicated_clauses(warning)`
 option. The compiler now limits comparisons to clauses of the same predicate
 or grammar rules of the same non-terminal.

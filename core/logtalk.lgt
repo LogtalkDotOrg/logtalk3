@@ -28,9 +28,9 @@
 :- object(logtalk).
 
 	:- info([
-		version is 3:5:4,
+		version is 3:5:5,
 		author is 'Paulo Moura',
-		date is 2026-12-28,
+		date is 2026-12-29,
 		comment is 'Built-in object providing message printing, debugging, library, source file, halt predicates, and hacking methods.',
 		remarks is [
 			'Default message kinds' - '``silent``, ``silent(Key)``, ``banner``, ``help``, ``comment``, ``comment(Key)``, ``information``, ``information(Key)``, ``warning``, ``warning(Key)``, ``error``, ``error(Key)``, ``debug``, ``debug(Key)``, ``question``, and ``question(Key)``.',
@@ -681,17 +681,20 @@
 		).
 
 	loaded_file(Path) :-
-		{'$lgt_loaded_file_'(Basename, Directory, _, _, _, _, _)},
-		atom_concat(Directory, Basename, Path).
+		loaded_file(Path, _, _, _, _, _, _, _).
 
-	loaded_file_property(Path, Property) :-
+	loaded_file(Path, Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp) :-
 		(	var(Path) ->
 			{'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp)},
 			atom_concat(Directory, Basename, Path)
-		;	{'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp)},
+		;	{'$lgt_decompose_file_name'(Path, Directory, _, _)},
 			atom_concat(Directory, Basename, Path),
+			{'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp)},
 			!
-		),
+		).
+
+	loaded_file_property(Path, Property) :-
+		loaded_file(Path, Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp),
 		loaded_file_property(Property, Basename, Directory, Mode, Flags, TextProperties, PrologFile, TimeStamp).
 
 	loaded_file_property(basename(Basename), Basename, _, _, _, _, _, _).

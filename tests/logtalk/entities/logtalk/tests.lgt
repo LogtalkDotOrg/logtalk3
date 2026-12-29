@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:15:0,
+		version is 1:16:0,
 		author is 'Paulo Moura',
-		date is 2026-12-28,
+		date is 2026-12-29,
 		comment is 'Unit tests for the "logtalk" built-in object.'
 	]).
 
@@ -89,7 +89,7 @@
 	succeeds(logtalk_13) :-
 		forall(
 			logtalk::loaded_file(File),
-			atom(File)
+			(atom(File), logtalk::loaded_file(File))
 		).
 
 	fails(logtalk_14) :-
@@ -104,6 +104,9 @@
 				logtalk::loaded_file_property(File, basename(Basename0)), Basename0 == Basename
 			)
 		).
+
+	test(logtalk_38, true(\+ logtalk::loaded_file(File))) :-
+		logtalk::expand_library_path(core('sort_a.lgt'), File).
 
 	% loaded_file_property/2 tests
 
@@ -133,6 +136,14 @@
 	succeeds(logtalk_19) :-
 		protocol_property(expanding, file(SourceFile)),
 		logtalk::loaded_file_property(SourceFile, protocol(Protocol, Start, End)), Protocol == expanding, Start =< End.
+
+	test(logtalk_39, true(\+ logtalk::loaded_file_property(Path, _))) :-
+		object_property(sort_a, file(File)),
+		atom_concat(File, '/', Path).
+
+	test(logtalk_40, true(Direct == Enumerated)) :-
+		findall(File-Mode, (logtalk::loaded_file(File), logtalk::loaded_file_property(File, mode(Mode))), Direct),
+		findall(File-Mode, logtalk::loaded_file_property(File, mode(Mode)), Enumerated).
 
 	% loaded_files_topological_sort/1 tests
 
