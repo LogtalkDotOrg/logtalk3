@@ -3480,11 +3480,23 @@ logtalk_make(Target) :-
 	sort(Files, FilesSorted),
 	ground(FilesSorted),
 	(	FilesSorted = [_,_| _] ->
-		findall(File-Dependency, '$lgt_file_dependency'(FilesSorted, File, Dependency), Dependencies0),
-		sort(Dependencies0, Dependencies),
+		findall(File-Dependency, '$lgt_file_dependency'(FilesSorted, File, Dependency), Pairs),
+		% check the target file only once per distinct pair, regardless of the number of call sites
+		sort(Pairs, UniquePairs),
+		'$lgt_filter_file_dependencies'(UniquePairs, FilesSorted, Dependencies),
 		'$lgt_topological_sort'(FilesSorted, Dependencies, TopSorted)
 	;	TopSorted = FilesSorted
 	).
+
+
+'$lgt_filter_file_dependencies'([], _, []).
+'$lgt_filter_file_dependencies'([Pair| Pairs], Files, Dependencies) :-
+	Pair = _-Dependency,
+	(	'$lgt_member'(Dependency, Files) ->
+		Dependencies = [Pair| Rest]
+	;	Dependencies = Rest
+	),
+	'$lgt_filter_file_dependencies'(Pairs, Files, Rest).
 
 
 '$lgt_topological_sort'(Files, Dependencies, Sorted) :-
@@ -3551,8 +3563,7 @@ logtalk_make(Target) :-
 	'$lgt_file_referenced_entity'(Entity, Other),
 	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
 	atom_concat(OtherDirectory, OtherBasename, Dependency),
-	File \== Dependency,
-	'$lgt_memberchk'(Dependency, Files).
+	File \== Dependency.
 
 
 '$lgt_file_referenced_entity'(Object, Other) :-
@@ -3562,9 +3573,9 @@ logtalk_make(Target) :-
 	;	'$lgt_extends_object_'(Object, Other, _)
 	;	'$lgt_instantiates_class_'(Object, Other, _)
 	;	'$lgt_specializes_class_'(Object, Other, _)
-	;	'$lgt_entity_property_calls'(Object, Other::_, _),
+	;	'$lgt_entity_property_'(Object, calls(Other::_, _, _, _, _)),
 		nonvar(Other)
-	;	'$lgt_entity_property_provides'(Object, _, Other, _),
+	;	'$lgt_predicate_property_'(Object, _, clauses_rules_location_to(_, _, _, Other)),
 		(	'$lgt_current_object_'(Other, _, _, _, _, _, _, _, _, _, _) ->
 			true
 		;	'$lgt_current_category_'(Other, _, _, _, _, _)
@@ -3575,9 +3586,9 @@ logtalk_make(Target) :-
 	'$lgt_current_category_'(Category, _, _, _, _, _),
 	(	'$lgt_implements_protocol_'(Category, Other, _)
 	;	'$lgt_extends_category_'(Category, Other, _)
-	;	'$lgt_entity_property_calls'(Category, Other::_, _),
+	;	'$lgt_entity_property_'(Category, calls(Other::_, _, _, _, _)),
 		nonvar(Other)
-	;	'$lgt_entity_property_provides'(Category, _, Other, _),
+	;	'$lgt_predicate_property_'(Category, _, clauses_rules_location_to(_, _, _, Other)),
 		(	'$lgt_current_object_'(Other, _, _, _, _, _, _, _, _, _, _) ->
 			true
 		;	'$lgt_current_category_'(Other, _, _, _, _, _)

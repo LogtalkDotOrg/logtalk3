@@ -49,9 +49,11 @@ early check already requires all head arguments to be distinct variables.
 
 * IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals
 when determining the order in which to reload modified files. The sorter now
-scans the loaded entities only once to find file dependencies. It computes
-the initial dependency counts in one pass and updates all affected counts
-together as it selects each file.
+scans the loaded entities only once to find file dependencies. It directly
+queries `calls/2` and `provides/3` entity properties. It removes duplicate
+dependencies before checking which referenced files are also scheduled for
+reloading. It computes the initial dependency counts in one pass and updates
+all affected counts together as it selects each file.
 
 * IMPROVED: Performance of `logtalk_make(check)` when checking for missing
 local predicates and duplicated library aliases. The first check now looks

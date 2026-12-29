@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:16:0,
+		version is 1:17:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the "logtalk" built-in object.'
@@ -188,6 +188,13 @@
 		category_property(sort_d_category, file(D)),
 		% the category in D depends on the protocol in C
 		logtalk::loaded_files_topological_sort([A, C, D], Sorted).
+
+	test(logtalk_41, true(Sorted == [E, D, A])) :-
+		object_property(sort_a, file(A)),
+		category_property(sort_d_category, file(D)),
+		object_property(sort_e, file(E)),
+		% A and D both contribute clauses to multifile predicates declared in E
+		logtalk::loaded_files_topological_sort([A, D, E], Sorted).
 
 	% expand_library_path/2 tests
 

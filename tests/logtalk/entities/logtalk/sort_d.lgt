@@ -26,4 +26,8 @@
 
 :- category(sort_d_category,
 	implements(sort_c_protocol)).
+
+	:- multifile(sort_e::contributor/1).
+	sort_e::contributor(d).
+
 :- end_category.

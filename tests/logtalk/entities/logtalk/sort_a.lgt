@@ -21,6 +21,9 @@
 
 :- object(sort_a).
 
+	:- multifile(sort_e_category::contributor/1).
+	sort_e_category::contributor(a).
+
 	:- public(p/0).
 	p :- sort_b::p.
 	p :- sort_c::p.
