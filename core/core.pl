@@ -4015,7 +4015,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b17)).
+'$lgt_version_data'(logtalk(3, 105, 0, b18)).
 
 
 
@@ -7865,7 +7865,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% name clashes when running parallel Logtalk processes
 	'$lgt_directory_hashes'(SourceDirectory, HashDialect, HashPid),
 	'$lgt_object_file_name'(ObjectDirectory, SourceName, HashDialect, Suffix, ObjectFileDialect),
-	'$lgt_object_file_name'(ObjectDirectory, SourceName, HashPid, Suffix, ObjectFilePid).
+	'$lgt_object_file_name'(ObjectDirectory, SourceName, HashPid, Suffix, ObjectFilePid),
+	% make sure the scratch directory exists
+	'$lgt_make_directory'(ObjectDirectory).
 
 
 '$lgt_object_file_name'(ObjectDirectory, SourceName, Hash, Suffix, ObjectFile) :-
@@ -7874,9 +7876,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% there must be a single object file extension defined in the Prolog adapter files
 	'$lgt_file_extension'(object, ObjectExtension),
 	atom_concat(ObjectName, ObjectExtension, ObjectBasename),
-	atom_concat(ObjectDirectory, ObjectBasename, ObjectFile),
-	% make sure the scratch directory exists
-	'$lgt_make_directory'(ObjectDirectory).
+	atom_concat(ObjectDirectory, ObjectBasename, ObjectFile).
 
 
 % common source extensions and corresponding precomputed suffixes
