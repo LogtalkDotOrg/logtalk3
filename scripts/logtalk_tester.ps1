@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on December 28, 2026
+##   Last updated on December 29, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -57,7 +57,7 @@ param(
 Function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path "$myFullName" -leaf -Resolve
-	Write-Output "$myName 39.0"
+	Write-Output "$myName 40.0"
 }
 
 Function Format-Decimal {
@@ -186,7 +186,7 @@ Function Invoke-TestSetMode([string]$name, [string]$mode) {
 	if ($m -eq "all") {
 		$name = "$name.$mode"
 	}
-	$report_goal = "logtalk_load(lgtunit(automation_report)),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
+	$report_goal = "logtalk_load(lgtunit(automation_report),[reload(skip)]),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
 	if ($s -ne "") {
 		$flag_goal = "set_logtalk_flag(suppress_path_prefix,'$prefix')"
 	} else {
@@ -804,19 +804,19 @@ $issue_server = ""
 $issue_labels = "bug"
 
 $format_default_goal = "true"
-$format_tap_goal = "logtalk_load(lgtunit(tap_report))"
-$format_xunit_goal = "logtalk_load(lgtunit(xunit_report))"
-$format_xunit_net_v2_goal = "logtalk_load(lgtunit(xunit_net_v2_report))"
-$format_ctrf_goal = "logtalk_load(lgtunit(ctrf_report))"
-$format_subunit_v1_goal = "logtalk_load(lgtunit(subunit_v1_report))"
-$format_subunit_v2_goal = "logtalk_load(lgtunit(subunit_v2_report))"
+$format_tap_goal = "logtalk_load(lgtunit(tap_report),[reload(skip)])"
+$format_xunit_goal = "logtalk_load(lgtunit(xunit_report),[reload(skip)])"
+$format_xunit_net_v2_goal = "logtalk_load(lgtunit(xunit_net_v2_report),[reload(skip)])"
+$format_ctrf_goal = "logtalk_load(lgtunit(ctrf_report),[reload(skip)])"
+$format_subunit_v1_goal = "logtalk_load(lgtunit(subunit_v1_report),[reload(skip)])"
+$format_subunit_v2_goal = "logtalk_load(lgtunit(subunit_v2_report),[reload(skip)])"
 $format_goal = $format_default_goal
 
 $coverage_default_goal = "true"
-$coverage_xml_goal = "logtalk_load(lgtunit(coverage_report))"
-$coverage_cobertura_goal = "logtalk_load(lgtunit(cobertura_report))"
-$coverage_lcov_goal = "logtalk_load(lgtunit(lcov_report))"
-$coverage_sonar_goal = "logtalk_load(lgtunit(sonar_report))"
+$coverage_xml_goal = "logtalk_load(lgtunit(coverage_report),[reload(skip)])"
+$coverage_cobertura_goal = "logtalk_load(lgtunit(cobertura_report),[reload(skip)])"
+$coverage_lcov_goal = "logtalk_load(lgtunit(lcov_report),[reload(skip)])"
+$coverage_sonar_goal = "logtalk_load(lgtunit(sonar_report),[reload(skip)])"
 $coverage_goal = $coverage_default_goal
 
 $results = (Join-Path $pwd "logtalk_tester_logs") -replace '\\', '/'

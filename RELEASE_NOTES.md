@@ -1010,6 +1010,12 @@ only in optimal mode when passed the `-m all` option. Both scripts now run
 each test set in optimal, normal, and debug modes and include all three
 runs in the summary and exit status.
 
+* FIXED: The `logtalk_tester.sh` and `logtalk_tester.ps1` scripts now load
+the test and coverage report objects with `reload(skip)`. On SICStus Prolog,
+tests that forced reloading or changed the compilation mode using
+`logtalk_make/1` could otherwise cause duplicate report entries and errors
+when closing the report files.
+
 Examples
 --------
 

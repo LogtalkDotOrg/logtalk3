@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on December 28, 2026
+##   Last updated on December 29, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -32,7 +32,7 @@ function cleanup {
 trap cleanup EXIT
 
 print_version() {
-	echo "$(basename "$0") 46.0"
+	echo "$(basename "$0") 47.0"
 	exit 0
 }
 
@@ -106,19 +106,19 @@ else
 fi
 
 format_default_goal="true"
-format_tap_goal="logtalk_load(lgtunit(tap_report))"
-format_xunit_goal="logtalk_load(lgtunit(xunit_report))"
-format_xunit_net_v2_goal="logtalk_load(lgtunit(xunit_net_v2_report))"
-format_ctrf_goal="logtalk_load(lgtunit(ctrf_report))"
-format_subunit_v1_goal="logtalk_load(lgtunit(subunit_v1_report))"
-format_subunit_v2_goal="logtalk_load(lgtunit(subunit_v2_report))"
+format_tap_goal="logtalk_load(lgtunit(tap_report),[reload(skip)])"
+format_xunit_goal="logtalk_load(lgtunit(xunit_report),[reload(skip)])"
+format_xunit_net_v2_goal="logtalk_load(lgtunit(xunit_net_v2_report),[reload(skip)])"
+format_ctrf_goal="logtalk_load(lgtunit(ctrf_report),[reload(skip)])"
+format_subunit_v1_goal="logtalk_load(lgtunit(subunit_v1_report),[reload(skip)])"
+format_subunit_v2_goal="logtalk_load(lgtunit(subunit_v2_report),[reload(skip)])"
 format_goal=$format_default_goal
 
 coverage_default_goal="true"
-coverage_xml_goal="logtalk_load(lgtunit(coverage_report))"
-coverage_cobertura_goal="logtalk_load(lgtunit(cobertura_report))"
-coverage_lcov_goal="logtalk_load(lgtunit(lcov_report))"
-coverage_sonar_goal="logtalk_load(lgtunit(sonar_report))"
+coverage_xml_goal="logtalk_load(lgtunit(coverage_report),[reload(skip)])"
+coverage_cobertura_goal="logtalk_load(lgtunit(cobertura_report),[reload(skip)])"
+coverage_lcov_goal="logtalk_load(lgtunit(lcov_report),[reload(skip)])"
+coverage_sonar_goal="logtalk_load(lgtunit(sonar_report),[reload(skip)])"
 coverage_goal=$coverage_default_goal
 
 format_decimal() {
@@ -248,7 +248,7 @@ run_testset_mode() {
 	if [ "$mode" == 'all' ] ; then
 		name="$name.$test_mode"
 	fi
-	report_goal="logtalk_load(lgtunit(automation_report)),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
+	report_goal="logtalk_load(lgtunit(automation_report),[reload(skip)]),set_logtalk_flag(test_results_directory,'$results'),set_logtalk_flag(test_unit_name,'$name')"
 	if [ "$prefix" != "" ] ; then
 		flag_goal="set_logtalk_flag(suppress_path_prefix,'$prefix')"
 	else
