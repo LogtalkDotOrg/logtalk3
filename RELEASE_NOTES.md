@@ -53,6 +53,11 @@ scans the loaded entities only once to find file dependencies. It computes
 the initial dependency counts in one pass and updates all affected counts
 together as it selects each file.
 
+* IMPROVED: Performance of `logtalk_make(check)` when checking for missing
+local predicates and duplicated library aliases. The first check now looks
+up each called predicate by name and arity. The second groups library path
+definitions by alias.
+
 * IMPROVED: Compilation performance when using the `duplicated_clauses(warning)`
 option. The compiler now limits comparisons to clauses of the same predicate
 or grammar rules of the same non-terminal.

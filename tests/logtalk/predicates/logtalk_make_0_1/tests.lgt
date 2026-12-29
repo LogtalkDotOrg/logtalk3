@@ -23,14 +23,24 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:13:0,
+		version is 0:15:0,
 		author is 'Paulo Moura',
-		date is 2026-12-28,
+		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
+	]).
+
+	:- uses(user, [
+		logtalk_library_path/2
 	]).
 
 	:- private(target_action_/1).
 	:- dynamic(target_action_/1).
+
+	:- private(missing_predicates_/1).
+	:- dynamic(missing_predicates_/1).
+
+	:- private(duplicated_library_aliases_/1).
+	:- dynamic(duplicated_library_aliases_/1).
 
 	:- private(circular_references_/1).
 	:- dynamic(circular_references_/1).
@@ -54,6 +64,8 @@
 		% logtalk_make(force) can reload retry_outer and its descendants
 		clean_retry_file('retry_child.lgt'),
 		retractall(target_action_(_)),
+		retractall(missing_predicates_(_)),
+		retractall(duplicated_library_aliases_(_)),
 		retractall(circular_references_(_)).
 
 	% logtalk_make/0 tests
@@ -177,6 +189,34 @@
 		target_action_(Action),
 		Action == check.
 
+	test(logtalk_make_1_check_03, true(Reported == [check_category-q/1, check_object-q/2])) :-
+		^^file_path('local_calls.lgt', Path),
+		logtalk_load(Path, [source_data(on), unknown_predicates(silent)]),
+		logtalk_make(check),
+		missing_predicates_(Predicates),
+		findall(
+			Entity-Predicate,
+			list::member(Predicate-reference(_, Entity, Path, _), Predicates),
+			Reported
+		).
+
+	test(logtalk_make_1_check_04, true(Reported == [make_check_a, make_check_b]), [
+		cleanup((
+			retractall(logtalk_library_path(make_check_a, _)),
+			retractall(logtalk_library_path(make_check_b, _)),
+			retractall(logtalk_library_path(make_check_c, _))
+		))
+	]) :-
+		assertz(logtalk_library_path(make_check_b, './')),
+		assertz(logtalk_library_path(make_check_a, './')),
+		assertz(logtalk_library_path(make_check_c, './')),
+		assertz(logtalk_library_path(make_check_b, '../')),
+		assertz(logtalk_library_path(make_check_a, './')),
+		assertz(logtalk_library_path(make_check_b, './')),
+		logtalk_make(check),
+		duplicated_library_aliases_(Aliases),
+		findall(Alias, (list::member(Alias, Aliases), atom_concat(make_check_, _, Alias)), Reported).
+
 	test(logtalk_make_1_circular_01) :-
 		logtalk_make(circular).
 
@@ -273,13 +313,13 @@
 			current_logtalk_flag(reload, Reload)
 		).
 
-	- test(logtalk_make_1_debug_01) :-
+	test(logtalk_make_1_debug_01, true) :-
 		logtalk_make(debug).
 
-	- test(logtalk_make_1_normal_01) :-
+	test(logtalk_make_1_normal_01, true) :-
 		logtalk_make(normal).
 
-	- test(logtalk_make_1_optimal_01) :-
+	test(logtalk_make_1_optimal_01, true) :-
 		logtalk_make(optimal).
 
 	% auxiliary predicates
@@ -414,6 +454,12 @@
 		File == New.
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).
+	logtalk::message_hook(missing_predicates(Predicates), warning(make), core, _Tokens) :-
+		retractall(missing_predicates_(_)),
+		assertz(missing_predicates_(Predicates)).
+	logtalk::message_hook(duplicated_library_aliases(Aliases), warning(make), core, _Tokens) :-
+		retractall(duplicated_library_aliases_(_)),
+		assertz(duplicated_library_aliases_(Aliases)).
 	logtalk::message_hook(circular_references(References), warning(make), core, _Tokens) :-
 		retractall(circular_references_(_)),
 		assertz(circular_references_(References)).

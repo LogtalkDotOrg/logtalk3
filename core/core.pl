@@ -3170,8 +3170,9 @@ logtalk_make(Target) :-
 	fail.
 '$lgt_logtalk_make'(check) :-
 	'$lgt_print_message'(comment(make), scanning_for_duplicated_library_aliases),
-	findall(Alias, logtalk_library_path(Alias, _), Aliases),
-	setof(Duplicate, Rest^('$lgt_select'(Duplicate, Aliases, Rest), '$lgt_member'(Duplicate, Rest)), Duplicates),
+	findall(Alias, bagof(true, Path^logtalk_library_path(Alias, Path), [_,_| _]), Aliases),
+	Aliases \== [],
+	sort(Aliases, Duplicates),
 	'$lgt_print_message'(warning(make), duplicated_library_aliases(Duplicates)),
 	fail.
 '$lgt_logtalk_make'(check) :-
@@ -3354,12 +3355,15 @@ logtalk_make(Target) :-
 
 '$lgt_missing_predicate'((Functor/Arity)-Reference) :-
 	'$lgt_entity_property_'(Entity, calls(Functor/Arity, _, _, _, Location)),
+	functor(Template, Functor, Arity),
 	(	'$lgt_current_object_'(Entity, _, Dcl, Def, _, _, _, DDcl, DDef, _, Flags) ->
-		\+ '$lgt_object_property_declares'(Entity, Dcl, DDcl, Flags, Functor/Arity, _),
-		\+ '$lgt_object_property_defines'(Entity, Def, DDef, Functor/Arity, Flags, _)
-	;	'$lgt_current_category_'(Entity, _, Dcl, Def, _, Flags),
-		\+ '$lgt_category_property_declares'(Entity, Dcl, Functor/Arity, _),
-		\+ '$lgt_category_property_defines'(Entity, Def, Functor/Arity, Flags, _)
+		\+ call(Dcl, Template, _, _, _),
+		\+ (Flags /\ 128 =:= 128, call(DDcl, Template, _)),
+		\+ call(Def, Template, _, _),
+		\+ call(DDef, Template, _, _)
+	;	'$lgt_current_category_'(Entity, _, Dcl, Def, _, _),
+		\+ call(Dcl, Template, _, _, _, Entity),
+		\+ call(Def, Template, _, _, Entity)
 	),
 	'$lgt_missing_reference'(Entity, Location, Reference).
 
