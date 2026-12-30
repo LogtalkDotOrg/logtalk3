@@ -213,6 +213,10 @@ reload a file loaded with the `reload(skip)` option.
 * FIXED: `logtalk_make(check)` could miss undeclared predicates for
 messages sent to `self` from a complementing category.
 
+* FIXED: `logtalk_make(check)` could report missing predicates for
+messages handled by an inherited `forward/1` predicate, including
+messages sent to `self`.
+
 * FIXED: When loading files using paths containing `.` or `..` directory
 segments, the `logtalk::loaded_file_property/2` predicate could omit a
 `parent/1` property or report a parent path that differed from the one

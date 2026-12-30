@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:20:0,
+		version is 0:21:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -440,6 +440,25 @@
 			Reported
 		).
 
+	test(logtalk_make_1_check_04, true(Reported == [make_check_a, make_check_b]), [
+		setup((
+			assertz(logtalk_library_path(make_check_b, './')),
+			assertz(logtalk_library_path(make_check_a, './')),
+			assertz(logtalk_library_path(make_check_c, './')),
+			assertz(logtalk_library_path(make_check_b, '../')),
+			assertz(logtalk_library_path(make_check_a, './')),
+			assertz(logtalk_library_path(make_check_b, './'))
+		)),
+		cleanup((
+			retractall(logtalk_library_path(make_check_a, _)),
+			retractall(logtalk_library_path(make_check_b, _)),
+			retractall(logtalk_library_path(make_check_c, _))
+		))
+	]) :-
+		logtalk_make(check),
+		duplicated_library_aliases_(Aliases),
+		findall(Alias, (list::member(Alias, Aliases), atom_concat(make_check_, _, Alias)), Reported).
+
 	test(logtalk_make_1_check_05, true(Reported == [(::inspect_component/1)-Line])) :-
 		^^file_path('self_messages.lgt', Path),
 		logtalk_load(Path, [source_data(on)]),
@@ -451,6 +470,19 @@
 			(	missing_predicates_(Predicates),
 				list::member(Predicate-reference(category, check_inspection, Path, Start), Predicates)
 			),
+			Reported
+		).
+
+	test(logtalk_make_1_check_06, true(Reported == [check_source::missing/0])) :-
+		^^file_path('forwarded_messages.lgt', Path),
+		logtalk_load(Path, [source_data(on), unknown_predicates(silent)]),
+		{check_client::read_value(42)},
+		{check_sensor::get_value(42)},
+		logtalk_make(check),
+		missing_predicates_(Predicates),
+		findall(
+			Predicate,
+			list::member(Predicate-reference(object, _, Path, _), Predicates),
 			Reported
 		).
 
@@ -605,25 +637,6 @@
 
 	test(logtalk_make_1_optimal_01, true) :-
 		logtalk_make(optimal).
-
-	% keep this test last as XVM can crash when
-	% enumerating library aliases after retracting the temporary aliases
-	test(logtalk_make_1_check_04, true(Reported == [make_check_a, make_check_b]), [
-		cleanup((
-			retractall(logtalk_library_path(make_check_a, _)),
-			retractall(logtalk_library_path(make_check_b, _)),
-			retractall(logtalk_library_path(make_check_c, _))
-		))
-	]) :-
-		assertz(logtalk_library_path(make_check_b, './')),
-		assertz(logtalk_library_path(make_check_a, './')),
-		assertz(logtalk_library_path(make_check_c, './')),
-		assertz(logtalk_library_path(make_check_b, '../')),
-		assertz(logtalk_library_path(make_check_a, './')),
-		assertz(logtalk_library_path(make_check_b, './')),
-		logtalk_make(check),
-		duplicated_library_aliases_(Aliases),
-		findall(Alias, (list::member(Alias, Aliases), atom_concat(make_check_, _, Alias)), Reported).
 
 	% auxiliary predicates
 

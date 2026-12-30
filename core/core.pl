@@ -3300,10 +3300,13 @@ logtalk_make(Target) :-
 	% the object may only be known at runtime; reject those cases
 	nonvar(Object),
 	% require loaded objects as the missing objects are already listed
-	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
+	'$lgt_current_object_'(Object, _, _, Def, _, _, _, _, _, _, _),
 	% ignore objects that can forward the predicates calls
 	\+ '$lgt_implements_protocol_'(Object, forwarding, _),
+	% ignore declared public predicates
 	\+ '$lgt_current_predicate'(Object, Predicate, Entity, p(p(p)), _),
+	% the object may inherit a message forwarding handler
+	\+ call(Def, forward(_), _, _, _, _),
 	'$lgt_missing_reference'(Entity, Location, Reference).
 
 '$lgt_missing_predicate'((^^Functor/Arity)-Reference) :-
@@ -3344,14 +3347,16 @@ logtalk_make(Target) :-
 	(	Object = Entity
 	;	'$lgt_complemented_object_'(Object, Entity, _, _, _)
 	),
-	(	'$lgt_current_object_'(Object, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
+	(	'$lgt_current_object_'(Object, _, Dcl, Def, _, IDcl, IDef, _, _, _, _) ->
 		\+ call(Dcl, Template, _, _, _, _, _),
 		(	(	'$lgt_instantiates_class_'(Object, _, _)
 			;	'$lgt_specializes_class_'(Object, _, _)
 			) ->
-			\+ call(IDcl, Template, _, _, _, _, _)
+			\+ call(IDcl, Template, _, _, _, _, _),
+			\+ call(IDef, forward(_), _, _, _, _)
 		;	true
-		)
+		),
+		\+ call(Def, forward(_), _, _, _, _)
 	;	'$lgt_current_category_'(Entity, _, Dcl, _, _, _),
 		\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
 		\+ call(Dcl, Template, _, _, _, _)
