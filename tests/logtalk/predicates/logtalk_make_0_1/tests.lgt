@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:23:0,
+		version is 0:24:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -420,6 +420,28 @@
 		^^create_text_file('retry_project.lgt', ':- initialization((logtalk_load([retry_extra, retry_source], [reload(always)]); true)).\n'),
 		retry_without_extra(Loads).
 
+	% the modified view must see the new data included by the model
+	test(logtalk_make_1_all_23, true(Loads == [model, view(updated)]), [
+		cleanup((
+			^^clean_file('include_loader.lgt'), ^^clean_file('include_model.lgt'),
+			^^clean_file('include_view.lgt'), clean_retry_file('values.pl')
+		))
+	]) :-
+		^^create_text_file('include_loader.lgt', ':- initialization(logtalk_load([include_model, include_view])).\n'),
+		^^create_text_file('values.pl', 'version(original).\n'),
+		^^create_text_file('include_model.lgt', [
+			':- object(include_model).\n:- public(version/1).\n:- include(values).\n:- end_object.\n',
+			':- initialization(tests::record_load(model)).\n'
+		]),
+		^^create_text_file('include_view.lgt', ''),
+		logtalk_load(include_loader),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('values.pl', 'version(updated).\n'),
+		^^create_text_file('include_view.lgt', ':- initialization((include_model::version(V), tests::record_load(view(V)))).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
 
@@ -701,6 +723,49 @@
 		complete_object(File),
 		logtalk_make(all),
 		logtalk::loaded_file_property(File, mode(Mode)).
+
+	% a modified file must keep its position when the compilation mode also changes
+	test(logtalk_make_1_normal_04, true(Loads == [model, view]), [
+		setup((current_logtalk_flag(optimize, Optimize), current_logtalk_flag(debug, Debug))),
+		cleanup((
+			set_logtalk_flag(optimize, Optimize),
+			set_logtalk_flag(debug, Debug),
+			^^clean_file('mode_project.lgt'), ^^clean_file('mode_model.lgt'), clean_retry_file('mode_view.lgt')
+		))
+	]) :-
+		^^create_text_file('mode_project.lgt', ':- initialization(logtalk_load([mode_model, mode_view])).\n'),
+		^^create_text_file('mode_model.lgt', ':- initialization(tests::record_load(model)).\n'),
+		^^create_text_file('mode_view.lgt', ''),
+		set_logtalk_flag(optimize, on),
+		logtalk_load(mode_project),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('mode_view.lgt', ':- initialization(tests::record_load(view)).\n'),
+		logtalk_make(normal),
+		retry_log(Loads).
+
+	% changing the mode after a partial reload must preserve the order specified by a skipped loader
+	test(logtalk_make_1_normal_05, true(Loads == [first, middle, last]), [
+		setup((current_logtalk_flag(optimize, Optimize), current_logtalk_flag(debug, Debug))),
+		cleanup((
+			set_logtalk_flag(optimize, Optimize),
+			set_logtalk_flag(debug, Debug),
+			^^clean_file('mode_order.lgt'), ^^clean_file('mode_first.lgt'),
+			^^clean_file('mode_middle.lgt'), clean_retry_file('mode_last.lgt')
+		))
+	]) :-
+		^^create_text_file('mode_order.lgt', ':- initialization(logtalk_load([mode_first, mode_middle, mode_last])).\n'),
+		^^create_text_file('mode_first.lgt', ':- initialization(tests::record_load(first)).\n'),
+		^^create_text_file('mode_middle.lgt', ':- initialization(tests::record_load(middle)).\n'),
+		^^create_text_file('mode_last.lgt', ':- initialization(tests::record_load(last)).\n'),
+		set_logtalk_flag(optimize, on),
+		logtalk_load(mode_order, [reload(skip)]),
+		retry_log(_),
+		logtalk_load(mode_middle, [reload(always)]),
+		retry_log(Partial),
+		^^assertion(Partial == [middle]),
+		logtalk_make(normal),
+		retry_log(Loads).
 
 	test(logtalk_make_1_optimal_01, true) :-
 		logtalk_make(optimal).

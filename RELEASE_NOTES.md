@@ -33,10 +33,13 @@ dependencies involving four distinct objects, with the call site for each
 step in the cycle. When calls form a cycle in both directions, it reports
 each direction separately.
 
-* CHANGED: `logtalk_make` and `logtalk_make(all)` now reload modified source
-files in the order specified by their loaders. Previously, a topological
-sort based on the dependencies of the last loaded versions of the files
-could override that order.
+* CHANGED: `logtalk_make` and `logtalk_make(all)` now reload source files
+in the order specified by their loaders, whether a source file, an included
+file, or the compilation mode has changed. The `debug`, `normal`, and
+`optimal` targets also follow this order. Previously, a topological sort
+based on the dependencies of the last loaded versions of the files could
+override that order, possibly hiding compilation warnings when loading the
+files from scratch using the application loader files.
 
 * IMPROVED: Reduced the cost of cleaning up compilation artifacts. A full
 entity cleanup now clears shared compiler tables only once. File cleanup

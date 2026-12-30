@@ -3020,79 +3020,42 @@ logtalk_make(Target) :-
 	'$lgt_file_exists'(Path),
 	logtalk_load(Path, Flags),
 	fail.
-% reload modified files without running the initialization goals of unchanged loaders
+% reload files in the order specified by their loaders regardless of
+% whether the source file, an included file, or the compilation mode changed
 '$lgt_logtalk_make'(all) :-
 	findall(
-		file(Path, Basename, Directory, TimeStamp),
-		(	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+		Basename-Directory,
+		(	'$lgt_included_file_'(Included, _, Basename, Directory, IncludedTimeStamp),
+			'$lgt_file_exists'(Included),
+			'$lgt_file_modification_time'(Included, CurrentTimeStamp),
+			IncludedTimeStamp @< CurrentTimeStamp
+		),
+		MainFiles
+	),
+	findall(
+		file(Path, Basename, Directory, Mode-TimeStamp),
+		(	'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, _, _, LoadingTimeStamp),
 			\+ '$lgt_file_reload_flag'(Flags, skip),
 			atom_concat(Directory, Basename, Path),
 			'$lgt_file_exists'(Path),
-			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
-			TimeStamp @< CurrentTimeStamp,
-			\+ '$lgt_failed_file_'(Path, _)
+			\+ '$lgt_failed_file_'(Path, _),
+			(	'$lgt_member'(Basename-Directory, MainFiles) ->
+				'$lgt_force_file_reload'(Basename, Directory, TimeStamp)
+			;	'$lgt_changed_compilation_mode'(Mode, Flags) ->
+				TimeStamp = LoadingTimeStamp
+			;	'$lgt_file_modification_time'(Path, CurrentTimeStamp),
+				LoadingTimeStamp @< CurrentTimeStamp,
+				TimeStamp = LoadingTimeStamp
+			)
 		),
 		Files
 	),
-	'$lgt_modified_file'(Files, file(Path, Basename, Directory, TimeStamp)),
-	% a modified loader may have already reloaded this file with different options
-	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+	'$lgt_modified_file'(Files, file(Path, Basename, Directory, Mode-TimeStamp)),
+	% a loader may have already reloaded this file with different options
+	'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, _, _, TimeStamp),
 	\+ '$lgt_failed_file_'(Path, _),
 	% don't load a file that its loader didn't reach due to a compilation error
 	\+ ('$lgt_parent_file_'(Path, Parent, _), '$lgt_failed_file_'(Parent, _)),
-	logtalk_load(Path, Flags),
-	fail.
-% recompile each main file only once even if several of its included files changed
-'$lgt_logtalk_make'(all) :-
-	findall(
-		MainBasename-MainDirectory,
-		(	'$lgt_included_file_'(Path, _, MainBasename, MainDirectory, LoadingTimeStamp),
-			'$lgt_file_exists'(Path),
-			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
-			LoadingTimeStamp @< CurrentTimeStamp
-		),
-		Files
-	),
-	Files \== [],
-	% enumerate the affected main files in loading order to avoid compilation warnings
-	'$lgt_loaded_file_'(MainBasename, MainDirectory, _, Flags, _, ObjectFile, _),
-	'$lgt_memberchk'(MainBasename-MainDirectory, Files),
-	\+ '$lgt_file_reload_flag'(Flags, skip),
-	atom_concat(MainDirectory, MainBasename, MainPath),
-	\+ '$lgt_failed_file_'(MainPath, _),
-	'$lgt_file_exists'(MainPath),
-	% mark the main file as failed to force reloading it when an included file changes
-	assertz('$lgt_failed_file_'(MainPath, Flags)),
-	% ensure that the main file is recompiled so that it
-	% includes the contents of the modified include file
-	(	'$lgt_file_exists'(ObjectFile) ->
-		'$lgt_delete_file'(ObjectFile)
-	;	true
-	),
-	logtalk_load(MainPath, Flags),
-	fail.
-% recompilation due to a change to the compilation mode (e.g., from "normal" to "debug")
-'$lgt_logtalk_make'(all) :-
-	% find all files impacted by a change to compilation mode (this excludes all files
-	% that are compiled with an explicit compilation mode set using the corresponding
-	% compiler option)
-	findall(
-		Path-Flags,
-		(	'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, _, _, _),
-			'$lgt_changed_compilation_mode'(Mode, Flags),
-			\+ '$lgt_file_reload_flag'(Flags, skip),
-			atom_concat(Directory, Basename, Path)
-		),
-		Files
-	),
-	% filter files that will be reloaded by a parent file that will also be reloaded
-	'$lgt_member'(Path-Flags, Files),
-	\+ (
-		'$lgt_parent_file_'(Path, Parent, _),
-		'$lgt_member'(Parent-_, Files)
-	),
-	\+ '$lgt_failed_file_'(Path, _),
-	'$lgt_file_exists'(Path),
 	logtalk_load(Path, Flags),
 	fail.
 '$lgt_logtalk_make'(all) :-
@@ -3102,10 +3065,7 @@ logtalk_make(Target) :-
 	'$lgt_print_message'(comment(make), reload_all_files),
 	findall(
 		file(Path, Basename, Directory, DecrementedTimeStamp),
-		(	retract('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, TimeStamp)),
-			% pretend that original source file is newer
-			'$lgt_decrement_file_time_stamp'(TimeStamp, DecrementedTimeStamp),
-			assertz('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, DecrementedTimeStamp)),
+		(	'$lgt_force_file_reload'(Basename, Directory, DecrementedTimeStamp),
 			atom_concat(Directory, Basename, Path)
 		),
 		Files
@@ -3624,6 +3584,15 @@ logtalk_make(Target) :-
 '$lgt_file_referenced_entity'(Protocol, Other) :-
 	'$lgt_current_protocol_'(Protocol, _, _, _, _),
 	'$lgt_extends_protocol_'(Protocol, Other, _).
+
+
+% make the source file appear modified so that even a request from its
+% loader will reload it; the original time stamp is restored on reloading
+
+'$lgt_force_file_reload'(Basename, Directory, DecrementedTimeStamp) :-
+	retract('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, TimeStamp)),
+	'$lgt_decrement_file_time_stamp'(TimeStamp, DecrementedTimeStamp),
+	assertz('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, DecrementedTimeStamp)).
 
 
 % with the exception of GNU Prolog, which represents a file modification time
