@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:25:0,
+		version is 0:26:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -441,6 +441,27 @@
 		^^create_text_file('include_view.lgt', ':- initialization((include_model::version(V), tests::record_load(view(V)))).\n'),
 		logtalk_make(all),
 		retry_log(Loads).
+
+	% removing the last include/1 directive must also remove the dependency on the included file
+	test(logtalk_make_1_all_24, true, [
+		cleanup((^^clean_file('include_main.lgt'), clean_retry_file('include_data.pl')))
+	]) :-
+		^^file_path('include_main.lgt', Main),
+		^^create_text_file('include_data.pl', 'value(1).\n'),
+		^^create_text_file('include_main.lgt', ':- object(include_main).\n:- include(include_data).\n:- end_object.\n'),
+		logtalk_load(Main),
+		^^assertion(logtalk::loaded_file_property(Main, includes(_))),
+		os::sleep(2),
+		^^create_text_file('include_main.lgt', [
+			':- object(include_main).\nvalue(1).\n:- end_object.\n',
+			':- initialization(tests::record_load(main)).\n'
+		]),
+		logtalk_make(all),
+		^^create_text_file('include_data.pl', 'value(2).\n'),
+		logtalk_make(all),
+		retry_log(Loads),
+		^^assertion(Loads == [main]),
+		^^assertion(\+ logtalk::loaded_file_property(Main, includes(_))).
 
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).

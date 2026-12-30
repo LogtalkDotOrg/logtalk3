@@ -7489,10 +7489,10 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% clean all runtime clauses as an initialization goal in the intermediate Prolog file
 	% that is loaded next may create dynamic entities
 	'$lgt_clean_pp_runtime_clauses',
-	% workaround mishandling of predicates that are both multifile and dynamic by some
-	% backends such as ECLiPSe and Trealla Prolog that don't keep track of the predicate
-	% clauses origin and thus don't remove them when resconsulting a file
+	% some backends such as ECLiPSe, GNU Prolog, and Trealla Prolog may retain
+	% old clauses for multifile dynamic predicates when reconsulting a file
 	retractall('$lgt_loaded_file_'(Basename, Directory, _, _, _, _, _)),
+	retractall('$lgt_included_file_'(_, _, Basename, Directory, _)),
 	% load the generated intermediate Prolog file but cope with unexpected error or failure
 	(	(	catch('$lgt_load_prolog_code'(ObjectFile, SourceFile, Options), Error, true) ->
 			(	var(Error) ->

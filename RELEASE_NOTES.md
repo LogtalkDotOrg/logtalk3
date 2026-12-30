@@ -217,6 +217,11 @@ file and run its initialization goals more than once. Changes to included
 files could also trigger a second compilation attempt after a failure or
 reload a file loaded with the `reload(skip)` option.
 
+* FIXED: With some backends, reloading a source file after removing its last
+`include/1` directive could leave obsolete `includes/1` and `includes/2
+file properties. Modifying the formerly included file would then cause
+`logtalk_make` and `logtalk_make(all)` to reload the source file unnecessarily.
+
 * FIXED: `logtalk_make(check)` could miss undeclared predicates for
 messages sent to `self` from a complementing category.
 
