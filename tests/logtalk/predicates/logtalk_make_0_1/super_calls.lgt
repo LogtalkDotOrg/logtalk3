@@ -49,3 +49,42 @@
 		^^reset.
 
 :- end_category.
+
+
+:- object(check_child,
+	extends(check_parent)).
+
+	:- public(clear/0).
+	clear :-
+		^^clear.
+
+:- end_object.
+
+
+:- object(check_class,
+	instantiates(check_class)).
+:- end_object.
+
+
+:- object(check_subclass,
+	specializes(check_class)).
+
+	:- public(clear/0).
+	clear :-
+		^^clear.
+
+:- end_object.
+
+
+:- category(check_base_category).
+:- end_category.
+
+
+:- category(check_subcategory,
+	extends(check_base_category)).
+
+	:- public(clear/0).
+	clear :-
+		^^clear.
+
+:- end_category.

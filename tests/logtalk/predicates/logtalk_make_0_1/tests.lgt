@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:24:0,
+		version is 0:25:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -542,6 +542,18 @@
 			(	missing_predicates_(Predicates),
 				list::member(Predicate-reference(category, check_patch, Path, Start), Predicates)
 			),
+			Reported
+		).
+
+	% a local declaration cannot satisfy a super call
+	test(logtalk_make_1_check_09, true(Reported == [check_subcategory, check_child, check_subclass])) :-
+		^^file_path('super_calls.lgt', Path),
+		logtalk_load(Path, [source_data(on)]),
+		logtalk_make(check),
+		missing_predicates_(Predicates),
+		findall(
+			Entity,
+			list::member((^^clear/0)-reference(_, Entity, Path, _), Predicates),
 			Reported
 		).
 

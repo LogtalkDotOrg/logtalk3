@@ -226,6 +226,10 @@ super calls (`(^^)/1`) in complementing categories.
 * FIXED: `logtalk_make(check)` could miss undeclared predicates in
 super calls from complementing categories.
 
+* FIXED: `logtalk_make(check)` could miss invalid super calls when the
+called predicate was declared only in the object or category making
+the call.
+
 * FIXED: `logtalk_make(check)` could report missing predicates for
 messages handled by an inherited `forward/1` predicate, including
 messages sent to `self`.

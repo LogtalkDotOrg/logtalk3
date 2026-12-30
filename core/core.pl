@@ -3281,19 +3281,22 @@ logtalk_make(Target) :-
 	(	Object = Entity
 	;	'$lgt_complemented_object_'(Object, Entity, _, _, _)
 	),
+	% a local declaration suffices for a message sent to self but not for a super
+	% call which requires an inherited declaration (i.e., the declaration container
+	% must not be the entity making the supper call)
 	(	'$lgt_current_object_'(Object, _, Dcl, Def, _, IDcl, IDef, _, _, _, _) ->
-		\+ call(Dcl, Template, _, _, _, _, _),
+		\+ (call(Dcl, Template, _, _, _, _, TCtn), (Predicate = ::_; TCtn \= Object)),
 		(	(	'$lgt_instantiates_class_'(Object, _, _)
 			;	'$lgt_specializes_class_'(Object, _, _)
 			) ->
-			\+ call(IDcl, Template, _, _, _, _, _),
+			\+ (call(IDcl, Template, _, _, _, _, ITCtn), (Predicate = ::_; ITCtn \= Object)),
 			\+ (Predicate = ::_, call(IDef, forward(_), _, _, _, _))
 		;	true
 		),
 		\+ (Predicate = ::_, call(Def, forward(_), _, _, _, _))
 	;	'$lgt_current_category_'(Entity, _, Dcl, _, _, _),
 		\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
-		\+ call(Dcl, Template, _, _, _, _)
+		\+ (call(Dcl, Template, _, _, _, DclCtn), (Predicate = ::_; DclCtn \= Entity))
 	),
 	'$lgt_missing_reference'(Entity, Location, Reference).
 
