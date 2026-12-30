@@ -210,6 +210,9 @@ file and run its initialization goals more than once. Changes to included
 files could also trigger a second compilation attempt after a failure or
 reload a file loaded with the `reload(skip)` option.
 
+* FIXED: `logtalk_make(check)` could miss undeclared predicates for
+messages sent to `self` from a complementing category.
+
 * FIXED: When loading files using paths containing `.` or `..` directory
 segments, the `logtalk::loaded_file_property/2` predicate could omit a
 `parent/1` property or report a parent path that differed from the one

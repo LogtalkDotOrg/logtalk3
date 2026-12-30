@@ -3339,30 +3339,22 @@ logtalk_make(Target) :-
 '$lgt_missing_predicate'((::Functor/Arity)-Reference) :-
 	'$lgt_entity_property_'(Entity, calls(::Functor/Arity, _, _, _, Location)),
 	functor(Template, Functor, Arity),
-	(	'$lgt_current_object_'(Entity, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
-		(	\+ '$lgt_instantiates_class_'(Entity, _, _),
-			\+ '$lgt_specializes_class_'(Entity, _, _) ->
-			% prototype
-			\+ call(Dcl, Template, _, _, _, _, _)
-		;	% instance and/or class
-			\+ call(Dcl, Template, _, _, _, _, _),
+	% check messages sent to self in the enclosing object or category
+	% or, for a complementing category, in each complemented object
+	(	Object = Entity
+	;	'$lgt_complemented_object_'(Object, Entity, _, _, _)
+	),
+	(	'$lgt_current_object_'(Object, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
+		\+ call(Dcl, Template, _, _, _, _, _),
+		(	(	'$lgt_instantiates_class_'(Object, _, _)
+			;	'$lgt_specializes_class_'(Object, _, _)
+			) ->
 			\+ call(IDcl, Template, _, _, _, _, _)
+		;	true
 		)
 	;	'$lgt_current_category_'(Entity, _, Dcl, _, _, _),
-		(	'$lgt_complemented_object_'(Object, Entity, _, _, _),
-			'$lgt_entity_property_'(Object, calls(::Functor/Arity, _, _, _, Location)),
-			'$lgt_current_object_'(Object, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
-			(	\+ '$lgt_instantiates_class_'(Object, _, _),
-				\+ '$lgt_specializes_class_'(Object, _, _) ->
-				% prototype
-				\+ call(Dcl, Template, _, _, _, _, _)
-			;	% instance and/or class
-				\+ call(Dcl, Template, _, _, _, _, _),
-				\+ call(IDcl, Template, _, _, _, _, _)
-			)
-		;	\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
-			\+ call(Dcl, Template, _, _, _, _)
-		)
+		\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
+		\+ call(Dcl, Template, _, _, _, _)
 	),
 	'$lgt_missing_reference'(Entity, Location, Reference).
 
