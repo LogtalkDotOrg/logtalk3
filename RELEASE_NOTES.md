@@ -213,6 +213,12 @@ reload a file loaded with the `reload(skip)` option.
 * FIXED: `logtalk_make(check)` could miss undeclared predicates for
 messages sent to `self` from a complementing category.
 
+* FIXED: The compiler failed to generate `calls/2` properties for
+super calls (`(^^)/1`) in complementing categories.
+
+* FIXED: `logtalk_make(check)` could miss undeclared predicates in
+super calls from complementing categories.
+
 * FIXED: `logtalk_make(check)` could report missing predicates for
 messages handled by an inherited `forward/1` predicate, including
 messages sent to `self`.

@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:21:0,
+		version is 0:22:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -483,6 +483,33 @@
 		findall(
 			Predicate,
 			list::member(Predicate-reference(object, _, Path, _), Predicates),
+			Reported
+		).
+
+	test(logtalk_make_1_check_07, true(Callers == [init/0])) :-
+		logtalk_load(super_calls, [source_data(on)]),
+		{check_proto::init},
+		findall(
+			Caller,
+			(	category_property(check_patch, calls(^^init/0, Properties)),
+				list::member(caller(Caller), Properties)
+			),
+			Callers
+		).
+
+	test(logtalk_make_1_check_08, true(Reported == [(^^reset/0)-Line])) :-
+		^^file_path('super_calls.lgt', Path),
+		logtalk_load(Path, [source_data(on)]),
+		% the object can forward the reset message but not the super call
+		{check_proto::reset},
+		category_property(check_patch, defines(restart/0, Properties)),
+		list::member(line_count(Line), Properties),
+		logtalk_make(check),
+		findall(
+			Predicate-Start,
+			(	missing_predicates_(Predicates),
+				list::member(Predicate-reference(category, check_patch, Path, Start), Predicates)
+			),
 			Reported
 		).
 

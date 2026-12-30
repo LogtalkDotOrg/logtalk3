@@ -3309,40 +3309,13 @@ logtalk_make(Target) :-
 	\+ call(Def, forward(_), _, _, _, _),
 	'$lgt_missing_reference'(Entity, Location, Reference).
 
-'$lgt_missing_predicate'((^^Functor/Arity)-Reference) :-
-	'$lgt_entity_property_'(Entity, calls(^^Functor/Arity, _, _, _, Location)),
-	functor(Template, Functor, Arity),
-	(	'$lgt_current_object_'(Entity, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
-		(	\+ '$lgt_instantiates_class_'(Entity, _, _),
-			\+ '$lgt_specializes_class_'(Entity, _, _) ->
-			% prototype
-			\+ call(Dcl, Template, _, _, _, _, _)
-		;	% instance and/or class
-			\+ call(Dcl, Template, _, _, _, _, _),
-			\+ call(IDcl, Template, _, _, _, _, _)
-		)
-	;	'$lgt_current_category_'(Entity, _, Dcl, _, _, _),
-		(	'$lgt_complemented_object_'(Object, Entity, _, _, _),
-			'$lgt_entity_property_'(Object, calls(::Functor/Arity, _, _, _, Location)),
-			'$lgt_current_object_'(Object, _, Dcl, _, _, IDcl, _, _, _, _, _) ->
-			(	\+ '$lgt_instantiates_class_'(Object, _, _),
-				\+ '$lgt_specializes_class_'(Object, _, _) ->
-				% prototype
-				\+ call(Dcl, Template, _, _, _, _, _)
-			;	% instance and/or class
-				\+ call(Dcl, Template, _, _, _, _, _),
-				\+ call(IDcl, Template, _, _, _, _, _)
-			)
-		;	\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
-			\+ call(Dcl, Template, _, _, _, _)
-		)
+'$lgt_missing_predicate'(Predicate-Reference) :-
+	(	Predicate = ^^Functor/Arity
+	;	Predicate = ::Functor/Arity
 	),
-	'$lgt_missing_reference'(Entity, Location, Reference).
-
-'$lgt_missing_predicate'((::Functor/Arity)-Reference) :-
-	'$lgt_entity_property_'(Entity, calls(::Functor/Arity, _, _, _, Location)),
+	'$lgt_entity_property_'(Entity, calls(Predicate, _, _, _, Location)),
 	functor(Template, Functor, Arity),
-	% check messages sent to self in the enclosing object or category
+	% check super calls and messages sent to self in the enclosing object or category
 	% or, for a complementing category, in each complemented object
 	(	Object = Entity
 	;	'$lgt_complemented_object_'(Object, Entity, _, _, _)
@@ -3353,10 +3326,10 @@ logtalk_make(Target) :-
 			;	'$lgt_specializes_class_'(Object, _, _)
 			) ->
 			\+ call(IDcl, Template, _, _, _, _, _),
-			\+ call(IDef, forward(_), _, _, _, _)
+			\+ (Predicate = ::_, call(IDef, forward(_), _, _, _, _))
 		;	true
 		),
-		\+ call(Def, forward(_), _, _, _, _)
+		\+ (Predicate = ::_, call(Def, forward(_), _, _, _, _))
 	;	'$lgt_current_category_'(Entity, _, Dcl, _, _, _),
 		\+ '$lgt_complemented_object_'(_, Entity, _, _, _),
 		\+ call(Dcl, Template, _, _, _, _)
@@ -20028,7 +20001,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% super calls from predicates defined in complementing categories
 	% lookup inherited definitions in the complemented object ancestors
 	!,
-	'$lgt_comp_ctx_exec_ctx'(Ctx, ExCtx),
+	'$lgt_comp_ctx'(Ctx, Head, _, _, _, _, _, _, _, _, ExCtx, Mode, _, _, _),
 	(	var(Pred) ->
 		TPred = (
 			'$lgt_current_object_'(Obj, _, _, _, Super, _, _, _, _, _, _),
@@ -20038,7 +20011,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 		TPred = (
 			'$lgt_current_object_'(Obj, _, _, _, Super, _, _, _, _, _, _),
 			'$lgt_obj_super_call_'(Super, Pred, ExCtx)
-		)
+		),
+		functor(Pred, Functor, Arity),
+		'$lgt_remember_called_super_predicate'(Mode, Functor/Arity, Head)
 	;	throw(type_error(callable, Pred))
 	).
 
