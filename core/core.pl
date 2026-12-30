@@ -2727,6 +2727,18 @@ logtalk_compile(Files, Flags) :-
 	throw(error(type_error(list, Flags), _)).
 
 
+
+'$lgt_default_directory'(Ctx, Directory) :-
+	(	'$lgt_comp_ctx_mode'(Ctx, runtime) ->
+		% resolve relative paths when the goal is called as the working directory
+		% may have changed since the clause was asserted; note that an explicit
+		% relative_to/1 option is handled by '$lgt_base_directory'/3 at execution
+		% time as the options may still be unbound when compiling the goal
+		Directory = '.'
+	;	'$lgt_pp_file_paths_flags_'(_, Directory, _, _, _)
+	).
+
+
 '$lgt_base_directory'(Flags, DefaultDirectory, BaseDirectory) :-
 	(	'$lgt_member'(relative_to(BaseDirectory), Flags) ->
 		true
@@ -15000,28 +15012,28 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_body'(logtalk_compile(Files), _, TPred, DPred, Ctx) :-
 	!,
 	'$lgt_comp_ctx_exec_ctx'(Ctx, ExCtx),
-	'$lgt_pp_file_paths_flags_'(_, Directory, _, _, _),
+	'$lgt_default_directory'(Ctx, Directory),
 	TPred = '$lgt_logtalk_compile'(Files, Directory, ExCtx),
 	DPred = '$lgt_debug'(goal(logtalk_compile(Files), TPred), ExCtx).
 
 '$lgt_compile_body'(logtalk_compile(Files, Flags), _, TPred, DPred, Ctx) :-
 	!,
 	'$lgt_comp_ctx_exec_ctx'(Ctx, ExCtx),
-	'$lgt_pp_file_paths_flags_'(_, Directory, _, _, _),
+	'$lgt_default_directory'(Ctx, Directory),
 	TPred = '$lgt_logtalk_compile'(Files, Flags, Directory, ExCtx),
 	DPred = '$lgt_debug'(goal(logtalk_compile(Files, Flags), TPred), ExCtx).
 
 '$lgt_compile_body'(logtalk_load(Files), _, TPred, DPred, Ctx) :-
 	!,
 	'$lgt_comp_ctx_exec_ctx'(Ctx, ExCtx),
-	'$lgt_pp_file_paths_flags_'(_, Directory, _, _, _),
+	'$lgt_default_directory'(Ctx, Directory),
 	TPred = '$lgt_logtalk_load'(Files, Directory, ExCtx),
 	DPred = '$lgt_debug'(goal(logtalk_load(Files), TPred), ExCtx).
 
 '$lgt_compile_body'(logtalk_load(Files, Flags), _, TPred, DPred, Ctx) :-
 	!,
 	'$lgt_comp_ctx_exec_ctx'(Ctx, ExCtx),
-	'$lgt_pp_file_paths_flags_'(_, Directory, _, _, _),
+	'$lgt_default_directory'(Ctx, Directory),
 	TPred = '$lgt_logtalk_load'(Files, Flags, Directory, ExCtx),
 	DPred = '$lgt_debug'(goal(logtalk_load(Files, Flags), TPred), ExCtx).
 

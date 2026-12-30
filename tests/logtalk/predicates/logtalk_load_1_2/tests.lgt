@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:9:0,
+		version is 1:10:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
@@ -115,6 +115,21 @@
 		^^file_path('parent.lgt', Parent),
 		^^file_path('a2.logtalk', File),
 		logtalk_load('sub/loader').
+
+	succeeds(logtalk_load_1_24) :-
+		^^file_path('a1.lgt', File),
+		Goal = logtalk_load(File),
+		call(Goal).
+
+	test(logtalk_load_1_25, true(logtalk::loaded_file(File)), [
+		setup((os::working_directory(Previous), create_object(Object, [], [public(run/0), dynamic(run/0)], []))),
+		cleanup((os::change_directory(Previous), abolish_object(Object)))
+	]) :-
+		^^file_path(sub, Directory),
+		^^file_path('sub/a1.lgt', File),
+		Object::assertz((run :- logtalk_load(a1))),
+		os::change_directory(Directory),
+		Object::run.
 
 	% logtalk_load/2
 
@@ -294,6 +309,14 @@
 		object_property(tests, file(_, Directory)),
 		os::change_directory(Directory),
 		logtalk_load(Loader, [reload(always)]).
+
+	test(logtalk_load_2_37, true(Flags == Options)) :-
+		^^file_path(sub, Directory),
+		^^file_path('sub/a1.lgt', File),
+		Options = [relative_to(Directory), optimize(on), reload(always)],
+		Goal = logtalk_load(a1, Options),
+		call(Goal),
+		logtalk::loaded_file_property(File, flags(Flags)).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).

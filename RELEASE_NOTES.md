@@ -251,6 +251,11 @@ object `default_print_message_token/4` internal predicate.
 the file stream open. The runtime now closes the stream before rethrowing
 the exception.
 
+* FIXED: Possible silent failure of the `logtalk_compile/1-2` and
+`logtalk_load/1-2` goals when compiled at runtime, even when using absolute
+file paths. When a `relative_to/1` option is not passed, these goals now
+resolve relative paths using the working directory at the time of the call.
+
 * FIXED: When two files had the same name, the `logtalk_compile/2` and
 `logtalk_load/2` predicates could select the file in the caller's directory
 ignoring a directory explicitly specified using the `relative_to/1` option.

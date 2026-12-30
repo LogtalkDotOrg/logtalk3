@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_compile/1-2 built-in predicates.'
@@ -99,6 +99,11 @@
 		^^file_path('relative/a3.pl', Expected),
 		logtalk_compile('relative/include_file'),
 		retract(included_(Path)).
+
+	succeeds(logtalk_compile_1_22) :-
+		^^file_path('a1.lgt', File),
+		Goal = logtalk_compile(File),
+		call(Goal).
 
 	% logtalk_compile/2
 
@@ -199,6 +204,22 @@
 		^^file_path('relative/a3.pl', Expected),
 		logtalk_load(build, [reload(always)]),
 		retract(compiled_(Path)).
+
+	test(logtalk_compile_2_31, true(Path == Expected)) :-
+		^^file_path(relative, Directory),
+		^^file_path('relative/a3.pl', Expected),
+		Goal = logtalk_compile(a3, [relative_to(Directory), clean(on)]),
+		call(Goal),
+		retract(compiled_(Path)).
+
+	test(logtalk_compile_2_32, true(Flags == Options), [
+		setup(create_object(Object, [], [public(run/1)], [(run(Opts) :- logtalk_compile(relative_source, Opts))])),
+		cleanup(abolish_object(Object))
+	]) :-
+		^^file_path(relative, Directory),
+		Options = [relative_to(Directory), clean(on)],
+		Object::run(Options),
+		retract(compilation_(_, Flags)).
 
 	:- private(compiled_/1).
 	:- dynamic(compiled_/1).
