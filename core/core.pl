@@ -3644,6 +3644,7 @@ logtalk_make(Target) :-
 	'$lgt_current_category_'(Category, _, _, _, _, _),
 	(	'$lgt_implements_protocol_'(Category, Other, _)
 	;	'$lgt_extends_category_'(Category, Other, _)
+	;	'$lgt_complemented_object_'(Other, Category, _, _, _)
 	;	'$lgt_entity_property_'(Category, calls(Other::_, _, _, _, _)),
 		nonvar(Other)
 	;	'$lgt_predicate_property_'(Category, _, clauses_rules_location_to(_, _, _, Other)),

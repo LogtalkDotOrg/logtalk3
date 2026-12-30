@@ -21,6 +21,8 @@
 
 :- object(sort_e).
 
+	:- set_logtalk_flag(complements, restrict).
+
 	:- public(contributor/1).
 	:- multifile(contributor/1).
 

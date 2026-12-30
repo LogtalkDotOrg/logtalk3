@@ -217,6 +217,10 @@ messages sent to `self` from a complementing category.
 messages handled by an inherited `forward/1` predicate, including
 messages sent to `self`.
 
+* FIXED: The `logtalk::loaded_files_topological_sort/1-2` predicates
+could place the file defining a complementing category before the file
+defining the object it complements.
+
 * FIXED: When loading files using paths containing `.` or `..` directory
 segments, the `logtalk::loaded_file_property/2` predicate could omit a
 `parent/1` property or report a parent path that differed from the one

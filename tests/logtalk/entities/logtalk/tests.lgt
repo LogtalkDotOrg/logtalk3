@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:17:0,
+		version is 1:18:0,
 		author is 'Paulo Moura',
-		date is 2026-12-29,
+		date is 2026-12-30,
 		comment is 'Unit tests for the "logtalk" built-in object.'
 	]).
 
@@ -150,6 +150,11 @@
 	succeeds(logtalk_20) :-
 		logtalk::loaded_files_topological_sort(_TopSorted).
 
+	test(logtalk_42, true(list::subsequence(Sorted, [E, AddOn], _))) :-
+		object_property(sort_e, file(E)),
+		category_property(sort_add_on, file(AddOn)),
+		logtalk::loaded_files_topological_sort(Sorted).
+
 	% loaded_files_topological_sort/2 tests
 
 	succeeds(logtalk_21) :-
@@ -195,6 +200,12 @@
 		object_property(sort_e, file(E)),
 		% A and D both contribute clauses to multifile predicates declared in E
 		logtalk::loaded_files_topological_sort([A, D, E], Sorted).
+
+	test(logtalk_43, true((Sorted1 == [E, AddOn], Sorted2 == Sorted1))) :-
+		object_property(sort_e, file(E)),
+		category_property(sort_add_on, file(AddOn)),
+		logtalk::loaded_files_topological_sort([AddOn, E], Sorted1),
+		logtalk::loaded_files_topological_sort([E, AddOn], Sorted2).
 
 	% expand_library_path/2 tests
 
