@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:22:0,
+		version is 0:23:0,
 		author is 'Paulo Moura',
 		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -410,6 +410,16 @@
 		logtalk_make(all),
 		retry_log(Loads).
 
+	% the revised loader drops a file it never reached during the failed reload
+	test(logtalk_make_1_all_21, true(Loads == [error, retried]), [cleanup(clean_retry_project)]) :-
+		^^create_text_file('retry_project.lgt', ':- initialization((logtalk_load([retry_source, retry_extra], [reload(always)]); true)).\n'),
+		retry_without_extra(Loads).
+
+	% the revised loader drops a file it already loaded before the compilation error
+	test(logtalk_make_1_all_22, true(Loads == [extra, error, retried]), [cleanup(clean_retry_project)]) :-
+		^^create_text_file('retry_project.lgt', ':- initialization((logtalk_load([retry_extra, retry_source], [reload(always)]); true)).\n'),
+		retry_without_extra(Loads).
+
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
 
@@ -609,6 +619,36 @@
 			current_logtalk_flag(reload, Reload)
 		).
 
+	% process the revised loader first even if the child was loaded before it
+	test(logtalk_make_1_force_03, true(Loads == [loader, modified]), [
+		cleanup((^^clean_file('force_loader.lgt'), clean_retry_file('force_child.lgt')))
+	]) :-
+		^^create_text_file('force_loader.lgt', ':- initialization(logtalk_load(force_child)).\n'),
+		^^create_text_file('force_child.lgt', ''),
+		logtalk_load([force_child, force_loader]),
+		os::sleep(2),
+		^^create_text_file('force_loader.lgt', ':- initialization(tests::record_load(loader)).\n'),
+		^^create_text_file('force_child.lgt', ':- initialization(tests::record_load(modified)).\n'),
+		logtalk_make(force),
+		retry_log(Loads).
+
+	% an unchanged file must still be reloaded after its loader drops it
+	test(logtalk_make_1_force_04, true, [
+		cleanup((^^clean_file('force_parent.lgt'), clean_retry_file('force_unchanged.lgt')))
+	]) :-
+		^^file_path('force_unchanged.lgt', Child),
+		^^create_text_file('force_parent.lgt', ':- initialization(logtalk_load(force_unchanged)).\n'),
+		^^create_text_file('force_unchanged.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_load(force_parent),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('force_parent.lgt', ''),
+		logtalk_load(force_parent),
+		logtalk_make(force),
+		retry_log(Loads),
+		^^assertion(Loads == [child]),
+		^^assertion(\+ logtalk::loaded_file_property(Child, parent(_))).
+
 	test(logtalk_make_1_debug_01, true) :-
 		logtalk_make(debug).
 
@@ -686,6 +726,28 @@
 	clean_retry_file(File) :-
 		^^clean_file(File),
 		retractall(loaded_(_)).
+
+	retry_without_extra(Loads) :-
+		^^file_path('retry_project.lgt', Project),
+		^^file_path('retry_extra.lgt', Extra),
+		^^create_text_file('retry_source.lgt', ''),
+		^^create_text_file('retry_extra.lgt', ':- initialization(tests::record_load(extra)).\n'),
+		logtalk_load(retry_project, [reload(always)]),
+		retry_log(_),
+		incomplete_object(retry_source, Source),
+		logtalk_load(retry_project),
+		^^assertion(logtalk::loaded_file_property(Extra, parent(Project))),
+		complete_object(Source),
+		^^create_text_file('retry_project.lgt', ':- initialization((logtalk_load(retry_source), tests::record_load(retried))).\n'),
+		logtalk_make(all),
+		retry_log(Loads),
+		^^assertion(logtalk::loaded_file_property(Source, parent(Project))),
+		^^assertion(\+ logtalk::loaded_file_property(Extra, parent(Project))).
+
+	clean_retry_project :-
+		^^clean_file('retry_project.lgt'),
+		^^clean_file('retry_source.lgt'),
+		clean_retry_file('retry_extra.lgt').
 
 	ring_cycles(References) :-
 		^^file_path('ring_ac.lgt', FileAC),
@@ -807,6 +869,10 @@
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('repair_child.lgt', Child),
 		File == Child,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_source.lgt', Source),
+		File == Source,
 		record_load(error).
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('retry_mode.lgt', Mode),

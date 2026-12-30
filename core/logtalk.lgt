@@ -706,7 +706,7 @@
 	loaded_file_property(modified(TimeStamp), _, _, _, _, _, _, TimeStamp).
 	loaded_file_property(parent(Parent), Basename, Directory, _, _, _, _, _) :-
 		atom_concat(Directory, Basename, Path),
-		{'$lgt_parent_file_'(Path, Parent)}.
+		{'$lgt_parent_file_'(Path, Parent, _)}.
 	loaded_file_property(includes(File, Line), Basename, Directory, _, _, _, _, _) :-
 		{'$lgt_included_file_'(File, Line, Basename, Directory, _)}.
 	loaded_file_property(includes(File), Basename, Directory, _, _, _, _, _) :-

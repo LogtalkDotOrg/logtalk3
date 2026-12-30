@@ -159,7 +159,7 @@
 	'$lgt_loaded_file_'/7,
 	'$lgt_included_file_'/5,
 	'$lgt_failed_file_'/2,
-	'$lgt_parent_file_'/2,
+	'$lgt_parent_file_'/3,
 	'$lgt_file_loading_stack_'/2,
 	'$lgt_current_flag_'/2,
 	'$lgt_send_to_obj_static_binding_'/4,

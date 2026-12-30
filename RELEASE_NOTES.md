@@ -77,6 +77,10 @@ or grammar rules of the same non-terminal.
 `reload` flag set to `changed`. The previous value is now restored before
 the exception is rethrown.
 
+* FIXED: The `logtalk_make(force)` goal could skip a file first loaded directly
+at the top level and later indirectly through a loader even after the loader
+stops requesting it.
+
 * FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
 dependency when the three objects called each other in reverse identifier
 order. The check now follows recorded calls and reports each directed cycle
