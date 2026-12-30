@@ -3079,6 +3079,7 @@ logtalk_make(Target) :-
 		'$lgt_parent_file_'(Path, Parent),
 		'$lgt_member'(Parent-_, Files)
 	),
+	\+ '$lgt_failed_file_'(Path, _),
 	'$lgt_file_exists'(Path),
 	logtalk_load(Path, Flags),
 	fail.
@@ -4063,7 +4064,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % versions, 'rcNN' for release candidates (with N being a decimal digit),
 % and 'stable' for stable versions
 
-'$lgt_version_data'(logtalk(3, 105, 0, b18)).
+'$lgt_version_data'(logtalk(3, 105, 0, b19)).
 
 
 

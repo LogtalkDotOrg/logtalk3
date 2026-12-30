@@ -185,6 +185,9 @@ intermediate loader and thus fail to load the corrected file.
 to `logtalk_make` or `logtalk_make(all)` could retry the file more than once
 and report duplicate compilation errors.
 
+* FIXED: If a modified source file contained a compilation error, changing
+the compilation mode could cause `logtalk_make/1` to report that error twice.
+
 * FIXED: If a source file failed to load and a subsequent call to
 `logtalk_load/1-2` loaded other files, `logtalk_make` and `logtalk_make(all)`
 could skip the failed file or retry it with the options from its last

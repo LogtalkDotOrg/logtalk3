@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:18:0,
+		version is 0:19:0,
 		author is 'Paulo Moura',
-		date is 2026-12-29,
+		date is 2026-12-30,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
 	]).
 
@@ -584,6 +584,28 @@
 		logtalk::loaded_file_property(Loader, mode(LoaderMode)),
 		logtalk::loaded_file_property(Child, mode(ChildMode)).
 
+	% changing the compilation mode must not retry a file that already failed in the same make call
+	test(logtalk_make_1_normal_03, true((First == [error], Retry == [error], Mode == normal)), [
+		setup((current_logtalk_flag(optimize, Optimize), current_logtalk_flag(debug, Debug))),
+		cleanup((
+			set_logtalk_flag(optimize, Optimize),
+			set_logtalk_flag(debug, Debug),
+			clean_retry_file('retry_mode.lgt')
+		))
+	]) :-
+		^^create_text_file('retry_mode.lgt', ''),
+		set_logtalk_flag(optimize, on),
+		logtalk_load(retry_mode),
+		os::sleep(2),
+		incomplete_object(retry_mode, File),
+		logtalk_make(normal),
+		retry_log(First),
+		logtalk_make(all),
+		retry_log(Retry),
+		complete_object(File),
+		logtalk_make(all),
+		logtalk::loaded_file_property(File, mode(Mode)).
+
 	test(logtalk_make_1_optimal_01, true) :-
 		logtalk_make(optimal).
 
@@ -729,6 +751,10 @@
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('repair_child.lgt', Child),
 		File == Child,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('retry_mode.lgt', Mode),
+		File == Mode,
 		record_load(error).
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).
