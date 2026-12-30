@@ -282,8 +282,8 @@ application loader file to ensure the availability of the entities
 they define when compiling the application source files (thus enabling
 static binding optimizations).</p></li>
 </ul>
-<p>Note that you can use the <a class="reference external" href="../../apis/logtalk_0.html#logtalk-0-loaded-files-topological-sort-1" title="(in Logtalk APIs v3.104.0)"><span class="xref std std-ref">logtalk::loaded_files_topological_sort/1</span></a>
-and <a class="reference external" href="../../apis/logtalk_0.html#logtalk-0-loaded-files-topological-sort-2" title="(in Logtalk APIs v3.104.0)"><span class="xref std std-ref">logtalk::loaded_files_topological_sort/2</span></a>
+<p>Note that you can use the <a class="reference external" href="../../apis/logtalk_0.html#logtalk-0-loaded-files-topological-sort-1" title="(in Logtalk APIs v3.105.0)"><span class="xref std std-ref">logtalk::loaded_files_topological_sort/1</span></a>
+and <a class="reference external" href="../../apis/logtalk_0.html#logtalk-0-loaded-files-topological-sort-2" title="(in Logtalk APIs v3.105.0)"><span class="xref std std-ref">logtalk::loaded_files_topological_sort/2</span></a>
 predicates to find an optimal file loading order to eliminate compilation
 warnings due to files being loaded before their dependencies. In the case
 of simple applications with no library dependencies:</p>
@@ -505,6 +505,9 @@ For example:</p>
 <p>Complex projects often use a main loader file that loads the loader files
 of each of the project components. Thus, loader files provide a central
 point to understand a project organization and dependencies.</p>
+<p>Loader files can be reloaded multiple times using the <code class="docutils literal notranslate"><span class="pre">logtalk_make/0-1</span></code>
+built-in predicates. Therefore, initialization goals with side-effects that
+are cumulative should be avoided.</p>
 <p>It is worth mentioning a common mistake when writing the first loader files.
 New users sometimes try to set compiler flags using <code class="docutils literal notranslate"><span class="pre">logtalk_load/2</span></code> when
 loading a loader file. For example, by writing:</p>
@@ -1185,8 +1188,8 @@ The default value is the directory of the source file being compiled.</p>
 </dl>
 <span id="flag-hook"></span><dl class="simple" id="index-55">
 <dt><code class="docutils literal notranslate"><span class="pre">hook(Object)</span></code></dt><dd><p>Allows the definition of an object (which can be the pseudo-object
-<a class="reference external" href="../../apis/user_0.html#user-0" title="(in Logtalk APIs v3.104.0)"><span class="xref std std-ref">user</span></a>) implementing the
-<a class="reference external" href="../../apis/expanding_0.html#expanding-0" title="(in Logtalk APIs v3.104.0)"><span class="xref std std-ref">expanding</span></a> built-in
+<a class="reference external" href="../../apis/user_0.html#user-0" title="(in Logtalk APIs v3.105.0)"><span class="xref std std-ref">user</span></a>) implementing the
+<a class="reference external" href="../../apis/expanding_0.html#expanding-0" title="(in Logtalk APIs v3.105.0)"><span class="xref std std-ref">expanding</span></a> built-in
 protocol. The hook object must be compiled and loaded when this option
 is used. It’s also possible to specify a Prolog module instead of a
 Logtalk object, but the module must be pre-loaded, and its identifier

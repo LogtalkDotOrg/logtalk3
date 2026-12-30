@@ -58,15 +58,22 @@ is typically used after changing some compiler linter flag (e.g., the
 
 When using the ``all`` target, only source files loaded using the
 :ref:`predicates_logtalk_load_1` and :ref:`predicates_logtalk_load_2`
-predicates are reloaded. Non-modified files will also be reloaded when
-a previous attempt to load them failed or when there is a change to the
-compilation mode (i.e., when the files were loaded without explicit
-:ref:`debug <flag_debug>` or :ref:`optimize <flag_optimize>` flags and
-the default values of these flags changed after loading; no check is made,
-however, for other implicit compiler flags that may have changed since
-loading). When an included file is modified, this target reloads its
-main file (i.e., the file that contains the :ref:`directives_include_1`
-directive).
+predicates are reloaded. An explicit ``reload/1`` option for a file takes
+precedence over the session :ref:`reload <flag_reload>` flag.
+
+Changes to files with a ``reload`` setting of ``skip`` are ignored.
+Modified files are reloaded in the order recorded when their loaders
+ran. A modified loader is reloaded before the files it loads. Changing
+a file alone does not cause its loader to run again.
+
+Non-modified files will also be reloaded when a previous attempt to load them
+failed or when there is a change to the compilation mode (i.e., when the files
+were loaded without explicit :ref:`debug <flag_debug>` or
+:ref:`optimize <flag_optimize>` flags and the default values of these flags
+changed after loading; no check is made, however, for other implicit compiler
+flags that may have changed since loading). When an included file is modified,
+this target reloads its main file (i.e., the file that contains the
+:ref:`directives_include_1` directive).
 
 When using the ``check`` or ``circular`` targets, be sure to compile
 your source files with the :ref:`source_data <flag_source_data>` flag

@@ -3008,30 +3008,27 @@ logtalk_make(Target) :-
 	'$lgt_file_exists'(Path),
 	logtalk_load(Path, Flags),
 	fail.
-% recompilation of changed source files since last loaded
+% reload modified files without running the initialization goals of unchanged loaders
 '$lgt_logtalk_make'(all) :-
 	findall(
-		Path-Flags,
+		file(Path, Basename, Directory, TimeStamp),
 		(	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+			\+ '$lgt_file_reload_flag'(Flags, skip),
 			atom_concat(Directory, Basename, Path),
 			'$lgt_file_exists'(Path),
 			'$lgt_file_modification_time'(Path, CurrentTimeStamp),
 			TimeStamp @< CurrentTimeStamp,
-			\+ '$lgt_failed_file_'(Path, _),
-			\+ '$lgt_member'(reload(skip), Flags)
+			\+ '$lgt_failed_file_'(Path, _)
 		),
-		Data
+		Files
 	),
-	% load files in the same topological order they were loaded before to avoid
-	% or minimize compilation warnings due to out-of-order loading
-	findall(Path, '$lgt_member'(Path-_, Data), Paths),
-	'$lgt_file_topological_sort'(Paths, PathsSorted),
-	forall(
-		(	'$lgt_member'(Path, PathsSorted),
-			'$lgt_memberchk'(Path-Flags, Data)
-		),
-		logtalk_load(Path, Flags)
-	),
+	'$lgt_modified_file'(Files, file(Path, Basename, Directory, TimeStamp)),
+	% a modified loader may have already reloaded this file with different options
+	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+	\+ '$lgt_failed_file_'(Path, _),
+	% don't load a file that its loader didn't reach due to a compilation error
+	\+ ('$lgt_parent_file_'(Path, Parent), '$lgt_failed_file_'(Parent, _)),
+	logtalk_load(Path, Flags),
 	fail.
 % recompile each main file only once even if several of its included files changed
 '$lgt_logtalk_make'(all) :-
@@ -3048,11 +3045,11 @@ logtalk_make(Target) :-
 	% enumerate the affected main files in loading order to avoid compilation warnings
 	'$lgt_loaded_file_'(MainBasename, MainDirectory, _, Flags, _, ObjectFile, _),
 	'$lgt_memberchk'(MainBasename-MainDirectory, Files),
-	\+ '$lgt_member'(reload(skip), Flags),
+	\+ '$lgt_file_reload_flag'(Flags, skip),
 	atom_concat(MainDirectory, MainBasename, MainPath),
 	\+ '$lgt_failed_file_'(MainPath, _),
 	'$lgt_file_exists'(MainPath),
-	% force reloading by marking the main file loading as failed
+	% mark the main file as failed to force reloading it when an included file changes
 	assertz('$lgt_failed_file_'(MainPath, Flags)),
 	% ensure that the main file is recompiled so that it
 	% includes the contents of the modified include file
@@ -3071,6 +3068,7 @@ logtalk_make(Target) :-
 		Path-Flags,
 		(	'$lgt_loaded_file_'(Basename, Directory, Mode, Flags, _, _, _),
 			'$lgt_changed_compilation_mode'(Mode, Flags),
+			\+ '$lgt_file_reload_flag'(Flags, skip),
 			atom_concat(Directory, Basename, Path)
 		),
 		Files
@@ -3472,6 +3470,54 @@ logtalk_make(Target) :-
 	'$lgt_entity_property_'(Object, calls(Callee::_, _, _, _, Site)),
 	nonvar(Callee),
 	functor(Callee, Functor, Arity).
+
+
+% order modified files by the sequence of requests from their loaders
+
+'$lgt_modified_file'([File], File).
+'$lgt_modified_file'(Files, File) :-
+	Files = [_, _| _],
+	findall(Child-Parent, '$lgt_parent_file_'(Child, Parent), Parents),
+	findall(
+		Order-Modified,
+		(	'$lgt_member'(Modified, Files),
+			Modified = file(Path, _, _, _),
+			setof(Key, '$lgt_file_load_order'(Path, Parents, [], Key), Orders),
+			% use the first request for a shared file unless a modified loader
+			% may reload it; in that case give all modified loaders precedence
+			(	Orders = [_, _| _],
+				'$lgt_parent_file_'(Path, Loader),
+				'$lgt_memberchk'(file(Loader, _, _, _), Files) ->
+				'$lgt_append'(_, [Order], Orders)
+			;	Orders = [Order| _]
+			)
+		),
+		Pairs
+	),
+	keysort(Pairs, Sorted),
+	'$lgt_member'(_-File, Sorted).
+
+
+% a loader's key is a prefix of each child's key so that the loader comes first;
+% stop if the loading history contains a cycle
+
+'$lgt_file_load_order'(File, Parents, Order0, Order) :-
+	(	'$lgt_parent_file_'(File, _) ->
+		'$lgt_file_load_position'(Parents, File, Parent, 0, Position),
+		(	'$lgt_memberchk'(Position, Order0) ->
+			Order = Order0
+		;	'$lgt_file_load_order'(Parent, Parents, [Position| Order0], Order)
+		)
+	;	Order = Order0
+	).
+
+
+% parent clauses are asserted at the front; earlier requests have lower positions
+
+'$lgt_file_load_position'([File-Parent| _], File, Parent, Position, Position).
+'$lgt_file_load_position'([_| Parents], File, Parent, Position0, Position) :-
+	Position1 is Position0 - 1,
+	'$lgt_file_load_position'(Parents, File, Parent, Position1, Position).
 
 
 % '$lgt_file_topological_sort'(+list(atom), --list(atom))
@@ -7352,36 +7398,37 @@ create_logtalk_flag(Flag, Value, Options) :-
 		throw(error(permission_error(load, file, File), _))
 	;	throw(error(existence_error(file, File), _))
 	),
-	(	'$lgt_loaded_file_'(Basename, Directory, PreviousMode, PreviousFlags, _, _, LoadingTimeStamp),
-		\+ '$lgt_failed_file_'(SourceFile, _) ->
-		% we're attempting to reload a file
-		(	'$lgt_member'(reload(Reload), PreviousFlags) ->
-			true
-		;	'$lgt_compiler_flag'(reload, Reload)
-		),
-		(	Reload == skip ->
-			% skip reloading already loaded files
+	(	'$lgt_loaded_file_'(Basename, Directory, PreviousMode, PreviousFlags, _, _, LoadingTimeStamp) ->
+		(	\+ '$lgt_failed_file_'(SourceFile, _),
+			'$lgt_file_reload_flag'(PreviousFlags, Reload),
+			(	Reload == skip
+			;	Reload == changed,
+				PreviousFlags == Flags,
+				\+ '$lgt_changed_compilation_mode'(PreviousMode, PreviousFlags),
+				'$lgt_file_modification_time'(SourceFile, CurrentTimeStamp),
+				CurrentTimeStamp @=< LoadingTimeStamp
+			) ->
+			% save the file loading dependency even when skipping the reload
 			'$lgt_print_message'(comment(loading), skipping_reloading_file(SourceFile, Flags)),
-			% but save the file loading dependency on a parent file if it exists
-			'$lgt_save_file_loading_dependency'(SourceFile)
-		;	Reload == changed,
-			PreviousFlags == Flags,
-			\+ '$lgt_changed_compilation_mode'(PreviousMode, PreviousFlags),
-			'$lgt_file_modification_time'(SourceFile, CurrentTimeStamp),
-			CurrentTimeStamp @=< LoadingTimeStamp ->
-			% file was not modified since loaded and same explicit flags and compilation mode as before
-			'$lgt_print_message'(comment(loading), skipping_reloading_file(SourceFile, Flags)),
-			% but save the file loading dependency on a parent file if it exists
 			'$lgt_save_file_loading_dependency'(SourceFile)
 		;	% we're reloading a source file
 			'$lgt_print_message'(silent(loading), reloading_file(SourceFile, Flags)),
 			'$lgt_compile_and_load_file'(Directory, Name, Extension, Basename, SourceFile, Flags, reloading),
 			'$lgt_print_message'(comment(loading), reloaded_file(SourceFile, Flags))
 		)
-	;	% first time loading this source file or previous attempt failed due to compilation error
+	;	% no previous successful load of this source file
 		'$lgt_print_message'(silent(loading), loading_file(SourceFile, Flags)),
 		'$lgt_compile_and_load_file'(Directory, Name, Extension, Basename, SourceFile, Flags, loading),
 		'$lgt_print_message'(comment(loading), loaded_file(SourceFile, Flags))
+	).
+
+
+% an explicit reload option takes precedence over the current flag value
+
+'$lgt_file_reload_flag'(Flags, Reload) :-
+	(	'$lgt_member'(reload(Option), Flags) ->
+		Reload = Option
+	;	'$lgt_compiler_flag'(reload, Reload)
 	).
 
 
@@ -7416,6 +7463,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 		% mark previously loaded files so that reload(changed) won't skip them
 		(	'$lgt_file_loading_stack_'(_, _),
 			\+ '$lgt_loaded_file_'(Basename, Directory, _, _, _, _, _) ->
+			true
+		;	% a failed initialization goal may have already marked this loader
+			'$lgt_failed_file_'(SourceFile, _) ->
 			true
 		;	assertz('$lgt_failed_file_'(SourceFile, Flags))
 		),

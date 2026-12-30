@@ -427,6 +427,10 @@ Complex projects often use a main loader file that loads the loader files
 of each of the project components. Thus, loader files provide a central
 point to understand a project organization and dependencies.
 
+Loader files can be reloaded multiple times using the ``logtalk_make/0-1``
+built-in predicates. Therefore, initialization goals with side-effects that
+are cumulative should be avoided.
+
 It is worth mentioning a common mistake when writing the first loader files.
 New users sometimes try to set compiler flags using ``logtalk_load/2`` when
 loading a loader file. For example, by writing:

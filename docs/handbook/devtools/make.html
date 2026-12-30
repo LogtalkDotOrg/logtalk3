@@ -86,7 +86,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">make</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#api-documentation">API documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#help-with-warnings">Help with warnings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#known-issues">Known issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-loading-order">File loading order</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mutation_testing.html"><code class="docutils literal notranslate"><span class="pre">mutation_testing</span></code></a></li>
@@ -166,15 +166,18 @@ documentation):</p>
 <p>Load the <code class="docutils literal notranslate"><span class="pre">tutor</span></code> tool to get help with selected warnings printed by
 the <code class="docutils literal notranslate"><span class="pre">make</span></code> tool.</p>
 </section>
-<section id="known-issues">
-<h2>Known issues<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
-<p>The implementation of the <code class="docutils literal notranslate"><span class="pre">logtalk_make/0-1</span></code> predicates for the target
-<code class="docutils literal notranslate"><span class="pre">all</span></code> tries to avoid or minimize compilation warnings due to
-out-of-order loading of modified source files by performing a file
-topological sort based on the dependencies in the previous versions of
-the files. But it’s always possible that the new versions of the files
-bring changes to those dependencies and thus result in compilation
-warnings that could possibly be avoided with a different loading order.</p>
+<section id="file-loading-order">
+<h2>File loading order<a class="headerlink" href="#file-loading-order" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">logtalk_make</span></code> and <code class="docutils literal notranslate"><span class="pre">logtalk_make(all)</span></code> reload modified files in the
+order recorded when their loaders ran. For example, if a loader calls
+<code class="docutils literal notranslate"><span class="pre">logtalk_load([model,</span> <span class="pre">view])</span></code> and both files change, <code class="docutils literal notranslate"><span class="pre">make</span></code> reloads
+<code class="docutils literal notranslate"><span class="pre">model</span></code> before <code class="docutils literal notranslate"><span class="pre">view</span></code> without running the unchanged loader again. If
+the loader also changes, <code class="docutils literal notranslate"><span class="pre">make</span></code> reloads it first so that any changes
+to the loading order or compiler options take effect.</p>
+<p>To check the loading order when dependencies change, use the
+<code class="docutils literal notranslate"><span class="pre">logtalk::loaded_files_topological_sort/1</span></code> or
+<code class="docutils literal notranslate"><span class="pre">logtalk::loaded_files_topological_sort/2</span></code> predicate and update your
+loader files as needed.</p>
 </section>
 </section>
 

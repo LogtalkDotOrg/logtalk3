@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:17:0,
+		version is 0:18:0,
 		author is 'Paulo Moura',
 		date is 2026-12-29,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -217,6 +217,199 @@
 		logtalk_make(all),
 		retry_log(Loads).
 
+	% the revised loader changes the options for two files and no longer loads the third
+	test(logtalk_make_1_all_12, true(Loads == [data, model]), [
+		cleanup((
+			^^clean_file('make_loader.lgt'), ^^clean_file('make_data.lgt'),
+			^^clean_file('make_model.lgt'), clean_retry_file('make_view.lgt')
+		))
+	]) :-
+		^^create_text_file('make_loader.lgt', ':- initialization(logtalk_load([make_data, make_model, make_view])).\n'),
+		^^create_text_file('make_data.lgt', ''),
+		^^create_text_file('make_model.lgt', ''),
+		^^create_text_file('make_view.lgt', ''),
+		logtalk_load(make_loader),
+		os::sleep(2),
+		^^create_text_file('make_loader.lgt', ':- initialization(logtalk_load([make_data, make_model], [optimize(on)])).\n'),
+		^^create_text_file('make_data.lgt', ':- initialization(tests::record_load(data)).\n'),
+		^^create_text_file('make_model.lgt', ':- initialization(tests::record_load(model)).\n'),
+		^^create_text_file('make_view.lgt', ':- object(make_view).\n:- end_object.\n'),
+		logtalk_make(all),
+		retry_log(Loads),
+		^^assertion(current_object(make_view)),
+		^^file_path('make_data.lgt', Data),
+		^^file_path('make_model.lgt', Model),
+		^^assertion(logtalk::loaded_file_property(Data, flags([optimize(on)]))),
+		^^assertion(logtalk::loaded_file_property(Model, flags([optimize(on)]))).
+
+	% a compilation error must stop the loader before it reaches the next modified file
+	test(logtalk_make_1_all_13, true(Loads == [target]), [
+		cleanup((^^clean_file('make_project.lgt'), ^^clean_file('make_source.lgt'), clean_retry_file('make_target.lgt')))
+	]) :-
+		^^create_text_file('make_project.lgt', ':- initialization(logtalk_load([make_source, make_target])).\n'),
+		^^create_text_file('make_source.lgt', ''),
+		^^create_text_file('make_target.lgt', ''),
+		logtalk_load(make_project),
+		os::sleep(2),
+		^^create_text_file('make_project.lgt', ':- initialization((logtalk_load([make_source, make_target], [optimize(on)]); true)).\n'),
+		incomplete_object(make_source, File),
+		^^create_text_file('make_target.lgt', ':- initialization(tests::record_load(target)).\n'),
+		logtalk_make(all),
+		retry_log(Errors),
+		^^assertion(Errors == [error]),
+		logtalk_make(all),
+		retry_log(Retry),
+		^^assertion(Retry == [error]),
+		complete_object(File),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	% reloading one file must preserve its position relative to its siblings
+	test(logtalk_make_1_all_14, true((Loads == [settings, app], Again == [])), [
+		cleanup((
+			^^clean_file('order_outer.lgt'), ^^clean_file('order_inner.lgt'),
+			^^clean_file('order_settings.lgt'), ^^clean_file('order_common.lgt'), clean_retry_file('order_app.lgt')
+		))
+	]) :-
+		^^create_text_file('order_outer.lgt', ':- initialization((tests::record_load(outer), logtalk_load(order_inner))).\n'),
+		^^create_text_file('order_inner.lgt', ':- initialization((tests::record_load(inner), logtalk_load([order_settings, order_common, order_app]))).\n'),
+		^^create_text_file('order_settings.lgt', ''),
+		^^create_text_file('order_common.lgt', ':- initialization(tests::record_load(common)).\n'),
+		^^create_text_file('order_app.lgt', ''),
+		logtalk_load(order_outer),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('order_settings.lgt', ':- initialization(tests::record_load(settings)).\n'),
+		logtalk_make,
+		retry_log(First),
+		^^assertion(First == [settings]),
+		os::sleep(2),
+		^^create_text_file('order_app.lgt', ':- initialization(tests::record_load(app)).\n'),
+		^^create_text_file('order_settings.lgt', ':- initialization(tests::record_load(settings)).\n'),
+		logtalk_make,
+		retry_log(Loads),
+		logtalk_make,
+		retry_log(Again).
+
+	% reload the modified intermediate loader before its child even when the outer loader is skipped
+	test(logtalk_make_1_all_15, true(Loads == [inner, child]), [
+		cleanup((^^clean_file('skip_outer.lgt'), ^^clean_file('skip_inner.lgt'), clean_retry_file('skip_child.lgt')))
+	]) :-
+		^^create_text_file('skip_outer.lgt', ':- initialization((tests::record_load(outer), logtalk_load(skip_inner))).\n'),
+		^^create_text_file('skip_inner.lgt', ':- initialization((tests::record_load(inner), logtalk_load(skip_child))).\n'),
+		^^create_text_file('skip_child.lgt', ''),
+		logtalk_load(skip_outer, [reload(skip)]),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('skip_inner.lgt', ':- initialization((tests::record_load(inner), logtalk_load(skip_child, [reload(always)]))).\n'),
+		^^create_text_file('skip_child.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	% reload shared files once in the order requested by the first loader
+	test(logtalk_make_1_all_16, true(Loads == [one, two]), [
+		cleanup((
+			^^clean_file('first_loader.lgt'), ^^clean_file('second_loader.lgt'),
+			^^clean_file('shared_one.lgt'), clean_retry_file('shared_two.lgt')
+		))
+	]) :-
+		^^create_text_file('first_loader.lgt', ':- initialization((tests::record_load(first), logtalk_load([shared_one, shared_two]))).\n'),
+		^^create_text_file('second_loader.lgt', ':- initialization((tests::record_load(second), logtalk_load(shared_one))).\n'),
+		^^create_text_file('shared_one.lgt', ''),
+		^^create_text_file('shared_two.lgt', ''),
+		logtalk_load([first_loader, second_loader]),
+		retry_log(_),
+		os::sleep(2),
+		^^create_text_file('shared_one.lgt', ':- initialization(tests::record_load(one)).\n'),
+		^^create_text_file('shared_two.lgt', ':- initialization(tests::record_load(two)).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	% lifting the session reload restriction should only reload the changed child
+	test(logtalk_make_1_all_17, true(Loads == [child]), [
+		setup(current_logtalk_flag(reload, Previous)),
+		cleanup((
+			set_logtalk_flag(reload, Previous),
+			^^clean_file('session_loader.lgt'), clean_retry_file('session_child.lgt')
+		))
+	]) :-
+		^^create_text_file('session_loader.lgt', ':- initialization((tests::record_load(loader), logtalk_load(session_child))).\n'),
+		^^create_text_file('session_child.lgt', ''),
+		logtalk_load(session_loader, [reload(changed)]),
+		retry_log(_),
+		set_logtalk_flag(reload, skip),
+		os::sleep(2),
+		^^create_text_file('session_child.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_make(all),
+		logtalk_make(all),
+		retry_log(Skipped),
+		^^assertion(Skipped == []),
+		set_logtalk_flag(reload, changed),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	% explicit reload options override the session flag only for the files they apply to
+	test(logtalk_make_1_all_18, true(Loads == [child]), [
+		setup(current_logtalk_flag(reload, Previous)),
+		cleanup((
+			set_logtalk_flag(reload, Previous),
+			^^clean_file('session_outer.lgt'), ^^clean_file('session_inner.lgt'), clean_retry_file('session_model.lgt')
+		))
+	]) :-
+		^^create_text_file('session_outer.lgt', ':- initialization((tests::record_load(outer), logtalk_load(session_inner, [reload(changed)]))).\n'),
+		^^create_text_file('session_inner.lgt', ':- initialization((tests::record_load(inner), logtalk_load(session_model, [reload(always)]))).\n'),
+		^^create_text_file('session_model.lgt', ''),
+		logtalk_load(session_outer),
+		retry_log(_),
+		set_logtalk_flag(reload, skip),
+		os::sleep(2),
+		^^create_text_file('session_model.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_make,
+		retry_log(Loads).
+
+	% check the reload option of each main file that includes the modified file
+	test(logtalk_make_1_all_19, true(Loads == [explicit]), [
+		setup(current_logtalk_flag(reload, Previous)),
+		cleanup((
+			set_logtalk_flag(reload, Previous),
+			^^clean_file('session_default.lgt'), ^^clean_file('session_explicit.lgt'), clean_retry_file('session_data.pl')
+		))
+	]) :-
+		^^create_text_file('session_data.pl', 'data(1).\n'),
+		^^create_text_file('session_default.lgt', [
+			':- object(session_default).\n:- include(session_data).\n:- end_object.\n',
+			':- initialization(tests::record_load(default)).\n'
+		]),
+		^^create_text_file('session_explicit.lgt', [
+			':- object(session_explicit).\n:- include(session_data).\n:- end_object.\n',
+			':- initialization(tests::record_load(explicit)).\n'
+		]),
+		logtalk_load(session_default),
+		logtalk_load(session_explicit, [reload(changed)]),
+		retry_log(_),
+		set_logtalk_flag(reload, skip),
+		os::sleep(2),
+		^^create_text_file('session_data.pl', 'data(2).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
+	% only a failed reload of the child should cause its unchanged loader to run
+	test(logtalk_make_1_all_20, true(Loads == [loader, child]), [
+		cleanup((^^clean_file('repair_loader.lgt'), clean_retry_file('repair_child.lgt')))
+	]) :-
+		^^create_text_file('repair_loader.lgt', ':- initialization((tests::record_load(loader), logtalk_load(repair_child))).\n'),
+		^^create_text_file('repair_child.lgt', ''),
+		logtalk_load(repair_loader),
+		retry_log(_),
+		os::sleep(2),
+		incomplete_object(repair_child, _),
+		logtalk_make(all),
+		retry_log(First),
+		^^assertion(First == [error]),
+		^^create_text_file('repair_child.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_make(all),
+		retry_log(Loads).
+
 	test(logtalk_make_1_clean_01) :-
 		logtalk_make(clean).
 
@@ -366,6 +559,31 @@
 	test(logtalk_make_1_normal_01, true) :-
 		logtalk_make(normal).
 
+	% a skipped loader cannot reload its child when the compilation mode changes
+	test(logtalk_make_1_normal_02, true((LoaderMode == optimal, ChildMode == normal)), [
+		setup((
+			current_logtalk_flag(reload, Reload),
+			current_logtalk_flag(optimize, Optimize),
+			current_logtalk_flag(debug, Debug)
+		)),
+		cleanup((
+			set_logtalk_flag(reload, Reload),
+			set_logtalk_flag(optimize, Optimize),
+			set_logtalk_flag(debug, Debug),
+			^^clean_file('mode_loader.lgt'), ^^clean_file('mode_child.lgt')
+		))
+	]) :-
+		^^create_text_file('mode_loader.lgt', ':- initialization(logtalk_load(mode_child, [reload(changed)])).\n'),
+		^^create_text_file('mode_child.lgt', ''),
+		set_logtalk_flag(optimize, on),
+		logtalk_load(mode_loader),
+		set_logtalk_flag(reload, skip),
+		logtalk_make(normal),
+		^^file_path('mode_loader.lgt', Loader),
+		^^file_path('mode_child.lgt', Child),
+		logtalk::loaded_file_property(Loader, mode(LoaderMode)),
+		logtalk::loaded_file_property(Child, mode(ChildMode)).
+
 	test(logtalk_make_1_optimal_01, true) :-
 		logtalk_make(optimal).
 
@@ -503,6 +721,14 @@
 	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
 		^^file_path('retry_removed.lgt', Removed),
 		File == Removed,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('make_source.lgt', Source),
+		File == Source,
+		record_load(error).
+	logtalk::message_hook(compiler_error(File, _, _), error, core, _) :-
+		^^file_path('repair_child.lgt', Child),
+		File == Child,
 		record_load(error).
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).

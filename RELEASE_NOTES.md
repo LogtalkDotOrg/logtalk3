@@ -33,6 +33,11 @@ dependencies involving four distinct objects, with the call site for each
 step in the cycle. When calls form a cycle in both directions, it reports
 each direction separately.
 
+* CHANGED: `logtalk_make` and `logtalk_make(all)` now reload modified source
+files in the order specified by their loaders. Previously, a topological
+sort based on the dependencies of the last loaded versions of the files
+could override that order.
+
 * IMPROVED: Reduced the cost of cleaning up compilation artifacts. A full
 entity cleanup now clears shared compiler tables only once. File cleanup
 also avoids clearing file-specific flags twice. In a run of all distribution
@@ -47,13 +52,13 @@ This avoids generating chains such as `S0 = S1, S1 = S` after the cut in
 compiler now skips a pairwise scan of the clause head arguments. An existing
 early check already requires all head arguments to be distinct variables.
 
-* IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals
-when determining the order in which to reload modified files. The sorter now
-scans the loaded entities only once to find file dependencies. It directly
-queries `calls/2` and `provides/3` entity properties. It removes duplicate
-dependencies before checking which referenced files are also scheduled for
-reloading. It computes the initial dependency counts in one pass and updates
-all affected counts together as it selects each file.
+* IMPROVED: Performance of the `logtalk::loaded_files_topological_sort/1-2`
+predicates. The sorter now scans the loaded entities only once to find
+file dependencies. It directly queries `calls/2` and `provides/3` entity
+properties. It removes duplicate dependencies before checking which
+referenced files are also in the list of files to sort. It computes the
+initial dependency counts in one pass and updates all affected counts
+together as it selects each file.
 
 * IMPROVED: Performance of `logtalk_make(check)` when checking for missing
 local predicates and duplicated library aliases. The first check now looks
@@ -184,6 +189,17 @@ and report duplicate compilation errors.
 `logtalk_load/1-2` loaded other files, `logtalk_make` and `logtalk_make(all)`
 could skip the failed file or retry it with the options from its last
 successful load.
+
+* FIXED: When both a loader and a file it loads were modified, `logtalk_make`
+and `logtalk_make(all)` could attempt to reload the file twice. This could
+run its initialization goals twice, report duplicate compilation errors,
+or undo changes to the compiler options specified by the loader.
+
+* FIXED: With the session `reload` flag set to `skip`, `logtalk_make` and
+`logtalk_make(all)` could still recompile a source file when an included
+file changed. A skipped loader could also prevent a change of compilation
+mode from taking effect for files loaded with `reload(changed)` or
+`reload(always)`.
 
 * FIXED: When several files included by the same source file changed, the
 `logtalk_make` and `logtalk_make(all)` predicates could reload that source

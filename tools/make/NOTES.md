@@ -50,13 +50,17 @@ Load the `tutor` tool to get help with selected warnings printed
 by the `make` tool.
 
 
-Known issues
-------------
+File loading order
+------------------
 
-The implementation of the `logtalk_make/0-1` predicates for the target `all`
-tries to avoid or minimize compilation warnings due to out-of-order loading
-of modified source files by performing a file topological sort based on the
-dependencies in the previous versions of the files. But it's always possible
-that the new versions of the files bring changes to those dependencies and
-thus result in compilation warnings that could possibly be avoided with a
-different loading order.
+`logtalk_make` and `logtalk_make(all)` reload modified files in the
+order recorded when their loaders ran. For example, if a loader calls
+`logtalk_load([model, view])` and both files change, `make` reloads
+`model` before `view` without running the unchanged loader again.
+If the loader also changes, `make` reloads it first so that any changes
+to the loading order or compiler options take effect.
+
+To check the loading order when dependencies change, use the
+`logtalk::loaded_files_topological_sort/1` or
+`logtalk::loaded_files_topological_sort/2` predicate and update your
+loader files as needed.
