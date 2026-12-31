@@ -24,7 +24,7 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:15:1,
+		version is 0:15:2,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
@@ -279,10 +279,24 @@
 	]).
 
 	:- protected(sub_library/2).
-	:- mode(sub_library(+atom, -atom), one).
+	:- mode(sub_library(+atom, -atom), zero_or_more).
 	:- info(sub_library/2, [
 		comment is 'Enumerates, by backtracking, all library sub-libraries.',
 		argnames is ['Library', 'SubLibrary']
+	]).
+
+	:- protected(rlibrary_scores/3).
+	:- mode(rlibrary_scores(+atom, -list(ground), +list(compound)), zero_or_one).
+	:- info(rlibrary_scores/3, [
+		comment is 'Collects one score per selected library in a recursive library scan.',
+		argnames is ['Library', 'Scores', 'Options']
+	]).
+
+	:- protected(all_file/2).
+	:- mode(all_file(-atom, +list(compound)), zero_or_more).
+	:- info(all_file/2, [
+		comment is 'Enumerates loaded source files respecting directory and file exclusions.',
+		argnames is ['File', 'Options']
 	]).
 
 	:- uses(logtalk, [
@@ -445,10 +459,11 @@
 		member(SubDirectory, Directories),
 		Directory \== SubDirectory,
 		sub_atom(SubDirectory, 0, _, _, Directory),
-		\+ (
-			member(ExcludedDirectory, ExcludedDirectories),
-			sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-		).
+		\+ excluded_directory(SubDirectory, ExcludedDirectories).
+
+	excluded_directory(Path, ExcludedDirectories) :-
+		member(ExcludedDirectory, ExcludedDirectories),
+		sub_atom(Path, 0, _, _, ExcludedDirectory).
 
 	%%%%%%%%%%%%%%%%%%%
 	%% Library scans %%
@@ -491,21 +506,44 @@
 		rlibrary(Library, []).
 
 	process_rlibrary(Library, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		::process_library(Library, Options),
+		expand_library_path(Library, Path),
 		forall(
-			(	sub_library(Library, SubLibrary),
-				\+ member(SubLibrary, ExcludedLibraries)
-			),
-			::process_library(SubLibrary, Options)
+			rlibrary_member(Library, Path, Member, Options),
+			::process_library(Member, Options)
 		).
+
+	rlibrary_scores(Library, Scores, Options) :-
+		expand_library_path(Library, Path),
+		(	setof(Member, rlibrary_member(Library, Path, Member, Options), Members) ->
+			findall(
+				Score,
+				(	member(Member, Members),
+					::library_score(Member, Score, Options)
+				),
+				Scores
+			)
+		;	Scores = []
+		).
+
+	rlibrary_member(TopLibrary, TopPath, Library, Options) :-
+		^^option(exclude_directories(ExcludedDirectories), Options),
+		(	Library = TopLibrary,
+			Path = TopPath
+		;	^^option(exclude_libraries(ExcludedLibraries), Options),
+			sub_library(TopLibrary, TopPath, Library, Path),
+			\+ member(Library, ExcludedLibraries)
+		),
+		\+ excluded_directory(Path, ExcludedDirectories).
 
 	sub_library(Library, SubLibrary) :-
 		expand_library_path(Library, Path),
+		sub_library(Library, Path, SubLibrary, _).
+
+	sub_library(Library, Path, SubLibrary, SubPath) :-
 		logtalk_library_path(SubLibrary, _),
 		Library \== SubLibrary,
 		expand_library_path(SubLibrary, SubPath),
-		atom_concat(Path, _RelativePath, SubPath).
+		sub_atom(SubPath, 0, _, _, Path).
 
 	%%%%%%%%%%%%%%%%%%%%%%%
 	%% Scan all entities %%
@@ -523,9 +561,14 @@
 
 	process_all(Options) :-
 		^^option(exclude_entities(ExcludedEntities), Options),
+		^^option(exclude_directories(ExcludedDirectories), Options),
 		forall(
 			(	all(Kind, Entity),
-				\+ member(Entity, ExcludedEntities)
+				\+ member(Entity, ExcludedEntities),
+				\+ (	ExcludedDirectories \== [],
+					^^entity_property(Entity, file(_, Directory)),
+					excluded_directory(Directory, ExcludedDirectories)
+				)
 			),
 			::process_entity(Kind, Entity)
 		).
@@ -536,6 +579,13 @@
 		current_category(Entity).
 	all(protocol, Entity) :-
 		current_protocol(Entity).
+
+	all_file(File, Options) :-
+		^^option(exclude_directories(ExcludedDirectories), Options),
+		^^option(exclude_files(ExcludedFiles), Options),
+		loaded_file_property(File, basename(Basename)),
+		\+ excluded_directory(File, ExcludedDirectories),
+		^^not_excluded_file(ExcludedFiles, File, Basename).
 
 	% internal/common predicates
 

@@ -23,7 +23,7 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Response For a Class (RFC) metric. The score is the number of distinct predicates in the response set: the locally defined (non-auxiliary) predicates plus all distinct predicates they directly call or update. Protocols are not scored as they cannot define predicates. The score is represented by a non-negative integer.',
@@ -171,36 +171,17 @@
 		print_message(information, code_metrics, rfc(Score)).
 
 	rlibrary_score(Library, Score, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		library_score(Library, LibraryScore, Options),
-		(	setof(
-				SubLibrary,
-				^^sub_library(Library, SubLibrary),
-				SubLibraries
-			) ->
-			true
-		;	SubLibraries = []
-		),
-		findall(
-			SubLibraryScore,
-			(	member(SubLibrary, SubLibraries),
-				\+ member(SubLibrary, ExcludedLibraries),
-				library_score(SubLibrary, SubLibraryScore, Options)
-			),
-			SubLibraryScores
-		),
-		sum([LibraryScore| SubLibraryScores], Score).
+		^^rlibrary_scores(Library, LibraryScores, Options),
+		sum(LibraryScores, Score).
 
 	process_rlibrary(Library, Options) :-
 		rlibrary_score(Library, Score, Options),
 		print_message(information, code_metrics, rfc(Score)).
 
 	all_score(Score, Options) :-
-		^^option(exclude_files(ExcludedFiles), Options),
 		findall(
 			FileScore,
-			(	loaded_file_property(File, basename(Basename)),
-				^^not_excluded_file(ExcludedFiles, File, Basename),
+			(	^^all_file(File, Options),
 				file_score(File, FileScore, Options)
 			),
 			FileScores

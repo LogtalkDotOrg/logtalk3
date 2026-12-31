@@ -24,7 +24,7 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:4,
+		version is 0:18:5,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
@@ -613,18 +613,19 @@
 		rlibrary(Library, []).
 
 	output_rlibrary(TopPath, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
 		forall(
-			(	sub_library(TopPath, Library, LibraryPath),
-				\+ member(Library, ExcludedLibraries)
-			),
+			rlibrary_path(TopPath, LibraryPath, Options),
 			output_directory_files(LibraryPath, Options)
 		).
 
-	sub_library(TopPath, Library, LibraryPath) :-
+	rlibrary_path(TopPath, LibraryPath, Options) :-
+		^^option(exclude_libraries(ExcludedLibraries), Options),
+		^^option(exclude_directories(ExcludedDirectories), Options),
 		logtalk_library_path(Library, _),
+		\+ member(Library, ExcludedLibraries),
 		expand_library_path(Library, LibraryPath),
-		atom_concat(TopPath, _RelativePath, LibraryPath).
+		sub_atom(LibraryPath, 0, _, _, TopPath),
+		\+ excluded_directory(LibraryPath, ExcludedDirectories).
 
 	library(Library, UserOptions) :-
 		^^check_options(UserOptions),
@@ -670,10 +671,11 @@
 		member(SubDirectory, Directories),
 		Directory \== SubDirectory,
 		sub_atom(SubDirectory, 0, _, _, Directory),
-		\+ (
-			member(ExcludedDirectory, ExcludedDirectories),
-			sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-		).
+		\+ excluded_directory(SubDirectory, ExcludedDirectories).
+
+	excluded_directory(Directory, ExcludedDirectories) :-
+		member(ExcludedDirectory, ExcludedDirectories),
+		sub_atom(Directory, 0, _, _, ExcludedDirectory).
 
 	directory(Directory, UserOptions) :-
 		^^check_options(UserOptions),
@@ -728,12 +730,17 @@
 
 	target_entity(all, Kind, Entity, Options) :-
 		^^option(exclude_entities(ExcludedEntities), Options),
+		^^option(exclude_directories(ExcludedDirectories), Options),
 		(	current_object(Entity),
 			Kind = object
 		;	current_category(Entity),
 			Kind = category
 		),
-		\+ member(Entity, ExcludedEntities).
+		\+ member(Entity, ExcludedEntities),
+		\+ (	ExcludedDirectories \== [],
+			entity_property(Entity, file(_, Directory)),
+			excluded_directory(Directory, ExcludedDirectories)
+		).
 
 	target_entity(entity(Entity), Kind, Entity, _Options) :-
 		(	current_object(Entity) ->
@@ -851,25 +858,17 @@
 		directory_entity(SubDirectory, Kind, Entity, Options).
 
 	rlibrary_entity(TopPath, Kind, Entity, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		sub_library(TopPath, Library, LibraryPath),
-		\+ member(Library, ExcludedLibraries),
+		rlibrary_path(TopPath, LibraryPath, Options),
 		directory_entity(LibraryPath, Kind, Entity, Options).
 
 	all(UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		output_preflight_warnings(all, Options),
-		^^option(exclude_entities(ExcludedEntities), Options),
-		(	current_object(Entity),
-			Kind = object
-		;	current_category(Entity),
-			Kind = category
-		),
-		\+ member(Entity, ExcludedEntities),
-		process_entity(Kind, Entity, Options),
-		fail.
-	all(_).
+		forall(
+			target_entity(all, Kind, Entity, Options),
+			process_entity(Kind, Entity, Options)
+		).
 
 	all :-
 		write_scan_header('All entities'),

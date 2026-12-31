@@ -24,7 +24,7 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:14:3,
+		version is 0:14:4,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Number of entity clauses metric. The score is represented using the compound term ``number_of_clauses(Total, User)``.'
@@ -116,36 +116,17 @@
 		print_message(information, code_metrics, Score).
 
 	rlibrary_score(Library, Score, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		library_score(Library, LibraryScore, Options),
-		(	setof(
-				SubLibrary,
-				^^sub_library(Library, SubLibrary),
-				SubLibraries
-			) ->
-			true
-		;	SubLibraries = []
-		),
-		findall(
-			SubLibraryScore,
-			(	member(SubLibrary, SubLibraries),
-				\+ member(SubLibrary, ExcludedLibraries),
-				library_score(SubLibrary, SubLibraryScore, Options)
-			),
-			SubLibraryScores
-		),
-		sum_scores([LibraryScore| SubLibraryScores], Score).
+		^^rlibrary_scores(Library, LibraryScores, Options),
+		sum_scores(LibraryScores, Score).
 
 	process_rlibrary(Library, Options) :-
 		rlibrary_score(Library, Score, Options),
 		print_message(information, code_metrics, Score).
 
 	all_score(Score, Options) :-
-		^^option(exclude_files(ExcludedFiles), Options),
 		findall(
 			FileScore,
-			(	loaded_file_property(File, basename(Basename)),
-				^^not_excluded_file(ExcludedFiles, File, Basename),
+			(	^^all_file(File, Options),
 				file_score(File, FileScore, Options)
 			),
 			FileScores

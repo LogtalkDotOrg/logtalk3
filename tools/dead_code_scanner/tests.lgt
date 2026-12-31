@@ -24,7 +24,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:11:0,
+		version is 0:12:0,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
@@ -354,8 +354,8 @@
 		logtalk::expand_library_path(options, Directory),
 		rdirectory(Directory).
 
-	% The scanner and its test entities are loaded from different files in
-	% the same sub-directory. Preserve repetitions when checking enumeration.
+	% the scanner and its test entities are loaded from different files in
+	% the same sub-directory; preserve repetitions when checking enumeration
 	test(dcs_diagnostic_rdirectory_01, deterministic) :-
 		test_directories(Root, _),
 		findall(Diagnostic, diagnostic(rdirectory(Root), Diagnostic), Enumerated),
@@ -382,6 +382,27 @@
 		test_directories(Root, Directory),
 		diagnostics(rdirectory(Root), Diagnostics, [exclude_directories([Directory])]),
 		\+ member(diagnostic(_, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics).
+
+	test(dcs_diagnostic_rlibrary_exclude_directory, deterministic) :-
+		logtalk::expand_library_path(tools, Root),
+		logtalk::expand_library_path(tool_diagnostics, Excluded),
+		logtalk::expand_library_path(lgtunit, Included),
+		Options = [exclude_directories([Excluded]), exclude_libraries([])],
+		assertion(dead_code_scanner<<rlibrary_path(Root, Included, Options)),
+		\+ dead_code_scanner<<rlibrary_path(Root, Excluded, Options).
+
+	test(dcs_diagnostic_all_exclude_directory, deterministic) :-
+		object_property(stand_alone_prototype, file(_, Directory)),
+		Options = [exclude_directories([Directory])],
+		diagnostics(all, Before),
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Before)),
+		diagnostics(all, After, Options),
+		\+ member(diagnostic(_, _, _, _, context(object, stand_alone_prototype), _, _, _), After),
+		\+ member(diagnostic(_, _, _, _, context(category, category), _, _, _), After),
+		diagnostics_preflight(all, Issues, Options),
+		\+ (	member(preflight_issue(_, _, _, context(file, File), _, _, _), Issues),
+			sub_atom(File, 0, _, _, Directory)
+		).
 
 	% tests for non-called predicates listed in uses/2 and use_module/2 directives
 

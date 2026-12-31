@@ -19,30 +19,27 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if(
-	(	os::operating_system_type(windows) ->
-		os::shell('where.exe cloc > NUL 2>&1'),
-		os::shell('where.exe sed > NUL 2>&1')
-	;	os::shell('command -v cloc >/dev/null 2>&1')
-	)
-).
+:- if(current_object(lines_metric)).
 
 :- object(lines_metric_tests,
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-03-14,
+		date is 2026-12-31,
 		comment is 'Unit tests for the lines_metric object.'
 	]).
 
-	:- uses(lines_metric, [
+	:- uses(test_lines_metric, [
 		all/0,
 		rlibrary/1,
 		library/1,
 		rdirectory/1,
-		directory/1,
+		directory/1
+	]).
+
+	:- uses(lines_metric, [
 		file/1,
 		entity/1,
 		entity_score/2
@@ -63,17 +60,17 @@
 		file(File).
 
 	test(lines_metric_library, deterministic) :-
-		library(core).
+		library(options).
 
 	test(lines_metric_rlibrary, deterministic) :-
-		rlibrary(core).
+		rlibrary(options).
 
 	test(lines_metric_directory, deterministic) :-
-		logtalk::expand_library_path(core, Directory),
+		logtalk::expand_library_path(options, Directory),
 		directory(Directory).
 
 	test(lines_metric_rdirectory, deterministic) :-
-		logtalk::expand_library_path(core, Directory),
+		logtalk::expand_library_path(options, Directory),
 		rdirectory(Directory).
 
 	test(lines_metric_all, deterministic) :-

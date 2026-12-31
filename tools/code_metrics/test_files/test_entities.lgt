@@ -279,7 +279,7 @@
 :- end_category.
 
 
-% Coupling and RFC metric test entities
+% coupling and RFC metric test entities
 
 :- object(metric_target(_)).
 
@@ -440,3 +440,21 @@
 	f(b).
 
 :- end_category.
+
+
+:- if(current_object(lines_metric)).
+
+% limit aggregate scans to one source file; each file starts a cloc process
+:- object(test_lines_metric,
+	extends(lines_metric)).
+
+	default_option(exclude_files(ExcludedFiles)) :-
+		category_property(options, file(Source)),
+		findall(File, (logtalk::loaded_file(File), File \== Source), ExcludedFiles).
+	default_option(Option) :-
+		^^default_option(Option),
+		Option \= exclude_files(_).
+
+:- end_object.
+
+:- endif.

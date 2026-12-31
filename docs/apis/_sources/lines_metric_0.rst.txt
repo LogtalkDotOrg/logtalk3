@@ -14,7 +14,7 @@ Computes the number of lines of code, comments, and blanks by calling cloc and p
 |    ``logtalk_load(code_metrics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:2
+| **Version:** 1:0:3
 | **Date:** 2026-12-31
 
 | **Compilation flags:**
@@ -28,7 +28,6 @@ Computes the number of lines of code, comments, and blanks by calling cloc and p
 |    :ref:`logtalk::message_tokens//2 <logtalk/0::message_tokens//2>`
 | **Uses:**
 |    :ref:`atom <atom/0>`
-|    :ref:`list <list/0>`
 |    :ref:`logtalk <logtalk/0>`
 |    :ref:`os <os/0>`
 |    :ref:`user <user/0>`

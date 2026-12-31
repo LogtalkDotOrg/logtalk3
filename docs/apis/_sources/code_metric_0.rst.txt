@@ -14,7 +14,7 @@ Core predicates for computing source code metrics.
 |    ``logtalk_load(code_metrics(loader))``
 
 | **Author:** Ebrahim Azarisooreh and Paulo Moura
-| **Version:** 0:15:1
+| **Version:** 0:15:2
 | **Date:** 2026-12-31
 
 | **Compilation flags:**
@@ -723,7 +723,45 @@ Enumerates, by backtracking, all library sub-libraries.
 | **Template:**
 |    ``sub_library(Library,SubLibrary)``
 | **Mode and number of proofs:**
-|    ``sub_library(+atom,-atom)`` - ``one``
+|    ``sub_library(+atom,-atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: rlibrary_scores/3
+.. _code_metric/0::rlibrary_scores/3:
+
+``rlibrary_scores/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Collects one score per selected library in a recursive library scan.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rlibrary_scores(Library,Scores,Options)``
+| **Mode and number of proofs:**
+|    ``rlibrary_scores(+atom,-list(ground),+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: all_file/2
+.. _code_metric/0::all_file/2:
+
+``all_file/2``
+^^^^^^^^^^^^^^
+
+Enumerates loaded source files respecting directory and file exclusions.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``all_file(File,Options)``
+| **Mode and number of proofs:**
+|    ``all_file(-atom,+list(compound))`` - ``zero_or_more``
 
 
 ------------

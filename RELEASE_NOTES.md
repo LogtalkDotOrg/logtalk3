@@ -1124,6 +1124,11 @@ same predicate once.
 for an unknown compound entity identifier instead of raising a protocol
 identifier type error.
 
+* FIXED: The `rlibrary/2` and `all/1` predicates of the `code_metrics` and
+`dead_code_scanner` tools now honor the `exclude_directories/1` option.
+Exclusions also apply to aggregate metric scores, scanner diagnostics,
+and preflight warnings.
+
 * FIXED: The `dead_code_scanner` tool `diagnostic/2-3` predicates could
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.

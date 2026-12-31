@@ -20,21 +20,29 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-% Record the library aliases selected by the default recursive scan.
+% record the libraries and entities selected by the default scans
 :- object(rlibrary_test_metric,
 	extends(code_metrics)).
 
-	:- public(scanned_libraries/2).
+	:- public([scanned_libraries/2, scanned_entities/2]).
 	:- private(scanned/1).
 	:- dynamic(scanned/1).
 
-	scanned_libraries(Excluded, Libraries) :-
+	scanned_libraries(Options, Libraries) :-
 		retractall(scanned(_)),
-		::rlibrary(tools, [exclude_libraries(Excluded)]),
+		::rlibrary(tools, Options),
 		findall(Library, retract(scanned(Library)), Libraries).
+
+	scanned_entities(Options, Entities) :-
+		retractall(scanned(_)),
+		::all(Options),
+		findall(Entity, retract(scanned(Entity)), Entities).
 
 	process_library(Library, _) :-
 		assertz(scanned(Library)).
+
+	process_entity(_, Entity) :-
+		assertz(scanned(Entity)).
 
 :- end_object.
 
@@ -43,7 +51,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:8:0,
+		version is 0:9:1,
 		author is 'Ebrahim Azarisooreh',
 		date is 2026-12-31,
 		comment is 'Unit tests for code metrics framework.'
@@ -54,7 +62,6 @@
 	cover(code_metrics).
 
 	:- uses(code_metrics, [
-		all/0,
 		rlibrary/1,
 		library/1,
 		rdirectory/1,
@@ -71,31 +78,51 @@
 		file(File).
 
 	test(code_metrics_library, deterministic) :-
-		library(core).
+		library(options).
 
 	test(code_metrics_rlibrary, deterministic) :-
-		rlibrary(core).
+		rlibrary(options).
 
 	test(code_metrics_rlibrary_exclude_child, deterministic) :-
-		rlibrary_test_metric::scanned_libraries([code_metrics], Libraries),
+		rlibrary_test_metric::scanned_libraries([exclude_libraries([code_metrics])], Libraries),
 		list::memberchk(tools, Libraries),
 		list::memberchk(lgtunit, Libraries),
-		\+ list::memberchk(code_metrics, Libraries).
+		\+ list::member(code_metrics, Libraries).
 
 	test(code_metrics_rlibrary_exclude_parent, deterministic) :-
-		rlibrary_test_metric::scanned_libraries([tools], Libraries),
+		rlibrary_test_metric::scanned_libraries([exclude_libraries([tools])], Libraries),
 		list::memberchk(tools, Libraries),
 		list::memberchk(code_metrics, Libraries).
 
+	test(code_metrics_rlibrary_exclude_directory, deterministic) :-
+		logtalk::expand_library_path(code_metrics, Directory),
+		rlibrary_test_metric::scanned_libraries([exclude_directories([Directory])], Libraries),
+		list::memberchk(tools, Libraries),
+		list::memberchk(lgtunit, Libraries),
+		\+ list::member(code_metrics, Libraries).
+
 	test(code_metrics_directory, deterministic) :-
-		logtalk::expand_library_path(core, Directory),
+		logtalk::expand_library_path(options, Directory),
 		directory(Directory).
 
 	test(code_metrics_rdirectory, deterministic) :-
-		logtalk::expand_library_path(core, Directory),
+		logtalk::expand_library_path(options, Directory),
 		rdirectory(Directory).
 
+	% check selection without running every metric on every loaded entity
 	test(code_metrics_all, deterministic) :-
-		all.
+		rlibrary_test_metric::scanned_entities([], Entities),
+		list::memberchk(expert_system, Entities),
+		list::memberchk(cat_a, Entities),
+		list::memberchk(prot_a, Entities).
+
+	test(code_metrics_all_exclude_directory, deterministic) :-
+		object_property(expert_system, file(_, Directory)),
+		rlibrary_test_metric::scanned_entities([exclude_directories([Directory])], Entities),
+		list::memberchk(noc_metric, Entities),
+		list::memberchk(user, Entities),
+		\+ list::member(expert_system, Entities),
+		\+ list::member(cat_a, Entities),
+		\+ list::member(prot_a, Entities).
 
 :- end_object.

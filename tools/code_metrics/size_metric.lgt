@@ -24,14 +24,10 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:7:3,
+		version is 0:7:4,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Source code size metric. Returned scores are upper bounds and based solely in source file sizes (expressed in bytes).'
-	]).
-
-	:- uses(list, [
-		member/2
 	]).
 
 	:- uses(logtalk, [
@@ -100,25 +96,8 @@
 		process_directory(Directory, Options).
 
 	rlibrary_score(Library, TotalSize, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		library_score(Library, LibrarySize, Options),
-		(	setof(
-				SubLibrary,
-				^^sub_library(Library, SubLibrary),
-				SubLibraries
-			) ->
-			true
-		;	SubLibraries = []
-		),
-		findall(
-			SubLibrarySize,
-			(	member(SubLibrary, SubLibraries),
-				\+ member(SubLibrary, ExcludedLibraries),
-				library_score(SubLibrary, SubLibrarySize, Options)
-			),
-			SubLibrarySizes
-		),
-		sum([LibrarySize| SubLibrarySizes], TotalSize).
+		^^rlibrary_scores(Library, LibrarySizes, Options),
+		sum(LibrarySizes, TotalSize).
 
 	process_rlibrary(Library, Options) :-
 		rlibrary_score(Library, TotalSize, Options),
@@ -129,11 +108,9 @@
 		directory_score(Directory, Size, Options).
 
 	all_score(TotalSize, Options) :-
-		^^option(exclude_files(ExcludedFiles), Options),
 		findall(
 			Size,
-			(	loaded_file_property(File, basename(Basename)),
-				^^not_excluded_file(ExcludedFiles, File, Basename),
+			(	^^all_file(File, Options),
 				file_size(File, Size)
 			),
 			Sizes

@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:1,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'API-level tests to exercise the entity/file/directory/library/all predicates in metrics.'
@@ -64,11 +64,12 @@
 		run_metric_api(cogc_metric).
 
 	test(metric_scores_size, deterministic) :-
-		aggregate_scores(size_metric).
+		aggregate_scores(size_metric, _, _).
 
 	:- if(current_object(lines_metric)).
-		test(metric_scores_lines, deterministic) :-
-			aggregate_scores(lines_metric).
+		test(metric_scores_lines, deterministic((Code > 0, All == Directory))) :-
+			aggregate_scores(test_lines_metric, Directory, All),
+			Directory = lines(Code, _, _).
 	:- endif.
 
 	test(entity_unknown_atom, false) :-
@@ -146,22 +147,62 @@
 		Options = [exclude_directories([]), exclude_files([File]), exclude_entities([])],
 		noc_metric<<rdirectory_score(Directory, number_of_clauses(R, RU), Options).
 
-	% Use one source file at the root and two in test_files. This also limits
-	% the number of external cloc calls when testing lines_metric.
+	% select one file from each sibling library; only the lgtunit file should count
+	test(aggregate_exclude_directories, deterministic) :-
+		category_property(tool_diagnostics_common, file(_, DiagnosticsDirectory)),
+		category_property(tool_diagnostics_common, file(Diagnostics)),
+		category_property(lgtunit_messages, file(Messages)),
+		exclude_other_files([Diagnostics, Messages], ExcludedFiles),
+		Options = [
+			exclude_directories([DiagnosticsDirectory]),
+			exclude_libraries([startup, scratch_directory]),
+			exclude_files(ExcludedFiles),
+			exclude_entities([])
+		],
+		forall(
+			(	list::member(Metric, [cc_metric, noc_metric, nor_metric, upn_metric, wmc_metric, rfc_metric, cogc_metric, size_metric, lines_metric]),
+				current_object(Metric)
+			),
+			(	Metric<<library_score(lgtunit, Expected, Options),
+				Metric<<rlibrary_score(tools, Recursive, Options),
+				Metric<<all_score(All, Options),
+				lgtunit::assertion(rlibrary(Metric), Recursive == Expected),
+				lgtunit::assertion(all(Metric), All == Expected)
+			)
+		).
+
+	% test all/0 separately for metrics that don't call cloc
+	test(metric_api_coupling_all, deterministic) :-
+		coupling_metric::all.
+
+	test(metric_api_doc_all, deterministic) :-
+		doc_metric::all.
+
+	test(metric_api_halstead_all, deterministic) :-
+		halstead_metric::all.
+
+	% use one source file at the root and two in test_files;
+	% this limits the number of calls to cloc when testing lines_metric
 	recursive_scores(Metric, Root, Child, Total) :-
 		object_property(Metric, file(_, Directory)),
 		object_property(expert_system, file(_, SubDirectory)),
-		findall(
-			File,
-			(	logtalk::loaded_file_property(File, basename(Basename)),
-				\+ list::member(Basename, ['code_metrics.lgt', 'test_entities.lgt', 'third_party_test_entities.lgt'])
-			),
-			ExcludedFiles
-		),
+		object_property(code_metrics, file(Metrics)),
+		object_property(obj_a, file(Entities)),
+		object_property(expert_system, file(ThirdPartyEntities)),
+		exclude_other_files([Metrics, Entities, ThirdPartyEntities], ExcludedFiles),
 		Options = [exclude_directories([]), exclude_files(ExcludedFiles), exclude_entities([])],
 		Metric<<directory_score(Directory, Root, Options),
 		Metric<<directory_score(SubDirectory, Child, Options),
 		Metric<<rdirectory_score(Directory, Total, Options).
+
+	exclude_other_files(Files, ExcludedFiles) :-
+		findall(
+			File,
+			(	logtalk::loaded_file(File),
+				\+ list::member(File, Files)
+			),
+			ExcludedFiles
+		).
 
 	run_metric_api(Metric) :-
 		Metric::entity(expert_system),
@@ -173,13 +214,13 @@
 		Metric::library(core),
 		Metric::rlibrary(core),
 		Metric::all,
-		aggregate_scores(Metric).
+		aggregate_scores(Metric, _, _).
 
-	aggregate_scores(Metric) :-
+	aggregate_scores(Metric, DirectoryScore, AllScore) :-
 		object_property(expert_system, file(File)),
 		Metric::file_score(File, FileScore),
 		ground(FileScore),
-		% The options library has no sub-libraries or loaded sub-directories.
+		% the options library has no sub-libraries or loaded sub-directories
 		logtalk::expand_library_path(options, Directory),
 		atom_concat(Path, '/', Directory),
 		Metric::directory_score(Path, DirectoryScore),

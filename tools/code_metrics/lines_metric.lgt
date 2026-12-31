@@ -31,7 +31,7 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Computes the number of lines of code, comments, and blanks by calling cloc and parsing its report file output.',
@@ -40,10 +40,6 @@
 			'External dependency' - 'Requires ``cloc`` to be available in ``PATH``.',
 			'Entity score' - 'Represented as the compound term ``lines(Code, Comments, Blanks)``.'
 		]
-	]).
-
-	:- uses(list, [
-		member/2
 	]).
 
 	:- uses(logtalk, [
@@ -117,36 +113,17 @@
 		print_message(information, code_metrics, Score).
 
 	rlibrary_score(Library, Score, Options) :-
-		^^option(exclude_libraries(ExcludedLibraries), Options),
-		library_score(Library, LibraryScore, Options),
-		(	setof(
-				SubLibrary,
-				^^sub_library(Library, SubLibrary),
-				SubLibraries
-			) ->
-			true
-		;	SubLibraries = []
-		),
-		findall(
-			SubLibraryScore,
-			(	member(SubLibrary, SubLibraries),
-				\+ member(SubLibrary, ExcludedLibraries),
-				library_score(SubLibrary, SubLibraryScore, Options)
-			),
-			SubLibraryScores
-		),
-		sum_scores([LibraryScore| SubLibraryScores], Score).
+		^^rlibrary_scores(Library, LibraryScores, Options),
+		sum_scores(LibraryScores, Score).
 
 	process_rlibrary(Library, Options) :-
 		rlibrary_score(Library, Score, Options),
 		print_message(information, code_metrics, Score).
 
 	all_score(Score, Options) :-
-		^^option(exclude_files(ExcludedFiles), Options),
 		findall(
 			FileScore,
-			(	loaded_file_property(File, basename(Basename)),
-				^^not_excluded_file(ExcludedFiles, File, Basename),
+			(	^^all_file(File, Options),
 				file_score(File, FileScore, Options)
 			),
 			FileScores

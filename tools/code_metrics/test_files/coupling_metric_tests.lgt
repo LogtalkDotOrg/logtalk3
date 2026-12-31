@@ -90,7 +90,7 @@
 	test(coupling_parametric_senders, true(var(Key))) :-
 		coupling_is(metric_target(Key), 0, 2, 0.0, 0.0, 1.0).
 
-	% utf_16le and utf_16be import the same category with different arguments.
+	% utf_16le and utf_16be import the same category with different arguments
 	test(coupling_utf_16_character_set, true((var(Endian), Little == Score, Big == Score))) :-
 		coupling_metric::entity_score(utf_16_character_set(Endian), Score),
 		Score = ce_ca_i_a_d(_, 2, _, _, _),
