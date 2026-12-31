@@ -27,9 +27,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-04-03,
+		date is 2026-12-31,
 		comment is 'Tests exercising test entities, run by mutation testing subprocesses to detect mutants.'
 	]).
 
@@ -37,6 +37,7 @@
 	cover(mt_other_sample).
 	cover(mt_dcg_sample).
 	cover(mt_code_coverage).
+	cover(mt_limit_category(_)).
 
 	test(mt_subprocess_check_positive, true) :-
 		mt_sample::check(1).
@@ -88,6 +89,9 @@
 
 	test(mt_subprocess_other_check_zero, fail) :-
 		mt_other_sample::check(0).
+
+	test(mt_subprocess_above_limit, true) :-
+		mt_limit_object(1)::above(2).
 
 	test(mt_subprocess_code_coverage, true) :-
 		mt_code_coverage::p(3, 4).

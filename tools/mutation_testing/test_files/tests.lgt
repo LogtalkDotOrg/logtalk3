@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:1,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-12-22,
+		date is 2026-12-31,
 		comment is 'Unit tests for the "mutation_testing" tool.'
 	]).
 
@@ -140,6 +140,30 @@
 		loaded_test_directory(Directory),
 		mutation_testing::directory_mutants(Directory, Mutants, [include_entities([mt_other_sample]), mutators([fail_insertion])]).
 
+	test(mt_parametric_category_mutants, deterministic) :-
+		loaded_test_library(Library),
+		loaded_test_directory(Directory),
+		Options = [mutators([fail_insertion]), max_mutations_per_mutator(1)],
+		mutation_testing::entity_mutants(mt_limit_category(_), Direct, Options),
+		assertion(Direct = [mutant(mt_limit_category(_), above/1, clause(1), fail_insertion, 1)]),
+		Selection = [include_entities([mt_limit_category(_)])| Options],
+		mutation_testing::library_mutants(Library, FromLibrary, Selection),
+		mutation_testing::directory_mutants(Directory, FromDirectory, Selection),
+		assertion(lgtunit::variant(Direct, FromLibrary)),
+		assertion(lgtunit::variant(Direct, FromDirectory)).
+
+	test(mt_parametric_entity_filters, variant(Mutants, [mutant(mt_limit_object(_), below/1, clause(1), fail_insertion, 1)])) :-
+		loaded_test_directory(Directory),
+		mutation_testing::directory_mutants(Directory, Mutants, [
+			include_entities([mt_limit_category(_), mt_limit_object(_)]),
+			exclude_entities([mt_limit_category(_)]),
+			mutators([fail_insertion]), max_mutations_per_mutator(1)
+		]).
+
+	test(mt_invalid_entity_filter, error(domain_error(option, include_entities([42])))) :-
+		loaded_test_directory(Directory),
+		mutation_testing::directory_mutants(Directory, _, [include_entities([42])]).
+
 	% report_predicate/4 tests
 
 	test(mt_report_predicate_4_01, deterministic) :-
@@ -213,6 +237,16 @@
 		]),
 		assertion(Total == 1),
 		assertion(subsumes_term([mutant_result(1, _, _)], Results)).
+
+	test(mt_report_directory_parametric_category, deterministic) :-
+		loaded_test_directory(Directory),
+		mutation_testing::report_directory(Directory, report(directory(Directory), Reports), [
+			include_entities([mt_limit_category(_)]),
+			mutators([fail_insertion]),
+			max_mutations_per_mutator(1),
+			tester_file_name('subprocess_tester.lgt')
+		]),
+		Reports = [report(mt_limit_category(_), _, [mutant_result(1, mutant(mt_limit_category(_), above/1, clause(1), fail_insertion, 1), killed)])].
 
 	% predicate/2 tests
 

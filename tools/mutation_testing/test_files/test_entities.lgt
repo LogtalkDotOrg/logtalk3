@@ -282,3 +282,22 @@
 		resource_alias(value).
 
 :- end_object.
+
+
+:- category(mt_limit_category(_Limit_)).
+
+	:- public(above/1).
+	above(X) :-
+		X > _Limit_.
+
+:- end_category.
+
+
+:- object(mt_limit_object(_Limit_),
+	imports(mt_limit_category(_Limit_))).
+
+	:- public(below/1).
+	below(X) :-
+		X < _Limit_.
+
+:- end_object.

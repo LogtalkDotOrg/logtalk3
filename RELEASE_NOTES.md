@@ -1096,6 +1096,10 @@ sub-library against the `exclude_libraries/1` option.
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.
 
+* FIXED: The `mutation_testing` tool to also include parametric categories
+in library and directory campaigns. The `include_entities/1` and
+`exclude_entities/1` options now accept parametric objects and categories.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 

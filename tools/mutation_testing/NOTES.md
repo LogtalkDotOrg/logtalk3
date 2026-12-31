@@ -193,10 +193,11 @@ Options
 -------
 
 - `exclude_entities(Entities)`  
-	List of loaded entities to exclude (default `[]`).
+	List of loaded objects and categories to exclude from a library or directory (default `[]`).
 
 - `include_entities(Entities)`  
-	List of loaded entities to include (default `[]` meaning all).
+	List of loaded objects and categories to include from a library or directory (default `[]` meaning all).
+	Both entity filters accept atoms and parametric identifiers, e.g. `include_entities([my_object, my_category(_)])`.
 
 - `max_mutators(Max)`  
 	Maximum number of discovered mutators to use when `mutators/1` is not explicitly provided (`all` or positive integer; default `all`).

@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:4:1,
+		version is 1:4:2,
 		author is 'Paulo Moura',
-		date is 2026-11-18,
+		date is 2026-12-31,
 		comment is 'Mutation testing tool.'
 	]).
 
@@ -497,7 +497,7 @@
 
 	loaded_entities(Entities) :-
 		findall(Entity, (current_object(Entity), \+ extends_object(Entity, lgtunit)), Unsorted, Categories),
-		findall(Entity, (current_category(Entity), atom(Entity)), Categories),
+		findall(Entity, current_category(Entity), Categories),
 		sort(Unsorted, Entities).
 
 	loaded_library_entities(Library, Entities) :-
@@ -1604,9 +1604,9 @@
 	default_option(tester_options([o(quiet)])).
 
 	valid_option(include_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(exclude_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(max_mutators(MaxMutators)) :-
 		(	MaxMutators == all ->
 			true
