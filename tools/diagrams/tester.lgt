@@ -28,6 +28,8 @@
 	logtalk_load(term_io(loader)),
 	logtalk_load(assertions(loader)),
 	logtalk_load(code_metrics(loader)),
+	% A protocol extension across files, directories, and libraries
+	logtalk_load([smt(smt_problem_protocol), omt(omt_problem_protocol)], [source_data(on)]),
 	logtalk_load(modules_diagram_support, [source_data(on), debug(on)]),
 	logtalk_load([
 		graph_language_registry,

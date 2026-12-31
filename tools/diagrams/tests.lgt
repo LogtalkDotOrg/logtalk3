@@ -526,9 +526,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:1:0,
+		version is 0:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
 	]).
 
@@ -604,6 +604,24 @@
 		sub_atom(ClassAndRest, 0, Length, _, Class),
 		atom_concat('\ntext.', Class, TextClass),
 		sub_atom(Output, _, _, _, TextClass).
+
+	test(dot_protocol_extension_file_dependency, true) :-
+		protocol_property(omt_problem_protocol, file(Child)),
+		protocol_property(smt_problem_protocol, file(Parent)),
+		file_dependency_diagram(dot)::files(test, [Child, Parent]),
+		dot_dependency_edge('dot_dias/test_file_dependency_diagram.dot', Child, Parent).
+
+	test(dot_protocol_extension_directory_dependency, true) :-
+		logtalk::expand_library_path(omt, Child),
+		logtalk::expand_library_path(smt, Parent),
+		directory_dependency_diagram(dot)::directories(test, [Child, Parent]),
+		dot_dependency_edge('dot_dias/test_directory_dependency_diagram.dot', Child, Parent).
+
+	test(dot_protocol_extension_library_dependency, true) :-
+		logtalk::expand_library_path(omt, Child),
+		logtalk::expand_library_path(smt, Parent),
+		library_dependency_diagram(dot)::libraries(test, [omt, smt]),
+		dot_dependency_edge('dot_dias/test_library_dependency_diagram.dot', Child, Parent).
 
 	test(dot_neighborhood_hover_selectors, true) :-
 		hover_diagram_output(dot_graph_language, Output),
@@ -755,6 +773,16 @@
 		sub_atom(Output, _, _, _, 'href=\'options_entity_diagram.html\' title=\'Zoom\'').
 
 	% auxiliary predicates
+
+	dot_dependency_edge(File, From, To) :-
+		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
+		os::path_concat(ScratchDirectory, File, Path),
+		open(Path, read, Stream),
+		read_node_output_chars(Stream, Chars),
+		close(Stream),
+		atom_chars(Output, Chars),
+		atomic_list_concat(['"', From, '" -> "', To, '"'], Edge),
+		sub_atom(Output, _, _, _, Edge).
 
 	hover_diagram_output(Language, Output) :-
 		^^file_path('hover_diagram_test.tmp', File),

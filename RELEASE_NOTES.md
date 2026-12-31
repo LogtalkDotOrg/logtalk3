@@ -28,11 +28,6 @@ RELEASE NOTES
 Logtalk compiler and runtime
 ----------------------------
 
-* ADDED: Support for `logtalk_make(circular)` to also report any circular
-dependencies involving four distinct objects, with the call site for each
-step in the cycle. When calls form a cycle in both directions, it reports
-each direction separately.
-
 * CHANGED: `logtalk_make` and `logtalk_make(all)` now reload source files
 in the order specified by their loaders, whether a source file, an included
 file, or the compilation mode has changed. The `debug`, `normal`, and
@@ -40,6 +35,11 @@ file, or the compilation mode has changed. The `debug`, `normal`, and
 based on the dependencies of the last loaded versions of the files could
 override that order, possibly hiding compilation warnings when loading the
 files from scratch using the application loader files.
+
+* ADDED: Support for `logtalk_make(circular)` to also report any circular
+dependencies involving four distinct objects, with the call site for each
+step in the cycle. When calls form a cycle in both directions, it reports
+each direction separately.
 
 * IMPROVED: Reduced the cost of cleaning up compilation artifacts. A full
 entity cleanup now clears shared compiler tables only once. File cleanup
@@ -1081,6 +1081,9 @@ the `-f` option selects other formats supported by PlantUML.
 
 * FIXED: The `diagrams` tool D2 exporter now quotes empty group labels and
 tooltips so D2 can render diagrams with unnamed groups.
+
+* FIXED: The `diagrams` tool now includes protocol extension relations
+in file, directory, and library dependency diagrams.
 
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.

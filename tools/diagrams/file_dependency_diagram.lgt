@@ -23,9 +23,9 @@
 	imports(file_diagram(Format))).
 
 	:- info([
-		version is 2:28:3,
+		version is 2:28:4,
 		author is 'Paulo Moura',
-		date is 2024-04-01,
+		date is 2026-12-31,
 		comment is 'Predicates for generating file contents dependency diagrams. A dependency exists when an entity in one file makes a reference to an entity in another file.',
 		parameters is ['Format' - 'Graph language file format.'],
 		see_also is [file_load_diagram(_), directory_load_diagram(_), library_load_diagram(_)]
@@ -119,7 +119,7 @@
 	depends_object(Object, category, Other) :-
 		complements_object(Other, Object).
 
-	depends_protocol(Protocol, object, Other) :-
+	depends_protocol(Protocol, protocol, Other) :-
 		extends_protocol(Protocol, Other).
 
 	depends_category(Category, object, Other) :-

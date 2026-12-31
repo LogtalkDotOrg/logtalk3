@@ -23,9 +23,9 @@
 	imports(library_diagram(Format))).
 
 	:- info([
-		version is 2:35:0,
+		version is 2:35:1,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Predicates for generating library dependency diagrams. A dependency exists when an entity in one library makes a reference to an entity in another library.',
 		parameters is ['Format' - 'Graph language file format.'],
 		see_also is [library_load_diagram(_), directory_load_diagram(_), file_load_diagram(_), entity_diagram(_)]
@@ -116,7 +116,7 @@
 	depends_object(Object, category, Other) :-
 		complements_object(Other, Object).
 
-	depends_protocol(Protocol, object, Other) :-
+	depends_protocol(Protocol, protocol, Other) :-
 		extends_protocol(Protocol, Other).
 
 	depends_category(Category, object, Other) :-

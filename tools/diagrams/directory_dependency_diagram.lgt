@@ -23,9 +23,9 @@
 	imports(directory_diagram(Format))).
 
 	:- info([
-		version is 3:2:0,
+		version is 3:2:1,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Predicates for generating directory dependency diagrams. A dependency exists when an entity in one directory makes a reference to an entity in another directory.',
 		parameters is ['Format' - 'Graph language file format.'],
 		see_also is [directory_load_diagram(_), file_load_diagram(_), library_load_diagram(_)]
@@ -102,7 +102,7 @@
 	depends_object(Object, category, Other) :-
 		complements_object(Other, Object).
 
-	depends_protocol(Protocol, object, Other) :-
+	depends_protocol(Protocol, protocol, Other) :-
 		extends_protocol(Protocol, Other).
 
 	depends_category(Category, object, Other) :-
