@@ -24,9 +24,9 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:3,
+		version is 0:18:4,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2026-09-01,
+		date is 2026-12-31,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
 		remarks is [
 			'Dead code' - 'A predicate or non-terminal that is not called (directly or indirectly) by any scoped predicate or non-terminal. These predicates and non-terminals are not used, cannot be called without breaking encapsulation, and are thus considered dead code.',
@@ -172,7 +172,7 @@
 	]).
 
 	:- uses(os, [
-		date_time/7, decompose_file_name/3, decompose_file_name/4, absolute_file_name/2, directory_exists/1,
+		date_time/7, decompose_file_name/4, absolute_file_name/2, directory_exists/1,
 		internal_os_path/2
 	]).
 
@@ -658,25 +658,16 @@
 		rdirectory(Directory, []).
 
 	output_rdirectory(Directory, Options) :-
-		(	setof(
-				SubDirectory,
-				sub_directory(Directory, SubDirectory, Options),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
+		output_directory_files(Directory, Options),
 		forall(
-			member(SubDirectory, [Directory| SubDirectories]),
+			sub_directory(Directory, SubDirectory, Options),
 			output_directory_files(SubDirectory, Options)
 		).
 
 	sub_directory(Directory, SubDirectory, Options) :-
 		^^option(exclude_directories(ExcludedDirectories), Options),
-		^^option(exclude_files(ExcludedFiles), Options),
-		loaded_file_property(Path, basename(Basename)),
-		not_excluded_file(ExcludedFiles, Path, Basename),
-		decompose_file_name(Path, SubDirectory, _),
+		setof(Path, File^directory_file(Path, File, Options), Directories),
+		member(SubDirectory, Directories),
 		Directory \== SubDirectory,
 		sub_atom(SubDirectory, 0, _, _, Directory),
 		\+ (
@@ -701,14 +692,11 @@
 		directory(Directory, []).
 
 	output_directory_files(Directory, Options) :-
-		^^option(exclude_files(ExcludedFiles), Options),
 		print_message(silent, dead_code_scanner, scanning_directory(Directory)),
-		loaded_file_property(Path, directory(Directory)),
-		loaded_file_property(Path, basename(Basename)),
-		not_excluded_file(ExcludedFiles, Path, Basename),
-		process_file(Path, Options),
-		fail.
-	output_directory_files(_, _).
+		forall(
+			directory_file(Directory, Path, Options),
+			process_file(Path, Options)
+		).
 
 	entity(Entity, UserOptions) :-
 		^^check_options(UserOptions),
@@ -846,11 +834,14 @@
 		),
 		\+ member(Entity, ExcludedEntities).
 
-	directory_entity(Directory, Kind, Entity, Options) :-
+	directory_file(Directory, Path, Options) :-
 		^^option(exclude_files(ExcludedFiles), Options),
 		loaded_file_property(Path, directory(Directory)),
 		loaded_file_property(Path, basename(Basename)),
-		not_excluded_file(ExcludedFiles, Path, Basename),
+		not_excluded_file(ExcludedFiles, Path, Basename).
+
+	directory_entity(Directory, Kind, Entity, Options) :-
+		directory_file(Directory, Path, Options),
 		file_entity(Path, Kind, Entity, Options).
 
 	rdirectory_entity(Directory, Kind, Entity, Options) :-

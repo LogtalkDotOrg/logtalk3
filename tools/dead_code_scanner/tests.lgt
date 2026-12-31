@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:10:0,
+		version is 0:11:0,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2026-10-22,
+		date is 2026-12-31,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
 	]).
 
@@ -354,6 +354,35 @@
 		logtalk::expand_library_path(options, Directory),
 		rdirectory(Directory).
 
+	% The scanner and its test entities are loaded from different files in
+	% the same sub-directory. Preserve repetitions when checking enumeration.
+	test(dcs_diagnostic_rdirectory_01, deterministic) :-
+		test_directories(Root, _),
+		findall(Diagnostic, diagnostic(rdirectory(Root), Diagnostic), Enumerated),
+		list::msort(Enumerated, Sorted),
+		diagnostics(rdirectory(Root), Diagnostics),
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics)),
+		Sorted == Diagnostics.
+
+	test(dcs_diagnostic_rdirectory_02, deterministic) :-
+		test_directories(Root, _),
+		object_property(dead_code_scanner, file(File)),
+		Options = [exclude_files([File]), exclude_predicates([dead_predicate/0])],
+		findall(
+			Predicate,
+			(	diagnostic(rdirectory(Root), Diagnostic, Options),
+				diagnostic_predicate(category, category, Predicate, Diagnostic)
+			),
+			Predicates
+		),
+		list::msort(Predicates, Sorted),
+		assertion(Sorted == [dead_predicate_1/0, dead_predicate_2/0, dead_predicate_3/0, dead_non_terminal//0]).
+
+	test(dcs_diagnostic_rdirectory_03, deterministic) :-
+		test_directories(Root, Directory),
+		diagnostics(rdirectory(Root), Diagnostics, [exclude_directories([Directory])]),
+		\+ member(diagnostic(_, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics).
+
 	% tests for non-called predicates listed in uses/2 and use_module/2 directives
 
 	:- if(current_logtalk_flag(modules, supported)).
@@ -493,6 +522,11 @@
 		Message = missing_analysis_prerequisite(_, _),
 		assertz(preflight_warning(Message)).
 	logtalk::message_hook(_Message, _Kind, dead_code_scanner, _Tokens).
+
+	test_directories(Root, Directory) :-
+		object_property(stand_alone_prototype, file(_, Directory)),
+		atom_concat(Path, '/', Directory),
+		os::decompose_file_name(Path, Root, _).
 
 	diagnostic_predicate(EntityKind, Entity, Predicate, diagnostic(_RuleId, _Severity, _Confidence, _Message, context(EntityKind, Entity), _File, _Lines, Properties)) :-
 		member(predicate(Predicate), Properties).

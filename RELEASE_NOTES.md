@@ -1089,6 +1089,10 @@ in file, directory, and library dependency diagrams.
 when computing recursive directory totals. The `cc_metric` object also
 computes each sub-directory score independently of the root directory score.
 
+* FIXED: The `dead_code_scanner` tool `diagnostic/2-3` predicates could
+report the same finding multiple times for an `rdirectory(Directory)`
+target when a sub-directory contained multiple loaded files.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 
