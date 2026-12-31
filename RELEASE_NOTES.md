@@ -1093,6 +1093,11 @@ external non-terminals using their compiled predicate indicators.
 callers and show only one edge when a caller invoked multiple predicates
 in the diagram.
 
+* FIXED: The `lgtdoc` tool could document sibling directories with a
+common name prefix and descendants of directories excluded using the
+`exclude_paths/1` option. The `all/1` predicate now also honors the
+`exclude_files/1` option.
+
 * FIXED: The `code_metrics` tool now includes loaded files in sub-directories
 when computing recursive directory totals. The `cc_metric` object also
 computes each sub-directory score independently of the root directory score.

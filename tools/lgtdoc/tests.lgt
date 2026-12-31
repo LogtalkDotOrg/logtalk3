@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:10:0,
+		version is 0:11:0,
 		author is 'Paulo Moura',
-		date is 2026-10-19,
+		date is 2026-12-31,
 		comment is 'Unit tests for the "lgtdoc" tool.'
 	]).
 
@@ -127,6 +127,43 @@
 		logtalk::expand_library_path(lgtunit, Directory),
 		rdirectory(Directory).
 
+	test(lgtdoc_rdirectory_sibling, deterministic) :-
+		^^file_path('test_files/app', Directory),
+		clean_xml_docs,
+		rdirectory(Directory),
+		check_xml_docs([lgtdoc_app_item_0], [lgtdoc_app2_item_0]).
+
+	test(lgtdoc_rdirectories_sibling, deterministic) :-
+		^^file_path('test_files/app', Directory),
+		clean_xml_docs,
+		rdirectories([Directory]),
+		check_xml_docs([lgtdoc_app_item_0], [lgtdoc_app2_item_0]).
+
+	test(lgtdoc_rdirectory_exclude_descendants, deterministic) :-
+		object_property(lgtdoc_diagnostics_fixture(_), file(_, Directory)),
+		clean_xml_docs,
+		rdirectory(Directory, [exclude_paths(['test_files/'])]),
+		check_xml_docs([lgtdoc_diagnostics_fixture_1], [lgtdoc_app_item_0, lgtdoc_app2_item_0]).
+
+	test(lgtdoc_rdirectories_exclude_path, deterministic) :-
+		^^file_path('test_files/', Directory),
+		clean_xml_docs,
+		rdirectories([Directory], [exclude_paths([app])]),
+		check_xml_docs([lgtdoc_app2_item_0], [lgtdoc_app_item_0]).
+
+	test(lgtdoc_all_exclude_file_path, deterministic) :-
+		object_property(lgtdoc_app_item, file(Path)),
+		all_excluding(Path),
+		check_xml_docs([lgtdoc_app2_item_0], [lgtdoc_app_item_0]).
+
+	test(lgtdoc_all_exclude_basename, deterministic) :-
+		all_excluding('item.lgt'),
+		check_xml_docs([lgtdoc_diagnostics_fixture_1], [lgtdoc_app_item_0, lgtdoc_app2_item_0]).
+
+	test(lgtdoc_all_exclude_name, deterministic) :-
+		all_excluding(item),
+		check_xml_docs([lgtdoc_diagnostics_fixture_1], [lgtdoc_app_item_0, lgtdoc_app2_item_0]).
+
 	test(lgtdoc_tool_info_01, deterministic) :-
 		object_property(lgtdoc, info(Info)),
 		memberchk(version(Major:Minor:Patch), Info),
@@ -213,6 +250,45 @@
 		^^file_path('diagnostics_fixture.lgt', File),
 		diagnostics_preflight(file(File), Issues0, [explanations(false)]),
 		assertion(Issues0 == []).
+
+	% auxiliary predicates
+
+	clean_xml_docs :-
+		xml_docs_directory_(Directory),
+		^^clean_directory(Directory).
+
+	% limit each all/1 test to the fixtures before applying the file exclusion
+	all_excluding(File) :-
+		clean_xml_docs,
+		findall(
+			Path,
+			(	logtalk::loaded_file_property(Path, basename(Basename)),
+				\+ member(Basename, ['diagnostics_fixture.lgt', 'item.lgt'])
+			),
+			OtherFiles
+		),
+		all([exclude_files([File| OtherFiles])]).
+
+	check_xml_docs(Included, Excluded) :-
+		xml_docs_directory_(Directory),
+		directory_files(Directory, Files, [extensions(['.xml'])]),
+		path_concat(Directory, 'entity_index.xml', Index),
+		reader::file_to_chars(Index, Chars),
+		atom_chars(Contents, Chars),
+		forall(
+			member(Name, Included),
+			(	atom_concat(Name, '.xml', File),
+				assertion(member(File, Files)),
+				assertion(sub_atom(Contents, _, _, _, Name))
+			)
+		),
+		forall(
+			member(Name, Excluded),
+			(	atom_concat(Name, '.xml', File),
+				assertion(\+ member(File, Files)),
+				assertion(\+ sub_atom(Contents, _, _, _, Name))
+			)
+		).
 
 	% suppress all messages from the "lgtdoc" tool
 	% component to not pollute the unit tests output

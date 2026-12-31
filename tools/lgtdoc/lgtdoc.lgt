@@ -24,9 +24,9 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 11:6:0,
+		version is 11:6:1,
 		author is 'Paulo Moura',
-		date is 2026-10-27,
+		date is 2026-12-31,
 		comment is 'Documenting tool. Generates XML documenting files for loaded entities and for library, directory, entity, and predicate indexes.'
 	]).
 
@@ -104,13 +104,13 @@
 
 	:- uses(logtalk, [
 		expand_library_path/2, print_message/3,
-		loaded_file/1, loaded_file_property/2,
+		loaded_file_property/2,
 		file_type_extension/2
 	]).
 
 	:- uses(os, [
 		absolute_file_name/2, internal_os_path/2, make_directory/1,
-		decompose_file_name/3, decompose_file_name/4
+		decompose_file_name/4, path_concat/3
 	]).
 
 	:- uses(term_io, [
@@ -359,14 +359,11 @@
 		prepare_output_directory(Options),
 		forall(
 			member(Directory, Directories),
-			(	absolute_file_name(Directory, Path),
-				output_rdirectory(Path, Options)
-			)
+			output_rdirectory(Directory, Options)
 		).
 	generate_target(rdirectory(Directory), Options) :-
 		prepare_output_directory(Options),
-		absolute_file_name(Directory, Path),
-		output_rdirectory(Path, Options).
+		output_rdirectory(Directory, Options).
 	generate_target(directories(Directories), Options) :-
 		prepare_output_directory(Options),
 		forall(
@@ -396,46 +393,29 @@
 	generate_target(all, Options) :-
 		prepare_output_directory(Options),
 		^^option(exclude_prefixes(ExcludedPrefixes), Options),
-		(	loaded_file_property(Path, directory(Directory)),
-			\+ (
-				member(ExcludedPrefix, ExcludedPrefixes),
-				sub_atom(Directory, 0, _, _, ExcludedPrefix)
-			),
-			loaded_file_property(Path, basename(File)),
-			loaded_file_property(Path, text_properties(StreamOptions)),
-			process(File, Directory, Options, StreamOptions),
-			fail
-		;	write_indexes(Options)
-		).
+		output_loaded_files(_Directory, ExcludedPrefixes, Options),
+		write_indexes(Options).
 
 	output_rlibrary(TopPath, Options) :-
-		^^option(exclude_paths(ExcludedPaths), Options),
-		^^option(exclude_prefixes(ExcludedPrefixes), Options),
+		excluded_prefixes(TopPath, Options, ExcludedPrefixes),
 		forall(
-			sub_library(TopPath, ExcludedPaths, ExcludedPrefixes, LibraryPath),
+			sub_library(TopPath, ExcludedPrefixes, LibraryPath),
 			output_directory_files(LibraryPath, Options)
 		),
 		write_indexes(Options).
 
-	sub_library(TopPath, ExcludedPaths, ExcludedPrefixes, LibraryPath) :-
+	sub_library(TopPath, ExcludedPrefixes, LibraryPath) :-
 		logtalk_library_path(Library, _),
 		expand_library_path(Library, LibraryPath),
-		\+ (
-			member(ExcludedPrefix, ExcludedPrefixes),
-			sub_atom(LibraryPath, 0, _, _, ExcludedPrefix)
-		),
-		atom_concat(TopPath, RelativePath, LibraryPath),
-		\+ (
-			member(ExcludedPath, ExcludedPaths),
-			sub_atom(RelativePath, 0, _, _, ExcludedPath)
-		).
+		sub_atom(LibraryPath, 0, _, _, TopPath),
+		\+ excluded_prefix(LibraryPath, ExcludedPrefixes).
 
-	output_rdirectory(Directory, Options) :-
-		^^option(exclude_paths(ExcludedPaths), Options),
-		^^option(exclude_prefixes(ExcludedPrefixes), Options),
+	output_rdirectory(Directory0, Options) :-
+		normalize_directory_path(Directory0, Directory),
+		excluded_prefixes(Directory, Options, ExcludedPrefixes),
 		(	setof(
 				SubDirectory,
-				sub_directory(Directory, ExcludedPaths, ExcludedPrefixes, SubDirectory),
+				sub_directory(Directory, ExcludedPrefixes, SubDirectory),
 				SubDirectories
 			) ->
 			true
@@ -447,32 +427,46 @@
 		),
 		write_indexes(Options).
 
-	sub_directory(Directory, ExcludedPaths, ExcludedPrefixes, SubDirectory) :-
-		loaded_file(Path),
-		\+ (
-			member(ExcludedPrefix, ExcludedPrefixes),
-			sub_atom(Path, 0, _, _, ExcludedPrefix)
-		),
-		decompose_file_name(Path, SubDirectory, _),
-		atom_concat(Directory, RelativePath, SubDirectory),
-		\+ member(RelativePath, ExcludedPaths).
+	sub_directory(Directory, ExcludedPrefixes, SubDirectory) :-
+		loaded_file_property(Path, directory(SubDirectory)),
+		sub_atom(SubDirectory, 0, _, _, Directory),
+		\+ excluded_prefix(Path, ExcludedPrefixes).
+
+	% resolve relative exclusions against each root; the trailing slash matches
+	% the excluded directory and its descendants without matching siblings
+	excluded_prefixes(Root, Options, Prefixes) :-
+		^^option(exclude_paths(Paths), Options),
+		^^option(exclude_prefixes(Prefixes0), Options),
+		findall(
+			Prefix,
+			(	member(Path, Paths),
+				atom_concat(Root, Path, AbsolutePath),
+				normalize_directory_path(AbsolutePath, Prefix)
+			),
+			Prefixes, Prefixes0
+		).
+
+	excluded_prefix(Path, Prefixes) :-
+		member(Prefix, Prefixes),
+		sub_atom(Path, 0, _, _, Prefix).
 
 	output_directory_files(Directory, Options) :-
-		(	sub_atom(Directory, _, 1, 0, '/') ->
-			DirectorySlash = Directory
-		;	atom_concat(Directory, '/', DirectorySlash)
-		),
+		path_concat(Directory, '', DirectorySlash),
+		output_loaded_files(DirectorySlash, [], Options).
+
+	output_loaded_files(Directory, ExcludedPrefixes, Options) :-
 		^^option(exclude_files(ExcludedFiles), Options),
-		loaded_file_property(Path, directory(DirectorySlash)),
+		loaded_file_property(Path, directory(Directory)),
+		\+ excluded_prefix(Directory, ExcludedPrefixes),
 		loaded_file_property(Path, basename(Basename)),
 		\+ member(Path, ExcludedFiles),
 		\+ member(Basename, ExcludedFiles),
-		decompose_file_name(Path, _, Name, _),
+		decompose_file_name(Basename, _, Name, _),
 		\+ member(Name, ExcludedFiles),
 		loaded_file_property(Path, text_properties(StreamOptions)),
-		process(Basename, DirectorySlash, Options, StreamOptions),
+		process(Basename, Directory, Options, StreamOptions),
 		fail.
-	output_directory_files(_, _).
+	output_loaded_files(_, _, _).
 
 	% file given in library notation
 	locate_file(LibraryNotation, Basename, Directory, StreamOptions) :-
@@ -1840,7 +1834,7 @@
 		valid(boolean, Boolean).
 
 	fix_option(xml_docs_directory(Directory0), xml_docs_directory(Directory)) :-
-		normalize_directory_paths([Directory0], [Directory]).
+		normalize_directory_path(Directory0, Directory).
 	fix_option(omit_path_prefixes(Prefixes0), omit_path_prefixes(Prefixes)) :-
 		normalize_directory_paths(Prefixes0, Prefixes).
 	fix_option(exclude_prefixes(ExcludedPrefixes0), exclude_prefixes(ExcludedPrefixes)) :-
@@ -1848,13 +1842,13 @@
 
 	normalize_directory_paths([], []).
 	normalize_directory_paths([Directory0| Directories0], [Directory| Directories]) :-
+		normalize_directory_path(Directory0, Directory),
+		normalize_directory_paths(Directories0, Directories).
+
+	normalize_directory_path(Directory0, Directory) :-
 		internal_os_path(Directory1, Directory0),
 		absolute_file_name(Directory1, Directory2),
-		(	sub_atom(Directory2, _, _, 0, '/') ->
-			Directory = Directory2
-		;	atom_concat(Directory2, '/', Directory)
-		),
-		normalize_directory_paths(Directories0, Directories).
+		path_concat(Directory2, '', Directory).
 
 	normalize_file_paths([], []).
 	normalize_file_paths([File| Files], [NormalizedFile| NormalizedFiles]) :-
