@@ -24,7 +24,7 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:14:1,
+		version is 0:15:0,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
@@ -178,6 +178,48 @@
 	:- info(format_entity_score//2, [
 		comment is 'Formats the entity score for pretty printing.',
 		argnames is ['Entity', 'Score']
+	]).
+
+	:- protected(file_score/3).
+	:- mode(file_score(@atom, -ground, +list(compound)), zero_or_one).
+	:- info(file_score/3, [
+		comment is 'Computes the metric score for a loaded source file using the given options.',
+		argnames is ['File', 'Score', 'Options']
+	]).
+
+	:- protected(directory_score/3).
+	:- mode(directory_score(@atom, -ground, +list(compound)), zero_or_one).
+	:- info(directory_score/3, [
+		comment is 'Computes the metric score for the loaded source files in a directory using the given options.',
+		argnames is ['Directory', 'Score', 'Options']
+	]).
+
+	:- protected(rdirectory_score/3).
+	:- mode(rdirectory_score(@atom, -ground, +list(compound)), zero_or_one).
+	:- info(rdirectory_score/3, [
+		comment is 'Computes the metric score for the loaded source files in a directory and its sub-directories using the given options.',
+		argnames is ['Directory', 'Score', 'Options']
+	]).
+
+	:- protected(library_score/3).
+	:- mode(library_score(@atom, -ground, +list(compound)), zero_or_one).
+	:- info(library_score/3, [
+		comment is 'Computes the metric score for the loaded source files in a library using the given options.',
+		argnames is ['Library', 'Score', 'Options']
+	]).
+
+	:- protected(rlibrary_score/3).
+	:- mode(rlibrary_score(@atom, -ground, +list(compound)), zero_or_one).
+	:- info(rlibrary_score/3, [
+		comment is 'Computes the metric score for the loaded source files in a library and its sub-libraries using the given options.',
+		argnames is ['Library', 'Score', 'Options']
+	]).
+
+	:- protected(all_score/2).
+	:- mode(all_score(-ground, +list(compound)), zero_or_one).
+	:- info(all_score/2, [
+		comment is 'Computes the metric score for all loaded source files using the given options.',
+		argnames is ['Score', 'Options']
 	]).
 
 	:- protected(process_entity/2).
@@ -533,6 +575,35 @@
 		print_message(silent, code_metrics, scan_ended).
 
 	% default definitions
+
+	file_score(Source, Score) :-
+		locate_file(Source, Path),
+		^^default_options(Options),
+		::file_score(Path, Score, Options).
+
+	directory_score(Directory, Score) :-
+		normalize_directory_path(Directory, Path),
+		directory_exists(Path),
+		^^default_options(Options),
+		::directory_score(Path, Score, Options).
+
+	rdirectory_score(Directory, Score) :-
+		normalize_directory_path(Directory, Path),
+		directory_exists(Path),
+		^^default_options(Options),
+		::rdirectory_score(Path, Score, Options).
+
+	library_score(Library, Score) :-
+		^^default_options(Options),
+		::library_score(Library, Score, Options).
+
+	rlibrary_score(Library, Score) :-
+		^^default_options(Options),
+		::rlibrary_score(Library, Score, Options).
+
+	all_score(Score) :-
+		^^default_options(Options),
+		::all_score(Score, Options).
 
 	process_entity(Kind, Entity) :-
 		print_message(information, code_metrics, scanning_entity(Kind, Entity)),

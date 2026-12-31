@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'API-level tests to exercise the entity/file/directory/library/all predicates in metrics.'
@@ -62,6 +62,33 @@
 
 	test(metric_api_cogc, deterministic) :-
 		run_metric_api(cogc_metric).
+
+	test(metric_scores_size, deterministic) :-
+		aggregate_scores(size_metric).
+
+	:- if(current_object(lines_metric)).
+		test(metric_scores_lines, deterministic) :-
+			aggregate_scores(lines_metric).
+	:- endif.
+
+	test(file_score_default_options, deterministic(Score == Expected)) :-
+		object_property(noc_metric, file(File)),
+		noc_metric::default_options(Options),
+		noc_metric<<file_score(File, Expected, Options),
+		noc_metric::file_score(File, Score).
+
+	test(file_score_unknown, false) :-
+		noc_metric::file_score(unknown_metric_test_file, _).
+
+	test(directory_score_unknown, false) :-
+		noc_metric::directory_score(unknown_metric_test_directory, _).
+
+	test(library_score_unknown, false) :-
+		noc_metric::library_score(unknown_metric_test_library, _).
+
+	test(file_score_not_applicable, false) :-
+		object_property(expert_system, file(File)),
+		dit_metric::file_score(File, _).
 
 	test(rdirectory_cc, true((Root =\= Child, Total =:= Root + Child))) :-
 		recursive_scores(cc_metric, Root, Child, Total).
@@ -134,6 +161,25 @@
 		Metric::rdirectory(Directory),
 		Metric::library(core),
 		Metric::rlibrary(core),
-		Metric::all.
+		Metric::all,
+		aggregate_scores(Metric).
+
+	aggregate_scores(Metric) :-
+		object_property(expert_system, file(File)),
+		Metric::file_score(File, FileScore),
+		ground(FileScore),
+		% The options library has no sub-libraries or loaded sub-directories.
+		logtalk::expand_library_path(options, Directory),
+		atom_concat(Path, '/', Directory),
+		Metric::directory_score(Path, DirectoryScore),
+		Metric::rdirectory_score(Path, RecursiveDirectoryScore),
+		Metric::library_score(options, LibraryScore),
+		Metric::rlibrary_score(options, RecursiveLibraryScore),
+		ground(DirectoryScore),
+		DirectoryScore == RecursiveDirectoryScore,
+		DirectoryScore == LibraryScore,
+		DirectoryScore == RecursiveLibraryScore,
+		Metric::all_score(AllScore),
+		ground(AllScore).
 
 :- end_object.

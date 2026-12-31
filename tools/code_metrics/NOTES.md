@@ -395,6 +395,13 @@ All metrics require the source code to be analyzed to be loaded with the
 `source_data` flag turned on. For usage examples, see the `SCRIPT.txt`
 file in the tool directory.
 
+For metrics that support aggregation, `file_score/2`, `directory_score/2`,
+`rdirectory_score/2`, `library_score/2`, `rlibrary_score/2`, and `all_score/1`
+return scores using the default options. For example, to count clauses in
+the loaded files of the `options` library, use the following query.
+
+	| ?- noc_metric::library_score(options, number_of_clauses(Total, User)).
+
 Be sure to fully understand the metrics individual meanings and any
 implementation limitations before using them to support any evaluation
 or decision process.
@@ -426,6 +433,11 @@ New metrics can be implemented by defining an object that imports the
 `code_metric` category and implements its score predicates. There is
 also a `code_metrics_utilities` category that defines useful predicates
 for the definition of metrics.
+
+The `code_metric` category implements the public aggregate score predicates
+by calling the corresponding protected predicates with an extra final
+`Options` argument. For example, implement `directory_score/3` to share
+the calculation between `directory_score/2` and `process_directory/2`.
 
 
 Third-party tools
