@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-03-16,
+		date is 2026-12-31,
 		comment is 'API-level tests to exercise the entity/file/directory/library/all predicates in metrics.'
 	]).
 
@@ -37,6 +37,10 @@
 	cover(wmc_metric).
 	cover(rfc_metric).
 	cover(cogc_metric).
+	cover(size_metric).
+	:- if(current_object(lines_metric)).
+		cover(lines_metric).
+	:- endif.
 
 	test(metric_api_cc, deterministic) :-
 		run_metric_api(cc_metric).
@@ -58,6 +62,68 @@
 
 	test(metric_api_cogc, deterministic) :-
 		run_metric_api(cogc_metric).
+
+	test(rdirectory_cc, true((Root =\= Child, Total =:= Root + Child))) :-
+		recursive_scores(cc_metric, Root, Child, Total).
+
+	test(rdirectory_noc, true((T =:= R + C, TU =:= RU + CU))) :-
+		recursive_scores(noc_metric, number_of_clauses(R, RU), number_of_clauses(C, CU), number_of_clauses(T, TU)).
+
+	test(rdirectory_nor, true((T =:= R + C, TU =:= RU + CU))) :-
+		recursive_scores(nor_metric, number_of_rules(R, RU), number_of_rules(C, CU), number_of_rules(T, TU)).
+
+	test(rdirectory_upn, true(Total =:= Root + Child)) :-
+		recursive_scores(upn_metric, Root, Child, Total).
+
+	test(rdirectory_wmc, true(Total =:= Root + Child)) :-
+		recursive_scores(wmc_metric, Root, Child, Total).
+
+	test(rdirectory_rfc, true(Total =:= Root + Child)) :-
+		recursive_scores(rfc_metric, Root, Child, Total).
+
+	test(rdirectory_cogc, true(Total =:= Root + Child)) :-
+		recursive_scores(cogc_metric, Root, Child, Total).
+
+	test(rdirectory_size, true(Total =:= Root + Child)) :-
+		recursive_scores(size_metric, Root, Child, Total).
+
+	:- if(current_object(lines_metric)).
+		test(rdirectory_lines, true((T =:= R + C, TC =:= RC + CC, TB =:= RB + CB))) :-
+			recursive_scores(lines_metric, lines(R, RC, RB), lines(C, CC, CB), lines(T, TC, TB)).
+	:- endif.
+
+	test(rdirectory_exclude_directory, true(Total == Root)) :-
+		object_property(noc_metric, file(_, Directory)),
+		object_property(expert_system, file(_, SubDirectory)),
+		Options = [exclude_directories([SubDirectory]), exclude_files([]), exclude_entities([])],
+		noc_metric<<directory_score(Directory, Root, Options),
+		noc_metric<<rdirectory_score(Directory, Total, Options).
+
+	test(rdirectory_exclude_file, true((T =:= R + F, TU =:= RU + FU))) :-
+		object_property(noc_metric, file(_, Directory)),
+		object_property(expert_system, file(File)),
+		noc_metric::default_options(Defaults),
+		noc_metric<<file_score(File, number_of_clauses(F, FU), Defaults),
+		noc_metric<<rdirectory_score(Directory, number_of_clauses(T, TU), Defaults),
+		Options = [exclude_directories([]), exclude_files([File]), exclude_entities([])],
+		noc_metric<<rdirectory_score(Directory, number_of_clauses(R, RU), Options).
+
+	% Use one source file at the root and two in test_files. This also limits
+	% the number of external cloc calls when testing lines_metric.
+	recursive_scores(Metric, Root, Child, Total) :-
+		object_property(Metric, file(_, Directory)),
+		object_property(expert_system, file(_, SubDirectory)),
+		findall(
+			File,
+			(	logtalk::loaded_file_property(File, basename(Basename)),
+				\+ list::member(Basename, ['code_metrics.lgt', 'test_entities.lgt', 'third_party_test_entities.lgt'])
+			),
+			ExcludedFiles
+		),
+		Options = [exclude_directories([]), exclude_files(ExcludedFiles), exclude_entities([])],
+		Metric<<directory_score(Directory, Root, Options),
+		Metric<<directory_score(SubDirectory, Child, Options),
+		Metric<<rdirectory_score(Directory, Total, Options).
 
 	run_metric_api(Metric) :-
 		Metric::entity(expert_system),

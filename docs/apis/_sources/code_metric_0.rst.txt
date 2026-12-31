@@ -14,8 +14,8 @@ Core predicates for computing source code metrics.
 |    ``logtalk_load(code_metrics(loader))``
 
 | **Author:** Ebrahim Azarisooreh and Paulo Moura
-| **Version:** 0:13:0
-| **Date:** 2025-10-06
+| **Version:** 0:14:0
+| **Date:** 2026-12-31
 
 | **Compilation flags:**
 |    ``static``
@@ -576,21 +576,21 @@ Processes all loaded source code using the given options.
 
 ------------
 
-.. index:: sub_directory/2
-.. _code_metric/0::sub_directory/2:
+.. index:: sub_directory/3
+.. _code_metric/0::sub_directory/3:
 
-``sub_directory/2``
+``sub_directory/3``
 ^^^^^^^^^^^^^^^^^^^
 
-Enumerates, by backtracking, all directory sub-directories containing loaded files.
+Enumerates each sub-directory containing loaded files once, respecting directory and file exclusions.
 
 | **Compilation flags:**
 |    ``static``
 
 | **Template:**
-|    ``sub_directory(Directory,SubDirectory)``
+|    ``sub_directory(Directory,SubDirectory,Options)``
 | **Mode and number of proofs:**
-|    ``sub_directory(+atom,-atom)`` - ``one``
+|    ``sub_directory(+atom,-atom,+list(compound))`` - ``zero_or_more``
 
 
 ------------

@@ -24,9 +24,9 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:13:0,
+		version is 0:14:0,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
-		date is 2025-10-06,
+		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
 	]).
 
@@ -229,11 +229,11 @@
 		argnames is ['Options']
 	]).
 
-	:- protected(sub_directory/2).
-	:- mode(sub_directory(+atom, -atom), one).
-	:- info(sub_directory/2, [
-		comment is 'Enumerates, by backtracking, all directory sub-directories containing loaded files.',
-		argnames is ['Directory', 'SubDirectory']
+	:- protected(sub_directory/3).
+	:- mode(sub_directory(+atom, -atom, +list(compound)), zero_or_more).
+	:- info(sub_directory/3, [
+		comment is 'Enumerates each sub-directory containing loaded files once, respecting directory and file exclusions.',
+		argnames is ['Directory', 'SubDirectory', 'Options']
 	]).
 
 	:- protected(sub_library/2).
@@ -255,7 +255,7 @@
 
 	:- uses(os, [
 		absolute_file_name/2, internal_os_path/2,
-		decompose_file_name/3, decompose_file_name/4,
+		decompose_file_name/4,
 		directory_exists/1,
 		date_time/7
 	]).
@@ -395,25 +395,16 @@
 		rdirectory(Directory, []).
 
 	process_rdirectory(Directory, Options) :-
-		(	setof(
-				SubDirectory,
-				sub_directory(Directory, Options, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
+		::process_directory(Directory, Options),
 		forall(
-			member(SubDirectory, [Directory| SubDirectories]),
+			sub_directory(Directory, SubDirectory, Options),
 			::process_directory(SubDirectory, Options)
 		).
 
-	sub_directory(Directory, Options, SubDirectory) :-
+	sub_directory(Directory, SubDirectory, Options) :-
 		^^option(exclude_directories(ExcludedDirectories), Options),
-		^^option(exclude_files(ExcludedFiles), Options),
-		logtalk::loaded_file_property(Path, basename(Basename)),
-		^^not_excluded_file(ExcludedFiles, Path, Basename),
-		decompose_file_name(Path, SubDirectory, _),
+		setof(Path, File^directory_file(Path, Options, File), Directories),
+		member(SubDirectory, Directories),
 		Directory \== SubDirectory,
 		sub_atom(SubDirectory, 0, _, _, Directory),
 		\+ (

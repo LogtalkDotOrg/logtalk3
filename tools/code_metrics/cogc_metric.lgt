@@ -23,9 +23,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-03-14,
+		date is 2026-12-31,
 		comment is 'Cognitive complexity metric (approximation). For each non-auxiliary predicate, the score contribution is the number of extra clauses (i.e. number of clauses minus one, for multi-clause branching) plus one if the predicate is directly recursive. The entity score is the sum of all predicate contributions. Protocols are not scored as they cannot define predicates.',
 		remarks is [
 			'Limitations' - 'The reflection API does not expose control constructs such as cuts, conditionals, or disjunctions. This metric approximates cognitive complexity using only clause-level branching and direct recursion.',
@@ -125,24 +125,11 @@
 		file_score(File, Score, Options).
 
 	rdirectory_score(Directory, Score, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
 		directory_score(Directory, DirectoryScore, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
 		findall(
 			SubDirectoryScore,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_score(SubDirectory, _, SubDirectoryScore, Options)
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
 			SubDirectoryScores
 		),

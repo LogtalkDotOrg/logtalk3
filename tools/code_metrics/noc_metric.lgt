@@ -24,9 +24,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:14:2,
+		version is 0:14:3,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Number of entity clauses metric. The score is represented using the compound term ``number_of_clauses(Total, User)``.'
 	]).
 
@@ -93,28 +93,15 @@
 		file_score(File, Nocs, Options).
 
 	rdirectory_score(Directory, Score, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
 		directory_score(Directory, DirectoryScore, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
 		findall(
-			FileScore,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_score(SubDirectory, _, FileScore, Options)
+			SubDirectoryScore,
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
-			FileScores
+			SubDirectoryScores
 		),
-		sum_scores([DirectoryScore| FileScores], Score).
+		sum_scores([DirectoryScore| SubDirectoryScores], Score).
 
 	process_rdirectory(Directory, Options) :-
 		rdirectory_score(Directory, Score, Options),

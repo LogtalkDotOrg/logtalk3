@@ -31,9 +31,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-07-22,
+		date is 2026-12-31,
 		comment is 'Computes the number of lines of code, comments, and blanks by calling cloc and parsing its report file output.',
 		remarks is [
 			'Entity line range' - 'Entity scores are computed by querying entity lines(BeginLine, EndLine) and running cloc on a temporary file containing only that line range.',
@@ -94,28 +94,15 @@
 		file_score(File, Lines, Options).
 
 	rdirectory_score(Directory, Score, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
 		directory_score(Directory, DirectoryScore, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
 		findall(
-			FileScore,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_score(SubDirectory, _, FileScore, Options)
+			SubDirectoryScore,
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
-			FileScores
+			SubDirectoryScores
 		),
-		sum_scores([DirectoryScore| FileScores], Score).
+		sum_scores([DirectoryScore| SubDirectoryScores], Score).
 
 	process_rdirectory(Directory, Options) :-
 		rdirectory_score(Directory, Score, Options),

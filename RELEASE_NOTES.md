@@ -1085,6 +1085,10 @@ tooltips so D2 can render diagrams with unnamed groups.
 * FIXED: The `diagrams` tool now includes protocol extension relations
 in file, directory, and library dependency diagrams.
 
+* FIXED: The `code_metrics` tool now includes loaded files in sub-directories
+when computing recursive directory totals. The `cc_metric` object also
+computes each sub-directory score independently of the root directory score.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 

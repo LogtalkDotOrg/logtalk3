@@ -24,9 +24,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:6:3,
+		version is 0:6:4,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Number of unique predicates nodes metric. The nodes include called and updated predicates independently of where they are defined. The score is represented by a non-negative integer.'
 	]).
 
@@ -105,24 +105,11 @@
 		file_score(File, Nocs, Options).
 
 	rdirectory_score(Directory, Score, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
 		directory_score(Directory, DirectoryScore, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
 		findall(
 			SubDirectoryScore,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_score(SubDirectory, _, SubDirectoryScore, Options)
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
 			SubDirectoryScores
 		),

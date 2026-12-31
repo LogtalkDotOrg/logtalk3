@@ -24,9 +24,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:7:2,
+		version is 0:7:3,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Source code size metric. Returned scores are upper bounds and based solely in source file sizes (expressed in bytes).'
 	]).
 
@@ -81,28 +81,15 @@
 		file_size(File, Size).
 
 	rdirectory_score(Directory, TotalSize, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
-		directory_score(Directory, DirectorySize, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
+		directory_score(Directory, DirectoryScore, Options),
 		findall(
-			SubDirectorySize,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_size(SubDirectory, _, SubDirectorySize, Options)
+			SubDirectoryScore,
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
-			SubDirectorySizes
+			SubDirectoryScores
 		),
-		sum([DirectorySize| SubDirectorySizes], TotalSize).
+		sum([DirectoryScore| SubDirectoryScores], TotalSize).
 
 	process_rdirectory(Directory, Options) :-
 		rdirectory_score(Directory, TotalSize, Options),

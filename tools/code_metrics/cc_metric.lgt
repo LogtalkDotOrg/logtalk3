@@ -24,9 +24,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:5:3,
+		version is 0:5:4,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Cyclomatic complexity metric. All defined predicates that are not called or updated are counted as graph connected components (the reasoning being that these predicates can be considered entry points). The score is represented by a non-negative integer.'
 	]).
 
@@ -194,28 +194,15 @@
 		file_score(File, Nocs, Options).
 
 	rdirectory_score(Directory, Score, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
 		directory_score(Directory, DirectoryScore, Options),
-		(	setof(
-				SubDirectory,
-				^^sub_directory(Directory, SubDirectory),
-				SubDirectories
-			) ->
-			true
-		;	SubDirectories = []
-		),
 		findall(
-			DirectoryScore,
-			(	member(SubDirectory, SubDirectories),
-				\+ (
-					member(ExcludedDirectory, ExcludedDirectories),
-					sub_atom(SubDirectory, 0, _, _, ExcludedDirectory)
-				),
-				directory_file_score(SubDirectory, _, DirectoryScore, Options)
+			SubDirectoryScore,
+			(	^^sub_directory(Directory, SubDirectory, Options),
+				directory_score(SubDirectory, SubDirectoryScore, Options)
 			),
-			DirectoryScores
+			SubDirectoryScores
 		),
-		sum([DirectoryScore| DirectoryScores], Score).
+		sum([DirectoryScore| SubDirectoryScores], Score).
 
 	process_rdirectory(Directory, Options) :-
 		rdirectory_score(Directory, Score, Options),
