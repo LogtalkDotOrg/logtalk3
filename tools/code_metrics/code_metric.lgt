@@ -24,7 +24,7 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:14:0,
+		version is 0:14:1,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
@@ -457,7 +457,7 @@
 		::process_library(Library, Options),
 		forall(
 			(	sub_library(Library, SubLibrary),
-				\+ member(Library, ExcludedLibraries)
+				\+ member(SubLibrary, ExcludedLibraries)
 			),
 			::process_library(SubLibrary, Options)
 		).

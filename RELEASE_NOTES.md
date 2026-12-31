@@ -1089,6 +1089,9 @@ in file, directory, and library dependency diagrams.
 when computing recursive directory totals. The `cc_metric` object also
 computes each sub-directory score independently of the root directory score.
 
+* FIXED: The `code_metrics` tool default recursive library scan to check each
+sub-library against the `exclude_libraries/1` option.
+
 * FIXED: The `dead_code_scanner` tool `diagnostic/2-3` predicates could
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.

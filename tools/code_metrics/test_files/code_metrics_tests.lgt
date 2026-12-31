@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2022 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -20,13 +20,32 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+% Record the library aliases selected by the default recursive scan.
+:- object(rlibrary_test_metric,
+	extends(code_metrics)).
+
+	:- public(scanned_libraries/2).
+	:- private(scanned/1).
+	:- dynamic(scanned/1).
+
+	scanned_libraries(Excluded, Libraries) :-
+		retractall(scanned(_)),
+		::rlibrary(tools, [exclude_libraries(Excluded)]),
+		findall(Library, retract(scanned(Library)), Libraries).
+
+	process_library(Library, _) :-
+		assertz(scanned(Library)).
+
+:- end_object.
+
+
 :- object(code_metrics_tests,
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:7:0,
+		version is 0:8:0,
 		author is 'Ebrahim Azarisooreh',
-		date is 2026-10-19,
+		date is 2026-12-31,
 		comment is 'Unit tests for code metrics framework.'
 	]).
 
@@ -56,6 +75,17 @@
 
 	test(code_metrics_rlibrary, deterministic) :-
 		rlibrary(core).
+
+	test(code_metrics_rlibrary_exclude_child, deterministic) :-
+		rlibrary_test_metric::scanned_libraries([code_metrics], Libraries),
+		list::memberchk(tools, Libraries),
+		list::memberchk(lgtunit, Libraries),
+		\+ list::memberchk(code_metrics, Libraries).
+
+	test(code_metrics_rlibrary_exclude_parent, deterministic) :-
+		rlibrary_test_metric::scanned_libraries([tools], Libraries),
+		list::memberchk(tools, Libraries),
+		list::memberchk(code_metrics, Libraries).
 
 	test(code_metrics_directory, deterministic) :-
 		logtalk::expand_library_path(core, Directory),
