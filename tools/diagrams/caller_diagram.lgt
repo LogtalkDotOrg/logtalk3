@@ -23,9 +23,9 @@
 	imports(diagram(Format))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-03-12,
+		date is 2026-12-31,
 		comment is 'Predicates for generating caller diagrams showing direct and indirect callers of a predicate or a non-terminal.',
 		parameters is [
 			'Format' - 'Graph language file format.'
@@ -47,13 +47,12 @@
 		argnames is ['QualifiedIndicator']
 	]).
 
-	:- private(included_caller_/1).
-	:- dynamic(included_caller_/1).
-	:- mode(included_caller_(?qualified_predicate_indicator), zero_or_more).
-	:- mode(included_caller_(?predicate_indicator), zero_or_more).
-	:- info(included_caller_/1, [
-		comment is 'Table of callers already included in the diagram.',
-		argnames is ['Caller']
+	:- private(pending_caller_/3).
+	:- dynamic(pending_caller_/3).
+	:- mode(pending_caller_(?atom, ?qualified_predicate_indicator, ?nonvar), zero_or_more).
+	:- info(pending_caller_/3, [
+		comment is 'Queue of predicates whose callers have yet to be processed.',
+		argnames is ['Kind', 'QualifiedIndicator', 'Node']
 	]).
 
 	:- uses(list, [
@@ -128,137 +127,62 @@
 		).
 
 	process_callers(Kind, Entity, Indicator, Options) :-
-		% output the target predicate node
-		ground_qualified_indicator(Kind, Entity, Indicator, QualifiedIndicator),
-		^^output_node(QualifiedIndicator, QualifiedIndicator, target, [], public_predicate, Options),
-		% find and output direct callers
-		find_direct_callers(Kind, Entity, Indicator, Options, QualifiedIndicator),
-		% find and output indirect callers
-		find_indirect_callers(Options).
+		^^ground_entity_identifier(Kind, Entity, GroundEntity),
+		Target = GroundEntity::Indicator,
+		^^output_node(Target, Target, target, [], public_predicate, Options),
+		assertz(pending_caller_(Kind, Entity::Indicator, Target)),
+		process_callers(Target, Options).
 
-	ground_qualified_indicator(Kind, Entity, Indicator, GroundEntity::Indicator) :-
-		^^ground_entity_identifier(Kind, Entity, GroundEntity).
+	% keep the qualified compiled indicator for reflection separate from
+	% the diagram node, which may be unqualified or a non-terminal
+	process_callers(Target, Options) :-
+		(	retract(pending_caller_(Kind, Predicate, Node)) ->
+			find_callers(Kind, Predicate, Node, Target, Options),
+			process_callers(Target, Options)
+		;	true
+		).
 
-	% find all entities that call the target predicate
-	find_direct_callers(Kind, Entity, Indicator, Options, QualifiedIndicator) :-
-		% local callers within the same entity
+	find_callers(Kind, Predicate, Node, Target, Options) :-
+		caller(Kind, Predicate, CallerKind, Caller),
+		caller_node(CallerKind, Caller, Target, CallerNode, Caption, Type),
+		% a caller can call several predicates, or the same predicate at several sites
+		\+ ^^edge(CallerNode, Node, _, calls_predicate, _),
+		^^save_edge(CallerNode, Node, [calls], calls_predicate, [tooltip(calls)| Options]),
+		% only new nodes need to be expanded, even when a call closes a cycle
+		\+ ^^node(CallerNode, _, _, _, _, _),
+		^^output_node(CallerNode, CallerNode, Caption, [], Type, Options),
+		assertz(pending_caller_(CallerKind, Caller, CallerNode)),
+		fail.
+	find_callers(_, _, _, _, _).
+
+	caller(Kind, Entity::Indicator, Kind, Entity::Caller) :-
 		entity_property(Kind, Entity, calls(Indicator, Properties)),
-		memberchk(caller(Caller0), Properties),
-		Caller0 \== Indicator,
-		entity_property(Kind, Entity, defines(Caller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(Kind, Entity, Caller0, Caller),
-		\+ included_caller_(Caller),
-		assertz(included_caller_(Caller)),
-		^^output_node(Caller, Caller, local, [], local_predicate, Options),
-		^^save_edge(Caller, QualifiedIndicator, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_direct_callers(_, Entity, Indicator, Options, QualifiedIndicator) :-
-		% callers from other objects
-		current_object(Other),
+		memberchk(caller(Caller), Properties),
+		Caller \== Indicator.
+	caller(_, Entity::Indicator, OtherKind, Other::Caller) :-
+		entity_property(OtherKind, Other, calls(Entity::Indicator, Properties)),
 		Other \= Entity,
-		object_property(Other, calls(Entity::Indicator, Properties)),
-		memberchk(caller(Caller0), Properties),
-		object_property(Other, defines(Caller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(object, Other, Caller0, CallerIndicator),
-		ground_qualified_indicator(object, Other, CallerIndicator, QualifiedCaller),
-		\+ included_caller_(QualifiedCaller),
-		assertz(included_caller_(QualifiedCaller)),
-		^^output_node(QualifiedCaller, QualifiedCaller, external, [], external_predicate, Options),
-		^^save_edge(QualifiedCaller, QualifiedIndicator, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_direct_callers(_, Entity, Indicator, Options, QualifiedIndicator) :-
-		% callers from categories
-		current_category(Category),
-		Category \= Entity,
-		category_property(Category, calls(Entity::Indicator, Properties)),
-		memberchk(caller(Caller0), Properties),
-		category_property(Category, defines(Caller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(category, Category, Caller0, CallerIndicator),
-		ground_qualified_indicator(category, Category, CallerIndicator, QualifiedCaller),
-		\+ included_caller_(QualifiedCaller),
-		assertz(included_caller_(QualifiedCaller)),
-		^^output_node(QualifiedCaller, QualifiedCaller, external, [], external_predicate, Options),
-		^^save_edge(QualifiedCaller, QualifiedIndicator, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_direct_callers(_, _, _, _, _).
+		memberchk(caller(Caller), Properties).
 
-	% find indirect callers (callers of callers)
-	find_indirect_callers(Options) :-
-		included_caller_(Caller),
-		Caller = CallerEntity::CallerIndicator,
-		current_object(Other),
-		object_property(Other, calls(CallerEntity::CallerIndicator, Properties)),
-		memberchk(caller(IndirectCaller0), Properties),
-		object_property(Other, defines(IndirectCaller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(object, Other, IndirectCaller0, IndirectCallerIndicator),
-		ground_qualified_indicator(object, Other, IndirectCallerIndicator, QualifiedIndirectCaller),
-		\+ included_caller_(QualifiedIndirectCaller),
-		assertz(included_caller_(QualifiedIndirectCaller)),
-		^^output_node(QualifiedIndirectCaller, QualifiedIndirectCaller, external, [], external_predicate, Options),
-		^^save_edge(QualifiedIndirectCaller, Caller, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_indirect_callers(Options) :-
-		included_caller_(Caller),
-		Caller = CallerEntity::CallerIndicator,
-		current_category(Category),
-		category_property(Category, calls(CallerEntity::CallerIndicator, Properties)),
-		memberchk(caller(IndirectCaller0), Properties),
-		category_property(Category, defines(IndirectCaller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(category, Category, IndirectCaller0, IndirectCallerIndicator),
-		ground_qualified_indicator(category, Category, IndirectCallerIndicator, QualifiedIndirectCaller),
-		\+ included_caller_(QualifiedIndirectCaller),
-		assertz(included_caller_(QualifiedIndirectCaller)),
-		^^output_node(QualifiedIndirectCaller, QualifiedIndirectCaller, external, [], external_predicate, Options),
-		^^save_edge(QualifiedIndirectCaller, Caller, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_indirect_callers(Options) :-
-		% also look for local callers of local callers within any entity
-		included_caller_(Caller),
-		Caller = CallerEntity::CallerIndicator,
-		(	current_object(CallerEntity) ->
-			CallerKind = object
-		;	current_category(CallerEntity) ->
-			CallerKind = category
-		;	fail
+	caller_node(Kind, Entity::Indicator, Target, Node, Caption, Type) :-
+		entity_property(Kind, Entity, defines(Indicator, Properties)),
+		\+ member(auxiliary, Properties),
+		(	member(non_terminal(NonTerminal), Properties) ->
+			Label = NonTerminal
+		;	Label = Indicator
 		),
-		entity_property(CallerKind, CallerEntity, calls(CallerIndicator, Properties)),
-		memberchk(caller(IndirectCaller0), Properties),
-		IndirectCaller0 \== CallerIndicator,
-		entity_property(CallerKind, CallerEntity, defines(IndirectCaller0, CallerProperties)),
-		\+ member(auxiliary, CallerProperties),
-		caller_node(CallerKind, CallerEntity, IndirectCaller0, IndirectCallerIndicator),
-		ground_qualified_indicator(CallerKind, CallerEntity, IndirectCallerIndicator, QualifiedIndirectCaller),
-		\+ included_caller_(QualifiedIndirectCaller),
-		assertz(included_caller_(QualifiedIndirectCaller)),
-		^^output_node(QualifiedIndirectCaller, QualifiedIndirectCaller, external, [], external_predicate, Options),
-		^^save_edge(QualifiedIndirectCaller, Caller, [calls], calls_predicate, [tooltip(calls)| Options]),
-		fail.
-	find_indirect_callers(_).
-
-	caller_node(Kind, Entity, Caller0, Caller) :-
-		(	Caller0 = (From::Predicate) ->
-			% multifile predicate caller
-			(	current_object(From) ->
-				FromKind = object
-			;	FromKind = category
-			),
-			entity_property(FromKind, From, declares(Predicate, DeclaresProperties)),
-			(	member(non_terminal(NonTerminal), DeclaresProperties) ->
-				Caller = (From::NonTerminal)
-			;	Caller = (From::Predicate)
-			)
-		;	Caller0 == (:-)/1 ->
-			Caller = Caller0
-		;	entity_property(Kind, Entity, defines(Caller0, DefinesProperties)),
-			(	member(non_terminal(CallerNonTerminal), DefinesProperties) ->
-				Caller = CallerNonTerminal
-			;	Caller = Caller0
-			)
+		^^ground_entity_identifier(Kind, Entity, GroundEntity),
+		(	Target == (GroundEntity::Indicator) ->
+			Node = Target,
+			Caption = target,
+			Type = public_predicate
+		;	Target = (GroundEntity::_) ->
+			Node = Label,
+			Caption = local,
+			Type = local_predicate
+		;	Node = (GroundEntity::Label),
+			Caption = external,
+			Type = external_predicate
 		).
 
 	entity_property(object, Entity, Property) :-
@@ -268,7 +192,7 @@
 
 	reset :-
 		^^reset,
-		retractall(included_caller_(_)).
+		retractall(pending_caller_(_, _, _)).
 
 	output_externals(_).
 

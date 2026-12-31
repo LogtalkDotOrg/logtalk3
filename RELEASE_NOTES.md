@@ -1089,6 +1089,10 @@ in file, directory, and library dependency diagrams.
 calls from initialization directives to unrelated predicates and display
 external non-terminals using their compiled predicate indicators.
 
+* FIXED: The `diagrams` tool `caller_diagram` object could omit indirect
+callers and show only one edge when a caller invoked multiple predicates
+in the diagram.
+
 * FIXED: The `code_metrics` tool now includes loaded files in sub-directories
 when computing recursive directory totals. The `cc_metric` object also
 computes each sub-directory score independently of the root directory score.

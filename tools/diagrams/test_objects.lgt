@@ -42,3 +42,69 @@
 		user::atomic_list_concat([a, b], Atom).
 
 :- end_object.
+
+
+:- object(caller_test_tree).
+
+	:- public(walk/1).
+
+	walk(Tree) :-
+		visit(Tree).
+
+	visit(leaf).
+	visit(branch(Children)) :-
+		visit_all(Children).
+
+	visit_all([]).
+	visit_all([Tree| Trees]) :-
+		walk(Tree),
+		visit_all(Trees).
+
+:- end_object.
+
+
+:- object(caller_test_paths).
+
+	:- public([left/1, right/1]).
+
+	left(pair(Left, _)) :-
+		caller_test_tree::walk(Left).
+
+	right(pair(_, Right)) :-
+		caller_test_tree::walk(Right).
+
+:- end_object.
+
+
+:- object(caller_test_pair).
+
+	:- public(both/1).
+
+	both(Pair) :-
+		caller_test_paths::left(Pair),
+		caller_test_paths::right(Pair).
+
+:- end_object.
+
+
+:- object(caller_test_client).
+
+	:- public(walk_pairs/1).
+
+	walk_pairs([]).
+	walk_pairs([Pair| Pairs]) :-
+		caller_test_pair::both(Pair),
+		walk_pairs(Pairs).
+
+:- end_object.
+
+
+:- category(caller_test_grammar).
+
+	:- public(read_pair//2).
+
+	read_pair(First, Second) -->
+		xref_test_source::parse(First),
+		xref_test_source::parse(Second).
+
+:- end_category.

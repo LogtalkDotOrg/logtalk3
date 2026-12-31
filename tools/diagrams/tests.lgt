@@ -526,7 +526,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:3:0,
+		version is 0:4:0,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
@@ -644,6 +644,28 @@
 		sub_atom(Output, _, _, _, '"parse//1" -> "xref_test_target::token//1"'),
 		\+ sub_atom(Output, _, _, _, '"parse//1" -> "xref_test_target::start/0"'),
 		\+ sub_atom(Output, _, _, _, '"xref_test_target::token/3"').
+
+	test(dot_caller_local_cycle, true) :-
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		dot_caller_edge(Output, 'visit_all/1', 'caller_test_tree::walk/1'),
+		dot_caller_edge(Output, 'visit/1', 'visit_all/1'),
+		dot_caller_edge(Output, 'caller_test_tree::walk/1', 'visit/1'),
+		\+ sub_atom(Output, _, _, _, '"walk/1"').
+
+	test(dot_caller_indirect_paths, true) :-
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [relation_labels(false)]),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		dot_caller_edge(Output, 'caller_test_paths::left/1', 'caller_test_tree::walk/1'),
+		dot_caller_edge(Output, 'caller_test_paths::right/1', 'caller_test_tree::walk/1'),
+		dot_caller_edge(Output, 'caller_test_pair::both/1', 'caller_test_paths::left/1'),
+		dot_caller_edge(Output, 'caller_test_pair::both/1', 'caller_test_paths::right/1'),
+		dot_caller_edge(Output, 'caller_test_client::walk_pairs/1', 'caller_test_pair::both/1').
+
+	test(dot_caller_non_terminals, true) :-
+		caller_diagram(dot)::predicate(xref_test_target::token//1, [relation_labels(false)]),
+		dot_diagram_output('dot_dias/xref_test_target_token_3_caller_diagram.dot', Output),
+		dot_caller_edge(Output, 'caller_test_grammar::read_pair//2', 'xref_test_source::parse//1').
 
 	test(dot_neighborhood_hover_selectors, true) :-
 		hover_diagram_output(dot_graph_language, Output),
@@ -800,6 +822,10 @@
 		dot_diagram_output(File, Output),
 		atomic_list_concat(['"', From, '" -> "', To, '"'], Edge),
 		sub_atom(Output, _, _, _, Edge).
+
+	dot_caller_edge(Output, From, To) :-
+		atomic_list_concat(['"', From, '" -> "', To, '"'], Edge),
+		findall(Start, sub_atom(Output, Start, _, _, Edge), [_]).
 
 	dot_diagram_output(File, Output) :-
 		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),

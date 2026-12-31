@@ -561,8 +561,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-03-12</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-31</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -605,7 +605,7 @@
 <li><p><a class="reference internal" href="#protected-predicates" id="id4">Protected predicates</a></p></li>
 <li><p><a class="reference internal" href="#private-predicates" id="id5">Private predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#included-caller-1" id="id6"><code class="docutils literal notranslate"><span class="pre">included_caller_/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#pending-caller-3" id="id6"><code class="docutils literal notranslate"><span class="pre">pending_caller_/3</span></code></a></p></li>
 </ul>
 </li>
 <li><p><a class="reference internal" href="#operators" id="id7">Operators</a></p></li>
@@ -662,9 +662,9 @@
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
-<section id="included-caller-1">
-<span id="caller-diagram-1-included-caller-1"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">included_caller_/1</span></code></a><a class="headerlink" href="#included-caller-1" title="Link to this heading"></a></h3>
-<p>Table of callers already included in the diagram.</p>
+<section id="pending-caller-3">
+<span id="caller-diagram-1-pending-caller-3"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">pending_caller_/3</span></code></a><a class="headerlink" href="#pending-caller-3" title="Link to this heading"></a></h3>
+<p>Queue of predicates whose callers have yet to be processed.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -674,12 +674,11 @@
 <div class="line-block">
 <div class="line"><strong>Template:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">included_caller_(Caller)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pending_caller_(Kind,QualifiedIndicator,Node)</span></code></div>
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">included_caller_(?qualified_predicate_indicator)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">included_caller_(?predicate_indicator)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pending_caller_(?atom,?qualified_predicate_indicator,?nonvar)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
 </div>
 </div>
 </section>
