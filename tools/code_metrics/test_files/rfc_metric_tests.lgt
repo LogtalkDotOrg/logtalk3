@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Unit tests for the rfc_metric object.'
 	]).
 
@@ -52,6 +52,18 @@
 	% Response set = {x/0, y/0} => RFC = 2
 	test(rfc_metric_03, true(Score == 2)) :-
 		entity_score(rfc_cat_1, Score).
+
+	% send/1 calls ping/0 in two different parametric objects
+	test(rfc_parametric_receivers, true(Score == 3)) :-
+		entity_score(metric_sender(_), Score).
+
+	% update/2 and clear/1 both update the same fact/1 predicate
+	test(rfc_parametric_updates, true(Score == 3)) :-
+		entity_score(metric_updater(_), Score).
+
+	% three local predicates, one known receiver and one unknown receiver
+	test(rfc_mixed_receivers, true(Score == 5)) :-
+		entity_score(metric_mixed_sender, Score).
 
 	% protocol: entity_score/2 must fail
 	test(rfc_metric_protocol, fail) :-

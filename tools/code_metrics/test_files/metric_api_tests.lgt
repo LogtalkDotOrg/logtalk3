@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'API-level tests to exercise the entity/file/directory/library/all predicates in metrics.'
@@ -70,6 +70,17 @@
 		test(metric_scores_lines, deterministic) :-
 			aggregate_scores(lines_metric).
 	:- endif.
+
+	test(entity_unknown_atom, false) :-
+		noc_metric::entity(unknown_metric_test_entity).
+
+	test(entity_unknown_compound, false) :-
+		noc_metric::entity(unknown_metric_test_entity(_)).
+
+	test(entity_known_identifiers, deterministic) :-
+		noc_metric::entity(metric_sender(_)),
+		noc_metric::entity(metric_updater(_)),
+		noc_metric::entity(prot_a).
 
 	test(file_score_default_options, deterministic(Score == Expected)) :-
 		object_property(noc_metric, file(File)),

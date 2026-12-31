@@ -23,7 +23,7 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Response For a Class (RFC) metric. The score is the number of distinct predicates in the response set: the locally defined (non-auxiliary) predicates plus all distinct predicates they directly call or update. Protocols are not scored as they cannot define predicates. The score is represented by a non-negative integer.',
@@ -57,7 +57,7 @@
 
 	entity_score_(Kind, Entity, Score) :-
 		defined_predicates(Kind, Entity, Defined),
-		external_callees(Kind, Entity, Defined, External),
+		external_callees(Entity, Defined, External),
 		length(Defined, NM),
 		length(External, NE),
 		Score is NM + NE.
@@ -81,58 +81,32 @@
 		),
 		sort(Bag, Defined).
 
-	% external_callees(+Kind, +Entity, +Defined, -External)
-	% External = callees called or updated by predicates in Defined, not already in Defined
-	external_callees(object, Entity, Defined, External) :-
+	% read the properties directly as RFC also counts variable receivers
+	external_callees(Entity, Defined, External) :-
 		findall(
-			NCallee,
-			(	object_property(Entity, calls(Callee, Properties)),
-				memberchk(caller(Caller), Properties),
+			Normalized,
+			(	(	^^entity_property(Entity, calls(Callee, Properties)),
+					memberchk(caller(Caller), Properties)
+				;	^^entity_property(Entity, updates(Callee, Properties)),
+					memberchk(updater(Caller), Properties)
+				),
 				memberchk(Caller, Defined),
-				normalize_callee(Callee, NCallee)
+				normalize_callee(Callee, Normalized)
 			),
-			CalleeList
+			Callees
 		),
-		findall(
-			Callee,
-			(	object_property(Entity, updates(Callee, Properties)),
-				memberchk(updater(Caller), Properties),
-				memberchk(Caller, Defined)
-			),
-			UpdateList,
-			CalleeList
-		),
-		sort(UpdateList, AllSorted),
-		subtract(AllSorted, Defined, External).
-	external_callees(category, Entity, Defined, External) :-
-		findall(
-			NCallee,
-			(	category_property(Entity, calls(Callee, Properties)),
-				memberchk(caller(Caller), Properties),
-				memberchk(Caller, Defined),
-				normalize_callee(Callee, NCallee)
-			),
-			CalleeList
-		),
-		findall(
-			Callee,
-			(	category_property(Entity, updates(Callee, Properties)),
-				memberchk(updater(Caller), Properties),
-				memberchk(Caller, Defined)
-			),
-			UpdateList,
-			CalleeList
-		),
-		sort(UpdateList, AllSorted),
-		subtract(AllSorted, Defined, External).
+		sort(Callees, Distinct),
+		subtract(Distinct, Defined, External).
 
-	% normalize_callee(+Callee, -Normalized)
-	% Replace an unbound receiver in a message send with the atom '_'
-	% so that all calls to an unknown target for the same predicate
-	% collapse into one entry after sorting.
-	normalize_callee(Receiver::Indicator, '_'::Indicator) :-
-		\+ ground(Receiver),
-		!.
+	% only a variable receiver is unknown; different parameterizations
+	% of the same object refer to the same predicate
+	normalize_callee(Receiver::Indicator, Target::Indicator) :-
+		!,
+		(	var(Receiver) ->
+			Target = '_'
+		;	functor(Receiver, Functor, Arity),
+			Target = Functor/Arity
+		).
 	normalize_callee(Callee, Callee).
 
 	process_entity(Kind, Entity) :-

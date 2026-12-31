@@ -23,9 +23,9 @@
 :- category(code_metrics_utilities).
 
 	:- info([
-		version is 0:7:0,
-		author is 'Ebrahim Azarisooreh',
-		date is 2024-03-28,
+		version is 0:7:1,
+		author is 'Paulo Moura and Ebrahim Azarisooreh',
+		date is 2026-12-31,
 		comment is 'Internal predicates for analyzing source code.',
 		remarks is [
 			'Usage' - 'This is meant to be imported by any metric added to the system.',
@@ -69,9 +69,9 @@
 	]).
 
 	:- protected(entity_calls/3).
-	:- mode(entity_calls(?entity_identifier, ?predicate_indicator, ?predicate_indicator), zero_or_one).
+	:- mode(entity_calls(+entity_identifier, ?predicate_indicator, ?callable), zero_or_more).
 	:- info(entity_calls/3, [
-		comment is 'True if a predicate ``Caller`` within ``Entity`` makes a ``Call``.',
+		comment is 'True if a predicate ``Caller`` within ``Entity`` makes a ``Call``. Excludes calls with a variable receiver.',
 		argnames is ['Entity', 'Caller', 'Call']
 	]).
 
@@ -91,9 +91,9 @@
 	]).
 
 	:- protected(entity_updates/3).
-	:- mode(entity_updates(+entity_identifier, ?predicate_indicator, ?predicate_indicator), zero_or_one).
+	:- mode(entity_updates(+entity_identifier, ?predicate_indicator, ?callable), zero_or_more).
 	:- info(entity_updates/3, [
-		comment is 'True if a predicate ``Updater`` within ``Entity`` makes a dynamic update to ``Updated`` (by using e.g. the ``asserta/1`` or ``retract/1`` predicates).',
+		comment is 'True if a predicate ``Updater`` within ``Entity`` makes a dynamic update to ``Updated`` (by using e.g. the ``asserta/1`` or ``retract/1`` predicates). Excludes updates with a variable receiver.',
 		argnames is ['Entity', 'Updater', 'Updated']
 	]).
 
@@ -145,8 +145,9 @@
 
 	entity_calls(Entity, Caller, Call) :-
 		entity_kind(Entity, Kind),
-		entity_calls(Kind, Entity, Caller, Call),
-		ground(Call).
+		entity_calls(Kind, Entity, Caller, Call0),
+		known_target(Call0),
+		Call = Call0.
 
 	entity_calls(object, Entity, Caller, Call) :-
 		object_property(Entity, calls(Call, Properties)),
@@ -158,8 +159,9 @@
 
 	entity_updates(Entity, Updater, Update) :-
 		entity_kind(Entity, Kind),
-		entity_updates(Kind, Entity, Updater, Update),
-		ground(Update).
+		entity_updates(Kind, Entity, Updater, Update0),
+		known_target(Update0),
+		Update = Update0.
 
 	entity_updates(object, Entity, Updater, Update) :-
 		object_property(Entity, updates(Update, Properties)),
@@ -168,6 +170,15 @@
 	entity_updates(category, Entity, Updater, Update) :-
 		category_property(Entity, updates(Update, Properties)),
 		memberchk(updater(Updater), Properties).
+
+	% check the reflected target before unifying it with the requested
+	% one as a parametric receiver can have unbound arguments
+	known_target(Receiver::Predicate) :-
+		!,
+		nonvar(Receiver),
+		ground(Predicate).
+	known_target(Target) :-
+		ground(Target).
 
 	defines_predicate(Entity, Predicate) :-
 		current_entity(Entity),

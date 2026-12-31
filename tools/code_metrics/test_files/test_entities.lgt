@@ -279,6 +279,68 @@
 :- end_category.
 
 
+% Coupling and RFC metric test entities
+
+:- object(metric_target(_)).
+
+	:- public([ping/0, fact/1]).
+	:- dynamic(fact/1).
+
+	ping.
+
+:- end_object.
+
+
+:- object(metric_peer(_)).
+
+	:- public(ping/0).
+
+	ping.
+
+:- end_object.
+
+
+:- object(metric_sender(_)).
+
+	:- public(send/1).
+
+	send(X) :-
+		metric_target(X)::ping,
+		metric_peer(X)::ping.
+
+:- end_object.
+
+
+:- category(metric_updater(_)).
+
+	:- public([update/2, clear/1]).
+
+	update(X, Y) :-
+		metric_target(X)::assertz(fact(Y)).
+
+	clear(X) :-
+		metric_target(X)::retractall(fact(_)).
+
+:- end_category.
+
+
+:- object(metric_mixed_sender).
+
+	:- public([send/0, send/1, repeat_send/1]).
+
+	send :-
+		metric_peer(a)::ping,
+		metric_peer(b)::ping.
+
+	send(X) :-
+		X::ping.
+
+	repeat_send(X) :-
+		X::ping.
+
+:- end_object.
+
+
 % RFC metric test entities
 
 % only internal calls: p calls q (both in M)

@@ -24,9 +24,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:15:0,
+		version is 0:15:1,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Computes entity efferent coupling, afferent coupling, instability, abstractness, and distance from the main sequence.',
 		remarks is [
 			'Efferent coupling (Ce)' - 'Number of entities that an entity depends on.',
@@ -40,7 +40,7 @@
 	]).
 
 	:- uses(list, [
-		append/2, length/2, member/2, memberchk/2
+		length/2, member/2, memberchk/2
 	]).
 
 	entity_score(Entity, ce_ca_i_a_d(Efferent,Afferent,Instability,Abstractness,Distance)) :-
@@ -58,77 +58,75 @@
 		abstractness(Kind, Entity, Abstractness),
 		Distance is abs(Abstractness + Instability - 1.0).
 
-	% efferent coupling
-
-	efferent_coupling(protocol, Entity, Score) :-
-		efferent_coupling_protocol(Entity, 0, Score, []).
-	efferent_coupling(category, Entity, Score) :-
-		efferent_coupling_other(category, Entity, 0, Score, []).
-	efferent_coupling(object, Entity, Score) :-
-		efferent_coupling_other(object, Entity, 0, Score, []).
-
-	efferent_coupling_protocol(Protocol, Score0, Score, LoggedEntities) :-
-		(	unvisited_ancestor(protocol, Protocol, Ancestor, LoggedEntities)
-		->	Score1 is Score0 + 1,
-			efferent_coupling_protocol(Protocol, Score1, Score, [Ancestor|LoggedEntities])
-		;	Score0 = Score
-		).
-
-	% measure the coupling scores for objects and categories
-	efferent_coupling_other(Kind, Entity, Score0, Score, LoggedEntities) :-
-		(	unvisited_ancestor(Kind, Entity, Ancestor, LoggedEntities)
-		->	Score1 is Score0 + 1,
-			efferent_coupling_other(Kind, Entity, Score1, Score, [Ancestor| LoggedEntities])
-		;	unvisited_call(Entity, Entity2, LoggedEntities)
-		->	Score1 is Score0 + 1,
-			efferent_coupling_other(Kind, Entity, Score1, Score, [Entity2| LoggedEntities])
-		;	Score0 = Score
-		).
-
-	% afferent coupling
-
-	afferent_coupling(protocol, Entity, Score) :-
-		afferent_coupling_protocol(Entity, Score).
-	afferent_coupling(category, Entity, Score) :-
-		afferent_coupling_category(Entity, Score).
-	afferent_coupling(object, Entity, Score) :-
-		afferent_coupling_object(Entity, Score).
-
-	afferent_coupling_protocol(Protocol, Score) :-
-		(	setof(Entity, implements_protocol(Entity,Protocol), Implementers) ->
-			length(Implementers, NumberOfImplementers)
-		;	NumberOfImplementers = 0
+	% count each entity once, independent of its parameter values and
+	% of the number of relations, calls, and updates involving it
+	efferent_coupling(Kind, Entity, Score) :-
+		findall(
+			Functor/Arity,
+			(	dependency(Kind, Entity, Dependency),
+				functor(Dependency, Functor, Arity)
+			),
+			Dependencies
 		),
-		(	setof(Descendant, extends_protocol(Descendant,Protocol), Descendants) ->
-			length(Descendants, NumberOfDescendants)
-		;	NumberOfDescendants = 0
-		),
-		Score is NumberOfImplementers + NumberOfDescendants.
+		sort(Dependencies, Distinct),
+		length(Distinct, Score).
 
-	afferent_coupling_category(Category, Score) :-
-		(	setof(Entity, imports_category(Entity,Category), Entities) ->
-			length(Entities, NumberOfImporters)
-		;	NumberOfImporters = 0
+	dependency(Kind, Entity, Ancestor) :-
+		^^ancestor(Kind, Entity, _, Ancestor).
+	dependency(Kind, Entity, Target) :-
+		Kind \== protocol,
+		(	^^entity_calls(Entity, _, Call)
+		;	^^entity_updates(Entity, _, Call)
 		),
-		(	setof(Descendant, extends_category(Descendant,Category), Descendants) ->
-			length(Descendants, NumberOfDescendants)
-		;	NumberOfDescendants = 0
-		),
-		(	setof(Object, complements_object(Category, Object), Objects) ->
-			length(Objects, NumberOfComplementedObjects)
-		;	NumberOfComplementedObjects = 0
-		),
-		Score is NumberOfImporters + NumberOfDescendants + NumberOfComplementedObjects.
+		external_target(Call, Entity, Target).
 
-	afferent_coupling_object(Object, Score) :-
-		findall(Prototype, extends_object(Prototype,Object), Prototypes),
-		findall(Instance, (instantiates_class(Instance,Object), Instance \= Object), Instances),
-		findall(Subclass, specializes_class(Subclass,Object), Subclasses),
-		findall(Sender, entity_sends_message_to_object(Sender, Object), Senders),
-		findall(Updater, entity_updates_object_predicate(Updater, Object), Updaters),
-		append([Prototypes,Instances,Subclasses,Senders,Updaters], Entities),
-		sort(Entities, SortedEntities),
-		length(SortedEntities, Score).
+	external_target(Target::_/_, Entity, Target) :-
+		% exclude explicit self messages
+		functor(Entity, Functor, Arity),
+		\+ functor(Target, Functor, Arity).
+	external_target(':'(Module,_/_), _, Module) :-
+		atom(Module).
+
+	afferent_coupling(Kind, Entity, Score) :-
+		functor(Entity, Name, NumberOfParameters),
+		functor(Template, Name, NumberOfParameters),
+		findall(
+			Functor/Arity,
+			(	dependent(Kind, Template, Dependent),
+				functor(Dependent, Functor, Arity)
+			),
+			Dependents
+		),
+		sort(Dependents, Distinct),
+		length(Distinct, Score).
+
+	dependent(protocol, Protocol, Entity) :-
+		implements_protocol(Entity, Protocol).
+	dependent(protocol, Protocol, Descendant) :-
+		extends_protocol(Descendant, Protocol).
+	dependent(category, Category, Object) :-
+		imports_category(Object, Category).
+	dependent(category, Category, Descendant) :-
+		extends_category(Descendant, Category).
+	dependent(category, Category, Object) :-
+		complements_object(Category, Object).
+	dependent(object, Object, Prototype) :-
+		extends_object(Prototype, Object).
+	dependent(object, Object, Instance) :-
+		instantiates_class(Instance, Object),
+		Instance \= Object.
+	dependent(object, Object, Subclass) :-
+		specializes_class(Subclass, Object).
+	dependent(object, Object, Entity) :-
+		functor(Object, Functor, Arity),
+		(	object_property(Entity, calls(Target::_, _))
+		;	category_property(Entity, calls(Target::_, _))
+		;	object_property(Entity, updates(Target::_, _))
+		;	category_property(Entity, updates(Target::_, _))
+		),
+		nonvar(Target),
+		functor(Target, Functor, Arity),
+		\+ functor(Entity, Functor, Arity).
 
 	% abstractness
 
@@ -177,56 +175,6 @@
 			Abstractness is 0.0
 		;	Abstractness is float((Declared - Defined) / Declared)
 		).
-
-	% auxiliary predicates
-
-	% increment the score if there are any direct ancestors
-	unvisited_ancestor(EntityKind, Entity, Ancestor, LoggedEntities) :-
-		^^ancestor(EntityKind, Entity, _, Ancestor),
-		\+ member(Ancestor, LoggedEntities).
-
-	% score any calls external to the entity being measured
-	unvisited_call(Entity, Entity2, LoggedEntities) :-
-		external_call(Entity, Entity2, _Caller, _Predicate),
-		\+ member(Entity2, LoggedEntities),
-		!.
-
-	external_call(Entity, Entity2, Caller, Predicate) :-
-		^^entity_calls(Entity, Caller, Predicate),
-		external_call_(Predicate, Entity, Entity2).
-
-	external_call(Entity, Entity2, Caller, Predicate) :-
-		^^entity_updates(Entity, Caller, Predicate),
-		external_call_(Predicate, Entity, Entity2).
-
-	external_call_(Obj::_Name/_Arity, Entity, Obj) :-
-		Entity \== Obj.
-
-	external_call_(':'(Module,_Name/_Arity), _, Module).
-
-	entity_sends_message_to_object(Entity, Object) :-
-		functor(Object, Functor, Arity),
-		functor(Template, Functor, Arity),
-		(	object_property(Entity, calls(Target::_, _))
-		;	category_property(Entity, calls(Target::_, _))
-		),
-		% discard message-sending calls where the target is only known at runtime
-		nonvar(Target),
-		Target = Template,
-		% but no explicit self messages
-		Entity \= Object.
-
-	entity_updates_object_predicate(Entity, Object) :-
-		functor(Object, Functor, Arity),
-		functor(Template, Functor, Arity),
-		(	object_property(Entity, updates(Target::_, _))
-		;	category_property(Entity, updates(Target::_, _))
-		),
-		% discard message-sending calls where the target is only known at runtime
-		nonvar(Target),
-		Target = Template,
-		% but no explicit self updates
-		Entity \= Object.
 
 	format_entity_score(_Entity, ce_ca_i_a_d(Efferent,Afferent,Instability,Abstractness,Distance)) -->
 		['Efferent coupling: ~w'-[Efferent], nl],

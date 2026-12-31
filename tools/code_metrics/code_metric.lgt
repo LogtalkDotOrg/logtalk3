@@ -24,7 +24,7 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:15:0,
+		version is 0:15:1,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
@@ -311,12 +311,8 @@
 	%%%%%%%%%%%%%%%%%%
 
 	entity(Entity) :-
-		(	current_object(Entity) ->
-			Kind = object
-		;	current_category(Entity) ->
-			Kind = category
-		;	current_protocol(Entity) ->
-			Kind = protocol
+		(	^^entity_kind(Entity, Kind) ->
+			true
 		;	print_message(warning, code_metrics, unknown(entity,Entity)),
 			fail
 		),

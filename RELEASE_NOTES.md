@@ -1100,6 +1100,15 @@ sub-library against the `exclude_libraries/1` option.
 fail because the metric implementations expected an extra options argument.
 They now compute scores using the default options.
 
+* FIXED: The `code_metrics` tool now counts each parametric sender and
+receiver once in coupling scores. RFC scores distinguish predicates in
+different parametric objects and count repeated calls and updates to the
+same predicate once.
+
+* FIXED: The `code_metrics` tool `entity/1` predicate now warns and fails
+for an unknown compound entity identifier instead of raising a protocol
+identifier type error.
+
 * FIXED: The `dead_code_scanner` tool `diagnostic/2-3` predicates could
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.

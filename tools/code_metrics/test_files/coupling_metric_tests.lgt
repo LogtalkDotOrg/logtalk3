@@ -21,12 +21,13 @@
 
 
 :- object(coupling_metric_tests,
+	imports(code_metrics_utilities),
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:6:0,
+		version is 0:7:0,
 		author is 'Ebrahim Azarisooreh',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Unit tests for entity coupling code metric.'
 	]).
 
@@ -85,6 +86,31 @@
 
 	test(coupling_vehicle) :-
 		coupling_is(vehicle, 1, 1, 0.5, 0.0, 0.5).
+
+	test(coupling_parametric_senders, true(var(Key))) :-
+		coupling_is(metric_target(Key), 0, 2, 0.0, 0.0, 1.0).
+
+	% utf_16le and utf_16be import the same category with different arguments.
+	test(coupling_utf_16_character_set, true((var(Endian), Little == Score, Big == Score))) :-
+		coupling_metric::entity_score(utf_16_character_set(Endian), Score),
+		Score = ce_ca_i_a_d(_, 2, _, _, _),
+		coupling_metric::entity_score(utf_16_character_set(little_endian), Little),
+		coupling_metric::entity_score(utf_16_character_set(big_endian), Big).
+
+	test(coupling_parametric_receivers) :-
+		coupling_is(metric_sender(_), 2, 0, 1.0, 0.0, 0.0).
+
+	test(coupling_parametric_updates) :-
+		coupling_is(metric_updater(_), 1, 0, 1.0, 0.0, 0.0).
+
+	test(coupling_mixed_receivers) :-
+		coupling_is(metric_mixed_sender, 1, 0, 1.0, 0.0, 0.0).
+
+	test(entity_calls_variable_receiver, false) :-
+		^^entity_calls(metric_mixed_sender, send/1, _).
+
+	test(entity_calls_variable_receiver_bound_query, false) :-
+		^^entity_calls(metric_mixed_sender, send/1, metric_peer(a)::ping/0).
 
 	% auxiliary predicates
 

@@ -13,9 +13,9 @@ Internal predicates for analyzing source code.
 | **Availability:** 
 |    ``logtalk_load(code_metrics(loader))``
 
-| **Author:** Ebrahim Azarisooreh
-| **Version:** 0:7:0
-| **Date:** 2024-03-28
+| **Author:** Paulo Moura and Ebrahim Azarisooreh
+| **Version:** 0:7:1
+| **Date:** 2026-12-31
 
 | **Compilation flags:**
 |    ``static``
@@ -146,7 +146,7 @@ Same as ``defines_predicate/2``, except ``Property`` is unified with a property 
 ``entity_calls/3``
 ^^^^^^^^^^^^^^^^^^
 
-True if a predicate ``Caller`` within ``Entity`` makes a ``Call``.
+True if a predicate ``Caller`` within ``Entity`` makes a ``Call``. Excludes calls with a variable receiver.
 
 | **Compilation flags:**
 |    ``static``
@@ -154,7 +154,7 @@ True if a predicate ``Caller`` within ``Entity`` makes a ``Call``.
 | **Template:**
 |    ``entity_calls(Entity,Caller,Call)``
 | **Mode and number of proofs:**
-|    ``entity_calls(?entity_identifier,?predicate_indicator,?predicate_indicator)`` - ``zero_or_one``
+|    ``entity_calls(+entity_identifier,?predicate_indicator,?callable)`` - ``zero_or_more``
 
 
 ------------
@@ -203,7 +203,7 @@ True if ``Property`` is a valid property of ``Entity``. Entity can be either a c
 ``entity_updates/3``
 ^^^^^^^^^^^^^^^^^^^^
 
-True if a predicate ``Updater`` within ``Entity`` makes a dynamic update to ``Updated`` (by using e.g. the ``asserta/1`` or ``retract/1`` predicates).
+True if a predicate ``Updater`` within ``Entity`` makes a dynamic update to ``Updated`` (by using e.g. the ``asserta/1`` or ``retract/1`` predicates). Excludes updates with a variable receiver.
 
 | **Compilation flags:**
 |    ``static``
@@ -211,7 +211,7 @@ True if a predicate ``Updater`` within ``Entity`` makes a dynamic update to ``Up
 | **Template:**
 |    ``entity_updates(Entity,Updater,Updated)``
 | **Mode and number of proofs:**
-|    ``entity_updates(+entity_identifier,?predicate_indicator,?predicate_indicator)`` - ``zero_or_one``
+|    ``entity_updates(+entity_identifier,?predicate_indicator,?callable)`` - ``zero_or_more``
 
 
 ------------

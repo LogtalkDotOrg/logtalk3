@@ -105,7 +105,9 @@ Coupling metrics
 
 The dependencies count includes direct entity relations plus predicate
 calls or dynamic updates to predicates in external objects or
-categories.
+categories. Efferent and afferent coupling count each entity once. For
+parametric entities, the parameter bindings are ignored. A variable
+receiver contributes no coupling because the target object is unknown.
 
 For more information on the interpretation of the coupling metric
 scores, see, e.g., the original paper by Robert Martin:
@@ -208,10 +210,11 @@ response set but are not double-counted: they are already part of the
 locally defined predicates. Only additional external callees increase
 the score beyond the WMC score of the same entity.
 
-When the receiver of a message is only bound at runtime (e.g.
-``Obj::foo/1`` where ``Obj`` is a variable), all such calls for the same
-predicate indicator are counted as one callee entry, regardless of how
-many distinct call sites exist.
+Calls and updates to the same predicate in a parametric entity ignore
+the parameter bindings. When the receiver of a message is only bound at
+runtime (e.g. ``Obj::foo/1`` where ``Obj`` is a variable), all such
+calls for the same predicate indicator are counted as one callee entry,
+regardless of how many distinct call sites exist.
 
 Calls to built-in predicates are never returned by the Logtalk
 reflection API and therefore do not contribute to the score.
@@ -395,6 +398,16 @@ All metrics require the source code to be analyzed to be loaded with the
 ``source_data`` flag turned on. For usage examples, see the
 ``SCRIPT.txt`` file in the tool directory.
 
+For metrics that support aggregation, ``file_score/2``,
+``directory_score/2``, ``rdirectory_score/2``, ``library_score/2``,
+``rlibrary_score/2``, and ``all_score/1`` return scores using the
+default options. For example, to count clauses in the loaded files of
+the ``options`` library, use the following query.
+
+::
+
+   | ?- noc_metric::library_score(options, number_of_clauses(Total, User)).
+
 Be sure to fully understand the metrics individual meanings and any
 implementation limitations before using them to support any evaluation
 or decision process.
@@ -428,6 +441,12 @@ New metrics can be implemented by defining an object that imports the
 ``code_metric`` category and implements its score predicates. There is
 also a ``code_metrics_utilities`` category that defines useful
 predicates for the definition of metrics.
+
+The ``code_metric`` category implements the public aggregate score
+predicates by calling the corresponding protected predicates with an
+extra final ``Options`` argument. For example, implement
+``directory_score/3`` to share the calculation between
+``directory_score/2`` and ``process_directory/2``.
 
 Third-party tools
 -----------------

@@ -541,9 +541,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Author:</strong> Ebrahim Azarisooreh</div>
-<div class="line"><strong>Version:</strong> 0:7:0</div>
-<div class="line"><strong>Date:</strong> 2024-03-28</div>
+<div class="line"><strong>Author:</strong> Paulo Moura and Ebrahim Azarisooreh</div>
+<div class="line"><strong>Version:</strong> 0:7:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-31</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -707,7 +707,7 @@
 </section>
 <section id="entity-calls-3">
 <span id="code-metrics-utilities-0-entity-calls-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">entity_calls/3</span></code></a><a class="headerlink" href="#entity-calls-3" title="Link to this heading"></a></h3>
-<p>True if a predicate <code class="docutils literal notranslate"><span class="pre">Caller</span></code> within <code class="docutils literal notranslate"><span class="pre">Entity</span></code> makes a <code class="docutils literal notranslate"><span class="pre">Call</span></code>.</p>
+<p>True if a predicate <code class="docutils literal notranslate"><span class="pre">Caller</span></code> within <code class="docutils literal notranslate"><span class="pre">Entity</span></code> makes a <code class="docutils literal notranslate"><span class="pre">Call</span></code>. Excludes calls with a variable receiver.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -721,7 +721,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">entity_calls(?entity_identifier,?predicate_indicator,?predicate_indicator)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">entity_calls(+entity_identifier,?predicate_indicator,?callable)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
 </div>
 </div>
 <hr class="docutils" />
@@ -770,7 +770,7 @@
 </section>
 <section id="entity-updates-3">
 <span id="code-metrics-utilities-0-entity-updates-3"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">entity_updates/3</span></code></a><a class="headerlink" href="#entity-updates-3" title="Link to this heading"></a></h3>
-<p>True if a predicate <code class="docutils literal notranslate"><span class="pre">Updater</span></code> within <code class="docutils literal notranslate"><span class="pre">Entity</span></code> makes a dynamic update to <code class="docutils literal notranslate"><span class="pre">Updated</span></code> (by using e.g. the <code class="docutils literal notranslate"><span class="pre">asserta/1</span></code> or <code class="docutils literal notranslate"><span class="pre">retract/1</span></code> predicates).</p>
+<p>True if a predicate <code class="docutils literal notranslate"><span class="pre">Updater</span></code> within <code class="docutils literal notranslate"><span class="pre">Entity</span></code> makes a dynamic update to <code class="docutils literal notranslate"><span class="pre">Updated</span></code> (by using e.g. the <code class="docutils literal notranslate"><span class="pre">asserta/1</span></code> or <code class="docutils literal notranslate"><span class="pre">retract/1</span></code> predicates). Excludes updates with a variable receiver.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -784,7 +784,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">entity_updates(+entity_identifier,?predicate_indicator,?predicate_indicator)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">entity_updates(+entity_identifier,?predicate_indicator,?callable)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
 </div>
 </div>
 <hr class="docutils" />

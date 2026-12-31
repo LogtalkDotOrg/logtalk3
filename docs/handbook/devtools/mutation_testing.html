@@ -351,12 +351,16 @@ entities (objects/categories), not protocols.</p></li>
 <ul>
 <li><div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">exclude_entities(Entities)</span></code></div>
-<div class="line">List of loaded entities to exclude (default <code class="docutils literal notranslate"><span class="pre">[]</span></code>).</div>
+<div class="line">List of loaded objects and categories to exclude from a library or
+directory (default <code class="docutils literal notranslate"><span class="pre">[]</span></code>).</div>
 </div>
 </li>
 <li><div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">include_entities(Entities)</span></code></div>
-<div class="line">List of loaded entities to include (default <code class="docutils literal notranslate"><span class="pre">[]</span></code> meaning all).</div>
+<div class="line">List of loaded objects and categories to include from a library or
+directory (default <code class="docutils literal notranslate"><span class="pre">[]</span></code> meaning all). Both entity filters accept
+atoms and parametric identifiers, e.g.
+<code class="docutils literal notranslate"><span class="pre">include_entities([my_object,</span> <span class="pre">my_category(_)])</span></code>.</div>
 </div>
 </li>
 <li><div class="line-block">

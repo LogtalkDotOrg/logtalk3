@@ -119,7 +119,10 @@ in the "zone of uselessness" (A =~ 1, I =~ 1: abstract and unstable) are not
 used. Ideally, entities should have a distance close to 0.0.
 
 The dependencies count includes direct entity relations plus predicate calls
-or dynamic updates to predicates in external objects or categories.
+or dynamic updates to predicates in external objects or categories. Efferent
+and afferent coupling count each entity once. For parametric entities, the
+parameter bindings are ignored. A variable receiver contributes no coupling
+because the target object is unknown.
 
 For more information on the interpretation of the coupling metric scores,
 see, e.g., the original paper by Robert Martin:
@@ -216,9 +219,11 @@ set but are not double-counted: they are already part of the locally defined
 predicates. Only additional external callees increase the score beyond the
 WMC score of the same entity.
 
-When the receiver of a message is only bound at runtime (e.g. ``Obj::foo/1``
-where ``Obj`` is a variable), all such calls for the same predicate indicator are
-counted as one callee entry, regardless of how many distinct call sites exist.
+Calls and updates to the same predicate in a parametric entity ignore the
+parameter bindings. When the receiver of a message is only bound at runtime
+(e.g. ``Obj::foo/1`` where ``Obj`` is a variable), all such calls for the same
+predicate indicator are counted as one callee entry, regardless of how many
+distinct call sites exist.
 
 Calls to built-in predicates are never returned by the Logtalk reflection API
 and therefore do not contribute to the score.
