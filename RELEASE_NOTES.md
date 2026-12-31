@@ -1110,6 +1110,9 @@ from a log file when the file prefix differed from the console prefix.
 * FIXED: The `tutor` tool could leave the log file stream open if an
 exception occurred while logging a message and its explanation.
 
+* FIXED: The `lgtunit` tool Cobertura exporter omitted class-level lines
+when a method's covered clause count differed from the class total.
+
 * FIXED: The `lgtunit` tool `variant/2` predicate and test outcome could
 mistake a literal `'$VAR'(N)` term for a variable and thus accept terms
 such as `p('$VAR'(0), X)` and `p(Y, '$VAR'(0))` as variants.

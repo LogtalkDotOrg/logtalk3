@@ -33,9 +33,9 @@
 :- object(cobertura_report).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-10-18,
+		date is 2026-12-31,
 		comment is 'Intercepts unit test execution messages and generates a ``cobertura.xml`` file with code coverage results.',
 		remarks is [
 			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(cobertura_report))``.'
@@ -226,8 +226,8 @@
 		write(cobertura_report, '          </methods>'), nl(cobertura_report),
 		write(cobertura_report, '          <lines>'), nl(cobertura_report),
 		forall(
-			method_(Entity, File, _Predicate, Line, Covered, _Total, _MethodRate, _Clauses),
-			write_line(Line, Covered)
+			method_(Entity, File, _Predicate, Line, MethodCovered, _Total, _MethodRate, _Clauses),
+			write_line(Line, MethodCovered)
 		),
 		write(cobertura_report, '          </lines>'), nl(cobertura_report),
 		write(cobertura_report, '        </class>'), nl(cobertura_report).
