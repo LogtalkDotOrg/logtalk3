@@ -33,7 +33,7 @@
 :- object(cobertura_report).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Intercepts unit test execution messages and generates a ``cobertura.xml`` file with code coverage results.',
@@ -206,6 +206,31 @@
 		;	TimeStamp is 0
 		).
 
+	write_xml_path(Stream, Path) :-
+		atom_chars(Path, Chars),
+		phrase(escape_xml_characters(Chars), EscapedChars),
+		atom_chars(Escaped, EscapedChars),
+		write(Stream, Escaped).
+
+	escape_xml_characters([]) -->
+		[].
+	escape_xml_characters([Char| Chars]) -->
+		escape_xml_character(Char),
+		!,
+		escape_xml_characters(Chars).
+	escape_xml_characters([Char| Chars]) -->
+		[Char],
+		escape_xml_characters(Chars).
+
+	escape_xml_character('&')  --> ['&', a, m, p, ';'].
+	escape_xml_character('<')  --> ['&', l, t, ';'].
+	escape_xml_character('>')  --> ['&', g, t, ';'].
+	escape_xml_character('"')  --> ['&', q, u, o, t, ';'].
+	escape_xml_character('\'') --> ['&', a, p, o, s, ';'].
+	escape_xml_character('\t') --> ['&', '#', '9', ';'].
+	escape_xml_character('\n') --> ['&', '#', '1', '0', ';'].
+	escape_xml_character('\r') --> ['&', '#', '1', '3', ';'].
+
 	write_class(Entity, File, Covered, Total) :-
 		( 	Total =:= 0 ->
 			ClassRate is 0.0
@@ -214,7 +239,7 @@
 		write(cobertura_report, '        <class name="'),
 		write(cobertura_report, Entity),
 		write(cobertura_report, '" filename="'),
-		write(cobertura_report, File),
+		write_xml_path(cobertura_report, File),
 		write(cobertura_report, '" line-rate="'),
 		write(cobertura_report, ClassRate),
 		write(cobertura_report, '" branch-rate="0.0" complexity="0.0">'), nl(cobertura_report),

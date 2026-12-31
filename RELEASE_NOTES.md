@@ -1157,6 +1157,10 @@ exception occurred while logging a message and its explanation.
 * FIXED: The `lgtunit` tool Cobertura exporter omitted class-level lines
 when a method's covered clause count differed from the class total.
 
+* FIXED: The `lgtunit` tool could generate malformed native XML and
+Cobertura coverage reports for file paths containing an ampersand or
+other XML special characters.
+
 * FIXED: The `lgtunit` tool `variant/2` predicate and test outcome could
 mistake a literal `'$VAR'(N)` term for a variable and thus accept terms
 such as `p('$VAR'(0), X)` and `p(Y, '$VAR'(0))` as variants.

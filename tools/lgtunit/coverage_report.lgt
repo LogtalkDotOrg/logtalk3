@@ -33,9 +33,9 @@
 :- object(coverage_report).
 
 	:- info([
-		version is 3:2:2,
+		version is 3:2:3,
 		author is 'Paulo Moura',
-		date is 2026-10-18,
+		date is 2026-12-31,
 		comment is 'Intercepts unit test execution messages and generates a ``coverage_report.xml`` file with a test suite code coverage results.',
 		remarks is [
 			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(coverage_report))``.'
@@ -218,6 +218,31 @@
 
 	% XML auxiliary predicates
 
+	write_xml_path(Stream, Path) :-
+		atom_chars(Path, Chars),
+		phrase(escape_xml_characters(Chars), EscapedChars),
+		atom_chars(Escaped, EscapedChars),
+		write(Stream, Escaped).
+
+	escape_xml_characters([]) -->
+		[].
+	escape_xml_characters([Char| Chars]) -->
+		escape_xml_character(Char),
+		!,
+		escape_xml_characters(Chars).
+	escape_xml_characters([Char| Chars]) -->
+		[Char],
+		escape_xml_characters(Chars).
+
+	escape_xml_character('&')  --> ['&', a, m, p, ';'].
+	escape_xml_character('<')  --> ['&', l, t, ';'].
+	escape_xml_character('>')  --> ['&', g, t, ';'].
+	escape_xml_character('"')  --> ['&', q, u, o, t, ';'].
+	escape_xml_character('\'') --> ['&', a, p, o, s, ';'].
+	escape_xml_character('\t') --> ['&', '#', '9', ';'].
+	escape_xml_character('\n') --> ['&', '#', '1', '0', ';'].
+	escape_xml_character('\r') --> ['&', '#', '1', '3', ';'].
+
 	write_xml_open_tag(Tag) :-
 		write(coverage_report, '<'),
 		write(coverage_report, Tag),
@@ -232,7 +257,10 @@
 		write(coverage_report, '<'),
 		write(coverage_report, Tag),
 		write(coverage_report, '>'),
-		write(coverage_report, Text),
+		(	Tag == file ->
+			write_xml_path(coverage_report, Text)
+		;	write(coverage_report, Text)
+		),
 		write(coverage_report, '</'),
 		write(coverage_report, Tag),
 		write(coverage_report, '>'), nl(coverage_report).
