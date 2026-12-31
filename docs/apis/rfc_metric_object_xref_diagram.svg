@@ -41,7 +41,7 @@ svg:has(.logtalk-svg-node-_91__94__94__40__47__40_current_95_entity_44_1_41__41_
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_entity_95_kind_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_entity_95_kind_44_2_41__41__93_ { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_ { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_ { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_ { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_ { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_entity_95_score_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_entity_95_score_95__44_3_41__93_, .logtalk-svg-edge-_91__47__40_entity_95_score_44_2_41__93_-_91__47__40_entity_95_score_95__44_3_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_entity_95_score_95__44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_entity_95_score_44_2_41__93_, .logtalk-svg-edge-_91__47__40_entity_95_score_44_2_41__93_-_91__47__40_entity_95_score_95__44_3_41__93_) { opacity: 1; }
@@ -65,8 +65,6 @@ svg:has(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_:ho
 svg:has(.logtalk-svg-node-_91__47__40_file_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__47__40_file_95_score_44_3_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__47__40_directory_95_score_44_3_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_directory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__47__40_directory_95_score_44_3_41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__47__40_directory_95_file_95_score_44_4_41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__47__40_directory_95_file_95_score_44_4_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_process_95_rdirectory_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_process_95_rdirectory_44_2_41__93_-_91__47__40_rdirectory_95_score_44_3_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_process_95_rdirectory_44_2_41__93_, .logtalk-svg-edge-_91__47__40_process_95_rdirectory_44_2_41__93_-_91__47__40_rdirectory_95_score_44_3_41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_library_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_library_95_score_44_3_41__93_-_91__47__40_directory_95_score_44_3_41__93_) { opacity: 1; }
@@ -91,10 +89,8 @@ svg:has(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_:ho
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_rlibrary_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rlibrary_95_score_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rlibrary_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rlibrary_95_score_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_rlibrary_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rlibrary_95_score_44_3_41__93_-_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_) { opacity: 1; }
@@ -127,8 +123,6 @@ svg:has(.logtalk-svg-node-_91__47__40_process_95_directory_44_2_41__93_:hover) :
 svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_process_95_directory_44_2_41__93_, .logtalk-svg-edge-_91__47__40_process_95_directory_44_2_41__93_-_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_directory_95_file_95_score_44_4_41__93_, .logtalk-svg-edge-_91__47__40_directory_95_file_95_score_44_4_41__93_-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_) { opacity: 1; }
-svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_rdirectory_95_score_44_3_41__93_, .logtalk-svg-edge-_91__47__40_rdirectory_95_score_44_3_41__93_-_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_) { opacity: 1; }
 svg:has(.logtalk-svg-node-_91__47__40_process_95_rdirectory_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_process_95_rdirectory_44_2_41__93_-_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_) { opacity: 1; }
@@ -156,12 +150,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <polygon fill="white" stroke="none" points="-4,4 -4,-1076 1268,-1076 1268,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk development tools</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object rfc_metric</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;28, 20:10</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;31, 03:39</text>
 <g id="clust1" class="cluster">
 <title>cluster_rfc_metric_object</title>
 <g id="a_clust1"><a xlink:title="rfc_metric">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1244,-46 1244,-46 1250,-46 1256,-52 1256,-58 1256,-58 1256,-1052 1256,-1052 1256,-1058 1250,-1064 1244,-1064 1244,-1064 20,-1064 20,-1064 14,-1064 8,-1058 8,-1052 8,-1052 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1048.46" font-family="monospace" font-size="10.00" fill="dimgray">rfc_metric</text>
 </a>
 </g>
@@ -171,23 +165,23 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <!-- entity_score/2 -->
 <g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_entity_95_score_44_2_41__93_">
 <title>entity_score/2</title>
-<polygon fill="cornsilk" stroke="black" points="151.61,-443 32.39,-443 32.39,-407 151.61,-407 151.61,-443"/>
-<text xml:space="preserve" text-anchor="start" x="40.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49">
-<text xml:space="preserve" text-anchor="start" x="45.79" y="-426.71" font-family="monospace" font-size="11.00">entity_score/2</text>
+<polygon fill="cornsilk" stroke="black" points="190.61,-443 71.39,-443 71.39,-407 190.61,-407 190.61,-443"/>
+<text xml:space="preserve" text-anchor="start" x="79.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49">
+<text xml:space="preserve" text-anchor="start" x="84.79" y="-426.71" font-family="monospace" font-size="11.00">entity_score/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="138.21" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="40.39" y="-417.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="81.5" y="-417.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="138.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="177.21" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="79.39" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="120.5" y="-417.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="177.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score_/3 -->
 <g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_entity_95_score_95__44_3_41__93_">
 <title>entity_score_/3</title>
 <polygon fill="cornsilk" stroke="black" points="451.91,-326 326.09,-326 326.09,-290 451.91,-290 451.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="334.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58">
 <text xml:space="preserve" text-anchor="start" x="339.49" y="-309.71" font-family="monospace" font-size="11.00">entity_score_/3</text>
 </a>
 </g>
@@ -199,13 +193,13 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <!-- entity_score/2&#45;&gt;entity_score_/3 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__47__40_entity_95_score_95__44_3_41__93_">
 <title>entity_score/2&#45;&gt;entity_score_/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
-<path fill="none" stroke="black" d="M101.61,-406.76C110.48,-392.49 124.98,-372.88 143,-362 207.56,-323.01 237.19,-341.23 314.56,-326.35"/>
-<polygon fill="black" stroke="black" points="315.24,-329.79 324.32,-324.33 313.82,-322.93 315.24,-329.79"/>
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
+<path fill="none" stroke="black" d="M140.92,-406.68C149.88,-392.58 164.36,-373.22 182,-362 187.86,-358.27 257.78,-340.75 314.76,-326.86"/>
+<polygon fill="black" stroke="black" points="315.23,-330.35 324.12,-324.58 313.58,-323.54 315.23,-330.35"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49">
-<text xml:space="preserve" text-anchor="start" x="143" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49">
+<text xml:space="preserve" text-anchor="start" x="182" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
@@ -221,15 +215,15 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <text xml:space="preserve" text-anchor="start" x="294.41" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score/2&#45;&gt;^^current_entity/1 -->
-<g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_current_95_entity_44_1_41__41__93_">
+<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_current_95_entity_44_1_41__41__93_">
 <title>entity_score/2&#45;&gt;^^current_entity/1</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
-<path fill="none" stroke="black" d="M87.37,-406.61C84.88,-393.2 83.93,-374.84 93,-362 101.24,-350.33 128.05,-339.02 156.19,-329.86"/>
-<polygon fill="black" stroke="black" points="157.07,-333.26 165.57,-326.92 154.98,-326.58 157.07,-333.26"/>
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
+<path fill="none" stroke="black" d="M126.75,-406.62C124.53,-393.39 123.76,-375.26 132,-362 140.06,-349.01 152.43,-339.06 165.82,-331.49"/>
+<polygon fill="black" stroke="black" points="167.08,-334.78 174.37,-327.08 163.88,-328.56 167.08,-334.78"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49">
-<text xml:space="preserve" text-anchor="start" x="93" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49">
+<text xml:space="preserve" text-anchor="start" x="132" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
@@ -245,96 +239,96 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <text xml:space="preserve" text-anchor="start" x="130.51" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score/2&#45;&gt;^^entity_kind/2 -->
-<g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_entity_95_kind_44_2_41__41__93_">
+<g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_entity_95_kind_44_2_41__41__93_">
 <title>entity_score/2&#45;&gt;^^entity_kind/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
-<path fill="none" stroke="black" d="M69.59,-406.64C59.4,-397.32 48.43,-384.89 43,-371 38.07,-358.42 43.91,-345.52 52.37,-334.77"/>
-<polygon fill="black" stroke="black" points="54.87,-337.22 58.9,-327.43 49.64,-332.57 54.87,-337.22"/>
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="calls">
+<path fill="none" stroke="black" d="M108.68,-406.6C98.52,-397.27 87.54,-384.84 82,-371 77.86,-360.69 76.9,-348.62 77.22,-337.88"/>
+<polygon fill="black" stroke="black" points="80.71,-338.23 77.93,-328 73.73,-337.73 80.71,-338.23"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L49">
-<text xml:space="preserve" text-anchor="start" x="43" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L49">
+<text xml:space="preserve" text-anchor="start" x="82" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- defined_predicates/3 -->
 <g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_defined_95_predicates_44_3_41__93_">
 <title>defined_predicates/3</title>
-<polygon fill="cornsilk" stroke="black" points="567.41,-209 408.59,-209 408.59,-173 567.41,-173 567.41,-209"/>
-<text xml:space="preserve" text-anchor="start" x="416.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L65">
-<text xml:space="preserve" text-anchor="start" x="421.99" y="-192.71" font-family="monospace" font-size="11.00">defined_predicates/3</text>
+<polygon fill="cornsilk" stroke="black" points="670.41,-209 511.59,-209 511.59,-173 670.41,-173 670.41,-209"/>
+<text xml:space="preserve" text-anchor="start" x="519.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L65">
+<text xml:space="preserve" text-anchor="start" x="524.99" y="-192.71" font-family="monospace" font-size="11.00">defined_predicates/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="554.01" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="416.59" y="-183.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="477.5" y="-183.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="554.01" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="657.01" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="519.59" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="580.5" y="-183.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="657.01" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score_/3&#45;&gt;defined_predicates/3 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_95__44_3_41__93_&#45;_91__47__40_defined_95_predicates_44_3_41__93_">
 <title>entity_score_/3&#45;&gt;defined_predicates/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
-<path fill="none" stroke="black" d="M404.04,-289.53C420.49,-270.43 447.01,-239.61 465.85,-217.73"/>
-<polygon fill="black" stroke="black" points="468.29,-220.26 472.16,-210.4 462.98,-215.7 468.29,-220.26"/>
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
+<path fill="none" stroke="black" d="M419.68,-289.53C454.63,-269.63 511.89,-237.04 550.49,-215.06"/>
+<polygon fill="black" stroke="black" points="552.09,-218.18 559.05,-210.19 548.63,-212.1 552.09,-218.18"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58">
-<text xml:space="preserve" text-anchor="start" x="441.47" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58">
+<text xml:space="preserve" text-anchor="start" x="496.06" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- external_callees/4 -->
 <g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_external_95_callees_44_4_41__93_">
 <title>external_callees/4</title>
-<polygon fill="cornsilk" stroke="black" points="253.81,-209 108.19,-209 108.19,-173 253.81,-173 253.81,-209"/>
-<text xml:space="preserve" text-anchor="start" x="116.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86">
-<text xml:space="preserve" text-anchor="start" x="121.59" y="-192.71" font-family="monospace" font-size="11.00">external_callees/4</text>
+<polygon fill="cornsilk" stroke="black" points="339.81,-209 194.19,-209 194.19,-173 339.81,-173 339.81,-209"/>
+<text xml:space="preserve" text-anchor="start" x="202.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86">
+<text xml:space="preserve" text-anchor="start" x="207.59" y="-192.71" font-family="monospace" font-size="11.00">external_callees/4</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="240.41" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="116.19" y="-183.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="170.5" y="-183.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="240.41" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="326.41" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="202.19" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="256.5" y="-183.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="326.41" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score_/3&#45;&gt;external_callees/4 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_95__44_3_41__93_&#45;_91__47__40_external_95_callees_44_4_41__93_">
 <title>entity_score_/3&#45;&gt;external_callees/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
-<path fill="none" stroke="black" d="M357.41,-289.53C321.34,-269.59 262.2,-236.9 222.46,-214.92"/>
-<polygon fill="black" stroke="black" points="224.32,-211.95 213.87,-210.17 220.93,-218.08 224.32,-211.95"/>
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
+<path fill="none" stroke="black" d="M370.47,-289.53C349.93,-270.17 316.63,-238.79 293.38,-216.86"/>
+<polygon fill="black" stroke="black" points="296.08,-214.6 286.41,-210.29 291.28,-219.7 296.08,-214.6"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58">
-<text xml:space="preserve" text-anchor="start" x="291.24" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58">
+<text xml:space="preserve" text-anchor="start" x="331.66" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::length/2 -->
 <g id="node22" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>list::length/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="390.61,-209 271.39,-209 271.39,-173 390.61,-173 390.61,-209"/>
-<text xml:space="preserve" text-anchor="start" x="279.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="476.61,-209 357.39,-209 357.39,-173 476.61,-173 476.61,-209"/>
+<text xml:space="preserve" text-anchor="start" x="365.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node22_5"><a xlink:href="https://logtalk.org/library/listp_0.html#length-2" xlink:title="https://logtalk.org/library/listp_0.html#length&#45;2">
-<text xml:space="preserve" text-anchor="start" x="284.79" y="-192.71" font-family="monospace" font-size="11.00">list::length/2</text>
+<text xml:space="preserve" text-anchor="start" x="370.79" y="-192.71" font-family="monospace" font-size="11.00">list::length/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="377.21" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="279.39" y="-183.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="314.2" y="-183.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="377.21" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="463.21" y="-193.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="365.39" y="-183.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="400.2" y="-183.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="463.21" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- entity_score_/3&#45;&gt;list::length/2 -->
-<g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_95__44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
+<g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_95__44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>entity_score_/3&#45;&gt;list::length/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
-<path fill="none" stroke="black" d="M380.19,-289.53C370.81,-270.94 355.84,-241.24 344.87,-219.5"/>
-<polygon fill="black" stroke="black" points="348.01,-217.96 340.38,-210.6 341.76,-221.11 348.01,-217.96"/>
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="calls">
+<path fill="none" stroke="black" d="M393.25,-289.53C397.72,-271.19 404.81,-242.06 410.09,-220.4"/>
+<polygon fill="black" stroke="black" points="413.48,-221.27 412.44,-210.72 406.67,-219.61 413.48,-221.27"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L58">
-<text xml:space="preserve" text-anchor="start" x="361.74" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L58">
+<text xml:space="preserve" text-anchor="start" x="403.84" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
@@ -353,96 +347,96 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <text xml:space="preserve" text-anchor="start" x="767.21" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- defined_predicates/3&#45;&gt;list::member/2 -->
-<g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_defined_95_predicates_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
+<g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_defined_95_predicates_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>defined_predicates/3&#45;&gt;list::member/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="calls">
-<path fill="none" stroke="black" d="M502.36,-172.77C514.75,-158.91 533.79,-139.86 554,-128 583.44,-110.72 619.16,-98.41 649.99,-90.02"/>
-<polygon fill="black" stroke="black" points="650.86,-93.42 659.65,-87.5 649.09,-86.64 650.86,-93.42"/>
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="calls">
+<path fill="none" stroke="black" d="M610.74,-172.53C632.63,-153.17 668.11,-121.79 692.89,-99.86"/>
+<polygon fill="black" stroke="black" points="695.19,-102.5 700.36,-93.26 690.55,-97.26 695.19,-102.5"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L65">
-<text xml:space="preserve" text-anchor="start" x="554" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L65">
+<text xml:space="preserve" text-anchor="start" x="659.9" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- normalize_callee/2 -->
 <g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_normalize_95_callee_44_2_41__93_">
 <title>normalize_callee/2</title>
-<polygon fill="cornsilk" stroke="black" points="471.81,-92 326.19,-92 326.19,-56 471.81,-56 471.81,-92"/>
-<text xml:space="preserve" text-anchor="start" x="334.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L133">
-<text xml:space="preserve" text-anchor="start" x="339.59" y="-75.71" font-family="monospace" font-size="11.00">normalize_callee/2</text>
+<polygon fill="cornsilk" stroke="black" points="179.81,-92 34.19,-92 34.19,-56 179.81,-56 179.81,-92"/>
+<text xml:space="preserve" text-anchor="start" x="42.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node5_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L133">
+<text xml:space="preserve" text-anchor="start" x="47.59" y="-75.71" font-family="monospace" font-size="11.00">normalize_callee/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="458.41" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="334.19" y="-66.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="388.5" y="-66.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="458.41" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="166.41" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="42.19" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="96.5" y="-66.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="166.41" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- external_callees/4&#45;&gt;normalize_callee/2 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_external_95_callees_44_4_41__93_&#45;_91__47__40_normalize_95_callee_44_2_41__93_">
 <title>external_callees/4&#45;&gt;normalize_callee/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
-<path fill="none" stroke="black" d="M214.11,-172.53C251.99,-152.55 314.15,-119.76 355.81,-97.78"/>
-<polygon fill="black" stroke="black" points="357.39,-100.91 364.6,-93.15 354.12,-94.72 357.39,-100.91"/>
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
+<path fill="none" stroke="black" d="M242.7,-172.53C215.37,-152.89 170.81,-120.87 140.26,-98.91"/>
+<polygon fill="black" stroke="black" points="142.66,-96.32 132.5,-93.32 138.57,-102 142.66,-96.32"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86">
-<text xml:space="preserve" text-anchor="start" x="296.54" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86">
+<text xml:space="preserve" text-anchor="start" x="191.8" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::memberchk/2 -->
 <g id="node24" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>list::memberchk/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="157.51,-92 18.49,-92 18.49,-56 157.51,-56 157.51,-92"/>
-<text xml:space="preserve" text-anchor="start" x="26.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="336.51,-92 197.49,-92 197.49,-56 336.51,-56 336.51,-92"/>
+<text xml:space="preserve" text-anchor="start" x="205.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node24_8"><a xlink:href="https://logtalk.org/library/listp_0.html#memberchk-2" xlink:title="https://logtalk.org/library/listp_0.html#memberchk&#45;2">
-<text xml:space="preserve" text-anchor="start" x="31.89" y="-75.71" font-family="monospace" font-size="11.00">list::memberchk/2</text>
+<text xml:space="preserve" text-anchor="start" x="210.89" y="-75.71" font-family="monospace" font-size="11.00">list::memberchk/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="144.11" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="26.49" y="-66.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="71.2" y="-66.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="144.11" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="323.11" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="205.49" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="250.2" y="-66.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="323.11" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- external_callees/4&#45;&gt;list::memberchk/2 -->
-<g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_external_95_callees_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
+<g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_external_95_callees_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>external_callees/4&#45;&gt;list::memberchk/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
-<path fill="none" stroke="black" d="M166.88,-172.53C151.49,-153.51 126.72,-122.88 109.05,-101.02"/>
-<polygon fill="black" stroke="black" points="111.91,-99.01 102.9,-93.43 106.47,-103.41 111.91,-99.01"/>
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
+<path fill="none" stroke="black" d="M267,-172.53C267,-154.28 267,-125.33 267,-103.7"/>
+<polygon fill="black" stroke="black" points="270.5,-103.77 267,-93.77 263.5,-103.77 270.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86">
-<text xml:space="preserve" text-anchor="start" x="137.29" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86">
+<text xml:space="preserve" text-anchor="start" x="267" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::subtract/3 -->
 <g id="node25" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_subtract_44_3_41__41__93_">
 <title>list::subtract/3</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="308.21,-92 175.79,-92 175.79,-56 308.21,-56 308.21,-92"/>
-<text xml:space="preserve" text-anchor="start" x="183.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="487.21,-92 354.79,-92 354.79,-56 487.21,-56 487.21,-92"/>
+<text xml:space="preserve" text-anchor="start" x="362.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node25_9"><a xlink:href="https://logtalk.org/library/listp_0.html#subtract-3" xlink:title="https://logtalk.org/library/listp_0.html#subtract&#45;3">
-<text xml:space="preserve" text-anchor="start" x="189.19" y="-75.71" font-family="monospace" font-size="11.00">list::subtract/3</text>
+<text xml:space="preserve" text-anchor="start" x="368.19" y="-75.71" font-family="monospace" font-size="11.00">list::subtract/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="294.81" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="183.79" y="-66.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="225.2" y="-66.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="294.81" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="473.81" y="-76.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.79" y="-66.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="404.2" y="-66.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="473.81" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- external_callees/4&#45;&gt;list::subtract/3 -->
-<g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_external_95_callees_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_subtract_44_3_41__41__93_">
+<g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_external_95_callees_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_subtract_44_3_41__41__93_">
 <title>external_callees/4&#45;&gt;list::subtract/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
-<path fill="none" stroke="black" d="M190.26,-172.53C200.17,-153.85 216.02,-123.97 227.57,-102.2"/>
-<polygon fill="black" stroke="black" points="230.54,-104.06 232.14,-93.59 224.36,-100.78 230.54,-104.06"/>
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="calls">
+<path fill="none" stroke="black" d="M290.39,-172.53C316.58,-152.97 359.21,-121.14 388.6,-99.19"/>
+<polygon fill="black" stroke="black" points="390.51,-102.13 396.43,-93.35 386.32,-96.53 390.51,-102.13"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L86">
-<text xml:space="preserve" text-anchor="start" x="213.33" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L86">
+<text xml:space="preserve" text-anchor="start" x="348.62" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
@@ -451,7 +445,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <title>process_entity/2</title>
 <polygon fill="cornsilk" stroke="black" points="150.21,-794 17.79,-794 17.79,-758 150.21,-758 150.21,-794"/>
 <text xml:space="preserve" text-anchor="start" x="25.79" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138">
+<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="31.19" y="-777.71" font-family="monospace" font-size="11.00">process_entity/2</text>
 </a>
 </g>
@@ -463,498 +457,459 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <!-- process_entity/2&#45;&gt;entity_score_/3 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_entity_44_2_41__93_&#45;_91__47__40_entity_95_score_95__44_3_41__93_">
 <title>process_entity/2&#45;&gt;entity_score_/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="calls">
-<path fill="none" stroke="black" d="M79.08,-757.79C72.49,-732 62.74,-681.98 73,-641 81.53,-606.91 194.98,-384.47 222,-362 236.74,-349.74 277.46,-336.7 314.99,-326.63"/>
-<polygon fill="black" stroke="black" points="315.74,-330.05 324.52,-324.12 313.96,-323.28 315.74,-330.05"/>
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="calls">
+<path fill="none" stroke="black" d="M95.4,-757.58C141.64,-686.93 315.44,-421.39 371.47,-335.78"/>
+<polygon fill="black" stroke="black" points="374.33,-337.81 376.88,-327.52 368.47,-333.97 374.33,-337.81"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138">
-<text xml:space="preserve" text-anchor="start" x="125.76" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138">
+<text xml:space="preserve" text-anchor="start" x="247.26" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- logtalk::print_message/3 -->
 <g id="node26" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>logtalk::print_message/3</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="622.61,-677 437.39,-677 437.39,-641 622.61,-641 622.61,-677"/>
-<text xml:space="preserve" text-anchor="start" x="445.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="472.61,-677 287.39,-677 287.39,-641 472.61,-641 472.61,-677"/>
+<text xml:space="preserve" text-anchor="start" x="295.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node26_11"><a xlink:href="https://logtalk.org/library/logtalk_0.html#print-message-3" xlink:title="https://logtalk.org/library/logtalk_0.html#print&#45;message&#45;3">
-<text xml:space="preserve" text-anchor="start" x="450.79" y="-660.71" font-family="monospace" font-size="11.00">logtalk::print_message/3</text>
+<text xml:space="preserve" text-anchor="start" x="300.79" y="-660.71" font-family="monospace" font-size="11.00">logtalk::print_message/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="609.21" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="445.39" y="-651.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="513.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="609.21" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="459.21" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="295.39" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="363.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="459.21" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_entity/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_entity_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_entity_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_entity/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="calls">
-<path fill="none" stroke="black" d="M150.29,-757.91C230.61,-737.2 365.77,-702.35 451.3,-680.29"/>
-<polygon fill="black" stroke="black" points="451.97,-683.73 460.78,-677.85 450.23,-676.95 451.97,-683.73"/>
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="calls">
+<path fill="none" stroke="black" d="M128.96,-757.53C181.37,-737.17 268.03,-703.5 324.57,-681.54"/>
+<polygon fill="black" stroke="black" points="325.64,-684.87 333.7,-677.99 323.11,-678.35 325.64,-684.87"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L138">
-<text xml:space="preserve" text-anchor="start" x="320.37" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L138">
+<text xml:space="preserve" text-anchor="start" x="240.88" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- file_score/3 -->
 <g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_file_95_score_44_3_41__93_">
 <title>file_score/3</title>
-<polygon fill="cornsilk" stroke="black" points="917.01,-443 810.99,-443 810.99,-407 917.01,-407 917.01,-443"/>
-<text xml:space="preserve" text-anchor="start" x="818.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="824.39" y="-426.71" font-family="monospace" font-size="11.00">file_score/3</text>
+<polygon fill="cornsilk" stroke="black" points="639.01,-443 532.99,-443 532.99,-407 639.01,-407 639.01,-443"/>
+<text xml:space="preserve" text-anchor="start" x="540.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="546.39" y="-426.71" font-family="monospace" font-size="11.00">file_score/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="903.61" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="818.99" y="-417.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="853.5" y="-417.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="903.61" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.61" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="540.99" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="575.5" y="-417.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="625.61" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- file_score/3&#45;&gt;entity_score_/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__47__40_entity_95_score_95__44_3_41__93_">
 <title>file_score/3&#45;&gt;entity_score_/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
-<path fill="none" stroke="black" d="M810.62,-410.39C806.02,-409.24 801.43,-408.09 797,-407 680.65,-378.27 545.35,-345.99 463.5,-326.59"/>
-<polygon fill="black" stroke="black" points="464.33,-323.19 453.79,-324.29 462.71,-330 464.33,-323.19"/>
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
+<path fill="none" stroke="black" d="M556.08,-406.53C521.99,-386.63 466.15,-354.04 428.51,-332.06"/>
+<polygon fill="black" stroke="black" points="430.59,-329.22 420.19,-327.2 427.06,-335.27 430.59,-329.22"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="640.11" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="493.41" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- file_score/3&#45;&gt;list::member/2 -->
-<g id="edge37" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
+<g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>file_score/3&#45;&gt;list::member/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
-<path fill="none" stroke="black" d="M863.24,-406.92C861.62,-380.88 856.55,-330.04 841,-290 813.17,-218.34 765.22,-141.25 739.15,-101.73"/>
-<polygon fill="black" stroke="black" points="742.16,-99.94 733.71,-93.56 736.33,-103.82 742.16,-99.94"/>
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
+<path fill="none" stroke="black" d="M610.44,-406.55C645.18,-381.5 705.32,-337.11 711,-326 748.26,-253.16 736.28,-152.29 727.22,-103.58"/>
+<polygon fill="black" stroke="black" points="730.67,-102.99 725.3,-93.86 723.8,-104.34 730.67,-102.99"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="824.74" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="733.86" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- logtalk::loaded_file_property/2 -->
 <g id="node27" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>logtalk::loaded_file_property/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="721.72,-326 490.28,-326 490.28,-290 721.72,-290 721.72,-326"/>
-<text xml:space="preserve" text-anchor="start" x="498.28" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="701.72,-326 470.28,-326 470.28,-290 701.72,-290 701.72,-326"/>
+<text xml:space="preserve" text-anchor="start" x="478.28" y="-310.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node27_13"><a xlink:href="https://logtalk.org/library/logtalk_0.html#loaded-file-property-2" xlink:title="https://logtalk.org/library/logtalk_0.html#loaded&#45;file&#45;property&#45;2">
-<text xml:space="preserve" text-anchor="start" x="503.68" y="-309.71" font-family="monospace" font-size="11.00">logtalk::loaded_file_property/2</text>
+<text xml:space="preserve" text-anchor="start" x="483.68" y="-309.71" font-family="monospace" font-size="11.00">logtalk::loaded_file_property/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="708.32" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="498.28" y="-300.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="589.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="708.32" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="688.32" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="478.28" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="569.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="688.32" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- file_score/3&#45;&gt;logtalk::loaded_file_property/2 -->
-<g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
+<g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>file_score/3&#45;&gt;logtalk::loaded_file_property/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
-<path fill="none" stroke="black" d="M824.82,-406.53C779.51,-386.34 704.85,-353.06 655.55,-331.09"/>
-<polygon fill="black" stroke="black" points="657.07,-327.93 646.51,-327.06 654.22,-334.33 657.07,-327.93"/>
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
+<path fill="none" stroke="black" d="M586,-406.53C586,-388.28 586,-359.33 586,-337.7"/>
+<polygon fill="black" stroke="black" points="589.5,-337.77 586,-327.77 582.5,-337.77 589.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="742.74" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="586" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- numberlist::sum/2 -->
 <g id="node28" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>numberlist::sum/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1026.51,-326 887.49,-326 887.49,-290 1026.51,-290 1026.51,-326"/>
-<text xml:space="preserve" text-anchor="start" x="895.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1183.51,-326 1044.49,-326 1044.49,-290 1183.51,-290 1183.51,-326"/>
+<text xml:space="preserve" text-anchor="start" x="1052.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node28_14"><a xlink:href="https://logtalk.org/library/numberlistp_0.html#sum-2" xlink:title="https://logtalk.org/library/numberlistp_0.html#sum&#45;2">
-<text xml:space="preserve" text-anchor="start" x="900.89" y="-309.71" font-family="monospace" font-size="11.00">numberlist::sum/2</text>
+<text xml:space="preserve" text-anchor="start" x="1057.89" y="-309.71" font-family="monospace" font-size="11.00">numberlist::sum/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1013.11" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="895.49" y="-300.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="940.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="1013.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1170.11" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1052.49" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1097.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="1170.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- file_score/3&#45;&gt;numberlist::sum/2 -->
-<g id="edge38" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
+<g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>file_score/3&#45;&gt;numberlist::sum/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
-<path fill="none" stroke="black" d="M878.12,-406.53C893.51,-387.51 918.28,-356.88 935.95,-335.02"/>
-<polygon fill="black" stroke="black" points="938.53,-337.41 942.1,-327.43 933.09,-333.01 938.53,-337.41"/>
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
+<path fill="none" stroke="black" d="M639.35,-410.26C643.96,-409.14 648.56,-408.04 653,-407 785.72,-376.07 940.88,-343.9 1033.1,-325.2"/>
+<polygon fill="black" stroke="black" points="1033.71,-328.65 1042.82,-323.23 1032.32,-321.79 1033.71,-328.65"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="913.29" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="854.96" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^option/2 -->
 <g id="node32" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>^^option/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="832.41,-326 739.59,-326 739.59,-290 832.41,-290 832.41,-326"/>
-<text xml:space="preserve" text-anchor="start" x="747.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="752.99" y="-309.71" font-family="monospace" font-size="11.00">^^option/2</text>
-<text xml:space="preserve" text-anchor="start" x="819.01" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="747.59" y="-300.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="769.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="819.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="929.41,-326 836.59,-326 836.59,-290 929.41,-290 929.41,-326"/>
+<text xml:space="preserve" text-anchor="start" x="844.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="849.99" y="-309.71" font-family="monospace" font-size="11.00">^^option/2</text>
+<text xml:space="preserve" text-anchor="start" x="916.01" y="-310.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="844.59" y="-300.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="866.2" y="-300.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="916.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- file_score/3&#45;&gt;^^option/2 -->
-<g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
+<g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_file_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>file_score/3&#45;&gt;^^option/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
-<path fill="none" stroke="black" d="M852.15,-406.53C839.37,-387.68 818.85,-357.43 804.05,-335.61"/>
-<polygon fill="black" stroke="black" points="807.06,-333.82 798.55,-327.51 801.27,-337.75 807.06,-333.82"/>
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="calls">
+<path fill="none" stroke="black" d="M612.39,-406.56C633.91,-392.95 665.47,-374.34 695,-362 737.43,-344.26 787.66,-330.44 825.52,-321.37"/>
+<polygon fill="black" stroke="black" points="825.95,-324.87 834.88,-319.17 824.35,-318.05 825.95,-324.87"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L142">
-<text xml:space="preserve" text-anchor="start" x="827.34" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L142">
+<text xml:space="preserve" text-anchor="start" x="695" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_file/2 -->
 <g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_file_44_2_41__93_">
 <title>process_file/2</title>
-<polygon fill="cornsilk" stroke="black" points="897.61,-794 778.39,-794 778.39,-758 897.61,-758 897.61,-794"/>
-<text xml:space="preserve" text-anchor="start" x="786.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157">
-<text xml:space="preserve" text-anchor="start" x="791.79" y="-777.71" font-family="monospace" font-size="11.00">process_file/2</text>
+<polygon fill="cornsilk" stroke="black" points="287.61,-794 168.39,-794 168.39,-758 287.61,-758 287.61,-794"/>
+<text xml:space="preserve" text-anchor="start" x="176.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node8_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157">
+<text xml:space="preserve" text-anchor="start" x="181.79" y="-777.71" font-family="monospace" font-size="11.00">process_file/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="884.21" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="786.39" y="-768.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="827.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="884.21" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="274.21" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="176.39" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="217.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="274.21" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_file/2&#45;&gt;file_score/3 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_file_44_2_41__93_&#45;_91__47__40_file_95_score_44_3_41__93_">
 <title>process_file/2&#45;&gt;file_score/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="calls">
-<path fill="none" stroke="black" d="M831.2,-757.64C824.03,-738.31 813.2,-705.97 809,-677 797.12,-595.02 831.41,-499.91 851.15,-453.85"/>
-<polygon fill="black" stroke="black" points="854.27,-455.44 855.09,-444.88 847.86,-452.62 854.27,-455.44"/>
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="calls">
+<path fill="none" stroke="black" d="M241.89,-757.85C249.24,-747.93 257.8,-734.89 263,-722 276.69,-688.05 258.17,-671.78 278,-641 339.89,-544.92 461.39,-479.63 531.87,-448"/>
+<polygon fill="black" stroke="black" points="533.19,-451.25 540.93,-444.01 530.37,-444.84 533.19,-451.25"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157">
-<text xml:space="preserve" text-anchor="start" x="809.73" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157">
+<text xml:space="preserve" text-anchor="start" x="311.2" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_file/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge39" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_file_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge37" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_file_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_file/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="calls">
-<path fill="none" stroke="black" d="M811.83,-757.75C790.11,-744.06 758.04,-725.26 728,-713 695.14,-699.59 657.84,-688.59 624.54,-680.15"/>
-<polygon fill="black" stroke="black" points="625.43,-676.76 614.88,-677.75 623.74,-683.56 625.43,-676.76"/>
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="calls">
+<path fill="none" stroke="black" d="M244.21,-757.63C256.84,-744.58 275.18,-726.67 293,-713 307.02,-702.24 323.35,-691.8 338.06,-683.08"/>
+<polygon fill="black" stroke="black" points="339.74,-686.15 346.62,-678.09 336.22,-680.1 339.74,-686.15"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L157">
-<text xml:space="preserve" text-anchor="start" x="746.86" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L157">
+<text xml:space="preserve" text-anchor="start" x="293" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- directory_score/3 -->
 <g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_directory_95_score_44_3_41__93_">
 <title>directory_score/3</title>
-<polygon fill="cornsilk" stroke="black" points="779.51,-677 640.49,-677 640.49,-641 779.51,-641 779.51,-677"/>
-<text xml:space="preserve" text-anchor="start" x="648.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161">
-<text xml:space="preserve" text-anchor="start" x="653.89" y="-660.71" font-family="monospace" font-size="11.00">directory_score/3</text>
+<polygon fill="cornsilk" stroke="black" points="850.51,-677 711.49,-677 711.49,-641 850.51,-641 850.51,-677"/>
+<text xml:space="preserve" text-anchor="start" x="719.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node9_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161">
+<text xml:space="preserve" text-anchor="start" x="724.89" y="-660.71" font-family="monospace" font-size="11.00">directory_score/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="766.11" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="648.49" y="-651.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="699.5" y="-651.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="766.11" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="837.11" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="719.49" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="770.5" y="-651.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="837.11" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- directory_file_score/4 -->
 <g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_">
 <title>directory_file_score/4</title>
-<polygon fill="cornsilk" stroke="black" points="793.01,-560 620.99,-560 620.99,-524 793.01,-524 793.01,-560"/>
-<text xml:space="preserve" text-anchor="start" x="628.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169">
-<text xml:space="preserve" text-anchor="start" x="634.39" y="-543.71" font-family="monospace" font-size="11.00">directory_file_score/4</text>
+<polygon fill="cornsilk" stroke="black" points="761.01,-560 588.99,-560 588.99,-524 761.01,-524 761.01,-560"/>
+<text xml:space="preserve" text-anchor="start" x="596.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node11_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169">
+<text xml:space="preserve" text-anchor="start" x="602.39" y="-543.71" font-family="monospace" font-size="11.00">directory_file_score/4</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="779.61" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="628.99" y="-534.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="696.5" y="-534.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="779.61" y="-534.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="747.61" y="-544.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="596.99" y="-534.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="664.5" y="-534.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="747.61" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- directory_score/3&#45;&gt;directory_file_score/4 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_score_44_3_41__93_&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_">
 <title>directory_score/3&#45;&gt;directory_file_score/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="calls">
-<path fill="none" stroke="black" d="M709.54,-640.53C709.07,-622.28 708.31,-593.33 707.75,-571.7"/>
-<polygon fill="black" stroke="black" points="711.25,-571.67 707.49,-561.77 704.25,-571.85 711.25,-571.67"/>
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="calls">
+<path fill="none" stroke="black" d="M764.9,-640.53C747.21,-621.34 718.63,-590.33 698.45,-568.44"/>
+<polygon fill="black" stroke="black" points="701.28,-566.35 691.93,-561.37 696.13,-571.09 701.28,-566.35"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161">
-<text xml:space="preserve" text-anchor="start" x="708.59" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161">
+<text xml:space="preserve" text-anchor="start" x="731.18" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- directory_score/3&#45;&gt;numberlist::sum/2 -->
-<g id="edge40" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
+<g id="edge38" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>directory_score/3&#45;&gt;numberlist::sum/2</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="calls">
-<path fill="none" stroke="black" d="M739.14,-640.75C789.99,-608.9 893.98,-535.56 941,-443 957.92,-409.7 959.97,-365.91 959.11,-337.61"/>
-<polygon fill="black" stroke="black" points="962.61,-337.49 958.65,-327.66 955.62,-337.81 962.61,-337.49"/>
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="calls">
+<path fill="none" stroke="black" d="M818.92,-640.66C854.79,-623.22 909.09,-594.08 950,-560 1002.56,-516.22 1012.72,-500.35 1050,-443 1072.48,-408.42 1091.85,-364.74 1103.23,-336.83"/>
+<polygon fill="black" stroke="black" points="1106.43,-338.24 1106.9,-327.66 1099.93,-335.64 1106.43,-338.24"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L161">
-<text xml:space="preserve" text-anchor="start" x="919.1" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L161">
+<text xml:space="preserve" text-anchor="start" x="1025.71" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_directory/2 -->
 <g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_directory_44_2_41__93_">
 <title>process_directory/2</title>
-<polygon fill="cornsilk" stroke="black" points="760.11,-794 607.89,-794 607.89,-758 760.11,-758 760.11,-794"/>
-<text xml:space="preserve" text-anchor="start" x="615.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165">
-<text xml:space="preserve" text-anchor="start" x="621.29" y="-777.71" font-family="monospace" font-size="11.00">process_directory/2</text>
+<polygon fill="cornsilk" stroke="black" points="734.11,-794 581.89,-794 581.89,-758 734.11,-758 734.11,-794"/>
+<text xml:space="preserve" text-anchor="start" x="589.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node10_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165">
+<text xml:space="preserve" text-anchor="start" x="595.29" y="-777.71" font-family="monospace" font-size="11.00">process_directory/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="746.71" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="615.89" y="-768.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="673.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="746.71" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="720.71" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="589.89" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="647.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="720.71" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_directory/2&#45;&gt;directory_score/3 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_directory_44_2_41__93_&#45;_91__47__40_directory_95_score_44_3_41__93_">
 <title>process_directory/2&#45;&gt;directory_score/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="calls">
-<path fill="none" stroke="black" d="M687.95,-757.53C692.1,-739.19 698.68,-710.06 703.58,-688.4"/>
-<polygon fill="black" stroke="black" points="706.97,-689.26 705.77,-678.73 700.15,-687.71 706.97,-689.26"/>
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="calls">
+<path fill="none" stroke="black" d="M664.22,-757.62C669.68,-744.21 678.68,-725.86 691,-713 702.51,-700.98 717.34,-690.76 731.63,-682.6"/>
+<polygon fill="black" stroke="black" points="732.96,-685.87 740.06,-678.01 729.61,-679.72 732.96,-685.87"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165">
-<text xml:space="preserve" text-anchor="start" x="697.78" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165">
+<text xml:space="preserve" text-anchor="start" x="691" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_directory/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge41" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_directory_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge39" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_directory_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_directory/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="calls">
-<path fill="none" stroke="black" d="M660.61,-757.53C634.42,-737.97 591.79,-706.14 562.4,-684.19"/>
-<polygon fill="black" stroke="black" points="564.68,-681.53 554.57,-678.35 560.49,-687.13 564.68,-681.53"/>
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="calls">
+<path fill="none" stroke="black" d="M615.78,-757.53C566.75,-737.25 485.84,-703.78 432.73,-681.81"/>
+<polygon fill="black" stroke="black" points="434.14,-678.61 423.56,-678.02 431.46,-685.08 434.14,-678.61"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L165">
-<text xml:space="preserve" text-anchor="start" x="611.62" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L165">
+<text xml:space="preserve" text-anchor="start" x="527.34" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- directory_file_score/4&#45;&gt;file_score/3 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__47__40_file_95_score_44_3_41__93_">
 <title>directory_file_score/4&#45;&gt;file_score/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
-<path fill="none" stroke="black" d="M730.84,-523.53C757.55,-503.97 801.01,-472.14 830.97,-450.19"/>
-<polygon fill="black" stroke="black" points="832.97,-453.07 838.97,-444.34 828.83,-447.42 832.97,-453.07"/>
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
+<path fill="none" stroke="black" d="M661.48,-523.53C646.83,-504.6 623.27,-474.16 606.37,-452.32"/>
+<polygon fill="black" stroke="black" points="609.17,-450.22 600.28,-444.45 603.63,-454.5 609.17,-450.22"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169">
-<text xml:space="preserve" text-anchor="start" x="790.21" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169">
+<text xml:space="preserve" text-anchor="start" x="633.17" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- directory_file_score/4&#45;&gt;logtalk::loaded_file_property/2 -->
-<g id="edge42" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
+<g id="edge40" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>directory_file_score/4&#45;&gt;logtalk::loaded_file_property/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
-<path fill="none" stroke="black" d="M705.21,-523.81C702,-497.63 693.87,-446.61 676,-407 664.08,-380.59 644.56,-354.05 629.15,-335.27"/>
-<polygon fill="black" stroke="black" points="631.83,-333.02 622.72,-327.61 626.47,-337.52 631.83,-333.02"/>
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
+<path fill="none" stroke="black" d="M619.3,-523.66C579.58,-508.5 527.93,-482.63 497,-443 474.24,-413.85 458.44,-393.38 478,-362 486.13,-348.95 498.52,-339.02 512.05,-331.5"/>
+<polygon fill="black" stroke="black" points="513.36,-334.76 520.7,-327.12 510.2,-328.51 513.36,-334.76"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169">
-<text xml:space="preserve" text-anchor="start" x="688.88" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169">
+<text xml:space="preserve" text-anchor="start" x="497" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- directory_file_score/4&#45;&gt;^^option/2 -->
-<g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
+<g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>directory_file_score/4&#45;&gt;^^option/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
-<path fill="none" stroke="black" d="M712.94,-523.56C726.52,-483.66 759.97,-385.43 776.48,-336.96"/>
-<polygon fill="black" stroke="black" points="779.7,-338.35 779.61,-327.76 773.08,-336.09 779.7,-338.35"/>
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
+<path fill="none" stroke="black" d="M671.07,-523.62C665.92,-496.28 660.12,-442.65 684,-407 700.99,-381.63 773.29,-350.09 825.85,-329.75"/>
+<polygon fill="black" stroke="black" points="826.91,-333.1 835,-326.26 824.41,-326.56 826.91,-333.1"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169">
-<text xml:space="preserve" text-anchor="start" x="751.75" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169">
+<text xml:space="preserve" text-anchor="start" x="684" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^not_excluded_file/3 -->
 <g id="node33" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_">
 <title>^^not_excluded_file/3</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="666.71,-443 501.29,-443 501.29,-407 666.71,-407 666.71,-443"/>
-<text xml:space="preserve" text-anchor="start" x="509.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="514.69" y="-426.71" font-family="monospace" font-size="11.00">^^not_excluded_file/3</text>
-<text xml:space="preserve" text-anchor="start" x="653.31" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="509.29" y="-417.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="567.2" y="-417.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="653.31" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="885.71,-443 720.29,-443 720.29,-407 885.71,-407 885.71,-443"/>
+<text xml:space="preserve" text-anchor="start" x="728.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="733.69" y="-426.71" font-family="monospace" font-size="11.00">^^not_excluded_file/3</text>
+<text xml:space="preserve" text-anchor="start" x="872.31" y="-427.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="728.29" y="-417.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="786.2" y="-417.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="872.31" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- directory_file_score/4&#45;&gt;^^not_excluded_file/3 -->
-<g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_">
+<g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_">
 <title>directory_file_score/4&#45;&gt;^^not_excluded_file/3</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
-<path fill="none" stroke="black" d="M688.32,-523.53C667.61,-504.17 634.04,-472.79 610.59,-450.86"/>
-<polygon fill="black" stroke="black" points="613.25,-448.56 603.56,-444.29 608.47,-453.67 613.25,-448.56"/>
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="calls">
+<path fill="none" stroke="black" d="M699.36,-523.73C712.91,-513.77 729.85,-500.73 744,-488 756.59,-476.68 769.66,-463.15 780.29,-451.62"/>
+<polygon fill="black" stroke="black" points="782.73,-454.14 786.88,-444.39 777.56,-449.43 782.73,-454.14"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L169">
-<text xml:space="preserve" text-anchor="start" x="649.19" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L169">
+<text xml:space="preserve" text-anchor="start" x="752.52" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rdirectory_score/3 -->
 <g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_rdirectory_95_score_44_3_41__93_">
 <title>rdirectory_score/3</title>
-<polygon fill="cornsilk" stroke="black" points="313.81,-794 168.19,-794 168.19,-758 313.81,-758 313.81,-794"/>
-<text xml:space="preserve" text-anchor="start" x="176.19" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="181.59" y="-777.71" font-family="monospace" font-size="11.00">rdirectory_score/3</text>
+<polygon fill="cornsilk" stroke="black" points="897.81,-794 752.19,-794 752.19,-758 897.81,-758 897.81,-794"/>
+<text xml:space="preserve" text-anchor="start" x="760.19" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176">
+<text xml:space="preserve" text-anchor="start" x="765.59" y="-777.71" font-family="monospace" font-size="11.00">rdirectory_score/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="300.41" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="176.19" y="-768.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="230.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="300.41" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="884.41" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="760.19" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="814.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="884.41" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- rdirectory_score/3&#45;&gt;directory_score/3 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__47__40_directory_95_score_44_3_41__93_">
 <title>rdirectory_score/3&#45;&gt;directory_score/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M314.1,-759.57C361.28,-749.41 423.91,-735.52 479,-722 532.09,-708.97 591.66,-692.95 637.01,-680.45"/>
-<polygon fill="black" stroke="black" points="637.76,-683.88 646.47,-677.84 635.9,-677.13 637.76,-683.88"/>
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
+<path fill="none" stroke="black" d="M818.32,-757.53C811.23,-739.02 799.94,-709.52 791.64,-687.8"/>
+<polygon fill="black" stroke="black" points="794.98,-686.76 788.14,-678.67 788.45,-689.26 794.98,-686.76"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="510.55" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
-</a>
-</g>
-</g>
-<!-- rdirectory_score/3&#45;&gt;directory_file_score/4 -->
-<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__47__40_directory_95_file_95_score_44_4_41__93_">
-<title>rdirectory_score/3&#45;&gt;directory_file_score/4</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M267.96,-757.51C281.48,-747.98 297.57,-735.4 310,-722 339.25,-690.45 328.35,-666.5 363,-641 435.42,-587.69 535.99,-563.34 609.68,-552.23"/>
-<polygon fill="black" stroke="black" points="609.92,-555.74 619.31,-550.84 608.92,-548.81 609.92,-555.74"/>
-</a>
-</g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="363" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
-</a>
-</g>
-</g>
-<!-- rdirectory_score/3&#45;&gt;list::member/2 -->
-<g id="edge43" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
-<title>rdirectory_score/3&#45;&gt;list::member/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M239.51,-757.72C234.27,-692.75 219.08,-463.86 260,-407 316.25,-328.82 388.8,-389.75 461,-326 474.72,-313.88 469.41,-304.16 481,-290 516.14,-247.06 534.51,-245.84 576,-209 618.05,-171.67 665.74,-127.17 694.58,-100"/>
-<polygon fill="black" stroke="black" points="696.93,-102.6 701.8,-93.2 692.13,-97.51 696.93,-102.6"/>
-</a>
-</g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="260" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176">
+<text xml:space="preserve" text-anchor="start" x="804.32" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rdirectory_score/3&#45;&gt;numberlist::sum/2 -->
-<g id="edge44" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
+<g id="edge41" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>rdirectory_score/3&#45;&gt;numberlist::sum/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M266.08,-757.61C277.87,-748.27 291.24,-735.85 300,-722 349.11,-644.41 319.02,-606.66 359,-524 360.72,-520.43 437.63,-409.1 441,-407 529.2,-352.07 578.16,-415.61 672,-371 677.4,-368.43 676.65,-364.66 682,-362 699.31,-353.39 801.3,-335.01 876.05,-322.33"/>
-<polygon fill="black" stroke="black" points="876.56,-325.8 885.83,-320.68 875.39,-318.9 876.56,-325.8"/>
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
+<path fill="none" stroke="black" d="M830.94,-757.73C841.98,-726.15 865.83,-660.55 880,-641 941.02,-556.8 999.83,-574.86 1057,-488 1088.31,-440.43 1103.43,-374.48 1109.87,-337.35"/>
+<polygon fill="black" stroke="black" points="1113.26,-338.3 1111.43,-327.87 1106.36,-337.17 1113.26,-338.3"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="359" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
-</a>
-</g>
-</g>
-<!-- rdirectory_score/3&#45;&gt;^^option/2 -->
-<g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
-<title>rdirectory_score/3&#45;&gt;^^option/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M241.84,-757.77C245.41,-691.95 261.51,-457.5 312,-407 443.47,-275.48 543.06,-368.29 728.13,-326.48"/>
-<polygon fill="black" stroke="black" points="728.9,-329.89 737.82,-324.17 727.28,-323.08 728.9,-329.89"/>
-</a>
-</g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="267.8" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176">
+<text xml:space="preserve" text-anchor="start" x="1027.6" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
-<!-- ^^sub_directory/2 -->
-<g id="node34" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_">
-<title>^^sub_directory/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="221.51,-677 82.49,-677 82.49,-641 221.51,-641 221.51,-677"/>
-<text xml:space="preserve" text-anchor="start" x="90.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="95.89" y="-660.71" font-family="monospace" font-size="11.00">^^sub_directory/2</text>
-<text xml:space="preserve" text-anchor="start" x="208.11" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="90.49" y="-651.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="135.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="208.11" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<!-- ^^sub_directory/3 -->
+<g id="node34" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_">
+<title>^^sub_directory/3</title>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="693.51,-677 554.49,-677 554.49,-641 693.51,-641 693.51,-677"/>
+<text xml:space="preserve" text-anchor="start" x="562.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="567.89" y="-660.71" font-family="monospace" font-size="11.00">^^sub_directory/3</text>
+<text xml:space="preserve" text-anchor="start" x="680.11" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="562.49" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="607.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="680.11" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
-<!-- rdirectory_score/3&#45;&gt;^^sub_directory/2 -->
-<g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_sub_95_directory_44_2_41__41__93_">
-<title>rdirectory_score/3&#45;&gt;^^sub_directory/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
-<path fill="none" stroke="black" d="M227.48,-757.53C212.83,-738.6 189.27,-708.16 172.37,-686.32"/>
-<polygon fill="black" stroke="black" points="175.17,-684.22 166.28,-678.45 169.63,-688.5 175.17,-684.22"/>
+<!-- rdirectory_score/3&#45;&gt;^^sub_directory/3 -->
+<g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rdirectory_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_sub_95_directory_44_3_41__41__93_">
+<title>rdirectory_score/3&#45;&gt;^^sub_directory/3</title>
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="calls">
+<path fill="none" stroke="black" d="M795.08,-757.53C773.65,-745.06 744.1,-727.92 718,-713 700.62,-703.07 681.38,-692.2 664.86,-682.9"/>
+<polygon fill="black" stroke="black" points="666.71,-679.92 656.28,-678.08 663.28,-686.03 666.71,-679.92"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L176">
-<text xml:space="preserve" text-anchor="start" x="199.17" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L176">
+<text xml:space="preserve" text-anchor="start" x="732.59" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_rdirectory/2 -->
 <g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_rdirectory_44_2_41__93_">
 <title>process_rdirectory/2</title>
-<polygon fill="cornsilk" stroke="black" points="414.41,-911 255.59,-911 255.59,-875 414.41,-875 414.41,-911"/>
-<text xml:space="preserve" text-anchor="start" x="263.59" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200">
-<text xml:space="preserve" text-anchor="start" x="268.99" y="-894.71" font-family="monospace" font-size="11.00">process_rdirectory/2</text>
+<polygon fill="cornsilk" stroke="black" points="594.41,-911 435.59,-911 435.59,-875 594.41,-875 594.41,-911"/>
+<text xml:space="preserve" text-anchor="start" x="443.59" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187">
+<text xml:space="preserve" text-anchor="start" x="448.99" y="-894.71" font-family="monospace" font-size="11.00">process_rdirectory/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="401.01" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="263.59" y="-885.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="324.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="401.01" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="581.01" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="443.59" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="504.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="581.01" y="-885.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_rdirectory/2&#45;&gt;rdirectory_score/3 -->
-<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rdirectory_44_2_41__93_&#45;_91__47__40_rdirectory_95_score_44_3_41__93_">
+<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rdirectory_44_2_41__93_&#45;_91__47__40_rdirectory_95_score_44_3_41__93_">
 <title>process_rdirectory/2&#45;&gt;rdirectory_score/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200" xlink:title="calls">
-<path fill="none" stroke="black" d="M320.72,-874.53C305.17,-855.51 280.14,-824.88 262.27,-803.02"/>
-<polygon fill="black" stroke="black" points="265.1,-800.95 256.06,-795.43 259.68,-805.38 265.1,-800.95"/>
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187" xlink:title="calls">
+<path fill="none" stroke="black" d="M562.08,-874.53C617.09,-854.13 708.11,-820.36 767.31,-798.4"/>
+<polygon fill="black" stroke="black" points="768.41,-801.73 776.56,-794.97 765.97,-795.16 768.41,-801.73"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200">
-<text xml:space="preserve" text-anchor="start" x="290.82" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187">
+<text xml:space="preserve" text-anchor="start" x="679.3" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_rdirectory/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge45" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rdirectory_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge42" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rdirectory_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_rdirectory/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200" xlink:title="calls">
-<path fill="none" stroke="black" d="M360.76,-874.74C386.33,-856.73 425.56,-826.6 453,-794 480.91,-760.84 504.26,-716.16 517.69,-687.72"/>
-<polygon fill="black" stroke="black" points="520.85,-689.23 521.87,-678.68 514.49,-686.29 520.85,-689.23"/>
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187" xlink:title="calls">
+<path fill="none" stroke="black" d="M455.54,-874.58C418.41,-859.96 374.61,-834.76 358,-794 343.76,-759.08 355.91,-715.48 367.02,-687.68"/>
+<polygon fill="black" stroke="black" points="370.21,-689.12 370.9,-678.55 363.77,-686.39 370.21,-689.12"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L200">
-<text xml:space="preserve" text-anchor="start" x="477.99" y="-773.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L187">
+<text xml:space="preserve" text-anchor="start" x="358" y="-773.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
@@ -963,7 +918,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <title>library_score/3</title>
 <polygon fill="cornsilk" stroke="black" points="1041.91,-794 916.09,-794 916.09,-758 1041.91,-758 1041.91,-794"/>
 <text xml:space="preserve" text-anchor="start" x="924.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204">
+<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191">
 <text xml:space="preserve" text-anchor="start" x="929.49" y="-777.71" font-family="monospace" font-size="11.00">library_score/3</text>
 </a>
 </g>
@@ -973,362 +928,362 @@ svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_print_95_message_44
 <text xml:space="preserve" text-anchor="start" x="1028.51" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- library_score/3&#45;&gt;directory_score/3 -->
-<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_library_95_score_44_3_41__93_&#45;_91__47__40_directory_95_score_44_3_41__93_">
+<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_library_95_score_44_3_41__93_&#45;_91__47__40_directory_95_score_44_3_41__93_">
 <title>library_score/3&#45;&gt;directory_score/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204" xlink:title="calls">
-<path fill="none" stroke="black" d="M938.14,-757.53C890.81,-737.3 812.74,-703.92 761.34,-681.95"/>
-<polygon fill="black" stroke="black" points="762.76,-678.75 752.19,-678.04 760.01,-685.19 762.76,-678.75"/>
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191" xlink:title="calls">
+<path fill="none" stroke="black" d="M948.93,-757.53C914.67,-737.63 858.54,-705.04 820.71,-683.06"/>
+<polygon fill="black" stroke="black" points="822.74,-680.2 812.34,-678.2 819.23,-686.25 822.74,-680.2"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204">
-<text xml:space="preserve" text-anchor="start" x="852.57" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191">
+<text xml:space="preserve" text-anchor="start" x="885.94" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- logtalk::expand_library_path/2 -->
 <g id="node29" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
 <title>logtalk::expand_library_path/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1042.42,-677 817.58,-677 817.58,-641 1042.42,-641 1042.42,-677"/>
-<text xml:space="preserve" text-anchor="start" x="825.58" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1113.42,-677 888.58,-677 888.58,-641 1113.42,-641 1113.42,-677"/>
+<text xml:space="preserve" text-anchor="start" x="896.58" y="-661.21" font-family="monospace" font-size="9.00"> </text>
 <g id="a_node29_22"><a xlink:href="https://logtalk.org/library/logtalk_0.html#expand-library-path-2" xlink:title="https://logtalk.org/library/logtalk_0.html#expand&#45;library&#45;path&#45;2">
-<text xml:space="preserve" text-anchor="start" x="830.98" y="-660.71" font-family="monospace" font-size="11.00">logtalk::expand_library_path/2</text>
+<text xml:space="preserve" text-anchor="start" x="901.98" y="-660.71" font-family="monospace" font-size="11.00">logtalk::expand_library_path/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1029.02" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="825.58" y="-651.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="913.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="1029.02" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1100.02" y="-661.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="896.58" y="-651.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="984.2" y="-651.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="1100.02" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- library_score/3&#45;&gt;logtalk::expand_library_path/2 -->
-<g id="edge46" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_library_95_score_44_3_41__93_&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
+<g id="edge43" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_library_95_score_44_3_41__93_&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
 <title>library_score/3&#45;&gt;logtalk::expand_library_path/2</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204" xlink:title="calls">
-<path fill="none" stroke="black" d="M971.56,-757.53C963.67,-739.02 951.1,-709.52 941.85,-687.8"/>
-<polygon fill="black" stroke="black" points="945.08,-686.47 937.94,-678.65 938.64,-689.22 945.08,-686.47"/>
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191" xlink:title="calls">
+<path fill="none" stroke="black" d="M982.34,-757.53C985.85,-739.19 991.42,-710.06 995.57,-688.4"/>
+<polygon fill="black" stroke="black" points="998.97,-689.22 997.41,-678.74 992.1,-687.9 998.97,-689.22"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L204">
-<text xml:space="preserve" text-anchor="start" x="955.97" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L191">
+<text xml:space="preserve" text-anchor="start" x="990.66" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_library/2 -->
 <g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_library_44_2_41__93_">
 <title>process_library/2</title>
-<polygon fill="cornsilk" stroke="black" points="840.51,-911 701.49,-911 701.49,-875 840.51,-875 840.51,-911"/>
-<text xml:space="preserve" text-anchor="start" x="709.49" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208">
-<text xml:space="preserve" text-anchor="start" x="714.89" y="-894.71" font-family="monospace" font-size="11.00">process_library/2</text>
+<polygon fill="cornsilk" stroke="black" points="918.51,-911 779.49,-911 779.49,-875 918.51,-875 918.51,-911"/>
+<text xml:space="preserve" text-anchor="start" x="787.49" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node15_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195">
+<text xml:space="preserve" text-anchor="start" x="792.89" y="-894.71" font-family="monospace" font-size="11.00">process_library/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="827.11" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="709.49" y="-885.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="760.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="827.11" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="905.11" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="787.49" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="838.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="905.11" y="-885.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_library/2&#45;&gt;library_score/3 -->
-<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_library_44_2_41__93_&#45;_91__47__40_library_95_score_44_3_41__93_">
+<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_library_44_2_41__93_&#45;_91__47__40_library_95_score_44_3_41__93_">
 <title>process_library/2&#45;&gt;library_score/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208" xlink:title="calls">
-<path fill="none" stroke="black" d="M802.59,-874.53C838.66,-854.59 897.8,-821.9 937.54,-799.92"/>
-<polygon fill="black" stroke="black" points="939.07,-803.08 946.13,-795.17 935.68,-796.95 939.07,-803.08"/>
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195" xlink:title="calls">
+<path fill="none" stroke="black" d="M868.74,-874.53C890.63,-855.17 926.11,-823.79 950.89,-801.86"/>
+<polygon fill="black" stroke="black" points="953.19,-804.5 958.36,-795.26 948.55,-799.26 953.19,-804.5"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208">
-<text xml:space="preserve" text-anchor="start" x="881.24" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195">
+<text xml:space="preserve" text-anchor="start" x="917.9" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_library/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge47" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_library_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge44" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_library_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_library/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208" xlink:title="calls">
-<path fill="none" stroke="black" d="M705.65,-874.61C662.1,-859.87 606.7,-834.5 572,-794 558.3,-778.02 543.98,-722.65 536.1,-688.29"/>
-<polygon fill="black" stroke="black" points="539.53,-687.58 533.93,-678.58 532.7,-689.11 539.53,-687.58"/>
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195" xlink:title="calls">
+<path fill="none" stroke="black" d="M779.42,-884.97C670.64,-872.58 467.4,-843.4 416,-794 387.32,-766.45 380.66,-718.71 379.55,-688.27"/>
+<polygon fill="black" stroke="black" points="383.05,-688.61 379.38,-678.67 376.05,-688.73 383.05,-688.61"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L208">
-<text xml:space="preserve" text-anchor="start" x="572" y="-773.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L195">
+<text xml:space="preserve" text-anchor="start" x="416" y="-773.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rlibrary_score/3 -->
 <g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_rlibrary_95_score_44_3_41__93_">
 <title>rlibrary_score/3</title>
-<polygon fill="cornsilk" stroke="black" points="1137.21,-911 1004.79,-911 1004.79,-875 1137.21,-875 1137.21,-911"/>
-<text xml:space="preserve" text-anchor="start" x="1012.79" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1018.19" y="-894.71" font-family="monospace" font-size="11.00">rlibrary_score/3</text>
+<polygon fill="cornsilk" stroke="black" points="1153.21,-911 1020.79,-911 1020.79,-875 1153.21,-875 1153.21,-911"/>
+<text xml:space="preserve" text-anchor="start" x="1028.79" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node16_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1034.19" y="-894.71" font-family="monospace" font-size="11.00">rlibrary_score/3</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1123.81" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1012.79" y="-885.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1060.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="1123.81" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1139.81" y="-895.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1028.79" y="-885.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1076.5" y="-885.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="1139.81" y="-885.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- rlibrary_score/3&#45;&gt;library_score/3 -->
-<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__47__40_library_95_score_44_3_41__93_">
+<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__47__40_library_95_score_44_3_41__93_">
 <title>rlibrary_score/3&#45;&gt;library_score/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="calls">
-<path fill="none" stroke="black" d="M1057.03,-874.53C1041.81,-855.51 1017.31,-824.88 999.82,-803.02"/>
-<polygon fill="black" stroke="black" points="1002.73,-801.06 993.75,-795.44 997.26,-805.43 1002.73,-801.06"/>
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="calls">
+<path fill="none" stroke="black" d="M1066.43,-874.57C1055,-864.56 1040.77,-851.52 1029,-839 1018.49,-827.82 1007.7,-814.69 998.85,-803.4"/>
+<polygon fill="black" stroke="black" points="1001.72,-801.39 992.84,-795.62 996.18,-805.67 1001.72,-801.39"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1027.76" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1029" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rlibrary_score/3&#45;&gt;list::member/2 -->
-<g id="edge48" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
+<g id="edge45" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>rlibrary_score/3&#45;&gt;list::member/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="calls">
-<path fill="none" stroke="black" d="M1127.79,-874.59C1165.52,-859.73 1212.17,-834.24 1235,-794 1242.9,-780.08 1235.39,-774 1235,-758 1231.44,-610.32 1219,-573.73 1219,-426 1219,-426 1219,-426 1219,-190 1219,-103.48 930,-82.04 792.31,-76.74"/>
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="calls">
+<path fill="none" stroke="black" d="M1134.99,-874.53C1168.25,-859.24 1208.83,-833.27 1222,-794 1274,-638.92 1219,-589.56 1219,-426 1219,-426 1219,-426 1219,-190 1219,-103.48 930,-82.04 792.31,-76.74"/>
 <polygon fill="black" stroke="black" points="792.7,-73.25 782.58,-76.38 792.45,-80.25 792.7,-73.25"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1219.8" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1221.62" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rlibrary_score/3&#45;&gt;numberlist::sum/2 -->
-<g id="edge49" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
+<g id="edge46" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>rlibrary_score/3&#45;&gt;numberlist::sum/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="calls">
-<path fill="none" stroke="black" d="M1073.47,-874.51C1076.43,-852 1081,-811.67 1081,-777 1081,-777 1081,-777 1081,-424 1081,-381.91 1042.12,-350.9 1007.9,-331.76"/>
-<polygon fill="black" stroke="black" points="1009.75,-328.78 999.28,-327.15 1006.45,-334.95 1009.75,-328.78"/>
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="calls">
+<path fill="none" stroke="black" d="M1125.71,-874.55C1156.2,-858.45 1196.54,-831.39 1215,-794 1235.59,-752.31 1149.34,-435.03 1122.05,-337.46"/>
+<polygon fill="black" stroke="black" points="1125.43,-336.57 1119.36,-327.89 1118.69,-338.46 1125.43,-336.57"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1081" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1189.98" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- rlibrary_score/3&#45;&gt;^^option/2 -->
-<g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
+<g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>rlibrary_score/3&#45;&gt;^^option/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="calls">
-<path fill="none" stroke="black" d="M1070.83,-874.77C1070.14,-825.39 1066.8,-684.09 1051,-641 1036.59,-601.68 957.43,-526.52 941,-488 926.63,-454.32 945.81,-437.79 926,-407 904.44,-373.48 866.97,-348.16 836.21,-331.66"/>
-<polygon fill="black" stroke="black" points="837.9,-328.59 827.41,-327.1 834.68,-334.81 837.9,-328.59"/>
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="calls">
+<path fill="none" stroke="black" d="M1080.66,-874.73C1072.11,-848.86 1059.24,-798.74 1071,-758 1082.8,-717.13 1110.2,-717.87 1122,-677 1126.44,-661.63 1126.16,-656.45 1122,-641 1090.7,-524.85 1060.4,-501.52 986,-407 968.11,-384.27 959.95,-381.94 939,-362 929.42,-352.88 918.9,-342.91 909.59,-334.1"/>
+<polygon fill="black" stroke="black" points="912.21,-331.77 902.54,-327.44 907.4,-336.85 912.21,-331.77"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1029.21" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1111.24" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^sub_library/2 -->
 <g id="node35" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_">
 <title>^^sub_library/2</title>
-<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1225.91,-794 1100.09,-794 1100.09,-758 1225.91,-758 1225.91,-794"/>
-<text xml:space="preserve" text-anchor="start" x="1108.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1113.49" y="-777.71" font-family="monospace" font-size="11.00">^^sub_library/2</text>
-<text xml:space="preserve" text-anchor="start" x="1212.51" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1108.09" y="-768.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1146.2" y="-768.72" font-family="monospace" font-size="7.00">external</text>
-<text xml:space="preserve" text-anchor="start" x="1212.51" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1205.91,-794 1080.09,-794 1080.09,-758 1205.91,-758 1205.91,-794"/>
+<text xml:space="preserve" text-anchor="start" x="1088.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1093.49" y="-777.71" font-family="monospace" font-size="11.00">^^sub_library/2</text>
+<text xml:space="preserve" text-anchor="start" x="1192.51" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1088.09" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1126.2" y="-768.72" font-family="monospace" font-size="7.00">external</text>
+<text xml:space="preserve" text-anchor="start" x="1192.51" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- rlibrary_score/3&#45;&gt;^^sub_library/2 -->
-<g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_">
+<g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_rlibrary_95_score_44_3_41__93_&#45;_91__94__94__40__47__40_sub_95_library_44_2_41__41__93_">
 <title>rlibrary_score/3&#45;&gt;^^sub_library/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="calls">
-<path fill="none" stroke="black" d="M1084.97,-874.53C1100.19,-855.51 1124.69,-824.88 1142.18,-803.02"/>
-<polygon fill="black" stroke="black" points="1144.74,-805.43 1148.25,-795.44 1139.27,-801.06 1144.74,-805.43"/>
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="calls">
+<path fill="none" stroke="black" d="M1095.51,-874.53C1104.56,-855.94 1119.02,-826.24 1129.61,-804.5"/>
+<polygon fill="black" stroke="black" points="1132.7,-806.14 1133.94,-795.61 1126.41,-803.07 1132.7,-806.14"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L212">
-<text xml:space="preserve" text-anchor="start" x="1119.76" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L199">
+<text xml:space="preserve" text-anchor="start" x="1116.68" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_rlibrary/2 -->
 <g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_rlibrary_44_2_41__93_">
 <title>process_rlibrary/2</title>
-<polygon fill="cornsilk" stroke="black" points="628.81,-1028 483.19,-1028 483.19,-992 628.81,-992 628.81,-1028"/>
-<text xml:space="preserve" text-anchor="start" x="491.19" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233">
-<text xml:space="preserve" text-anchor="start" x="496.59" y="-1011.71" font-family="monospace" font-size="11.00">process_rlibrary/2</text>
+<polygon fill="cornsilk" stroke="black" points="436.81,-1028 291.19,-1028 291.19,-992 436.81,-992 436.81,-1028"/>
+<text xml:space="preserve" text-anchor="start" x="299.19" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node17_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220">
+<text xml:space="preserve" text-anchor="start" x="304.59" y="-1011.71" font-family="monospace" font-size="11.00">process_rlibrary/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="615.41" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="491.19" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="545.5" y="-1002.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="615.41" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="423.41" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="299.19" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="353.5" y="-1002.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="423.41" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_rlibrary/2&#45;&gt;rlibrary_score/3 -->
-<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rlibrary_44_2_41__93_&#45;_91__47__40_rlibrary_95_score_44_3_41__93_">
+<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rlibrary_44_2_41__93_&#45;_91__47__40_rlibrary_95_score_44_3_41__93_">
 <title>process_rlibrary/2&#45;&gt;rlibrary_score/3</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233" xlink:title="calls">
-<path fill="none" stroke="black" d="M629.24,-992.65C725.77,-971.09 894.85,-933.34 993.47,-911.31"/>
-<polygon fill="black" stroke="black" points="994.08,-914.76 1003.07,-909.17 992.55,-907.93 994.08,-914.76"/>
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220" xlink:title="calls">
+<path fill="none" stroke="black" d="M437.3,-997.34C574.5,-975.52 868.83,-928.7 1009.3,-906.36"/>
+<polygon fill="black" stroke="black" points="1009.55,-909.86 1018.88,-904.84 1008.45,-902.95 1009.55,-909.86"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233">
-<text xml:space="preserve" text-anchor="start" x="828.94" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220">
+<text xml:space="preserve" text-anchor="start" x="747.18" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_rlibrary/2&#45;&gt;logtalk::print_message/3 -->
-<g id="edge50" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rlibrary_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge47" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_rlibrary_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_rlibrary/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233" xlink:title="calls">
-<path fill="none" stroke="black" d="M553.13,-991.6C545.93,-946.96 527.24,-824.71 521,-722 520.33,-710.96 521.61,-698.9 523.4,-688.38"/>
-<polygon fill="black" stroke="black" points="526.8,-689.26 525.27,-678.78 519.93,-687.92 526.8,-689.26"/>
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220" xlink:title="calls">
+<path fill="none" stroke="black" d="M361.6,-991.67C356.25,-950.93 344.1,-845.9 348,-758 348.89,-737.94 346.31,-732.26 352,-713 354.58,-704.26 358.68,-695.29 362.95,-687.28"/>
+<polygon fill="black" stroke="black" points="365.92,-689.14 367.8,-678.71 359.83,-685.69 365.92,-689.14"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L233">
-<text xml:space="preserve" text-anchor="start" x="531.65" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L220">
+<text xml:space="preserve" text-anchor="start" x="348.13" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- all_score/2 -->
 <g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_all_95_score_44_2_41__93_">
 <title>all_score/2</title>
-<polygon fill="cornsilk" stroke="black" points="494.71,-560 395.29,-560 395.29,-524 494.71,-524 494.71,-560"/>
-<text xml:space="preserve" text-anchor="start" x="403.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="408.69" y="-543.71" font-family="monospace" font-size="11.00">all_score/2</text>
+<polygon fill="cornsilk" stroke="black" points="940.71,-560 841.29,-560 841.29,-524 940.71,-524 940.71,-560"/>
+<text xml:space="preserve" text-anchor="start" x="849.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="854.69" y="-543.71" font-family="monospace" font-size="11.00">all_score/2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="481.31" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="403.29" y="-534.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="434.5" y="-534.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="481.31" y="-534.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="927.31" y="-544.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="849.29" y="-534.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="880.5" y="-534.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="927.31" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- all_score/2&#45;&gt;file_score/3 -->
-<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__47__40_file_95_score_44_3_41__93_">
+<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__47__40_file_95_score_44_3_41__93_">
 <title>all_score/2&#45;&gt;file_score/3</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="calls">
-<path fill="none" stroke="black" d="M485.98,-523.51C519.19,-509.87 567.46,-491.25 611,-479 692.05,-456.19 714.82,-461.36 797,-443 797.83,-442.81 798.67,-442.62 799.52,-442.43"/>
-<polygon fill="black" stroke="black" points="800.26,-445.85 809.2,-440.17 798.66,-439.04 800.26,-445.85"/>
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="calls">
+<path fill="none" stroke="black" d="M841.15,-528.52C805.05,-518.92 755.35,-504.52 713,-488 683.89,-476.65 652.33,-461.26 627.95,-448.65"/>
+<polygon fill="black" stroke="black" points="629.79,-445.66 619.31,-444.13 626.55,-451.87 629.79,-445.66"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="611" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="713" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- all_score/2&#45;&gt;logtalk::loaded_file_property/2 -->
-<g id="edge51" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
+<g id="edge48" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>all_score/2&#45;&gt;logtalk::loaded_file_property/2</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="calls">
-<path fill="none" stroke="black" d="M408.36,-523.51C362,-498.96 291.84,-452.21 324,-407 346.57,-375.26 439.82,-347.01 513,-329.1"/>
-<polygon fill="black" stroke="black" points="513.72,-332.52 522.62,-326.77 512.08,-325.72 513.72,-332.52"/>
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="calls">
+<path fill="none" stroke="black" d="M897.62,-523.81C907.02,-496.25 920.43,-441.74 895,-407 870.48,-373.49 771.56,-346.05 692.16,-328.82"/>
+<polygon fill="black" stroke="black" points="693.09,-325.44 682.58,-326.77 691.62,-332.28 693.09,-325.44"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="324" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="908.41" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- all_score/2&#45;&gt;numberlist::sum/2 -->
-<g id="edge52" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
+<g id="edge49" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__58__58__40_numberlist_44__47__40_sum_44_2_41__41__93_">
 <title>all_score/2&#45;&gt;numberlist::sum/2</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="calls">
-<path fill="none" stroke="black" d="M441.86,-523.88C437.72,-495.42 434.18,-438.39 465,-407 498.78,-372.59 631.67,-380.25 679,-371 745.63,-357.98 820.75,-341.09 876.09,-328.23"/>
-<polygon fill="black" stroke="black" points="876.82,-331.65 885.76,-325.97 875.23,-324.84 876.82,-331.65"/>
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="calls">
+<path fill="none" stroke="black" d="M907.86,-523.69C926.88,-504.14 958.73,-471.34 986,-443 1022.23,-405.35 1064.01,-361.53 1089.72,-334.53"/>
+<polygon fill="black" stroke="black" points="1092.07,-337.14 1096.43,-327.48 1087,-332.31 1092.07,-337.14"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="465" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="1019.27" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- all_score/2&#45;&gt;^^option/2 -->
-<g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
+<g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>all_score/2&#45;&gt;^^option/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="calls">
-<path fill="none" stroke="black" d="M431.09,-523.6C410.59,-495.73 377.69,-440.8 407,-407 443.9,-364.42 604.11,-387.48 658,-371 689.09,-361.49 722.07,-345.36 746.76,-331.93"/>
-<polygon fill="black" stroke="black" points="748.43,-335.01 755.48,-327.11 745.04,-328.89 748.43,-335.01"/>
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="calls">
+<path fill="none" stroke="black" d="M908.05,-523.53C930.23,-498.64 964.82,-451.07 953,-407 945.55,-379.23 925.91,-353.02 909.32,-334.71"/>
+<polygon fill="black" stroke="black" points="911.93,-332.37 902.53,-327.48 906.83,-337.16 911.93,-332.37"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="407" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="955.39" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- all_score/2&#45;&gt;^^not_excluded_file/3 -->
-<g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_">
+<g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_all_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_3_41__41__93_">
 <title>all_score/2&#45;&gt;^^not_excluded_file/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="calls">
-<path fill="none" stroke="black" d="M466.11,-523.53C489.62,-504.09 527.78,-472.51 554.3,-450.57"/>
-<polygon fill="black" stroke="black" points="556.51,-453.29 561.98,-444.22 552.04,-447.9 556.51,-453.29"/>
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="calls">
+<path fill="none" stroke="black" d="M877.63,-523.53C863.14,-504.6 839.85,-474.16 823.14,-452.32"/>
+<polygon fill="black" stroke="black" points="825.98,-450.27 817.12,-444.46 820.42,-454.52 825.98,-450.27"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L237">
-<text xml:space="preserve" text-anchor="start" x="518.67" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L224">
+<text xml:space="preserve" text-anchor="start" x="849.64" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_all/1 -->
 <g id="node19" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_process_95_all_44_1_41__93_">
 <title>process_all/1</title>
-<polygon fill="cornsilk" stroke="black" points="444.31,-794 331.69,-794 331.69,-758 444.31,-758 444.31,-794"/>
-<text xml:space="preserve" text-anchor="start" x="339.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249">
-<text xml:space="preserve" text-anchor="start" x="345.09" y="-777.71" font-family="monospace" font-size="11.00">process_all/1</text>
+<polygon fill="cornsilk" stroke="black" points="564.31,-794 451.69,-794 451.69,-758 564.31,-758 564.31,-794"/>
+<text xml:space="preserve" text-anchor="start" x="459.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236">
+<text xml:space="preserve" text-anchor="start" x="465.09" y="-777.71" font-family="monospace" font-size="11.00">process_all/1</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="430.91" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="339.69" y="-768.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="377.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="430.91" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="550.91" y="-778.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="459.69" y="-768.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="497.5" y="-768.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="550.91" y="-768.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- process_all/1&#45;&gt;all_score/2 -->
-<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_all_44_1_41__93_&#45;_91__47__40_all_95_score_44_2_41__93_">
+<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_all_44_1_41__93_&#45;_91__47__40_all_95_score_44_2_41__93_">
 <title>process_all/1&#45;&gt;all_score/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249" xlink:title="calls">
-<path fill="none" stroke="black" d="M387.9,-757.76C388.14,-731.94 390.15,-681.89 401,-641 407.58,-616.17 419.82,-589.69 429.72,-570.52"/>
-<polygon fill="black" stroke="black" points="432.78,-572.23 434.37,-561.76 426.59,-568.95 432.78,-572.23"/>
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236" xlink:title="calls">
+<path fill="none" stroke="black" d="M506.9,-757.79C505.23,-725.68 503.59,-658.3 518,-641 538.1,-616.84 729.37,-575.4 829.91,-555.03"/>
+<polygon fill="black" stroke="black" points="830.52,-558.47 839.63,-553.07 829.14,-551.61 830.52,-558.47"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249">
-<text xml:space="preserve" text-anchor="start" x="401" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236">
+<text xml:space="preserve" text-anchor="start" x="518" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- process_all/1&#45;&gt;logtalk::print_message/3 -->
-<g id="edge53" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_all_44_1_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
+<g id="edge50" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_all_44_1_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>process_all/1&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249" xlink:title="calls">
-<path fill="none" stroke="black" d="M402.83,-757.64C414.43,-744.6 431.33,-726.69 448,-713 460.96,-702.35 476.16,-692.01 489.92,-683.34"/>
-<polygon fill="black" stroke="black" points="491.69,-686.36 498.35,-678.13 488.01,-680.41 491.69,-686.36"/>
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236" xlink:title="calls">
+<path fill="none" stroke="black" d="M476.19,-757.67C460.46,-748.26 441.74,-735.76 427,-722 415.81,-711.56 405.32,-698.22 397.1,-686.59"/>
+<polygon fill="black" stroke="black" points="400.15,-684.85 391.62,-678.57 394.38,-688.8 400.15,-684.85"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L249">
-<text xml:space="preserve" text-anchor="start" x="448" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L236">
+<text xml:space="preserve" text-anchor="start" x="427" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- format_entity_score//2 -->
 <g id="node20" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__47__40_format_95_entity_95_score_44_2_41__93_">
 <title>format_entity_score//2</title>
-<polygon fill="cornsilk" stroke="black" points="939.01,-1028 766.99,-1028 766.99,-992 939.01,-992 939.01,-1028"/>
-<text xml:space="preserve" text-anchor="start" x="774.99" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L253">
-<text xml:space="preserve" text-anchor="start" x="780.39" y="-1011.71" font-family="monospace" font-size="11.00">format_entity_score//2</text>
+<polygon fill="cornsilk" stroke="black" points="857.01,-1028 684.99,-1028 684.99,-992 857.01,-992 857.01,-1028"/>
+<text xml:space="preserve" text-anchor="start" x="692.99" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L240" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L240">
+<text xml:space="preserve" text-anchor="start" x="698.39" y="-1011.71" font-family="monospace" font-size="11.00">format_entity_score//2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="925.61" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="774.99" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="842.5" y="-1002.72" font-family="monospace" font-size="7.00">local</text>
-<text xml:space="preserve" text-anchor="start" x="925.61" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="843.61" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="692.99" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="760.5" y="-1002.72" font-family="monospace" font-size="7.00">local</text>
+<text xml:space="preserve" text-anchor="start" x="843.61" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- logtalk::message_tokens//2 -->
 <g id="node21" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__47__40_message_95_tokens_44_2_41__41__93_">
 <title>logtalk::message_tokens//2</title>
-<g id="a_node21"><a xlink:title="_3297716">
-<polygon fill="skyblue" stroke="black" points="1215.21,-1028 1016.79,-1028 1016.79,-992 1215.21,-992 1215.21,-1028"/>
-<text xml:space="preserve" text-anchor="start" x="1024.79" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b9f5fe60037708a9db27a9a05740d9885f27e39f/tools/code_metrics/rfc_metric.lgt#L259">
-<text xml:space="preserve" text-anchor="start" x="1030.19" y="-1011.71" font-family="monospace" font-size="11.00">logtalk::message_tokens//2</text>
+<g id="a_node21"><a xlink:title="_4513438">
+<polygon fill="skyblue" stroke="black" points="1188.21,-1028 989.79,-1028 989.79,-992 1188.21,-992 1188.21,-1028"/>
+<text xml:space="preserve" text-anchor="start" x="997.79" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<g id="a_node21_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3d893337567efbf57ed7f8daf99016c273f29e2f/tools/code_metrics/rfc_metric.lgt#L246">
+<text xml:space="preserve" text-anchor="start" x="1003.19" y="-1011.71" font-family="monospace" font-size="11.00">logtalk::message_tokens//2</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1201.81" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1024.79" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1097.1" y="-1002.72" font-family="monospace" font-size="7.00">multifile</text>
-<text xml:space="preserve" text-anchor="start" x="1201.81" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1174.81" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="997.79" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1070.1" y="-1002.72" font-family="monospace" font-size="7.00">multifile</text>
+<text xml:space="preserve" text-anchor="start" x="1174.81" y="-1002.21" font-family="monospace" font-size="9.00"> </text>
 </a>
 </g>
 </g>
