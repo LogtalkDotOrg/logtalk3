@@ -1085,6 +1085,10 @@ tooltips so D2 can render diagrams with unnamed groups.
 * FIXED: The `diagrams` tool now includes protocol extension relations
 in file, directory, and library dependency diagrams.
 
+* FIXED: The `diagrams` tool `xref_diagram` object could attribute external
+calls from initialization directives to unrelated predicates and display
+external non-terminals using their compiled predicate indicators.
+
 * FIXED: The `code_metrics` tool now includes loaded files in sub-directories
 when computing recursive directory totals. The `cc_metric` object also
 computes each sub-directory score independently of the root directory score.

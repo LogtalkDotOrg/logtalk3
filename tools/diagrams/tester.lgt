@@ -65,6 +65,7 @@
 		source_data(on),
 		debug(on)
 	]),
+	logtalk_load(test_objects, [source_data(on)]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	lgtunit::run_test_sets([
 		exporter_tests,

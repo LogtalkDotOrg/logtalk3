@@ -526,7 +526,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:2:0,
+		version is 0:3:0,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
@@ -622,6 +622,28 @@
 		logtalk::expand_library_path(smt, Parent),
 		library_dependency_diagram(dot)::libraries(test, [omt, smt]),
 		dot_dependency_edge('dot_dias/test_library_dependency_diagram.dot', Child, Parent).
+
+	test(xref_external_call_sites, true(Calls == Expected)) :-
+		findall(Caller-Callee,
+			xref_diagram(dot)<<calls_external_predicate(object, xref_test_source, Caller, _, Callee, []),
+			Sites
+		),
+		list::msort(Sites, Calls),
+		list::msort([
+			(:-)/1-(xref_test_target::start/0),
+			parse//1-(xref_test_target::token//1),
+			join/1-(user::atomic_list_concat/2)
+		], Expected).
+
+	test(dot_xref_external_calls, true) :-
+		xref_diagram(dot)::entity(xref_test_source),
+		dot_diagram_output('dot_dias/xref_test_source_object_xref_diagram.dot', Output),
+		term_io::write_to_atom((:-)/1, Directive),
+		atomic_list_concat(['"', Directive, '" -> "xref_test_target::start/0"'], Edge),
+		sub_atom(Output, _, _, _, Edge),
+		sub_atom(Output, _, _, _, '"parse//1" -> "xref_test_target::token//1"'),
+		\+ sub_atom(Output, _, _, _, '"parse//1" -> "xref_test_target::start/0"'),
+		\+ sub_atom(Output, _, _, _, '"xref_test_target::token/3"').
 
 	test(dot_neighborhood_hover_selectors, true) :-
 		hover_diagram_output(dot_graph_language, Output),
@@ -775,14 +797,17 @@
 	% auxiliary predicates
 
 	dot_dependency_edge(File, From, To) :-
+		dot_diagram_output(File, Output),
+		atomic_list_concat(['"', From, '" -> "', To, '"'], Edge),
+		sub_atom(Output, _, _, _, Edge).
+
+	dot_diagram_output(File, Output) :-
 		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
 		os::path_concat(ScratchDirectory, File, Path),
 		open(Path, read, Stream),
 		read_node_output_chars(Stream, Chars),
 		close(Stream),
-		atom_chars(Output, Chars),
-		atomic_list_concat(['"', From, '" -> "', To, '"'], Edge),
-		sub_atom(Output, _, _, _, Edge).
+		atom_chars(Output, Chars).
 
 	hover_diagram_output(Language, Output) :-
 		^^file_path('hover_diagram_test.tmp', File),

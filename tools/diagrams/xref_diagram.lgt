@@ -23,9 +23,9 @@
 	extends(entity_diagram(Format))).
 
 	:- info([
-		version is 2:87:0,
+		version is 2:87:1,
 		author is 'Paulo Moura',
-		date is 2026-11-21,
+		date is 2026-12-31,
 		comment is 'Predicates for generating predicate call cross-referencing diagrams.',
 		parameters is ['Format' - 'Graph language file format.'],
 		see_also is [caller_diagram(_), entity_diagram(_), inheritance_diagram(_), uses_diagram(_)]
@@ -658,25 +658,26 @@
 		),
 		(	Caller0 == (:-)/1 ->
 			% initialization/1 directive
-			true
+			Caller = Caller0
 		;	entity_property(Kind, Entity, defines(Caller0, CallerProperties)),
-			\+ member(auxiliary, CallerProperties)
+			\+ member(auxiliary, CallerProperties),
+			(	member(non_terminal(CallerNonTerminal), CallerProperties) ->
+				Caller = CallerNonTerminal
+			;	Caller = Caller0
+			)
 		),
 		Callee0 = Functor/Arity,
 		functor(Template, Functor, Arity),
 		(	current_object(Object) ->
-			Object::predicate_property(Template, CalleeProperties)
-		;	% entity not loaded
+			% check that the predicate is public
+			once(Object::predicate_property(Template, _))
+		;	% object not loaded
 			logtalk::print_message(warning, diagrams, entity_not_loaded(Object)),
 			fail
 		),
-		(	member(non_terminal(CalleeNonTerminal), CalleeProperties) ->
+		(	catch(Object::predicate_property(Template, non_terminal(CalleeNonTerminal)), _, fail) ->
 			Callee = CalleeNonTerminal
 		;	Callee = Callee0
-		),
-		(	member(non_terminal(CallerNonTerminal), CallerProperties) ->
-			Caller = CallerNonTerminal
-		;	Caller = Caller0
 		).
 	calls_external_predicate(Kind, Entity, Caller, Line, ':'(Module,Callee), _) :-
 		Kind \== protocol,
