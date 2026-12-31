@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 3:18:0,
+		version is 3:18:1,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2026-12-31,
 		comment is 'Common predicates for generating diagrams.',
 		parameters is ['Format' - 'Graph language file format.']
 	]).
@@ -753,23 +753,23 @@
 	output_rlibrary(TopLibrary, TopPath, Options) :-
 		format_object(Format),
 		^^option(exclude_libraries(ExcludedLibraries), Options),
-		atom_concat(library_, TopLibrary, TopIdentifier),
-		add_link_options(TopPath, Options, TopGraphOptions),
-		omit_path_prefix(TopPath, Options, TopRelative),
-		Format::graph_header(diagram_output_file, TopIdentifier, TopRelative, library, TopGraphOptions),
-		::output_library(TopLibrary, TopPath, [container(TopIdentifier)| TopGraphOptions]),
-		Format::graph_footer(diagram_output_file, TopIdentifier, TopRelative, library, TopGraphOptions),
-		sub_library(TopLibrary, TopPath, ExcludedLibraries, Library, Path),
-			atom_concat(library_, Library, Identifier),
-			add_link_options(Path, Options, GraphOptions),
-			atom_concat(TopPath, Relative, Path),
-			Format::graph_header(diagram_output_file, Identifier, Relative, library, GraphOptions),
-			::output_library(Library, Path, [container(Identifier)| GraphOptions]),
-			Format::graph_footer(diagram_output_file, Identifier, Relative, library, GraphOptions),
+		^^option(exclude_directories(ExcludedDirectories), Options),
+		(	Library = TopLibrary,
+			Path = TopPath,
+			omit_path_prefix(TopPath, Options, Relative)
+		;	sub_library(TopLibrary, TopPath, ExcludedLibraries, Library, Path, Relative)
+		),
+		% skip the entire library before opening its cluster or scheduling sub-diagrams
+		\+ excluded_directory(Path, ExcludedDirectories),
+		atom_concat(library_, Library, Identifier),
+		add_link_options(Path, Options, GraphOptions),
+		Format::graph_header(diagram_output_file, Identifier, Relative, library, GraphOptions),
+		::output_library(Library, Path, [container(Identifier)| GraphOptions]),
+		Format::graph_footer(diagram_output_file, Identifier, Relative, library, GraphOptions),
 		fail.
 	output_rlibrary(_, _, _).
 
-	sub_library(TopLibrary, TopPath, ExcludedLibraries, Library, Path) :-
+	sub_library(TopLibrary, TopPath, ExcludedLibraries, Library, Path, RelativePath) :-
 		logtalk_library_path(Library, _),
 		Library \== TopLibrary,
 		\+ member(Library, ExcludedLibraries),
@@ -807,15 +807,9 @@
 		% also exclude the default scratch directory on Windows
 		% (on POSIX systems, the default is .lgt_tmp and thus already excluded)
 		Directory \== lgt_tmp,
-		\+ (
-			member(ExcludedDirectory, ExcludedDirectories),
-			sub_atom(Directory, 0, _, _, ExcludedDirectory)
-		),
 		atom_concat(TopPath, Directory, DirectoryPath0),
-		(	sub_atom(DirectoryPath0, _, 1, 0, '/') ->
-			DirectoryPath = DirectoryPath0
-		;	atom_concat(DirectoryPath0, '/', DirectoryPath)
-		),
+		os::path_concat(DirectoryPath0, '', DirectoryPath),
+		\+ excluded_directory(DirectoryPath, ExcludedDirectories),
 		(	SubDirectory = Directory,
 			SubDirectoryPath = DirectoryPath
 		;	sub_directory(DirectoryPath, ExcludedDirectories, SubDirectory, SubDirectoryPath)
@@ -1034,6 +1028,18 @@
 	% do nothing by default
 	output_missing_externals(_).
 
+	:- protected(excluded_directory/2).
+	:- mode(excluded_directory(+atom, +list(atom)), zero_or_one).
+	:- info(excluded_directory/2, [
+		comment is 'True when the path matches an excluded directory or one of its descendants. Excluded directories are absolute paths ending in a slash.',
+		argnames is ['Path', 'ExcludedDirectories']
+	]).
+
+	excluded_directory(Path, ExcludedDirectories) :-
+		member(ExcludedDirectory, ExcludedDirectories),
+		sub_atom(Path, 0, _, _, ExcludedDirectory),
+		!.
+
 	:- protected(not_excluded_file/4).
 	:- mode(not_excluded_file(+atom, +atom, +list(atom), +list(atom)), zero_or_one).
 	:- info(not_excluded_file/4, [
@@ -1045,10 +1051,7 @@
 		% most common case
 		!.
 	not_excluded_file(Path, Basename, ExcludedDirectories, ExcludedFiles) :-
-		\+ (
-			member(ExcludedDirectory, ExcludedDirectories),
-			sub_atom(Path, 0, _, _, ExcludedDirectory)
-		),
+		\+ excluded_directory(Path, ExcludedDirectories),
 		% files in the exclusion list may be given by full path or by basename
 		\+ member(Path, ExcludedFiles),
 		\+ member(Basename, ExcludedFiles),

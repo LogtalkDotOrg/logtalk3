@@ -17,8 +17,8 @@ Common predicates for generating diagrams.
 |    ``logtalk_load(diagrams(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 3:18:0
-| **Date:** 2026-03-13
+| **Version:** 3:18:1
+| **Date:** 2026-12-31
 
 | **Compilation flags:**
 |    ``static``
@@ -805,6 +805,25 @@ Outputs missing external nodes (usually due to unloaded resources) that are refe
 |    ``output_missing_externals(Options)``
 | **Mode and number of proofs:**
 |    ``output_missing_externals(+list(compound))`` - ``one``
+
+
+------------
+
+.. index:: excluded_directory/2
+.. _diagram/1::excluded_directory/2:
+
+``excluded_directory/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the path matches an excluded directory or one of its descendants. Excluded directories are absolute paths ending in a slash.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``excluded_directory(Path,ExcludedDirectories)``
+| **Mode and number of proofs:**
+|    ``excluded_directory(+atom,+list(atom))`` - ``zero_or_one``
 
 
 ------------

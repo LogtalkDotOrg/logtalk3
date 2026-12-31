@@ -23,7 +23,7 @@
 	imports(diagram(Format))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Predicates for generating caller diagrams showing direct and indirect callers of a predicate or a non-terminal.',
@@ -143,7 +143,9 @@
 		).
 
 	find_callers(Kind, Predicate, Node, Target, Options) :-
+		^^option(exclude_directories(ExcludedDirectories), Options),
 		caller(Kind, Predicate, CallerKind, Caller),
+		\+ excluded_caller(CallerKind, Caller, ExcludedDirectories),
 		caller_node(CallerKind, Caller, Target, CallerNode, Caption, Type),
 		% a caller can call several predicates, or the same predicate at several sites
 		\+ ^^edge(CallerNode, Node, _, calls_predicate, _),
@@ -163,6 +165,11 @@
 		entity_property(OtherKind, Other, calls(Entity::Indicator, Properties)),
 		Other \= Entity,
 		memberchk(caller(Caller), Properties).
+
+	excluded_caller(Kind, Entity::_, ExcludedDirectories) :-
+		ExcludedDirectories \== [],
+		entity_property(Kind, Entity, file(_, Directory)),
+		^^excluded_directory(Directory, ExcludedDirectories).
 
 	caller_node(Kind, Entity::Indicator, Target, Node, Caption, Type) :-
 		entity_property(Kind, Entity, defines(Indicator, Properties)),

@@ -526,7 +526,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:4:0,
+		version is 0:5:0,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
@@ -623,6 +623,33 @@
 		library_dependency_diagram(dot)::libraries(test, [omt, smt]),
 		dot_dependency_edge('dot_dias/test_library_dependency_diagram.dot', Child, Parent).
 
+	test(dot_directory_dependency_exclude_directories, true) :-
+		os::make_directory_path('dot_dias/project/app/child'),
+		os::make_directory_path('dot_dias/project/app2'),
+		directory_dependency_diagram(dot)::rdirectory(test, 'dot_dias/project', [exclude_directories(['dot_dias/project/app'])]),
+		dot_diagram_output('dot_dias/test_directory_dependency_diagram.dot', Output),
+		sub_atom(Output, _, _, _, '/project/app2/'),
+		\+ sub_atom(Output, _, _, _, '/project/app/').
+
+	test(dot_directory_load_exclude_directories, true) :-
+		object_property(lgtunit, file(_, Excluded)),
+		object_property(noc_metric, file(_, Included)),
+		atom_concat(Path, '/', Excluded),
+		os::decompose_file_name(Path, Directory, _),
+		directory_load_diagram(dot)::rdirectory(test, Directory, [exclude_directories([Excluded]), externals(false)]),
+		dot_diagram_output('dot_dias/test_directory_load_diagram.dot', Output),
+		sub_atom(Output, _, _, _, Included),
+		\+ sub_atom(Output, _, _, _, Excluded).
+
+	test(dot_library_dependency_exclude_directories, true) :-
+		check_library_exclusion(library_dependency_diagram(dot), 'dot_dias/tools_library_dependency_diagram.dot').
+
+	test(dot_library_load_exclude_directories, true) :-
+		check_library_exclusion(library_load_diagram(dot), 'dot_dias/tools_library_load_diagram.dot').
+
+	test(dot_entity_rlibrary_exclude_directories, true) :-
+		check_library_exclusion(entity_diagram(dot), 'dot_dias/tools_entity_diagram.dot').
+
 	test(xref_external_call_sites, true(Calls == Expected)) :-
 		findall(Caller-Callee,
 			xref_diagram(dot)<<calls_external_predicate(object, xref_test_source, Caller, _, Callee, []),
@@ -666,6 +693,21 @@
 		caller_diagram(dot)::predicate(xref_test_target::token//1, [relation_labels(false)]),
 		dot_diagram_output('dot_dias/xref_test_target_token_3_caller_diagram.dot', Output),
 		dot_caller_edge(Output, 'caller_test_grammar::read_pair//2', 'xref_test_source::parse//1').
+
+	test(dot_caller_exclude_directories, true) :-
+		object_property(caller_test_paths, file(_, Directory)),
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [exclude_directories([Directory])]),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		sub_atom(Output, _, _, _, '"caller_test_tree::walk/1"'),
+		\+ sub_atom(Output, _, _, _, '"caller_test_paths::left/1"'),
+		\+ sub_atom(Output, _, _, _, '"caller_test_pair::both/1"'),
+		\+ sub_atom(Output, _, _, _, ' -> ').
+
+	test(dot_caller_exclude_category_directory, true) :-
+		category_property(caller_test_grammar, file(_, Directory)),
+		caller_diagram(dot)::predicate(xref_test_source::parse//1, [exclude_directories([Directory])]),
+		dot_diagram_output('dot_dias/xref_test_source_parse_3_caller_diagram.dot', Output),
+		\+ sub_atom(Output, _, _, _, '"caller_test_grammar::read_pair//2"').
 
 	test(dot_neighborhood_hover_selectors, true) :-
 		hover_diagram_output(dot_graph_language, Output),
@@ -817,6 +859,19 @@
 		sub_atom(Output, _, _, _, 'href=\'options_entity_diagram.html\' title=\'Zoom\'').
 
 	% auxiliary predicates
+
+	check_library_exclusion(Diagram, File) :-
+		logtalk::expand_library_path(code_metrics, Directory),
+		Diagram::rlibrary(tools, [
+			exclude_directories([Directory]),
+			exclude_libraries([startup, scratch_directory, diagrams, lgtunit]),
+			externals(false)
+		]),
+		dot_diagram_output(File, Output),
+		sub_atom(Output, _, _, _, '"cluster_library_assertions"'),
+		\+ sub_atom(Output, _, _, _, '"cluster_library_code_metrics"'),
+		\+ sub_atom(Output, _, _, _, '"cluster_library_diagrams"'),
+		\+ sub_atom(Output, _, _, _, Directory).
 
 	dot_dependency_edge(File, From, To) :-
 		dot_diagram_output(File, Output),

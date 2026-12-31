@@ -1093,6 +1093,12 @@ external non-terminals using their compiled predicate indicators.
 callers and show only one edge when a caller invoked multiple predicates
 in the diagram.
 
+* FIXED: The `diagrams` tool now skips directories listed in the
+`exclude_directories/1` option and their sub-directories when generating
+directory and library diagrams recursively. The `rlibrary/2` predicate
+no longer creates empty clusters for excluded libraries in entity diagrams.
+The `caller_diagram` object also skips callers from excluded directories.
+
 * FIXED: The `lgtdoc` tool could document sibling directories with a
 common name prefix and descendants of directories excluded using the
 `exclude_paths/1` option. The `all/1` predicate now also honors the

@@ -23,7 +23,7 @@
 	imports(library_diagram(Format))).
 
 	:- info([
-		version is 2:35:1,
+		version is 2:35:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Predicates for generating library dependency diagrams. A dependency exists when an entity in one library makes a reference to an entity in another library.',
@@ -179,6 +179,8 @@
 	default_option(node_type_captions(true)).
 	% by default, write diagram to the current directory:
 	default_option(output_directory('./dot_dias')).
+	% by default, don't exclude any directories:
+	default_option(exclude_directories([])).
 	% by default, exclude only the "startup" and "scratch_directory" libraries:
 	default_option(exclude_libraries([startup, scratch_directory])).
 	% by default, use a 'library_index.html' suffix for entity documentation URLs:
