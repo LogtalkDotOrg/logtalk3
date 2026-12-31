@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:26:0,
+		version is 0:27:0,
 		author is 'Paulo Moura',
-		date is 2026-12-30,
+		date is 2026-12-31,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
 	]).
 
@@ -703,6 +703,42 @@
 		retry_log(Loads),
 		^^assertion(Loads == [child]),
 		^^assertion(\+ logtalk::loaded_file_property(Child, parent(_))).
+
+	% the time stamp of an explicitly skipped file must also be correct during reloading
+	test(logtalk_make_1_force_05, true((Loads == [modified(Before)], Before == After)), [
+		cleanup((^^clean_file('force_observer.lgt'), clean_retry_file('force_once.lgt')))
+	]) :-
+		^^file_path('force_once.lgt', File),
+		^^create_text_file('force_once.lgt', ':- initialization(tests::record_load(once)).\n'),
+		^^create_text_file('force_observer.lgt', [
+			':- initialization((\n',
+			'    logtalk::loaded_file_property(File, basename(''force_once.lgt'')),\n',
+			'    logtalk::loaded_file_property(File, modified(TimeStamp)),\n',
+			'    tests::record_load(modified(TimeStamp))\n',
+			')).\n'
+		]),
+		logtalk_load(File, [reload(skip)]),
+		logtalk_load(force_observer),
+		retry_log(_),
+		logtalk::loaded_file_property(File, modified(Before)),
+		logtalk_make(force),
+		logtalk::loaded_file_property(File, modified(After)),
+		retry_log(Loads).
+
+	% the next make goal must not reload an unchanged file just because its loader was skipped
+	test(logtalk_make_1_force_06, true((Before == After, Loads == [])), [
+		cleanup((^^clean_file('force_skipped.lgt'), clean_retry_file('force_dependency.lgt')))
+	]) :-
+		^^file_path('force_dependency.lgt', Child),
+		^^create_text_file('force_skipped.lgt', ':- initialization(logtalk_load(force_dependency)).\n'),
+		^^create_text_file('force_dependency.lgt', ':- initialization(tests::record_load(child)).\n'),
+		logtalk_load(force_skipped, [reload(skip)]),
+		retry_log(_),
+		logtalk::loaded_file_property(Child, modified(Before)),
+		logtalk_make(force),
+		logtalk::loaded_file_property(Child, modified(After)),
+		logtalk_make(all),
+		retry_log(Loads).
 
 	test(logtalk_make_1_debug_01, true) :-
 		logtalk_make(debug).

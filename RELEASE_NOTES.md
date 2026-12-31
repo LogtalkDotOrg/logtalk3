@@ -84,6 +84,10 @@ the exception is rethrown.
 at the top level and later indirectly through a loader even after the loader
 stops requesting it.
 
+* FIXED: `logtalk_make(force)` could change the `modified/1` property of
+files it skipped. A subsequent call to `logtalk_make(all)` could then
+reload unchanged files whose loader was loaded with `reload(skip)`.
+
 * FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
 dependency when the three objects called each other in reverse identifier
 order. The check now follows recorded calls and reports each directed cycle

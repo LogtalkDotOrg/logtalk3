@@ -3064,9 +3064,15 @@ logtalk_make(Target) :-
 '$lgt_logtalk_make'(force) :-
 	'$lgt_print_message'(comment(make), reload_all_files),
 	findall(
-		file(Path, Basename, Directory, DecrementedTimeStamp),
-		(	'$lgt_force_file_reload'(Basename, Directory, DecrementedTimeStamp),
-			atom_concat(Directory, Basename, Path)
+		file(Path, Basename, Directory, Action),
+		(	'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+			atom_concat(Directory, Basename, Path),
+			(	'$lgt_member'(reload(skip), Flags) ->
+				% keep skipped loaders in the list to avoid reloading their children independently
+				Action = skip
+			;	'$lgt_force_file_reload'(Basename, Directory, DecrementedTimeStamp),
+				Action = reload(TimeStamp, DecrementedTimeStamp)
+			)
 		),
 		Files
 	),
@@ -3074,12 +3080,12 @@ logtalk_make(Target) :-
 	'$lgt_set_compiler_flag'(reload, changed),
 	catch(
 		% reload the loaders first as they may no longer request some of their files
-		(	'$lgt_modified_file'(Files, file(Path, Basename, Directory, TimeStamp)),
+		(	'$lgt_modified_file'(Files, file(Path, Basename, Directory, reload(_, DecrementedTimeStamp))),
 			\+ (
 				'$lgt_parent_file_'(Path, Parent, _),
 				'$lgt_memberchk'(file(Parent, _, _, _), Files)
 			),
-			'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, TimeStamp),
+			'$lgt_loaded_file_'(Basename, Directory, _, Flags, _, _, DecrementedTimeStamp),
 			'$lgt_file_exists'(Path),
 			logtalk_load(Path, Flags),
 			fail
@@ -3089,6 +3095,13 @@ logtalk_make(Target) :-
 		true
 	),
 	'$lgt_set_compiler_flag'(reload, Current),
+	% restore the original time stamps of files that their loaders did not reload
+	forall(
+		(	'$lgt_member'(file(_, Basename, Directory, reload(TimeStamp, DecrementedTimeStamp)), Files),
+			retract('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, DecrementedTimeStamp))
+		),
+		assertz('$lgt_loaded_file_'(Basename, Directory, Mode, Flags, TextProperties, ObjectFile, TimeStamp))
+	),
 	(	var(Error) ->
 		'$lgt_print_message'(comment(make), all_files_reloaded)
 	;	throw(Error)
