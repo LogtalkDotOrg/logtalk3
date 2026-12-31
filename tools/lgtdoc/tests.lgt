@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:11:0,
+		version is 0:11:1,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for the "lgtdoc" tool.'
@@ -131,7 +131,7 @@
 		^^file_path('test_files/app', Directory),
 		clean_xml_docs,
 		rdirectory(Directory),
-		check_xml_docs([lgtdoc_app_item_0], [lgtdoc_app2_item_0]).
+		check_xml_docs([lgtdoc_app_item_0, lgtdoc_app_category_1], [lgtdoc_app2_item_0]).
 
 	test(lgtdoc_rdirectories_sibling, deterministic) :-
 		^^file_path('test_files/app', Directory),
@@ -144,6 +144,15 @@
 		clean_xml_docs,
 		rdirectory(Directory, [exclude_paths(['test_files/'])]),
 		check_xml_docs([lgtdoc_diagnostics_fixture_1], [lgtdoc_app_item_0, lgtdoc_app2_item_0]).
+
+	test(lgtdoc_rdirectory_exclude_entities, deterministic) :-
+		object_property(lgtdoc_diagnostics_fixture(_), file(_, Directory)),
+		clean_xml_docs,
+		rdirectory(Directory, [exclude_entities([lgtdoc_diagnostics_fixture(_), lgtdoc_app_category(_), lgtdoc_app_item])]),
+		check_xml_docs([lgtdoc_app2_item_0], [lgtdoc_diagnostics_fixture_1, lgtdoc_app_category_1, lgtdoc_app_item_0]).
+
+	test(lgtdoc_invalid_entity_exclusion, error(domain_error(option, exclude_entities([42])))) :-
+		all([exclude_entities([42])]).
 
 	test(lgtdoc_rdirectories_exclude_path, deterministic) :-
 		^^file_path('test_files/', Directory),

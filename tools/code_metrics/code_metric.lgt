@@ -24,7 +24,7 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:15:2,
+		version is 0:15:3,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Core predicates for computing source code metrics.'
@@ -679,7 +679,7 @@
 	valid_option(exclude_files(Files)) :-
 		valid(list(atom), Files).
 	valid_option(exclude_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(exclude_libraries(Libraries)) :-
 		valid(list(atom), Libraries).
 

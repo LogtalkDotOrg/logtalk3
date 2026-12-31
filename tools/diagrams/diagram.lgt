@@ -23,7 +23,7 @@
 	extends(options)).
 
 	:- info([
-		version is 3:18:1,
+		version is 3:18:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Common predicates for generating diagrams.',
@@ -656,7 +656,7 @@
 	valid_option(exclude_files(Files)) :-
 		valid(list(atom), Files).
 	valid_option(exclude_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(externals(Boolean)) :-
 		valid(boolean, Boolean).
 	valid_option(file_extensions(Boolean)) :-

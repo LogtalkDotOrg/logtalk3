@@ -526,7 +526,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:5:0,
+		version is 0:5:1,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
@@ -649,6 +649,19 @@
 
 	test(dot_entity_rlibrary_exclude_directories, true) :-
 		check_library_exclusion(entity_diagram(dot), 'dot_dias/tools_entity_diagram.dot').
+
+	test(dot_entity_exclude_entities, true) :-
+		object_property(entity_diagram(_), file(ObjectFile)),
+		category_property(diagram(_), file(CategoryFile)),
+		Options = [exclude_entities([entity_diagram(_), diagram(_)]), externals(false)],
+		entity_diagram(dot)::files(test, [ObjectFile, CategoryFile], Options),
+		dot_diagram_output('dot_dias/test_entity_diagram.dot', Output),
+		sub_atom(Output, _, _, _, '"entity_diagram"'),
+		\+ sub_atom(Output, _, _, _, '"entity_diagram('),
+		\+ sub_atom(Output, _, _, _, '"diagram(').
+
+	test(dot_invalid_entity_exclusion, error(domain_error(option, exclude_entities([42])))) :-
+		entity_diagram(dot)::files(test, [], [exclude_entities([42])]).
 
 	test(xref_external_call_sites, true(Calls == Expected)) :-
 		findall(Caller-Callee,

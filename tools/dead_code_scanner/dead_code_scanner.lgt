@@ -24,7 +24,7 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:5,
+		version is 0:18:6,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
@@ -954,7 +954,7 @@
 	valid_option(exclude_files(Files)) :-
 		valid(list(atom), Files).
 	valid_option(exclude_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(exclude_predicates(Predicates)) :-
 		valid(list(compound), Predicates).
 	valid_option(waive_findings(Findings)) :-

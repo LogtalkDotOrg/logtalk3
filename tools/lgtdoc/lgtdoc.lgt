@@ -24,7 +24,7 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 11:6:1,
+		version is 11:6:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Documenting tool. Generates XML documenting files for loaded entities and for library, directory, entity, and predicate indexes.'
@@ -1829,7 +1829,7 @@
 	valid_option(exclude_prefixes(Paths)) :-
 		valid(list(atom), Paths).
 	valid_option(exclude_entities(Entities)) :-
-		valid(list(atom), Entities).
+		valid(list(entity_identifier), Entities).
 	valid_option(sort_predicates(Boolean)) :-
 		valid(boolean, Boolean).
 

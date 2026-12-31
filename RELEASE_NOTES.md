@@ -1133,6 +1133,10 @@ and preflight warnings.
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.
 
+* FIXED: The `exclude_entities/1` option of the `code_metrics`,
+`dead_code_scanner`, `diagrams`, and `lgtdoc` tools now accepts identifiers
+of parametric objects and categories.
+
 * FIXED: The `mutation_testing` tool to also include parametric categories
 in library and directory campaigns. The `include_entities/1` and
 `exclude_entities/1` options now accept parametric objects and categories.

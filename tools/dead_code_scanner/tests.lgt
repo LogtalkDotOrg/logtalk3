@@ -24,7 +24,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:12:0,
+		version is 0:12:1,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
@@ -181,14 +181,13 @@
 		diagnostics_summary(entity(category), Summary, [waive_findings([dead_predicate(local_dead_code, medium, _, category, category, dead_predicate_1/0, _, _)])]),
 		assertion(Summary == diagnostics_summary(entity(category), 1, 4, diagnostic_breakdown([rule_count(local_dead_code, 4)], [severity_count(note, 4)], [confidence_count(medium, 4)]), [context_summary(context(category, category), 4, diagnostic_breakdown([rule_count(local_dead_code, 4)], [severity_count(note, 4)], [confidence_count(medium, 4)]))])).
 
-	test(dcs_summary_all_01, deterministic) :-
+	test(dcs_summary_all_01, variant(SummaryContexts, Contexts)) :-
 		diagnostics(all, Diagnostics),
 		diagnostics_summary(all, diagnostics_summary(all, TotalContexts, TotalDiagnostics, _Breakdown, ContextSummaries)),
 		setof(Context, RuleId^Severity^Confidence^Message^File^Lines^Properties^member(diagnostic(RuleId, Severity, Confidence, Message, Context, File, Lines, Properties), Diagnostics), Contexts),
 		findall(Context, member(context_summary(Context, _DiagnosticsCount, _ContextBreakdown), ContextSummaries), SummaryContexts),
 		assertion(length(Diagnostics, TotalDiagnostics)),
-		assertion(length(Contexts, TotalContexts)),
-		assertion(SummaryContexts == Contexts).
+		assertion(length(Contexts, TotalContexts)).
 
 	test(dcs_category_03, deterministic) :-
 		predicates(category, Predicates, [exclude_predicates([dead_predicate/0, dead_non_terminal//0])]),
@@ -356,13 +355,12 @@
 
 	% the scanner and its test entities are loaded from different files in
 	% the same sub-directory; preserve repetitions when checking enumeration
-	test(dcs_diagnostic_rdirectory_01, deterministic) :-
+	test(dcs_diagnostic_rdirectory_01, variant(Sorted, Diagnostics)) :-
 		test_directories(Root, _),
 		findall(Diagnostic, diagnostic(rdirectory(Root), Diagnostic), Enumerated),
 		list::msort(Enumerated, Sorted),
 		diagnostics(rdirectory(Root), Diagnostics),
-		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics)),
-		Sorted == Diagnostics.
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics)).
 
 	test(dcs_diagnostic_rdirectory_02, deterministic) :-
 		test_directories(Root, _),
@@ -451,6 +449,20 @@
 	test(dcs_exclude_entities_option_01, deterministic) :-
 		logtalk::expand_library_path(options, Directory),
 		rdirectory(Directory, [exclude_entities([foo, bar])]).
+
+	test(dcs_exclude_entities_option_02, deterministic) :-
+		diagnostics(file(test_entities), Before),
+		assertion(member(diagnostic(_, _, _, _, context(object, parametric_object(_)), _, _, _), Before)),
+		assertion(member(diagnostic(_, _, _, _, context(category, parametric_category(_)), _, _, _), Before)),
+		Options = [exclude_entities([parametric_object(_), parametric_category(_), stand_alone_prototype])],
+		diagnostics(file(test_entities), After, Options),
+		assertion(member(diagnostic(_, _, _, _, context(category, category), _, _, _), After)),
+		\+ member(diagnostic(_, _, _, _, context(object, parametric_object(_)), _, _, _), After),
+		\+ member(diagnostic(_, _, _, _, context(category, parametric_category(_)), _, _, _), After),
+		\+ member(diagnostic(_, _, _, _, context(object, stand_alone_prototype), _, _, _), After).
+
+	test(dcs_exclude_entities_option_03, error(domain_error(option, exclude_entities([42])))) :-
+		diagnostics(file(test_entities), _, [exclude_entities([42])]).
 
 	test(dcs_exclude_predicates_option_01, deterministic) :-
 		logtalk::expand_library_path(options, Directory),

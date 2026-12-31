@@ -51,7 +51,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:9:1,
+		version is 0:9:2,
 		author is 'Ebrahim Azarisooreh',
 		date is 2026-12-31,
 		comment is 'Unit tests for code metrics framework.'
@@ -113,6 +113,8 @@
 	test(code_metrics_all, deterministic) :-
 		rlibrary_test_metric::scanned_entities([], Entities),
 		list::memberchk(expert_system, Entities),
+		list::memberchk(metric_sender(_), Entities),
+		list::memberchk(metric_updater(_), Entities),
 		list::memberchk(cat_a, Entities),
 		list::memberchk(prot_a, Entities).
 
@@ -124,5 +126,16 @@
 		\+ list::member(expert_system, Entities),
 		\+ list::member(cat_a, Entities),
 		\+ list::member(prot_a, Entities).
+
+	test(code_metrics_all_exclude_entities, deterministic) :-
+		Options = [exclude_entities([metric_sender(_), metric_updater(_), cat_a])],
+		rlibrary_test_metric::scanned_entities(Options, Entities),
+		list::memberchk(metric_peer(_), Entities),
+		\+ list::member(metric_sender(_), Entities),
+		\+ list::member(metric_updater(_), Entities),
+		\+ list::member(cat_a, Entities).
+
+	test(code_metrics_invalid_entity_exclusion, error(domain_error(option, exclude_entities([42])))) :-
+		code_metrics::all([exclude_entities([42])]).
 
 :- end_object.

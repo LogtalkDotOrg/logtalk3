@@ -21,8 +21,17 @@
 
 :- initialization((
 	set_logtalk_flag(report, warnings),
-	logtalk_load(lgtunit(loader)),
-	logtalk_load([tutor_explanations, tutor], [debug(on), source_data(on)]),
+	% load the local tutor_explanations category for both lgtunit and tutor
+	logtalk_load(arbitrary(loader)),
+	logtalk_load(options(loader)),
+	logtalk_load(os(loader)),
+	logtalk_load(random(loader)),
+	logtalk_load(term_io(loader)),
+	logtalk_load(tool_diagnostics(loader)),
+	logtalk_load(tutor_explanations, [debug(on), source_data(on)]),
+	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
+	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
+	logtalk_load(tutor, [debug(on), source_data(on)]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run
 )).

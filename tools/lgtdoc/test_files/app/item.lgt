@@ -26,3 +26,8 @@
 	name(app).
 
 :- end_object.
+
+
+:- category(lgtdoc_app_category(_)).
+
+:- end_category.

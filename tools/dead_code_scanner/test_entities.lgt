@@ -565,3 +565,17 @@
 		last(L, X).
 
 :- end_object.
+
+
+:- object(parametric_object(_)).
+
+	dead_predicate.
+
+:- end_object.
+
+
+:- category(parametric_category(_)).
+
+	dead_predicate.
+
+:- end_category.
