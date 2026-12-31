@@ -1099,6 +1099,9 @@ directory and library diagrams recursively. The `rlibrary/2` predicate
 no longer creates empty clusters for excluded libraries in entity diagrams.
 The `caller_diagram` object also skips callers from excluded directories.
 
+* FIXED: The `diagrams` tool could show a library as depending on itself
+when two library aliases referred to the same directory.
+
 * FIXED: The `lgtdoc` tool could document sibling directories with a
 common name prefix and descendants of directories excluded using the
 `exclude_paths/1` option. The `all/1` predicate now also honors the

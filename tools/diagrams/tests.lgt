@@ -526,7 +526,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:5:1,
+		version is 0:5:2,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
@@ -622,6 +622,15 @@
 		logtalk::expand_library_path(smt, Parent),
 		library_dependency_diagram(dot)::libraries(test, [omt, smt]),
 		dot_dependency_edge('dot_dias/test_library_dependency_diagram.dot', Child, Parent).
+
+	test(dot_library_dependency_alias, true, [cleanup({retractall(logtalk_library_path(diagrams_test_alias, _))})]) :-
+		logtalk::expand_library_path(code_metrics, Metrics),
+		logtalk::expand_library_path(options, Options),
+		{assertz(logtalk_library_path(diagrams_test_alias, Metrics))},
+		library_dependency_diagram(dot)::library(diagrams_test_alias),
+		File = 'dot_dias/diagrams_test_alias_library_dependency_diagram.dot',
+		dot_dependency_edge(File, Metrics, Options),
+		\+ dot_dependency_edge(File, Metrics, Metrics).
 
 	test(dot_directory_dependency_exclude_directories, true) :-
 		os::make_directory_path('dot_dias/project/app/child'),

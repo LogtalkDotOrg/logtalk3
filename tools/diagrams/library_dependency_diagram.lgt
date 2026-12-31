@@ -23,7 +23,7 @@
 	imports(library_diagram(Format))).
 
 	:- info([
-		version is 2:35:2,
+		version is 2:35:3,
 		author is 'Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Predicates for generating library dependency diagrams. A dependency exists when an entity in one library makes a reference to an entity in another library.',
@@ -59,9 +59,9 @@
 		^^remember_included_library(Library, Directory),
 		fail.
 	% second, output edges for all libraries that this library refers to
-	output_library(Library, Directory, Options) :-
+	output_library(_, Directory, Options) :-
 		^^option(exclude_libraries(ExcludedLibraries), Options),
-		depends_library(Library, Directory, OtherLibrary, OtherDirectory, Kind),
+		depends_library(Directory, OtherLibrary, OtherDirectory, Kind),
 		\+ member(OtherLibrary, ExcludedLibraries),
 		^^save_edge(Directory, OtherDirectory, [depends], depends_on_library, [tooltip(depends)| Options]),
 		(	Kind == module ->
@@ -71,21 +71,19 @@
 		fail.
 	output_library(_, _, _).
 
-	depends_library(Library, Directory, OtherLibrary, OtherDirectory, Kind) :-
-		(	object_property(Object, file(Basename, Directory)),
+	depends_library(Directory, OtherLibrary, OtherDirectory, Kind) :-
+		(	object_property(Object, file(_, Directory)),
 			depends_object(Object, Kind, Other)
-		;	protocol_property(Protocol, file(Basename, Directory)),
+		;	protocol_property(Protocol, file(_, Directory)),
 			depends_protocol(Protocol, Kind, Other)
-		;	category_property(Category, file(Basename, Directory)),
+		;	category_property(Category, file(_, Directory)),
 			depends_category(Category, Kind, Other)
-		;	modules_diagram_support::module_property(Module, file(Basename, Directory)),
+		;	modules_diagram_support::module_property(Module, file(_, Directory)),
 			depends_module(Module, Kind, Other)
 		),
 		entity_basename_directory(Kind, Other, OtherBasename, OtherDirectory),
-		(	OtherBasename \== Basename ->
-			true
-		;	OtherDirectory \== Directory
-		),
+		% different library aliases can refer to the same directory
+		OtherDirectory \== Directory,
 		% ensure that this dependency is not already recorded; this check is done
 		% here instead of in the caller of this predicate to improve performance
 		% by avoiding the creation of new atoms and the costly computation of
@@ -96,8 +94,7 @@
 			modules_diagram_support::module_property(Other, file(OtherPath)),
 			OtherLibrary = Other
 		;	logtalk::loaded_file_property(OtherPath, library(OtherLibrary))
-		),
-		OtherLibrary \== Library.
+		).
 
 	depends_object(Object, object, Other) :-
 		object_property(Object, calls(Other::_,_)), nonvar(Other).
