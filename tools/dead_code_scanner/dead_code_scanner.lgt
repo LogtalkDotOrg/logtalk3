@@ -24,7 +24,7 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:6,
+		version is 0:18:7,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
@@ -621,11 +621,16 @@
 	rlibrary_path(TopPath, LibraryPath, Options) :-
 		^^option(exclude_libraries(ExcludedLibraries), Options),
 		^^option(exclude_directories(ExcludedDirectories), Options),
+		% different library aliases can refer to the same directory
+		setof(Path, rlibrary_member(TopPath, Path, ExcludedLibraries), Paths),
+		member(LibraryPath, Paths),
+		\+ excluded_directory(LibraryPath, ExcludedDirectories).
+
+	rlibrary_member(TopPath, Path, ExcludedLibraries) :-
 		logtalk_library_path(Library, _),
 		\+ member(Library, ExcludedLibraries),
-		expand_library_path(Library, LibraryPath),
-		sub_atom(LibraryPath, 0, _, _, TopPath),
-		\+ excluded_directory(LibraryPath, ExcludedDirectories).
+		expand_library_path(Library, Path),
+		sub_atom(Path, 0, _, _, TopPath).
 
 	library(Library, UserOptions) :-
 		^^check_options(UserOptions),

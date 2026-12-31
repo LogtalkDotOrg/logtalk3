@@ -1136,6 +1136,10 @@ and preflight warnings.
 report the same finding multiple times for an `rdirectory(Directory)`
 target when a sub-directory contained multiple loaded files.
 
+* FIXED: The `dead_code_scanner` tool could report duplicate findings
+during recursive library scans when several library aliases referred
+to the same directory.
+
 * FIXED: The `exclude_entities/1` option of the `code_metrics`,
 `dead_code_scanner`, `diagrams`, and `lgtdoc` tools now accepts identifiers
 of parametric objects and categories.

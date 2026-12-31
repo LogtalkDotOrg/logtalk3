@@ -24,7 +24,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:12:1,
+		version is 0:12:2,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2026-12-31,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
@@ -381,6 +381,16 @@
 		diagnostics(rdirectory(Root), Diagnostics, [exclude_directories([Directory])]),
 		\+ member(diagnostic(_, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics).
 
+	test(dcs_diagnostic_rlibrary_aliases, variant(Sorted, Diagnostics), [cleanup(remove_test_library_aliases)]) :-
+		object_property(stand_alone_prototype, file(_, Directory)),
+		{asserta(logtalk_library_path(dcs_test_alias, Directory))},
+		{asserta(logtalk_library_path(dcs_test_library, Directory))},
+		findall(Diagnostic, diagnostic(rlibrary(dcs_test_library), Diagnostic), Enumerated),
+		list::msort(Enumerated, Sorted),
+		diagnostics(rlibrary(dcs_test_library), Diagnostics),
+		diagnostics(rlibrary(dcs_test_library), Filtered, [exclude_libraries([dcs_test_library])]),
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Filtered)).
+
 	test(dcs_diagnostic_rlibrary_exclude_directory, deterministic) :-
 		logtalk::expand_library_path(tools, Root),
 		logtalk::expand_library_path(tool_diagnostics, Excluded),
@@ -560,6 +570,10 @@
 		object_property(stand_alone_prototype, file(_, Directory)),
 		atom_concat(Path, '/', Directory),
 		os::decompose_file_name(Path, Root, _).
+
+	remove_test_library_aliases :-
+		{retractall(logtalk_library_path(dcs_test_library, _))},
+		{retractall(logtalk_library_path(dcs_test_alias, _))}.
 
 	diagnostic_predicate(EntityKind, Entity, Predicate, diagnostic(_RuleId, _Severity, _Confidence, _Message, context(EntityKind, Entity), _File, _Lines, Properties)) :-
 		member(predicate(Predicate), Properties).
