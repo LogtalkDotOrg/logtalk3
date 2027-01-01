@@ -63,12 +63,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <polygon fill="white" stroke="none" points="-4,4 -4,-491 807,-491 807,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk development tools</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object coupling_metric</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2027&#45;01&#45;01, 01:00</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2027&#45;01&#45;01, 17:32</text>
 <g id="clust1" class="cluster">
 <title>cluster_coupling_metric_object</title>
 <g id="a_clust1"><a xlink:title="coupling_metric">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 783,-46 783,-46 789,-46 795,-52 795,-58 795,-58 795,-467 795,-467 795,-473 789,-479 783,-479 783,-479 20,-479 20,-479 14,-479 8,-473 8,-467 8,-467 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L23" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L23">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L23" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L23">
 <text xml:space="preserve" text-anchor="start" x="20" y="-463.46" font-family="monospace" font-size="10.00" fill="dimgray">coupling_metric</text>
 </a>
 </g>
@@ -80,7 +80,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>entity_score/2</title>
 <polygon fill="cornsilk" stroke="black" points="477.61,-443 358.39,-443 358.39,-407 477.61,-407 477.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="366.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="371.79" y="-426.71" font-family="monospace" font-size="11.00">entity_score/2</text>
 </a>
 </g>
@@ -94,7 +94,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>efferent_coupling/3</title>
 <polygon fill="cornsilk" stroke="black" points="170.11,-326 17.89,-326 17.89,-290 170.11,-290 170.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="31.29" y="-309.71" font-family="monospace" font-size="11.00">efferent_coupling/3</text>
 </a>
 </g>
@@ -106,12 +106,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- entity_score/2&#45;&gt;efferent_coupling/3 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__47__40_efferent_95_coupling_44_3_41__93_">
 <title>entity_score/2&#45;&gt;efferent_coupling/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
 <path fill="none" stroke="black" d="M368.79,-406.53C311.18,-386.08 215.77,-352.22 153.91,-330.26"/>
 <polygon fill="black" stroke="black" points="155.16,-326.99 144.57,-326.95 152.82,-333.59 155.16,-326.99"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="265.71" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -121,7 +121,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>afferent_coupling/3</title>
 <polygon fill="cornsilk" stroke="black" points="340.11,-326 187.89,-326 187.89,-290 340.11,-290 340.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="195.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90">
+<g id="a_node5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="201.29" y="-309.71" font-family="monospace" font-size="11.00">afferent_coupling/3</text>
 </a>
 </g>
@@ -133,12 +133,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- entity_score/2&#45;&gt;afferent_coupling/3 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__47__40_afferent_95_coupling_44_3_41__93_">
 <title>entity_score/2&#45;&gt;afferent_coupling/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
 <path fill="none" stroke="black" d="M394.61,-406.53C368.42,-386.97 325.79,-355.14 296.4,-333.19"/>
 <polygon fill="black" stroke="black" points="298.68,-330.53 288.57,-327.35 294.49,-336.13 298.68,-330.53"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="345.62" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -148,7 +148,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>abstractness/3</title>
 <polygon fill="cornsilk" stroke="black" points="477.61,-326 358.39,-326 358.39,-290 477.61,-290 477.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="366.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L133">
+<g id="a_node7_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="371.79" y="-309.71" font-family="monospace" font-size="11.00">abstractness/3</text>
 </a>
 </g>
@@ -160,12 +160,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- entity_score/2&#45;&gt;abstractness/3 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__47__40_abstractness_44_3_41__93_">
 <title>entity_score/2&#45;&gt;abstractness/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
 <path fill="none" stroke="black" d="M418,-406.53C418,-388.28 418,-359.33 418,-337.7"/>
 <polygon fill="black" stroke="black" points="421.5,-337.77 418,-327.77 414.5,-337.77 421.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="418" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -184,12 +184,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- entity_score/2&#45;&gt;^^current_entity/1 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_current_95_entity_44_1_41__41__93_">
 <title>entity_score/2&#45;&gt;^^current_entity/1</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
 <path fill="none" stroke="black" d="M440.78,-406.53C466.37,-386.92 508.06,-354.96 536.69,-333"/>
 <polygon fill="black" stroke="black" points="538.49,-336.04 544.29,-327.17 534.23,-330.48 538.49,-336.04"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="497.5" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,12 +208,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- entity_score/2&#45;&gt;^^entity_kind/2 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_entity_95_score_44_2_41__93_&#45;_91__94__94__40__47__40_entity_95_kind_44_2_41__41__93_">
 <title>entity_score/2&#45;&gt;^^entity_kind/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="calls">
 <path fill="none" stroke="black" d="M464.17,-406.53C518.12,-386.13 607.37,-352.36 665.43,-330.4"/>
 <polygon fill="black" stroke="black" points="666.36,-333.79 674.48,-326.98 663.89,-327.24 666.36,-333.79"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L46">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="579.12" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -223,7 +223,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>dependency/3</title>
 <polygon fill="cornsilk" stroke="black" points="147.01,-209 40.99,-209 40.99,-173 147.01,-173 147.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="48.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L74">
+<g id="a_node3_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="54.39" y="-192.71" font-family="monospace" font-size="11.00">dependency/3</text>
 </a>
 </g>
@@ -235,12 +235,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- efferent_coupling/3&#45;&gt;dependency/3 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_efferent_95_coupling_44_3_41__93_&#45;_91__47__40_dependency_44_3_41__93_">
 <title>efferent_coupling/3&#45;&gt;dependency/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M94,-289.53C94,-271.28 94,-242.33 94,-220.7"/>
 <polygon fill="black" stroke="black" points="97.5,-220.77 94,-210.77 90.5,-220.77 97.5,-220.77"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="94" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -262,12 +262,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- efferent_coupling/3&#45;&gt;list::length/2 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_efferent_95_coupling_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>efferent_coupling/3&#45;&gt;list::length/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M113.9,-289.53C136.05,-270.09 172.02,-238.51 197.01,-216.57"/>
 <polygon fill="black" stroke="black" points="199,-219.48 204.21,-210.25 194.38,-214.22 199,-219.48"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L63">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="163.43" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -277,7 +277,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>external_target/3</title>
 <polygon fill="cornsilk" stroke="black" points="157.51,-92 18.49,-92 18.49,-56 157.51,-56 157.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L83">
+<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="31.89" y="-75.71" font-family="monospace" font-size="11.00">external_target/3</text>
 </a>
 </g>
@@ -289,12 +289,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- dependency/3&#45;&gt;external_target/3 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_dependency_44_3_41__93_&#45;_91__47__40_external_95_target_44_3_41__93_">
 <title>dependency/3&#45;&gt;external_target/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
 <path fill="none" stroke="black" d="M93.09,-172.53C92.14,-154.28 90.63,-125.33 89.5,-103.7"/>
 <polygon fill="black" stroke="black" points="93,-103.57 88.98,-93.77 86,-103.93 93,-103.57"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="91.18" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -313,12 +313,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- dependency/3&#45;&gt;^^ancestor/4 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_dependency_44_3_41__93_&#45;_91__94__94__40__47__40_ancestor_44_4_41__41__93_">
 <title>dependency/3&#45;&gt;^^ancestor/4</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="calls">
 <path fill="none" stroke="black" d="M114.5,-172.53C137.33,-153.09 174.4,-121.51 200.15,-99.57"/>
 <polygon fill="black" stroke="black" points="202.25,-102.38 207.59,-93.24 197.71,-97.06 202.25,-102.38"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L74">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="165.55" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -337,12 +337,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- dependency/3&#45;&gt;^^entity_calls/3 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_dependency_44_3_41__93_&#45;_91__94__94__40__47__40_entity_95_calls_44_3_41__41__93_">
 <title>dependency/3&#45;&gt;^^entity_calls/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
 <path fill="none" stroke="black" d="M135.31,-172.53C183.28,-152.25 262.45,-118.78 314.41,-96.81"/>
 <polygon fill="black" stroke="black" points="315.51,-100.15 323.35,-93.03 312.78,-93.7 315.51,-100.15"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="238.16" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -361,12 +361,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- dependency/3&#45;&gt;^^entity_updates/3 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_dependency_44_3_41__93_&#45;_91__94__94__40__47__40_entity_95_updates_44_3_41__41__93_">
 <title>dependency/3&#45;&gt;^^entity_updates/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="calls">
 <path fill="none" stroke="black" d="M147.43,-175.33C150.33,-174.54 153.2,-173.76 156,-173 256.06,-145.92 371.6,-115.15 445.89,-95.43"/>
 <polygon fill="black" stroke="black" points="446.77,-98.82 455.54,-92.87 444.97,-92.05 446.77,-98.82"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L76">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="317.03" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -376,7 +376,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>dependent/3</title>
 <polygon fill="cornsilk" stroke="black" points="401.71,-209 302.29,-209 302.29,-173 401.71,-173 401.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="310.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L103">
+<g id="a_node6_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L103">
 <text xml:space="preserve" text-anchor="start" x="315.69" y="-192.71" font-family="monospace" font-size="11.00">dependent/3</text>
 </a>
 </g>
@@ -388,12 +388,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- afferent_coupling/3&#45;&gt;dependent/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_afferent_95_coupling_44_3_41__93_&#45;_91__47__40_dependent_44_3_41__93_">
 <title>afferent_coupling/3&#45;&gt;dependent/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="calls">
 <path fill="none" stroke="black" d="M277.37,-289.53C291.86,-270.6 315.15,-240.16 331.86,-218.32"/>
 <polygon fill="black" stroke="black" points="334.58,-220.52 337.88,-210.46 329.02,-216.27 334.58,-220.52"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="310.64" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -401,12 +401,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- afferent_coupling/3&#45;&gt;list::length/2 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_afferent_95_coupling_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>afferent_coupling/3&#45;&gt;list::length/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="calls">
 <path fill="none" stroke="black" d="M258.08,-289.53C251.83,-271.11 241.88,-241.79 234.53,-220.1"/>
 <polygon fill="black" stroke="black" points="237.86,-219.03 231.34,-210.69 231.23,-221.28 237.86,-219.03"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L90">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="245.67" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -414,12 +414,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- abstractness/3&#45;&gt;list::length/2 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_abstractness_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>abstractness/3&#45;&gt;list::length/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
 <path fill="none" stroke="black" d="M399.67,-289.75C384.88,-276.42 363.13,-258.1 342,-245 322.96,-233.2 300.85,-222.5 281.01,-213.85"/>
 <polygon fill="black" stroke="black" points="282.53,-210.7 271.95,-209.99 279.78,-217.13 282.53,-210.7"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="355.35" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -441,12 +441,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- abstractness/3&#45;&gt;list::memberchk/2 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_abstractness_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>abstractness/3&#45;&gt;list::memberchk/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
 <path fill="none" stroke="black" d="M428.78,-289.53C440.37,-270.77 458.93,-240.7 472.39,-218.91"/>
 <polygon fill="black" stroke="black" points="475.28,-220.89 477.55,-210.54 469.32,-217.21 475.28,-220.89"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="455.63" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -468,12 +468,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <!-- abstractness/3&#45;&gt;list::member/2 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_abstractness_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>abstractness/3&#45;&gt;list::member/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="calls">
 <path fill="none" stroke="black" d="M451.11,-289.53C488.99,-269.55 551.15,-236.76 592.81,-214.78"/>
 <polygon fill="black" stroke="black" points="594.39,-217.91 601.6,-210.15 591.12,-211.72 594.39,-217.91"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L134">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="533.54" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -483,7 +483,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93
 <title>format_entity_score//2</title>
 <polygon fill="cornsilk" stroke="black" points="726.01,-443 553.99,-443 553.99,-407 726.01,-407 726.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="561.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/code_metrics/coupling_metric.lgt#L179">
+<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/code_metrics/coupling_metric.lgt#L179">
 <text xml:space="preserve" text-anchor="start" x="567.39" y="-426.71" font-family="monospace" font-size="11.00">format_entity_score//2</text>
 </a>
 </g>

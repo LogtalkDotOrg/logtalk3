@@ -141,12 +141,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <polygon fill="white" stroke="none" points="-4,4 -4,-869 1818,-869 1818,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk development tools</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object caller_diagram/1</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2027&#45;01&#45;01, 01:00</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2027&#45;01&#45;01, 17:32</text>
 <g id="clust1" class="cluster">
 <title>cluster_caller_diagram_1_object</title>
 <g id="a_clust1"><a xlink:title="caller_diagram(Format)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1794,-46 1794,-46 1800,-46 1806,-52 1806,-58 1806,-58 1806,-845 1806,-845 1806,-851 1800,-857 1794,-857 1794,-857 20,-857 20,-857 14,-857 8,-851 8,-845 8,-845 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-841.46" font-family="monospace" font-size="10.00" fill="dimgray">caller_diagram(Format)</text>
 </a>
 </g>
@@ -159,7 +159,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <g id="a_node1"><a xlink:title="Creates a caller diagram for the given predicate or non&#45;terminal using the specified options. Predicates are specified as ``Entity::Name/Arity``. Non&#45;terminals are specified as ``Entity::Name//Arity``.">
 <polygon fill="springgreen" stroke="black" points="975.71,-704 876.29,-704 876.29,-668 975.71,-668 975.71,-704"/>
 <text xml:space="preserve" text-anchor="start" x="884.29" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L36">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L36">
 <text xml:space="preserve" text-anchor="start" x="889.69" y="-687.71" font-family="monospace" font-size="11.00">predicate/2</text>
 </a>
 </g>
@@ -175,7 +175,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>decompose_qualified_indicator/6</title>
 <polygon fill="cornsilk" stroke="black" points="249.72,-587 18.28,-587 18.28,-551 249.72,-551 249.72,-587"/>
 <text xml:space="preserve" text-anchor="start" x="26.28" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L92">
+<g id="a_node4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="31.68" y="-570.71" font-family="monospace" font-size="11.00">decompose_qualified_indicator/6</text>
 </a>
 </g>
@@ -187,12 +187,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;decompose_qualified_indicator/6 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__47__40_decompose_95_qualified_95_indicator_44_6_41__93_">
 <title>predicate/2&#45;&gt;decompose_qualified_indicator/6</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M876,-681.27C786.57,-674.24 593.47,-657.4 432,-632 359.66,-620.62 278.32,-603.4 218.92,-589.99"/>
 <polygon fill="black" stroke="black" points="219.72,-586.58 209.2,-587.78 218.17,-593.41 219.72,-586.58"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="432" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -202,7 +202,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>predicate_diagram_name/4</title>
 <polygon fill="cornsilk" stroke="black" points="581.61,-515 396.39,-515 396.39,-479 581.61,-479 581.61,-515"/>
 <text xml:space="preserve" text-anchor="start" x="404.39" y="-499.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L106">
+<g id="a_node6_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="409.79" y="-498.71" font-family="monospace" font-size="11.00">predicate_diagram_name/4</text>
 </a>
 </g>
@@ -214,12 +214,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;predicate_diagram_name/4 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__47__40_predicate_95_diagram_95_name_44_4_41__93_">
 <title>predicate/2&#45;&gt;predicate_diagram_name/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M875.95,-684.5C796.86,-681.24 641.67,-664.56 541,-587 526.5,-575.83 530.18,-566.84 521,-551 516.02,-542.4 510.46,-533.11 505.4,-524.74"/>
 <polygon fill="black" stroke="black" points="508.51,-523.11 500.32,-516.39 502.53,-526.75 508.51,-523.11"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="613.38" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -229,7 +229,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>qualified_indicator_description/2</title>
 <polygon fill="cornsilk" stroke="black" points="512.32,-587 267.68,-587 267.68,-551 512.32,-551 512.32,-587"/>
 <text xml:space="preserve" text-anchor="start" x="275.68" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114">
+<g id="a_node7_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114">
 <text xml:space="preserve" text-anchor="start" x="281.08" y="-570.71" font-family="monospace" font-size="11.00">qualified_indicator_description/2</text>
 </a>
 </g>
@@ -241,12 +241,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;qualified_indicator_description/2 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__47__40_qualified_95_indicator_95_description_44_2_41__93_">
 <title>predicate/2&#45;&gt;qualified_indicator_description/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M876.01,-682C775.69,-675.49 553.31,-658.51 482,-632 458.84,-623.39 435.8,-607.85 418.57,-594.48"/>
 <polygon fill="black" stroke="black" points="420.8,-591.79 410.81,-588.28 416.43,-597.26 420.8,-591.79"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="482" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -256,7 +256,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>process_callers/4</title>
 <polygon fill="cornsilk" stroke="black" points="689.51,-587 550.49,-587 550.49,-551 689.51,-551 689.51,-587"/>
 <text xml:space="preserve" text-anchor="start" x="558.49" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129">
+<g id="a_node9_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="563.89" y="-570.71" font-family="monospace" font-size="11.00">process_callers/4</text>
 </a>
 </g>
@@ -268,12 +268,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;process_callers/4 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__47__40_process_95_callers_44_4_41__93_">
 <title>predicate/2&#45;&gt;process_callers/4</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M879.53,-667.53C825.22,-647.13 735.38,-613.36 676.94,-591.4"/>
 <polygon fill="black" stroke="black" points="678.42,-588.22 667.83,-587.97 675.96,-594.77 678.42,-588.22"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="782.18" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -295,12 +295,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;logtalk::print_message/3 -->
 <g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__58__58__40_logtalk_44__47__40_print_95_message_44_3_41__41__93_">
 <title>predicate/2&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M906.86,-667.53C885.65,-648.17 851.26,-616.79 827.24,-594.86"/>
 <polygon fill="black" stroke="black" points="829.77,-592.43 820.02,-588.27 825.05,-597.6 829.77,-592.43"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="866.78" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -319,12 +319,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;::reset/0 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__58__58__40__47__40_reset_44_0_41__41__93_">
 <title>predicate/2&#45;&gt;::reset/0</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M930.25,-667.53C934.72,-649.19 941.81,-620.06 947.09,-598.4"/>
 <polygon fill="black" stroke="black" points="950.48,-599.27 949.44,-588.72 943.67,-597.61 950.48,-599.27"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="940.84" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -343,12 +343,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;^^check_options/1 -->
 <g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__94__94__40__47__40_check_95_options_44_1_41__41__93_">
 <title>predicate/2&#45;&gt;^^check_options/1</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M950.15,-667.53C977.31,-647.89 1021.59,-615.87 1051.94,-593.91"/>
 <polygon fill="black" stroke="black" points="1053.61,-597.03 1059.66,-588.33 1049.5,-591.35 1053.61,-597.03"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1010.27" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -367,12 +367,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;^^format_object/1 -->
 <g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__94__94__40__47__40_format_95_object_44_1_41__41__93_">
 <title>predicate/2&#45;&gt;^^format_object/1</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M973.99,-667.53C1030.19,-647.08 1123.23,-613.22 1183.57,-591.26"/>
 <polygon fill="black" stroke="black" points="1184.45,-594.67 1192.65,-587.96 1182.06,-588.09 1184.45,-594.67"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1093.47" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -391,12 +391,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;^^merge_options/2 -->
 <g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_">
 <title>predicate/2&#45;&gt;^^merge_options/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M976.17,-672.8C1057.79,-652.96 1220.03,-613.51 1318.1,-589.67"/>
 <polygon fill="black" stroke="black" points="1318.78,-593.11 1327.67,-587.34 1317.13,-586.3 1318.78,-593.11"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1176.68" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -415,12 +415,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;^^output_file_path/4 -->
 <g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__94__94__40__47__40_output_95_file_95_path_44_4_41__41__93_">
 <title>predicate/2&#45;&gt;^^output_file_path/4</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M975.87,-674.09C985.83,-671.99 996.24,-669.87 1006,-668 1211.46,-628.56 1266.73,-625.29 1475.37,-587.46"/>
 <polygon fill="black" stroke="black" points="1475.69,-590.96 1484.9,-585.73 1474.43,-584.07 1475.69,-590.96"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1265.58" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -439,12 +439,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/2&#45;&gt;^^output_edges/1 -->
 <g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_2_41__93_&#45;_91__94__94__40__47__40_output_95_edges_44_1_41__41__93_">
 <title>predicate/2&#45;&gt;^^output_edges/1</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M975.8,-673.72C985.77,-671.66 996.2,-669.64 1006,-668 1134.52,-646.44 1167.69,-648.15 1297,-632 1452.13,-612.63 1494.57,-614.39 1652.29,-587.21"/>
 <polygon fill="black" stroke="black" points="1652.6,-590.7 1661.85,-585.54 1651.4,-583.81 1652.6,-590.7"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L66">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1372.6" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -455,7 +455,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <g id="a_node2"><a xlink:title="Creates a caller diagram for the given predicate using default options. Predicates are specified as ``Entity::Name/Arity``. Non&#45;terminals are specified as ``Entity::Name//Arity``.">
 <polygon fill="springgreen" stroke="black" points="478.71,-821 379.29,-821 379.29,-785 478.71,-785 478.71,-821"/>
 <text xml:space="preserve" text-anchor="start" x="387.29" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L43">
+<g id="a_node2_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L43">
 <text xml:space="preserve" text-anchor="start" x="392.69" y="-804.71" font-family="monospace" font-size="11.00">predicate/1</text>
 </a>
 </g>
@@ -469,12 +469,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate/1&#45;&gt;predicate/2 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_44_1_41__93_&#45;_91__47__40_predicate_44_2_41__93_">
 <title>predicate/1&#45;&gt;predicate/2</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L89" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L89" xlink:title="calls">
 <path fill="none" stroke="black" d="M479.16,-787.33C482.14,-786.52 485.11,-785.74 488,-785 621.52,-750.86 779.62,-717.11 864.6,-699.52"/>
 <polygon fill="black" stroke="black" points="865.28,-702.95 874.36,-697.5 863.86,-696.09 865.28,-702.95"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L89">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L89">
 <text xml:space="preserve" text-anchor="start" x="667.84" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -485,7 +485,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <g id="a_node3"><a xlink:title="Queue of predicates whose callers have yet to be processed.">
 <polygon fill="#ff6a6a" stroke="black" points="829.51,-209 690.49,-209 690.49,-173 829.51,-173 829.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="698.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L50">
+<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="703.89" y="-192.71" font-family="monospace" font-size="11.00">pending_caller_/3</text>
 </a>
 </g>
@@ -501,7 +501,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>entity_kind/2</title>
 <polygon fill="cornsilk" stroke="black" points="177.31,-443 64.69,-443 64.69,-407 177.31,-407 177.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="72.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L99">
+<g id="a_node5_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="78.09" y="-426.71" font-family="monospace" font-size="11.00">entity_kind/2</text>
 </a>
 </g>
@@ -513,12 +513,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- decompose_qualified_indicator/6&#45;&gt;entity_kind/2 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decompose_95_qualified_95_indicator_44_6_41__93_&#45;_91__47__40_entity_95_kind_44_2_41__93_">
 <title>decompose_qualified_indicator/6&#45;&gt;entity_kind/2</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L92" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L92" xlink:title="calls">
 <path fill="none" stroke="black" d="M132.41,-550.59C130.21,-526.61 126.23,-483.14 123.6,-454.42"/>
 <polygon fill="black" stroke="black" points="127.1,-454.26 122.7,-444.62 120.13,-454.9 127.1,-454.26"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L92">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="129.05" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -537,12 +537,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- predicate_diagram_name/4&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_predicate_95_diagram_95_name_44_4_41__93_&#45;_91__58__58__40_user_44__47__40_atomic_95_list_95_concat_44_2_41__41__93_">
 <title>predicate_diagram_name/4&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L106" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L106" xlink:title="calls">
 <path fill="none" stroke="black" d="M479.86,-478.74C462.67,-446.26 425.37,-375.8 404.64,-336.64"/>
 <polygon fill="black" stroke="black" points="407.74,-335.03 399.97,-327.83 401.55,-338.3 407.74,-335.03"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L106">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="460.14" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -552,7 +552,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>ground_entity_name/2</title>
 <polygon fill="cornsilk" stroke="black" points="354.41,-443 195.59,-443 195.59,-407 354.41,-407 354.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="203.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L122">
+<g id="a_node8_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="208.99" y="-426.71" font-family="monospace" font-size="11.00">ground_entity_name/2</text>
 </a>
 </g>
@@ -564,12 +564,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- qualified_indicator_description/2&#45;&gt;ground_entity_name/2 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_qualified_95_indicator_95_description_44_2_41__93_&#45;_91__47__40_ground_95_entity_95_name_44_2_41__93_">
 <title>qualified_indicator_description/2&#45;&gt;ground_entity_name/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114" xlink:title="calls">
 <path fill="none" stroke="black" d="M375.9,-550.59C355.87,-525.86 319.06,-480.41 295.87,-451.77"/>
 <polygon fill="black" stroke="black" points="298.82,-449.86 289.81,-444.29 293.38,-454.26 298.82,-449.86"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114">
 <text xml:space="preserve" text-anchor="start" x="346.18" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -577,12 +577,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- qualified_indicator_description/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_qualified_95_indicator_95_description_44_2_41__93_&#45;_91__58__58__40_user_44__47__40_atomic_95_list_95_concat_44_2_41__41__93_">
 <title>qualified_indicator_description/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114" xlink:title="calls">
 <path fill="none" stroke="black" d="M390,-550.6C390,-506.83 390,-391.77 390,-337.77"/>
 <polygon fill="black" stroke="black" points="393.5,-337.83 390,-327.83 386.5,-337.83 393.5,-337.83"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L114">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L114">
 <text xml:space="preserve" text-anchor="start" x="390" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -590,12 +590,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- ground_entity_name/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ground_95_entity_95_name_44_2_41__93_&#45;_91__58__58__40_user_44__47__40_atomic_95_list_95_concat_44_2_41__41__93_">
 <title>ground_entity_name/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L122" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L122" xlink:title="calls">
 <path fill="none" stroke="black" d="M292.47,-406.53C311.74,-387.26 342.94,-356.06 364.85,-334.15"/>
 <polygon fill="black" stroke="black" points="367.08,-336.87 371.68,-327.32 362.13,-331.92 367.08,-336.87"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L122">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="335.95" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -603,12 +603,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/4&#45;&gt;pending_caller_/3 -->
 <g id="edge39" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_4_41__93_&#45;_91__47__40_pending_95_caller_95__44_3_41__93_">
 <title>process_callers/4&#45;&gt;pending_caller_/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="updates">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="updates">
 <path fill="none" stroke="black" d="M626.38,-550.87C648.38,-491.78 721.26,-296.03 749.08,-221.33"/>
 <polygon fill="black" stroke="black" points="749.08,-221.32 747.43,-214.31 753.27,-210.08 754.92,-217.1 749.08,-221.32"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="696.45" y="-364.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -618,7 +618,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>process_callers/2</title>
 <polygon fill="cornsilk" stroke="black" points="881.51,-443 742.49,-443 742.49,-407 881.51,-407 881.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="750.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138">
+<g id="a_node10_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="755.89" y="-426.71" font-family="monospace" font-size="11.00">process_callers/2</text>
 </a>
 </g>
@@ -630,12 +630,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/4&#45;&gt;process_callers/2 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_4_41__93_&#45;_91__47__40_process_95_callers_44_2_41__93_">
 <title>process_callers/4&#45;&gt;process_callers/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
 <path fill="none" stroke="black" d="M664.34,-550.57C684.7,-541.5 708.58,-529.31 728,-515 752.54,-496.91 775.97,-471.13 791.81,-451.97"/>
 <polygon fill="black" stroke="black" points="794.43,-454.31 798,-444.33 788.99,-449.9 794.43,-454.31"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="767.73" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -654,12 +654,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/4&#45;&gt;^^ground_entity_identifier/3 -->
 <g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_4_41__93_&#45;_91__94__94__40__47__40_ground_95_entity_95_identifier_44_3_41__41__93_">
 <title>process_callers/4&#45;&gt;^^ground_entity_identifier/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
 <path fill="none" stroke="black" d="M612.98,-550.85C591.07,-494.75 528.31,-312.36 577,-173 586.89,-144.7 608.75,-118.45 626.82,-100.26"/>
 <polygon fill="black" stroke="black" points="629,-103.03 633.72,-93.54 624.11,-98.01 629,-103.03"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="560.14" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -678,12 +678,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/4&#45;&gt;^^output_node/6 -->
 <g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_4_41__93_&#45;_91__94__94__40__47__40_output_95_node_44_6_41__41__93_">
 <title>process_callers/4&#45;&gt;^^output_node/6</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="calls">
 <path fill="none" stroke="black" d="M681.52,-550.53C716.14,-540.51 760.12,-527.47 799,-515 1132.52,-408.02 1528.04,-266.26 1674.6,-213.22"/>
 <polygon fill="black" stroke="black" points="1675.5,-216.62 1683.71,-209.93 1673.12,-210.04 1675.5,-216.62"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L129">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="1252.44" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -691,12 +691,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/2&#45;&gt;pending_caller_/3 -->
 <g id="edge40" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_2_41__93_&#45;_91__47__40_pending_95_caller_95__44_3_41__93_">
 <title>process_callers/2&#45;&gt;pending_caller_/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138" xlink:title="updates">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138" xlink:title="updates">
 <path fill="none" stroke="black" d="M808.09,-406.56C799.26,-367.17 777.69,-270.91 766.69,-221.83"/>
 <polygon fill="black" stroke="black" points="766.7,-221.91 761.49,-216.93 764.08,-210.2 769.3,-215.18 766.7,-221.91"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="789.46" y="-305.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -706,7 +706,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>find_callers/5</title>
 <polygon fill="cornsilk" stroke="black" points="1277.61,-326 1158.39,-326 1158.39,-290 1277.61,-290 1277.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1166.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_node11_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1171.79" y="-309.71" font-family="monospace" font-size="11.00">find_callers/5</text>
 </a>
 </g>
@@ -718,12 +718,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- process_callers/2&#45;&gt;find_callers/5 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_process_95_callers_44_2_41__93_&#45;_91__47__40_find_95_callers_44_5_41__93_">
 <title>process_callers/2&#45;&gt;find_callers/5</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M873.66,-406.53C947.14,-385.72 1069.65,-351.02 1147,-329.11"/>
 <polygon fill="black" stroke="black" points="1147.95,-332.48 1156.62,-326.39 1146.05,-325.74 1147.95,-332.48"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L138">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="1027.17" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -731,12 +731,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;pending_caller_/3 -->
 <g id="edge41" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__47__40_pending_95_caller_95__44_3_41__93_">
 <title>find_callers/5&#45;&gt;pending_caller_/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="updates">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="updates">
 <path fill="none" stroke="black" d="M1158.12,-291.97C1077.3,-271.67 932.98,-235.43 842.09,-212.61"/>
 <polygon fill="black" stroke="black" points="842.14,-212.63 835.35,-215.04 830.5,-209.7 837.3,-207.28 842.14,-212.63"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1002.73" y="-247.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -746,7 +746,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>caller/4</title>
 <polygon fill="cornsilk" stroke="black" points="1651.81,-209 1572.19,-209 1572.19,-173 1651.81,-173 1651.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1580.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160">
+<g id="a_node12_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1585.6" y="-192.71" font-family="monospace" font-size="11.00">caller/4</text>
 </a>
 </g>
@@ -758,12 +758,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;caller/4 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__47__40_caller_44_4_41__93_">
 <title>find_callers/5&#45;&gt;caller/4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1277.85,-291.16C1344.61,-273.23 1456.01,-242.55 1561.14,-209.51"/>
 <polygon fill="black" stroke="black" points="1562.02,-212.9 1570.5,-206.55 1559.92,-206.22 1562.02,-212.9"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1440.25" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -773,7 +773,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>excluded_caller/3</title>
 <polygon fill="cornsilk" stroke="black" points="1117.51,-209 978.49,-209 978.49,-173 1117.51,-173 1117.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="986.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169">
+<g id="a_node13_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="991.89" y="-192.71" font-family="monospace" font-size="11.00">excluded_caller/3</text>
 </a>
 </g>
@@ -785,12 +785,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;excluded_caller/3 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__47__40_excluded_95_caller_44_3_41__93_">
 <title>find_callers/5&#45;&gt;excluded_caller/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1192.18,-289.53C1163.01,-269.8 1115.39,-237.59 1082.92,-215.62"/>
 <polygon fill="black" stroke="black" points="1085.28,-212.99 1075.04,-210.29 1081.36,-218.79 1085.28,-212.99"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1138.1" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -800,7 +800,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>caller_node/6</title>
 <polygon fill="cornsilk" stroke="black" points="960.31,-209 847.69,-209 847.69,-173 960.31,-173 960.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="855.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174">
+<g id="a_node14_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174">
 <text xml:space="preserve" text-anchor="start" x="861.09" y="-192.71" font-family="monospace" font-size="11.00">caller_node/6</text>
 </a>
 </g>
@@ -812,12 +812,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;caller_node/6 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__47__40_caller_95_node_44_6_41__93_">
 <title>find_callers/5&#45;&gt;caller_node/6</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1170.31,-289.53C1114.59,-269.13 1022.4,-235.36 962.43,-213.4"/>
 <polygon fill="black" stroke="black" points="963.64,-210.11 953.04,-209.96 961.23,-216.69 963.64,-210.11"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1070.41" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -825,12 +825,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;^^output_node/6 -->
 <g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__94__94__40__47__40_output_95_node_44_6_41__41__93_">
 <title>find_callers/5&#45;&gt;^^output_node/6</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1277.9,-294.91C1329.23,-284.44 1405.08,-268.7 1471,-254 1534.57,-239.82 1606.56,-222.71 1658.97,-210.06"/>
 <polygon fill="black" stroke="black" points="1659.47,-213.54 1668.37,-207.79 1657.83,-206.73 1659.47,-213.54"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1506.72" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -849,12 +849,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;^^option/2 -->
 <g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>find_callers/5&#45;&gt;^^option/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1212.53,-289.53C1206.76,-271.11 1197.59,-241.79 1190.8,-220.1"/>
 <polygon fill="black" stroke="black" points="1194.18,-219.2 1187.85,-210.7 1187.5,-221.29 1194.18,-219.2"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1201.08" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -873,12 +873,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;^^edge/5 -->
 <g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__94__94__40__47__40_edge_44_5_41__41__93_">
 <title>find_callers/5&#45;&gt;^^edge/5</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1228.33,-289.53C1239.43,-270.77 1257.2,-240.7 1270.09,-218.91"/>
 <polygon fill="black" stroke="black" points="1272.95,-220.95 1275.03,-210.56 1266.92,-217.38 1272.95,-220.95"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1254.04" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -897,12 +897,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;^^save_edge/5 -->
 <g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_">
 <title>find_callers/5&#45;&gt;^^save_edge/5</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1245.64,-289.53C1277,-269.72 1328.29,-237.31 1363.06,-215.34"/>
 <polygon fill="black" stroke="black" points="1364.53,-218.55 1371.12,-210.25 1360.79,-212.63 1364.53,-218.55"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1314.46" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -921,12 +921,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- find_callers/5&#45;&gt;^^node/6 -->
 <g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_find_95_callers_44_5_41__93_&#45;_91__94__94__40__47__40_node_44_6_41__41__93_">
 <title>find_callers/5&#45;&gt;^^node/6</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M1262.96,-289.53C1316.89,-268.58 1407.08,-233.54 1463.41,-211.66"/>
 <polygon fill="black" stroke="black" points="1464.39,-215.03 1472.45,-208.14 1461.86,-208.5 1464.39,-215.03"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L145">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1374.88" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -936,7 +936,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>entity_property/3</title>
 <polygon fill="cornsilk" stroke="black" points="1117.51,-92 978.49,-92 978.49,-56 1117.51,-56 1117.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="986.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L195">
+<g id="a_node15_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L195">
 <text xml:space="preserve" text-anchor="start" x="991.89" y="-75.71" font-family="monospace" font-size="11.00">entity_property/3</text>
 </a>
 </g>
@@ -948,12 +948,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- caller/4&#45;&gt;entity_property/3 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_caller_44_4_41__93_&#45;_91__47__40_entity_95_property_44_3_41__93_">
 <title>caller/4&#45;&gt;entity_property/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M1571.77,-175.51C1568.82,-174.61 1565.87,-173.76 1563,-173 1376.01,-123.49 1322.24,-130.45 1128.88,-92.34"/>
 <polygon fill="black" stroke="black" points="1129.74,-88.94 1119.25,-90.42 1128.37,-95.8 1129.74,-88.94"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1397.97" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -975,12 +975,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- caller/4&#45;&gt;list::memberchk/2 -->
 <g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_caller_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>caller/4&#45;&gt;list::memberchk/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M1612,-172.53C1612,-154.28 1612,-125.33 1612,-103.7"/>
 <polygon fill="black" stroke="black" points="1615.5,-103.77 1612,-93.77 1608.5,-103.77 1615.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L160">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1612" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -988,12 +988,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- excluded_caller/3&#45;&gt;entity_property/3 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_excluded_95_caller_44_3_41__93_&#45;_91__47__40_entity_95_property_44_3_41__93_">
 <title>excluded_caller/3&#45;&gt;entity_property/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M1048,-172.53C1048,-154.28 1048,-125.33 1048,-103.7"/>
 <polygon fill="black" stroke="black" points="1051.5,-103.77 1048,-93.77 1044.5,-103.77 1051.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1048" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1012,12 +1012,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- excluded_caller/3&#45;&gt;^^excluded_directory/2 -->
 <g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_excluded_95_caller_44_3_41__93_&#45;_91__94__94__40__47__40_excluded_95_directory_44_2_41__41__93_">
 <title>excluded_caller/3&#45;&gt;^^excluded_directory/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M1074.43,-172.53C1104.28,-152.8 1153.02,-120.59 1186.25,-98.62"/>
 <polygon fill="black" stroke="black" points="1187.93,-101.71 1194.35,-93.28 1184.07,-95.87 1187.93,-101.71"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L169">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1140.22" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1025,12 +1025,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- caller_node/6&#45;&gt;entity_property/3 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_caller_95_node_44_6_41__93_&#45;_91__47__40_entity_95_property_44_3_41__93_">
 <title>caller_node/6&#45;&gt;entity_property/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
 <path fill="none" stroke="black" d="M925.87,-172.53C950.33,-153 990.11,-121.23 1017.59,-99.29"/>
 <polygon fill="black" stroke="black" points="1019.58,-102.17 1025.21,-93.2 1015.21,-96.7 1019.58,-102.17"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174">
 <text xml:space="preserve" text-anchor="start" x="980.32" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1052,12 +1052,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- caller_node/6&#45;&gt;list::member/2 -->
 <g id="edge37" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_caller_95_node_44_6_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>caller_node/6&#45;&gt;list::member/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
 <path fill="none" stroke="black" d="M903.54,-172.53C903.07,-154.28 902.31,-125.33 901.75,-103.7"/>
 <polygon fill="black" stroke="black" points="905.25,-103.67 901.49,-93.77 898.25,-103.85 905.25,-103.67"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174">
 <text xml:space="preserve" text-anchor="start" x="902.59" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1065,12 +1065,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- caller_node/6&#45;&gt;^^ground_entity_identifier/3 -->
 <g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_caller_95_node_44_6_41__93_&#45;_91__94__94__40__47__40_ground_95_entity_95_identifier_44_3_41__41__93_">
 <title>caller_node/6&#45;&gt;^^ground_entity_identifier/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="calls">
 <path fill="none" stroke="black" d="M866.18,-172.53C822.55,-152.38 750.71,-119.2 703.12,-97.23"/>
 <polygon fill="black" stroke="black" points="704.69,-94.09 694.14,-93.08 701.75,-100.45 704.69,-94.09"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L174">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L174">
 <text xml:space="preserve" text-anchor="start" x="786.97" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1080,7 +1080,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>reset/0</title>
 <polygon fill="cornsilk" stroke="black" points="699.5,-326 626.5,-326 626.5,-290 699.5,-290 699.5,-326"/>
 <text xml:space="preserve" text-anchor="start" x="634.5" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200">
+<g id="a_node16_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="639.9" y="-309.71" font-family="monospace" font-size="11.00">reset/0</text>
 </a>
 </g>
@@ -1092,12 +1092,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- reset/0&#45;&gt;pending_caller_/3 -->
 <g id="edge42" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_reset_44_0_41__93_&#45;_91__47__40_pending_95_caller_95__44_3_41__93_">
 <title>reset/0&#45;&gt;pending_caller_/3</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200" xlink:title="updates">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200" xlink:title="updates">
 <path fill="none" stroke="black" d="M664.53,-289.53C666.43,-276.26 670.68,-258.11 680.19,-245 688.49,-233.56 700.08,-223.87 711.85,-216.04"/>
 <polygon fill="black" stroke="black" points="711.66,-216.16 714.65,-209.6 721.86,-209.84 718.87,-216.4 711.66,-216.16"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="680.19" y="-247.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1116,12 +1116,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- reset/0&#45;&gt;^^reset/0 -->
 <g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_reset_44_0_41__93_&#45;_91__94__94__40__47__40_reset_44_0_41__41__93_">
 <title>reset/0&#45;&gt;^^reset/0</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200" xlink:title="calls">
 <path fill="none" stroke="black" d="M648.75,-289.54C641.66,-279.73 633.79,-266.89 630,-254 626.88,-243.42 626.1,-231.38 626.28,-220.74"/>
 <polygon fill="black" stroke="black" points="629.77,-221.15 626.75,-210.99 622.77,-220.81 629.77,-221.15"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L200">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="630" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1131,7 +1131,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>output_externals/1</title>
 <polygon fill="cornsilk" stroke="black" points="642.81,-821 497.19,-821 497.19,-785 642.81,-785 642.81,-821"/>
 <text xml:space="preserve" text-anchor="start" x="505.19" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L204">
+<g id="a_node17_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="510.59" y="-804.71" font-family="monospace" font-size="11.00">output_externals/1</text>
 </a>
 </g>
@@ -1145,7 +1145,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>output_missing_externals/1</title>
 <polygon fill="cornsilk" stroke="black" points="859.21,-821 660.79,-821 660.79,-785 859.21,-785 859.21,-821"/>
 <text xml:space="preserve" text-anchor="start" x="668.79" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L206">
+<g id="a_node18_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L206">
 <text xml:space="preserve" text-anchor="start" x="674.19" y="-804.71" font-family="monospace" font-size="11.00">output_missing_externals/1</text>
 </a>
 </g>
@@ -1159,7 +1159,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>output_sub_diagrams/1</title>
 <polygon fill="cornsilk" stroke="black" points="1042.71,-821 877.29,-821 877.29,-785 1042.71,-785 1042.71,-821"/>
 <text xml:space="preserve" text-anchor="start" x="885.29" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L208">
+<g id="a_node19_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="890.69" y="-804.71" font-family="monospace" font-size="11.00">output_sub_diagrams/1</text>
 </a>
 </g>
@@ -1173,7 +1173,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1193.21,-821 1060.79,-821 1060.79,-785 1193.21,-785 1193.21,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1068.79" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L211">
+<g id="a_node20_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L211">
 <text xml:space="preserve" text-anchor="start" x="1074.19" y="-804.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>
@@ -1199,12 +1199,12 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <!-- default_option/1&#45;&gt;logtalk::expand_library_path/2 -->
 <g id="edge38" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_default_95_option_44_1_41__93_&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
 <title>default_option/1&#45;&gt;logtalk::expand_library_path/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L241" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L241" xlink:title="calls">
 <path fill="none" stroke="black" d="M1127,-784.53C1127,-766.28 1127,-737.33 1127,-715.7"/>
 <polygon fill="black" stroke="black" points="1130.5,-715.77 1127,-705.77 1123.5,-715.77 1130.5,-715.77"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L241">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1127" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1214,7 +1214,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>diagram_description/1</title>
 <polygon fill="cornsilk" stroke="black" points="1376.71,-821 1211.29,-821 1211.29,-785 1376.71,-785 1376.71,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1219.29" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L253">
+<g id="a_node21_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="1224.69" y="-804.71" font-family="monospace" font-size="11.00">diagram_description/1</text>
 </a>
 </g>
@@ -1228,7 +1228,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>diagram_name_suffix/1</title>
 <polygon fill="cornsilk" stroke="black" points="1559.71,-821 1394.29,-821 1394.29,-785 1559.71,-785 1559.71,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1402.29" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L255">
+<g id="a_node22_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L255">
 <text xml:space="preserve" text-anchor="start" x="1407.69" y="-804.71" font-family="monospace" font-size="11.00">diagram_name_suffix/1</text>
 </a>
 </g>
@@ -1242,7 +1242,7 @@ svg:has(.logtalk-svg-node-_91__47__40_pending_95_caller_95__44_3_41__93_:hover) 
 <title>message_diagram_description/1</title>
 <polygon fill="cornsilk" stroke="black" points="1796.12,-821 1577.88,-821 1577.88,-785 1796.12,-785 1796.12,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1585.88" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L257" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bf1201fbbd88f874bdf37a2c3b71730a190fafa6/tools/diagrams/caller_diagram.lgt#L257">
+<g id="a_node23_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L257" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/7ae7a8dae994552091e0de15e888a021894ad7a1/tools/diagrams/caller_diagram.lgt#L257">
 <text xml:space="preserve" text-anchor="start" x="1591.28" y="-804.71" font-family="monospace" font-size="11.00">message_diagram_description/1</text>
 </a>
 </g>
