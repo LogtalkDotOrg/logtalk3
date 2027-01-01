@@ -23,15 +23,15 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-30,
+		date is 2027-01-01,
 		comment is 'Unit tests for the "ports_profiler" tool.'
 	]).
 
 	:- uses(ports_profiler, [
 		start/0, stop/0,
-		data/0, data/1, port/5,
+		data/0, data/1, port/5, clause/5, clause_location/6,
 		reset/0, reset/1,
 		diagnostics_tool/5, diagnostic_rule/5, diagnostic_rules/1,
 		diagnostic/2, diagnostic/3, diagnostics/2, diagnostics/3,
@@ -189,13 +189,21 @@
 		assertion(member(preflight_issue(missing_debug_mode, warning, _, context(object, ports_profiler), _, 0-0, [prerequisite(debug)]), Issues)),
 		assertion(member(preflight_issue(no_profiling_data, warning, _, context(tool, ports_profiler), '', 0-0, [prerequisite(profiling_data)]), Issues)).
 
-	test(ports_profiler_reset_0_01, deterministic) :-
-		reset.
-
 	test(ports_profiler_reset_1_01, deterministic) :-
-		reset(foo).
+		reset(foo),
+		assertion(\+ clause(foo, _, _, _, _)),
+		assertion(\+ clause_location(foo, _, _, _, _, _)),
+		assertion(clause(bar, bar, 2, 1, 1)),
+		assertion(clause_location(bar, bar, 2, 1, _, _)).
 
 	test(ports_profiler_reset_1_02, deterministic) :-
-		reset(non_existent).
+		reset(non_existent),
+		assertion(clause(bar, bar, 2, 1, 1)),
+		assertion(clause_location(bar, bar, 2, 1, _, _)).
+
+	test(ports_profiler_reset_0_01, deterministic) :-
+		reset,
+		assertion(\+ clause(_, _, _, _, _)),
+		assertion(\+ clause_location(_, _, _, _, _, _)).
 
 :- end_object.

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,9 +26,9 @@
 	:- set_logtalk_flag(debug, off).
 
 	:- info([
-		version is 3:1:0,
+		version is 3:1:1,
 		author is 'Paulo Moura',
-		date is 2026-10-30,
+		date is 2027-01-01,
 		comment is 'Predicate execution box model port profiler.'
 	]).
 
@@ -564,8 +564,8 @@
 		entity_spec_to_template(Entity, EntityTemplate),
 		retractall(entity_defines_(EntityTemplate, _)),
 		retractall(port_(_, EntityTemplate, _, _, _)),
-		retractall(clause_location_(_, _, _, _, _, _)),
-		retractall(clause_(_, _, _, _, _)).
+		retractall(clause_location_(EntityTemplate, _, _, _, _, _)),
+		retractall(clause_(EntityTemplate, _, _, _, _)).
 
 	port(Port, Entity, Functor, Arity, Count) :-
 		port_(Port, Entity, Functor, Arity, Count).

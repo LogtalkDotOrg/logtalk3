@@ -1164,6 +1164,9 @@ of parametric objects and categories.
 in library and directory campaigns. The `include_entities/1` and
 `exclude_entities/1` options now accept parametric objects and categories.
 
+* FIXED: The `ports_profiler` tool `reset/1` predicate also deleted clause
+counts and source locations for unrelated entities.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 
