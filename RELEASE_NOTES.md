@@ -1068,6 +1068,12 @@ Ciao Prolog.
 Tools
 -----
 
+* ADDED: The `logtalk_tester.sh` and `logtalk_tester.ps1` scripts now highlight
+test set names, section headings, batch runtime, and result counts in bold on
+supported terminals. The new `-y` option accepts `auto` (default), `always`,
+or `never`. Automatic highlighting respects the `NO_COLOR` environment variable
+and leaves redirected output in plain text.
+
 * ADDED: Support to the `diagrams` tool for highlighting a node, its incoming
 and outgoing edges, and its immediate neighbors when hovering over the node or
 its label. Available in Graphviz DOT and D2 SVGs converted with `lgt2svg`,

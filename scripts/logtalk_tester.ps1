@@ -24,6 +24,8 @@
 
 #Requires -Version 7.3
 
+using namespace System.Management.Automation.Language
+
 [CmdletBinding()]
 param(
 	[Parameter()]
@@ -51,13 +53,14 @@ param(
 	[Switch]$z,
 	[String[]]$a,
 	[Switch]$v,
-	[Switch]$h
+	[Switch]$h,
+	[String]$y = "auto"
 )
 
 Function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path "$myFullName" -leaf -Resolve
-	Write-Output "$myName 40.0"
+	Write-Output "$myName 41.0"
 }
 
 Function Format-Decimal {
@@ -66,6 +69,50 @@ Function Format-Decimal {
         [int]$DecimalPlaces
     )
     return [Math]::Round($Number, $DecimalPlaces)
+}
+
+Function Format-Count($Count, $Label) {
+	if ($Count -eq 0) {
+		return "$Count $Label"
+	}
+	return "$bold$Count $Label$reset"
+}
+
+Function Format-TestSummary($Total, $Skipped, $Passed, $Failed, $Flaky) {
+	return "$(Format-Count $Total 'tests:') $(Format-Count $Skipped skipped), " +
+		"$Passed passed, $(Format-Count $Failed failed) ($(Format-Count $Flaky flaky))"
+}
+
+Function Test-DirectOutput {
+	# Check the tester and its callers for PowerShell pipelines and captures.
+	$calls = (Get-PSCallStack).InvocationInfo
+	for ($i = 1; $i -lt $calls.Count - 1; $i++) {
+		$call = $calls[$i]
+		if (-not $call.Statement) { break }
+		if ($call.PipelinePosition -lt $call.PipelineLength) { return $false }
+
+		$command = $calls[$i + 1].MyCommand.ScriptBlock.Ast?.Find({
+			param($node)
+			$node -is [CommandAst] -and $node.Extent.StartLineNumber -eq $call.ScriptLineNumber -and
+				$node.Extent.StartColumnNumber -eq $call.OffsetInLine
+		}, $true)
+		if (-not $command -or $command.Redirections.Where({ $_.FromStream -in 'Output', 'All' })) { return $false }
+
+		# An assignment or expression can enclose a multiline invocation.
+		for ($node = $command.Parent; $node -and $node -isnot [ScriptBlockAst]; $node = $node.Parent) {
+			if ($node -is [AssignmentStatementAst] -or $node -is [CommandExpressionAst]) { return $false }
+		}
+	}
+	return $true
+}
+
+Function Write-ReportLine([string]$Text) {
+	# A host without ANSI support strips escapes even from forced bold output.
+	if ($raw_console) {
+		[Console]::WriteLine($Text)
+	} else {
+		Write-Output $Text
+	}
 }
 
 Function Invoke-CompletionNotification {
@@ -159,9 +206,9 @@ param(
 	if ($o -eq "verbose") {
 		if (Test-Path -Path "$unit/VERSION.packs") {
 			$version_packs = Get-Content -Path "$unit/VERSION.packs"
-			Write-Output "% $unit_short (pack version $version_packs)"
+			Write-ReportLine "% $bold$unit_short$reset (pack version $version_packs)"
 		} else {
-			Write-Output "% $unit_short"
+			Write-ReportLine "% $bold$unit_short$reset"
 		}
 	}
 	$source = ".\\$n.ps1"
@@ -213,53 +260,38 @@ Function Invoke-TestSetMode([string]$name, [string]$mode) {
 	$tests_exit = Invoke-Tests $name "$initialization_goal,$report_goal,$format_goal,$coverage_goal,$flag_goal,$seed_goal,$tester_goal"
 
 	if ($tests_exit -eq 0 -and $o -eq "verbose" -and (Select-String -Path "$results/$name.results" -Pattern "tests skipped" -SimpleMatch -Quiet)) {
-		Write-Output "${mode_prefix}skipped"
+		Write-ReportLine "$mode_prefix${bold}skipped$reset"
 	} elseif ($tests_exit -eq 0 -and $o -eq "verbose" -and (Select-String -Path "$results/$name.results" -Pattern "(not applicable)" -SimpleMatch -Quiet)) {
-		Write-Output "${mode_prefix}not applicable"
+		Write-ReportLine "$mode_prefix${bold}not applicable$reset"
 	} elseif ($tests_exit -eq 0 -and (Test-Path "$results/$name.totals") -and $o -eq "verbose") {
 		Get-Content -Path "$results/$name.totals" | Select-String -AllMatches -Pattern '^object' -CaseSensitive -Raw |
 		ForEach-Object {$_.Matches} {
 			$line = $_.split("`t")
-			Write-Host -NoNewline $mode_prefix
-			Write-Host -NoNewline $line[2]
-			Write-Host -NoNewline ' tests: '
-			Write-Host -NoNewline $line[3]
-			Write-Host -NoNewline ' skipped, '
-			Write-Host -NoNewline $line[4]
-			Write-Host -NoNewline ' passed, '
-			Write-Host -NoNewline $line[5]
-			Write-Host -NoNewline ' failed ('
-			Write-Host -NoNewline $line[6]
-			Write-Output ' flaky)'
-			Write-Host -NoNewline '%         completed tests from object '
-			Write-Host -NoNewline $line[1]
+			Write-ReportLine "$mode_prefix$(Format-TestSummary $line[2] $line[3] $line[4] $line[5] $line[6])"
 			$duration = Format-Decimal -Number $line[7] -DecimalPlaces 3
-			Write-Host -NoNewline ' in '
-			Write-Host -NoNewline $duration
-			Write-Output ' seconds'
+			Write-Output "%         completed tests from object $($line[1]) in $duration seconds"
 		}
 		$coverage_raw = (Get-Content -Path $results/$name.totals | Select-String -Pattern '^coverage' -CaseSensitive -Raw).split("`t")[1]
 		if ($coverage_raw -eq "n/a") {
 			Write-Output '%         clause coverage n/a'
 		} else {
 			$coverage_num = [double]($coverage_raw.TrimEnd('%'))
-			Write-Host -NoNewline '%         clause coverage '
-			Write-Output "$(Format-Decimal -Number $coverage_num -DecimalPlaces 3)%"
+			Write-Output "%         clause coverage $(Format-Decimal -Number $coverage_num -DecimalPlaces 3)%"
 		}
 	} elseif ($tests_exit -eq 5) {
 		if ($o -eq "verbose") {
-			Write-Output "${mode_prefix}broken"
+			Write-ReportLine "$mode_prefix${bold}broken$reset"
 		}
 		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Broken"
 	} elseif ($tests_exit -eq 137 -or $tests_exit -eq 124) {
 		if ($o -eq "verbose") {
-			Write-Output "${mode_prefix}timeout"
+			Write-ReportLine "$mode_prefix${bold}timeout$reset"
 		}
 		Add-Content -Path $results/$name.errors -Value "LOGTALK_TIMEOUT"
 		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Timeout"
 	} elseif ($tests_exit -ne 0) {
 		if ($o -eq "verbose") {
-			Write-Output "${mode_prefix}crash"
+			Write-ReportLine "$mode_prefix${bold}crash$reset"
 		}
 		Add-Content -Path $results/$name.errors -Value "LOGTALK_CRASH"
 		Write-xUnit-Report $report_directory (Split-Path -Path $unit -Leaf -Resolve) "Crash"
@@ -460,7 +492,7 @@ Function Write-Usage-Help() {
 	Write-Output "The `"tester.sh`" file is sourced with all the parameters passed to the script."
 	Write-Output ""
 	Write-Output "Usage:"
-	Write-Output "  $myName -p prolog [-o output] [-m mode] [-f format] [-d results] [-t timeout] [-j jobs] [-n driver] [-s prefix] [-b tracker] [-u url] [-c report] [-l level] [-e exclude] [-i options] [-g goal] [-r seed] [-k file] [-w] [-z] [-a arguments]"
+	Write-Output "  $myName -p prolog [-o output] [-y highlighting] [-m mode] [-f format] [-d results] [-t timeout] [-j jobs] [-n driver] [-s prefix] [-b tracker] [-u url] [-c report] [-l level] [-e exclude] [-i options] [-g goal] [-r seed] [-k file] [-w] [-z] [-a arguments]"
 	Write-Output "  $myName -v"
 	Write-Output "  $myName -h"
 	Write-Output ""
@@ -470,6 +502,8 @@ Function Write-Usage-Help() {
 	Write-Output ""
 	Write-Output "Optional arguments:"
 	Write-Output "  -o output (valid values are verbose, minimal, and quiet; default is $o)"
+	Write-Output "  -y highlighting (valid values are auto, always, and never; default is auto)"
+	Write-Output "     auto uses bold on supported terminals unless NO_COLOR is non-empty or TERM is dumb"
 	Write-Output "  -m compilation mode (default is $m)"
 	Write-Output "     (valid values are optimal, normal, debug, and all)"
 	Write-Output "  -f format for writing the test results (default is $f)"
@@ -610,6 +644,12 @@ Function Confirm-Parameters() {
 
 	if ($o -ne "verbose" -and $o -ne "minimal" -and $o -ne "quiet") {
 		Write-Error "Error! Unknown output verbosity: $o"
+		Write-Usage-Help
+		Exit 1
+	}
+
+	if ($y -notin "auto", "always", "never") {
+		Write-Error "Error! Unknown highlighting mode: $y"
 		Write-Usage-Help
 		Exit 1
 	}
@@ -780,7 +820,9 @@ $PSNativeCommandArgumentPassing = 'Standard'
 
 Push-Location
 
-$allargs = $PSBoundParameters
+# Keep the highlighting option local to the tester.
+$allargs = @{} + $PSBoundParameters
+$allargs.Remove('y')
 
 # default argument values
 
@@ -823,6 +865,20 @@ $results = (Join-Path $pwd "logtalk_tester_logs") -replace '\\', '/'
 $prefix = "$env:USERPROFILE/" -replace '\\', '/'
 
 Confirm-Parameters
+
+# Resolve auto before redirecting the parallel workers' output.
+$auto_bold = $y -eq "auto" -and -not $env:NO_COLOR -and $env:TERM -ne "dumb" -and
+	$Host.UI.SupportsVirtualTerminal -and -not [Console]::IsOutputRedirected
+$raw_console = $false
+$reset = $bold = ''
+if ($o -ne "quiet" -and ($y -eq "always" -or $auto_bold)) {
+	$direct = -not $MyInvocation.Statement -or (Test-DirectOutput)
+	if ($direct -or $y -eq "always") {
+		$reset = "`e[0m"
+		$bold = "`e[1m"
+	}
+	$raw_console = $direct -and (-not $Host.UI.SupportsVirtualTerminal -or $PSStyle.OutputRendering -eq 'PlainText')
+}
 
 $max_jobs = [int]$j
 
@@ -982,6 +1038,7 @@ if ($max_jobs -eq 1) {
 	}
 } else {
 	$worker_arguments = @('-NoProfile', '-File', $PSCommandPath, '-p', $p, '-o', $o, '-m', $m, '-f', $f, '-d', $results, '-t', $t, '-j', '1', '-n', $n, '-c', $c)
+	if ($bold) { $worker_arguments += @('-y', 'always') }
 	if ($s -ne "") { $worker_arguments += @('-s', $s) }
 	if ($b -ne "") { $worker_arguments += @('-b', $b) }
 	if ($u -ne "") { $worker_arguments += @('-u', $u) }
@@ -1028,7 +1085,7 @@ if ($max_jobs -eq 1) {
 				if ($o -eq 'verbose') {
 					$console_file = "$results/$($worker.Name).console"
 					if (Test-Path $console_file) {
-						Get-Content -Path $console_file
+						Get-Content -Path $console_file | ForEach-Object { Write-ReportLine $_ }
 					}
 					if (Test-Path $error_file) {
 						Get-Content -Path $error_file
@@ -1254,7 +1311,7 @@ $quiet_report = {
 		(Get-ChildItem -Path . -Filter *.results | Get-Content | Select-String -Pattern '^!' -CaseSensitive -Quiet) -or
 		(Get-ChildItem -Path . -Filter *.errors  | Get-Content | Select-String -Pattern '^\*' -CaseSensitive -Quiet) -or
 		(Get-ChildItem -Path . -Filter *.results | Get-Content | Select-String -Pattern '^\*' -CaseSensitive -Quiet)) {
-		Write-Output "% Compilation errors/warnings and failed unit tests"
+		Write-ReportLine "% ${bold}Compilation errors/warnings and failed unit tests$reset"
 		Write-Output "% (compilation errors/warnings might be expected depending on the test)"
 		Write-Output "%"
 		Get-ChildItem -Path . -Filter *.errors  | Get-Content | Select-String -Pattern '^!'  -NoEmphasis | ForEach-Object { $_.Line } | Tee-Object -FilePath errors.all -Append
@@ -1264,7 +1321,7 @@ $quiet_report = {
 	}
 	if ((Get-ChildItem -Path . -Filter *.results | Get-Content | Select-String -Pattern 'tests skipped' -CaseSensitive -SimpleMatch -Quiet) -or
 		(Get-ChildItem -Path . -Filter *.results | Get-Content | Select-String -Pattern '(not applicable)' -CaseSensitive -SimpleMatch -Quiet)) {
-		Write-Output "% Skipped test sets"
+		Write-ReportLine "% ${bold}Skipped test sets$reset"
 		Get-ChildItem -Path . -Filter *.results |
 		Foreach-Object {
 			if (Get-Content -Path $_ | Select-String -Pattern 'tests skipped' -SimpleMatch -Quiet) {
@@ -1277,7 +1334,7 @@ $quiet_report = {
 		Write-Output "%"
 	}
 	if (Get-ChildItem -Path . -Filter *.errors | Get-Content | Select-String -Pattern 'LOGTALK_BROKEN' -CaseSensitive -SimpleMatch -Quiet) {
-		Write-Output "% Broken"
+		Write-ReportLine "% ${bold}Broken$reset"
 		Get-ChildItem -Path . -Filter *.errors |
 		Foreach-Object {
 			if (Select-String -Path $_.FullName -Pattern 'LOGTALK_BROKEN' -CaseSensitive -SimpleMatch -Quiet) {
@@ -1287,7 +1344,7 @@ $quiet_report = {
 		Write-Output "%"
 	}
 	if (Get-ChildItem -Path . -Filter *.errors | Get-Content | Select-String -Pattern 'LOGTALK_TIMEOUT' -SimpleMatch -CaseSensitive -Quiet) {
-		Write-Output "% Timedout"
+		Write-ReportLine "% ${bold}Timedout$reset"
 		Get-ChildItem -Path . -Filter *.errors |
 		Foreach-Object {
 			if (Select-String -Path $_.FullName -Pattern 'LOGTALK_TIMEOUT' -CaseSensitive -SimpleMatch -Quiet) {
@@ -1297,7 +1354,7 @@ $quiet_report = {
 		Write-Output "%"
 	}
 	if (Get-ChildItem -Path . -Filter *.errors | Get-Content | Select-String -Pattern 'LOGTALK_CRASH' -CaseSensitive -SimpleMatch -Quiet) {
-		Write-Output "% Crashed"
+		Write-ReportLine "% ${bold}Crashed$reset"
 		Get-ChildItem -Path . -Filter *.errors |
 		Foreach-Object {
 			if (Select-String -Path $_.FullName -Pattern 'LOGTALK_CRASH' -CaseSensitive -SimpleMatch -Quiet) {
@@ -1307,7 +1364,7 @@ $quiet_report = {
 		Write-Output "%"
 	}
 	if (Get-ChildItem -Path . -Filter *.totals | Get-Content | Select-String -Pattern '^skipped' -CaseSensitive -Quiet) {
-		Write-Output "% Skipped tests"
+		Write-ReportLine "% ${bold}Skipped tests$reset"
 		Get-ChildItem -Path . -Filter *.totals |
 		Foreach-Object {
 			Get-Content -Path $_ |
@@ -1320,7 +1377,7 @@ $quiet_report = {
 		Write-Output "%"
 	}
 	if (Get-ChildItem -Path . -Filter *.totals | Get-Content | Select-String -Pattern '^failed' -CaseSensitive -Quiet) {
-		Write-Output "% Failed tests"
+		Write-ReportLine "% ${bold}Failed tests$reset"
 		Get-ChildItem -Path . -Filter *.totals |
 		Foreach-Object {
 			Get-Content -Path $_ |
@@ -1335,16 +1392,18 @@ $quiet_report = {
 	foreach ($kind in $unexpected_entries.Keys) {
 		if ($unexpected_entries[$kind].Count -gt 0) {
 			if ($kind -eq "failed") {
-				Write-Output "% Unexpected failed tests"
+				Write-ReportLine "% ${bold}Unexpected failed tests$reset"
 			} else {
-				Write-Output "% Unexpected $kind"
+				Write-ReportLine "% ${bold}Unexpected $kind$reset"
 			}
 			Write-Output $unexpected_entries[$kind]
 			Write-Output "%"
 		}
 	}
-	Write-Output "% $testsets test sets: $testsetruns completed, $testsetskipped skipped, $broken broken, $timeouts timedout, $crashed crashed"
-	Write-Output "% $total tests: $skipped skipped, $passed passed, $failed failed ($flaky flaky)"
+	Write-ReportLine ("% $bold$testsets test sets:$reset $testsetruns completed, " +
+		"$(Format-Count $testsetskipped skipped), $(Format-Count $broken broken), " +
+		"$(Format-Count $timeouts timedout), $(Format-Count $crashed crashed)")
+	Write-ReportLine "% $(Format-TestSummary $total $skipped $passed $failed $flaky)"
 
 	$runtime = (Get-Date) - $start_time
 	$runtime_str = "{0}h:{1:D2}m:{2:D2}s" -f [int][Math]::Floor($runtime.TotalHours), $runtime.Minutes, $runtime.Seconds
@@ -1352,7 +1411,7 @@ $quiet_report = {
 	$end_date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 	Write-Output "%"
 	Write-Output "% Batch testing ended @ $end_date"
-	Write-Output "% Batch run took $runtime_str"
+	Write-ReportLine "% Batch run took $bold$runtime_str$reset"
 	if ($testsets -gt 1 -and $fastest_unit -ne "") {
 		$fastest_str = Format-Decimal -Number $min_duration -DecimalPlaces 3
 		$slowest_str = Format-Decimal -Number $max_duration -DecimalPlaces 3

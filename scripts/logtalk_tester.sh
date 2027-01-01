@@ -32,7 +32,7 @@ function cleanup {
 trap cleanup EXIT
 
 print_version() {
-	echo "$(basename "$0") 47.0"
+	echo "$(basename "$0") 48.0"
 	exit 0
 }
 
@@ -72,6 +72,7 @@ allargs="$@"
 driver='tester'
 dot=""
 output='verbose'
+highlight='auto'
 if [ "${operating_system:0:10}" == "MINGW32_NT" ] || [ "${operating_system:0:10}" == "MINGW64_NT" ] ; then
 	# assume that we're running on Windows using the Git for Windows bash shell and get the
 	# current directory path using forward slashes for better Prolog backend compatibility
@@ -128,13 +129,31 @@ format_decimal() {
 	printf "%.${places}f" "$num"
 }
 
+print_count() {
+	local count=$1 label=$2 suffix=$3
+	if [ "$count" -eq 0 ] ; then
+		printf '%s %s%s' "$count" "$label" "$suffix"
+	else
+		printf '%s%s %s%s%s' "$report_bold" "$count" "$label" "$report_reset" "$suffix"
+	fi
+}
+
+print_test_counts() {
+	print_count "$1" 'tests:' ' '
+	print_count "$2" skipped ', '
+	printf '%s passed, ' "$3"
+	print_count "$4" failed ' ('
+	print_count "$5" flaky ')'
+	echo
+}
+
 # With mode=report, emit the counts first, followed by the unexpected sections.
 expected_failures_awk='
 	BEGIN {
-		header["broken"] = "% Unexpected broken"
-		header["timedout"] = "% Unexpected timedout"
-		header["crashed"] = "% Unexpected crashed"
-		header["failed"] = "% Unexpected failed tests"
+		header["broken"] = "Unexpected broken"
+		header["timedout"] = "Unexpected timedout"
+		header["crashed"] = "Unexpected crashed"
+		header["failed"] = "Unexpected failed tests"
 	}
 	{
 		sub(/[ \t\r]+$/, "")
@@ -168,7 +187,7 @@ expected_failures_awk='
 		category = substr($0, 1, tab - 1)
 		if (++unexpected[category] == 1) {
 			if (n > 0) report[++n] = "%"
-			report[++n] = header[category]
+			report[++n] = "% " bold header[category] reset
 		}
 		report[++n] = substr($0, tab + 1)
 	}
@@ -219,11 +238,11 @@ run_testset() {
 	cd "$unit" || exit 1
 	if [ "$output" == 'verbose' ] ; then
 		if [ -f "$unit/VERSION.packs" ] ; then
-			echo -n "% $unit_short (pack version "
+			echo -n "% $report_bold$unit_short$report_reset (pack version "
 			echo -n "$(cat "$unit/VERSION.packs")"
 			echo ")"
 		else
-			echo "% $unit_short"
+			echo "% $report_bold$unit_short$report_reset"
 		fi
 	fi
 	if [ -f "$driver.sh" ] ; then
@@ -276,23 +295,14 @@ run_testset_mode() {
 	tests_exit=$?
 
 	if [ "$tests_exit" -eq 0 ] && [ "$output" == 'verbose' ] && grep -q "tests skipped" "$results/$name.results" ; then
-		echo "${mode_prefix}skipped"
+		echo "$mode_prefix${report_bold}skipped$report_reset"
 	elif [ "$tests_exit" -eq 0 ] && [ "$output" == 'verbose' ] && grep -q "(not applicable)" "$results/$name.results" ; then
-		echo "${mode_prefix}not applicable"
+		echo "$mode_prefix${report_bold}not applicable$report_reset"
 	elif [ "$tests_exit" -eq 0 ] && [ -f "$results/$name.totals" ] && [ "$output" == 'verbose' ] ; then
 		while read -r line ; do
 			IFS=$'\t' read -r row_kind row_object row_total row_skipped row_passed row_failed row_flaky duration row_extra <<< "$line"
 			echo -n "$mode_prefix"
-			echo -n "$row_total"
-			echo -n ' tests: '
-			echo -n "$row_skipped"
-			echo -n ' skipped, '
-			echo -n "$row_passed"
-			echo -n ' passed, '
-			echo -n "$row_failed"
-			echo -n ' failed ('
-			echo -n "$row_flaky"
-			echo ' flaky)'
+			print_test_counts "$row_total" "$row_skipped" "$row_passed" "$row_failed" "$row_flaky"
 			echo -n '%         completed tests from object '
 			echo -n "$row_object"
 			echo " in $(format_decimal "$duration" 3) seconds"
@@ -305,18 +315,18 @@ run_testset_mode() {
 		fi
 	elif [ "$tests_exit" -eq 5 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "${mode_prefix}broken"
+			echo "$mode_prefix${report_bold}broken$report_reset"
 		fi
 		ensure_format_report "$report_directory" "$unit_basename" "Broken"
 	elif [ "$tests_exit" -eq 137 ] || [ "$tests_exit" -eq 124 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "${mode_prefix}timeout"
+			echo "$mode_prefix${report_bold}timeout$report_reset"
 		fi
 		echo "LOGTALK_TIMEOUT" >> "$results/$name.errors"
 		ensure_format_report "$report_directory" "$unit_basename" "Timeout"
 	elif [ "$tests_exit" -ne 0 ] ; then
 		if [ "$output" == 'verbose' ] ; then
-			echo "${mode_prefix}crash"
+			echo "$mode_prefix${report_bold}crash$report_reset"
 		fi
 		echo "LOGTALK_CRASH" >> "$results/$name.errors"
 		ensure_format_report "$report_directory" "$unit_basename" "Crash"
@@ -444,7 +454,7 @@ usage_help() {
 	echo "The timeout option requires availability of the GNU coreutils timeout command."
 	echo
 	echo "Usage:"
-	echo "  $(basename "$0") -p prolog [-o output] [-m mode] [-f format] [-d results] [-t timeout] [-j jobs] [-n driver] [-s prefix] [-b tracker] [-u url] [-c report] [-l level] [-e exclude] [-i options] [-g goal] [-r seed] [-k file] [-w] [-z] [-- arguments]"
+	echo "  $(basename "$0") -p prolog [-o output] [-y highlighting] [-m mode] [-f format] [-d results] [-t timeout] [-j jobs] [-n driver] [-s prefix] [-b tracker] [-u url] [-c report] [-l level] [-e exclude] [-i options] [-g goal] [-r seed] [-k file] [-w] [-z] [-- arguments]"
 	echo "  $(basename "$0") -v"
 	echo "  $(basename "$0") -h"
 	echo
@@ -455,6 +465,8 @@ usage_help() {
 	echo "Optional arguments:"
 	echo "  -v print version of $(basename "$0")"
 	echo "  -o output (valid values are verbose, minimal, and quiet; default is $output)"
+	echo "  -y highlighting (valid values are auto, always, and never; default is auto)"
+	echo "     auto uses bold on terminals unless NO_COLOR is non-empty or TERM is dumb"
 	echo "  -m compilation mode (default is $mode)"
 	echo "     (valid values are optimal, normal, debug, and all)"
 	echo "  -f format for writing the test results (default is $format)"
@@ -484,12 +496,13 @@ usage_help() {
 	echo
 }
 
-while getopts "vzp:o:m:f:d:t:j:n:s:b:u:c:l:e:g:r:i:k:wh" option; do
+while getopts "vzp:o:y:m:f:d:t:j:n:s:b:u:c:l:e:g:r:i:k:wh" option; do
 	case $option in
 		z) audible_completion='true';;
 		v) print_version;;
 		p) p_arg="$OPTARG";;
 		o) o_arg="$OPTARG";;
+		y) highlight="$OPTARG";;
 		m) m_arg="$OPTARG";;
 		f) f_arg="$OPTARG";;
 		d) d_arg="$OPTARG";;
@@ -615,6 +628,19 @@ elif [ "$o_arg" != "" ] ; then
 	echo "Error! Unknown output verbosity: $o_arg" >&2
 	usage_help
 	exit 1
+fi
+
+if [[ "$highlight" != auto && "$highlight" != always && "$highlight" != never ]] ; then
+	echo "Error! Unknown highlighting mode: $highlight" >&2
+	usage_help
+	exit 1
+fi
+
+# Resolve auto before redirecting parallel workers to their console files.
+report_reset='' report_bold=''
+if [[ "$output" != quiet && ( "$highlight" == always || ( "$highlight" == auto && -t 1 && -z "$NO_COLOR" && "$TERM" != dumb ) ) ]] ; then
+	report_reset=$'\033[0m'
+	report_bold=$'\033[1m'
 fi
 
 if [ "$m_arg" == "optimal" ] ; then
@@ -1058,7 +1084,7 @@ if [ "$output" == 'minimal' ] ; then
 fi
 
 if grep -q -s -a -h '^!' -- *.errors || grep -q -s -a -h '^!' -- *.results || grep -q -s -a -h '^\*' -- *.errors || grep -q -s -a -h '^\*' -- *.results ; then
-	echo "% Compilation errors/warnings and failed unit tests"
+	echo "% ${report_bold}Compilation errors/warnings and failed unit tests$report_reset"
 	echo "% (compilation errors/warnings might be expected depending on the test)"
 	echo "%"
 	grep -s -a -h '^!' -- *.errors | $sed 's/.errors//' | tee -a errors.all
@@ -1067,28 +1093,28 @@ if grep -q -s -a -h '^!' -- *.errors || grep -q -s -a -h '^!' -- *.results || gr
 	grep -s -a -h '^\*' -- *.results | $sed 's/.results//' | tee -a errors.all
 fi
 if grep -q -s -a 'tests skipped' -- *.results || grep -q -s -a '(not applicable)' -- *.results ; then
-	echo "% Skipped test sets"
+	echo "% ${report_bold}Skipped test sets$report_reset"
 	grep -s -a 'tests skipped' -- *.results | $sed 's/% tests skipped//' | $sed 's/.results://' | $sed 's|__|/|g' | $sed "s|^$prefix||"
 	grep -s -a '(not applicable)' -- *.results | $sed 's/(not applicable)//' | $sed 's/.results://' | $sed 's|__|/|g' | $sed "s|^$prefix||"
 	echo "%"
 fi
 if grep -q -s -a 'LOGTALK_BROKEN' -- *.errors; then
-	echo "% Broken"
+	echo "% ${report_bold}Broken$report_reset"
 	test_set_issue_entries LOGTALK_BROKEN
 	echo "%"
 fi
 if grep -q -s -a 'LOGTALK_TIMEOUT' -- *.errors; then
-	echo "% Timedout"
+	echo "% ${report_bold}Timedout$report_reset"
 	test_set_issue_entries LOGTALK_TIMEOUT
 	echo "%"
 fi
 if grep -q -s -a 'LOGTALK_CRASH' -- *.errors; then
-	echo "% Crashed"
+	echo "% ${report_bold}Crashed$report_reset"
 	test_set_issue_entries LOGTALK_CRASH
 	echo "%"
 fi
 if grep -s -q '^skipped' -- *.totals; then
-	echo "% Skipped tests"
+	echo "% ${report_bold}Skipped tests$report_reset"
 	for file in *.totals; do
 		if grep -s -q '^skipped' "$file"; then
 			grep '^skipped' "$file" | cut -f 2,3 | $sed "s|^$prefix||" | $sed "s|\t| - |"
@@ -1097,7 +1123,7 @@ if grep -s -q '^skipped' -- *.totals; then
 	echo "%"
 fi
 if grep -s -q '^failed' -- *.totals; then
-	echo "% Failed tests"
+	echo "% ${report_bold}Failed tests$report_reset"
 	for file in *.totals; do
 		if grep -s -q '^failed' "$file"; then
 			grep '^failed' "$file" | cut -f 2,3 | $sed "s|^$prefix||" | $sed "s|\t| - |"
@@ -1120,12 +1146,18 @@ if [ "$expected_failures" != "" ] ; then
 			test_set_issue_entries LOGTALK_TIMEOUT | awk '{ print "timedout\t" $0 }'
 			test_set_issue_entries LOGTALK_CRASH | awk '{ print "crashed\t" $0 }'
 			grep -s -h '^failed' -- *.totals | grep -v ' \[flaky\]$' | cut -f 2,3 | $sed "s|^$prefix||" | $sed "s|\t| - |" | awk '{ print "failed\t" $0 }'
-		} | awk -v mode=report "$expected_failures_awk" kind=expected "$expected_failures" kind=actual -
+		} | awk -v mode=report -v bold="$report_bold" -v reset="$report_reset" "$expected_failures_awk" kind=expected "$expected_failures" kind=actual -
 	)
 fi
 
-echo "% $testsets test sets: $testsetruns completed, $testsetskipped skipped, $broken broken, $timeouts timedout, $crashed crashed"
-echo "% $total tests: $skipped skipped, $passed passed, $failed failed ($flaky flaky)"
+echo -n "% $report_bold$testsets test sets:$report_reset $testsetruns completed, "
+print_count "$testsetskipped" skipped ', '
+print_count "$broken" broken ', '
+print_count "$timeouts" timedout ', '
+print_count "$crashed" crashed ''
+echo
+echo -n "% "
+print_test_counts "$total" "$skipped" "$passed" "$failed" "$flaky"
 
 end_time=$(date +%s)
 runtime=$((end_time - start_time))
@@ -1136,7 +1168,7 @@ seconds=$((runtime % 60))
 end_date=$(eval date \"+%Y-%m-%d %H:%M:%S\")
 echo "%"
 echo "% Batch testing ended @ $end_date"
-echo "% Batch run took $(printf '%dh:%02dm:%02ds' $hours $minutes $seconds)"
+echo "% Batch run took $report_bold$(printf '%dh:%02dm:%02ds' $hours $minutes $seconds)$report_reset"
 if [ "$testsets" -gt 1 ] && [ -n "$fastest_unit" ] ; then
 	echo "%"
 	echo "% Fastest test set: $fastest_unit ($(format_decimal "$min_duration" 3) seconds)"

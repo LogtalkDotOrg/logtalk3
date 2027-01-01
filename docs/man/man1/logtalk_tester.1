@@ -8,6 +8,7 @@ logtalk_tester \- Logtalk script for automating running unit tests
 .br
 .B logtalk_tester -p \fIprolog\fR
 [\fB-o \fIoutput\fR]
+[\fB-y \fIhighlighting\fR]
 [\fB-m \fImode\fR\fR]
 [\fB-f \fIformat\fR]
 [\fB-d \fIresults\fR]
@@ -43,6 +44,19 @@ Backend Prolog compiler. Required. The following identifiers are used: B-Prolog 
 .TP
 .BI \-o
 Output verbosity. Default is \fIverbose\fR. Valid values are \fIverbose\fR, \fIminimal\fR, and \fIquiet\fR (which suppresses all output).
+.TP
+.BI \-y
+Bold highlighting in the console report. Valid values are \fIauto\fR (default),
+\fIalways\fR, and \fInever\fR.
+With \fIauto\fR, the script uses bold when standard output is a terminal,
+\fBTERM\fR is not \fIdumb\fR, and \fBNO_COLOR\fR is unset or empty.
+Use \fIalways\fR to force bold even when redirecting output or when
+\fBNO_COLOR\fR is set. Use \fInever\fR for plain text.
+Highlighting emphasizes test set names, section headings, the batch runtime,
+and result counts. Zero counts and the number of passed tests stay plain.
+Bold highlighting may not be visible with some terminal fonts.
+The option does not change verbosity, log files, test result files, or
+coverage reports.
 .TP
 .BI \-m
 Compilation mode. Default is \fInormal\fR. Valid values are \fIoptimal\fR, \fInormal\fR, \fIdebug\fR, and \fIall\fR. This option only sets the default compilation mode. Code compiled using an explicit mode is not affected.
@@ -133,6 +147,9 @@ The \fIfind\fR command used internally to enumerate test sets returned a non-zer
 
 .SH EXAMPLES
 .TP
+Force bold highlighting in a CI system that supports ANSI escape sequences.
+\fBlogtalk_tester -p swi -o minimal -y always\fR
+.TP
 Run all tests in the current directory and sub-directories using the GNU Prolog backend, with results in TAP format, code coverage reports in XML format, and passing arguments \fIfoo\fR, \fIbar\fR, and \fIbaz\fR to the tests:
 \fBlogtalk_tester -p gnu -tap -c xml -- foo bar baz\fR
 .PP
@@ -215,6 +232,9 @@ The \fIshumwaync\fR backend requires creating a Shumway Prolog executable that i
 \fBshumway_logtalk_pl.sh -c -d ~/collect -s none && mv ~/collect/logtalk ~/bin/shumwaylgtnc\fR
 
 .SH ENVIRONMENT
+.TP
+.B NO_COLOR
+Any non-empty value disables bold highlighting in \fIauto\fR mode.
 .TP
 .B LOGTALKHOME
 Specifies the location of the Logtalk installation.
