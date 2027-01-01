@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2016-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2016-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2016 Barry Evans <barryevans@kyndi.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:7,
+		version is 0:18:8,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
 		remarks is [
 			'Dead code' - 'A predicate or non-terminal that is not called (directly or indirectly) by any scoped predicate or non-terminal. These predicates and non-terminals are not used, cannot be called without breaking encapsulation, and are thus considered dead code.',
@@ -755,27 +755,30 @@
 		;	fail
 		).
 
-	target_entity(file(Source), Kind, Entity, Options) :-
-		locate_file(Source, Path),
+	target_entity(Target, Kind, Entity, Options) :-
+		target_file(Target, Path, Options),
 		file_entity(Path, Kind, Entity, Options).
 
-	target_entity(directory(Directory), Kind, Entity, Options) :-
+	target_file(file(Source), Path, _Options) :-
+		locate_file(Source, Path).
+	target_file(directory(Directory), File, Options) :-
 		normalize_directory_path(Directory, Path),
 		directory_exists(Path),
-		directory_entity(Path, Kind, Entity, Options).
-
-	target_entity(rdirectory(Directory), Kind, Entity, Options) :-
+		directory_file(Path, File, Options).
+	target_file(rdirectory(Directory), File, Options) :-
 		normalize_directory_path(Directory, Path),
 		directory_exists(Path),
-		rdirectory_entity(Path, Kind, Entity, Options).
-
-	target_entity(library(Library), Kind, Entity, Options) :-
+		(	SubDirectory = Path
+		;	sub_directory(Path, SubDirectory, Options)
+		),
+		directory_file(SubDirectory, File, Options).
+	target_file(library(Library), File, Options) :-
 		expand_library_path(Library, Path),
-		directory_entity(Path, Kind, Entity, Options).
-
-	target_entity(rlibrary(Library), Kind, Entity, Options) :-
+		directory_file(Path, File, Options).
+	target_file(rlibrary(Library), File, Options) :-
 		expand_library_path(Library, TopPath),
-		rlibrary_entity(TopPath, Kind, Entity, Options).
+		rlibrary_path(TopPath, LibraryPath, Options),
+		directory_file(LibraryPath, File, Options).
 
 	file(Source, UserOptions) :-
 		^^check_options(UserOptions),
@@ -852,20 +855,6 @@
 		loaded_file_property(Path, basename(Basename)),
 		not_excluded_file(ExcludedFiles, Path, Basename).
 
-	directory_entity(Directory, Kind, Entity, Options) :-
-		directory_file(Directory, Path, Options),
-		file_entity(Path, Kind, Entity, Options).
-
-	rdirectory_entity(Directory, Kind, Entity, Options) :-
-		(	SubDirectory = Directory
-		;	sub_directory(Directory, SubDirectory, Options)
-		),
-		directory_entity(SubDirectory, Kind, Entity, Options).
-
-	rlibrary_entity(TopPath, Kind, Entity, Options) :-
-		rlibrary_path(TopPath, LibraryPath, Options),
-		directory_entity(LibraryPath, Kind, Entity, Options).
-
 	all(UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
@@ -902,40 +891,33 @@
 		).
 
 	preflight_warning(Target, Options, missing_analysis_prerequisite(File, Warning)) :-
-		target_analysis_warning(Target, Options, File, Warning).
+		preflight_file(Target, File, Options),
+		file_analysis_warning(File, Warning, Options).
 
-	target_analysis_warning(file(Source), _Options, File, source_data) :-
-		locate_file(Source, File),
-		\+ file_has_source_data(File).
-	target_analysis_warning(file(Source), _Options, File, optimize) :-
-		locate_file(Source, File),
-		\+ loaded_file_property(File, mode(optimal)).
+	preflight_file(entity(Entity), File, Options) :-
+		target_entity(entity(Entity), _, Entity, Options),
+		entity_property(Entity, file(File)).
+	preflight_file(all, File, Options) :-
+		^^option(exclude_directories(ExcludedDirectories), Options),
+		directory_file(Directory, File, Options),
+		\+ excluded_directory(Directory, ExcludedDirectories).
+	preflight_file(Target, File, Options) :-
+		target_file(Target, File, Options).
 
-	target_analysis_warning(Target, Options, File, source_data) :-
-		target_entity(Target, _Kind, Entity, Options),
-		entity_file(Entity, File),
-		\+ entity_property(Entity, source_data).
-	target_analysis_warning(Target, Options, File, optimize) :-
-		target_entity(Target, _Kind, Entity, Options),
-		entity_file(Entity, File),
-		\+ loaded_file_property(File, mode(optimal)).
-
-	entity_file(Entity, File) :-
-		( 	entity_property(Entity, file(File)) ->
+	file_analysis_warning(File, source_data, _Options) :-
+		source_data_disabled(File).
+	file_analysis_warning(File, optimize, Options) :-
+		\+ loaded_file_property(File, mode(optimal)),
+		(	source_data_disabled(File) ->
 			true
-		;	loaded_file_property(File, object(Entity)) ->
-			true
-		;	loaded_file_property(File, category(Entity))
+		;	once(file_entity(File, _, _, Options))
 		).
 
-	file_has_source_data(File) :-
-		loaded_file_property(File, object(_)),
-		!.
-	file_has_source_data(File) :-
-		loaded_file_property(File, category(_)),
-		!.
-	file_has_source_data(File) :-
-		loaded_file_property(File, protocol(_)).
+	% flags/1 only records explicit settings; a file without mapped
+	% entities may simply be a loader
+	source_data_disabled(File) :-
+		loaded_file_property(File, flags(Flags)),
+		memberchk(source_data(off), Flags).
 
 	% by default, don't request explanations for diagnostics:
 	default_option(explanations(false)).

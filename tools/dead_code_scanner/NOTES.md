@@ -1,8 +1,8 @@
 ________________________________________________________________________
 
 This file is part of Logtalk <https://logtalk.org/>  
+SPDX-FileCopyrightText: 2016-2027 Paulo Moura <pmoura@logtalk.org>  
 SPDX-FileCopyrightText: 2016 Barry Evans <barryevans@kyndi.com>  
-SPDX-FileCopyrightText: 2016 Paulo Moura <pmoura@logtalk.org>  
 SPDX-License-Identifier: Apache-2.0
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -191,6 +191,16 @@ where `Prerequisite` is currently one of:
 This API is intended for CI and editor integrations that need to surface
 analysis quality issues without scraping console messages.
 
+The text-based predicates and `diagnostics_preflight/2-3` use the same
+preflight checks. The scanner warns about missing source data when the
+file's recorded compilation flags explicitly include `source_data(off)`.
+If the setting was inherited and the file has no mapped entities, the
+scanner cannot distinguish it from a loader that defines no entities.
+It leaves these files unclassified.
+
+The scanner also checks the recorded compilation mode and advises using
+`optimize(on)` to reduce false positives from meta-calls.
+
 
 Finding classes and confidence
 ------------------------------
@@ -237,11 +247,6 @@ actually compiled.
 Unused `uses/2` and `use_module/2` resources are always reported with `high`
 confidence because they are derived from the generated linking clauses and the
 recorded call graph rather than from heuristic reachability alone.
-
-When scanning using the text-based predicates such as `entity/1-2`, `file/1-2`,
-and `all/0-1`, the tool now emits preflight warnings whenever the analyzed files
-were not loaded with `source_data(on)` or `optimize(on)` so that potentially
-less reliable results can be triaged more carefully.
 
 
 SARIF reports

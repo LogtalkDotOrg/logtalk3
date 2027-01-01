@@ -1145,6 +1145,11 @@ target when a sub-directory contained multiple loaded files.
 during recursive library scans when several library aliases referred
 to the same directory.
 
+* FIXED: The `dead_code_scanner` tool preflight checks now warn on missing
+source data only for files explicitly loaded with `source_data(off)`. This
+includes files that define no entities, as the scanner cannot tell which
+entities a file defines when source data is disabled.
+
 * FIXED: The `exclude_entities/1` option of the `code_metrics`,
 `dead_code_scanner`, `diagrams`, and `lgtdoc` tools now accepts identifiers
 of parametric objects and categories.

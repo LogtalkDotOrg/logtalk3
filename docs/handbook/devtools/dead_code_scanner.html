@@ -340,6 +340,14 @@ for a target. Warning terms currently use the form:</p>
 </ul>
 <p>This API is intended for CI and editor integrations that need to surface
 analysis quality issues without scraping console messages.</p>
+<p>The text-based predicates and <code class="docutils literal notranslate"><span class="pre">diagnostics_preflight/2-3</span></code> use the same
+preflight checks. The scanner warns about missing source data when the
+file’s recorded compilation flags explicitly include
+<code class="docutils literal notranslate"><span class="pre">source_data(off)</span></code>. If the setting was inherited and the file has no
+mapped entities, the scanner cannot distinguish it from a loader that
+defines no entities. It leaves these files unclassified.</p>
+<p>The scanner also checks the recorded compilation mode and advises using
+<code class="docutils literal notranslate"><span class="pre">optimize(on)</span></code> to reduce false positives from meta-calls.</p>
 </section>
 <section id="finding-classes-and-confidence">
 <h2>Finding classes and confidence<a class="headerlink" href="#finding-classes-and-confidence" title="Link to this heading"></a></h2>
@@ -383,11 +391,6 @@ code was actually compiled.</p>
 with <code class="docutils literal notranslate"><span class="pre">high</span></code> confidence because they are derived from the generated
 linking clauses and the recorded call graph rather than from heuristic
 reachability alone.</p>
-<p>When scanning using the text-based predicates such as <code class="docutils literal notranslate"><span class="pre">entity/1-2</span></code>,
-<code class="docutils literal notranslate"><span class="pre">file/1-2</span></code>, and <code class="docutils literal notranslate"><span class="pre">all/0-1</span></code>, the tool now emits preflight warnings
-whenever the analyzed files were not loaded with <code class="docutils literal notranslate"><span class="pre">source_data(on)</span></code> or
-<code class="docutils literal notranslate"><span class="pre">optimize(on)</span></code> so that potentially less reliable results can be
-triaged more carefully.</p>
 </section>
 <section id="sarif-reports">
 <h2>SARIF reports<a class="headerlink" href="#sarif-reports" title="Link to this heading"></a></h2>

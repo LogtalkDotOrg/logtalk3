@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2016-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2016-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2016 Barry Evans <barryevans@kyndi.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -29,7 +29,7 @@
 	logtalk_load(tool_diagnostics(loader)),
 	logtalk_load([dead_code_scanner, dead_code_scanner_messages], [source_data(on), debug(on)]),
 	logtalk_load(test_entities, [source_data(on), unknown_entities(silent)]),
-	logtalk_load(lgtunit(loader)),
+	logtalk_load(lgtunit(loader), [source_data(on), optimize(on)]),
 	logtalk_load(tests, [hook(lgtunit), optimize(on)]),
 	tests::run
 )).

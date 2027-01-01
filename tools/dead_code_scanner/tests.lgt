@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2016-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2016-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2016 Barry Evans <barryevans@kyndi.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:12:2,
+		version is 0:12:3,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
 	]).
 
@@ -495,18 +495,41 @@
 		assertion(Issues == []).
 
 	test(dcs_preflight_02, deterministic) :-
-		current_logtalk_flag(source_data, OldSourceData),
-		current_logtalk_flag(optimize, OldOptimize),
-		set_logtalk_flag(source_data, off),
-		set_logtalk_flag(optimize, off),
-		logtalk_load(test_entities, [reload(always), unknown_entities(silent)]),
+		logtalk_load(test_entities, [reload(always), source_data(off), optimize(off), unknown_entities(silent)]),
 		diagnostics_preflight(file(test_entities), Issues),
-		set_logtalk_flag(source_data, OldSourceData),
-		set_logtalk_flag(optimize, OldOptimize),
 		logtalk_load(test_entities, [reload(always), source_data(on), unknown_entities(silent)]),
 		assertion(length(Issues, 2)),
 		assertion(member(preflight_issue(missing_analysis_prerequisite, note, _, context(file, _), _, 0-0, [prerequisite(optimize)]), Issues)),
 		assertion(member(preflight_issue(missing_analysis_prerequisite, warning, _, context(file, _), _, 0-0, [prerequisite(source_data)]), Issues)).
+
+	test(dcs_preflight_loader, true(Issues == [])) :-
+		diagnostics_preflight(file(lgtunit(loader)), Issues).
+
+	test(dcs_preflight_unknown_source_data, true(Issues == [])) :-
+		current_logtalk_flag(source_data, OldSourceData),
+		set_logtalk_flag(source_data, off),
+		logtalk_load(test_entities, [reload(always), optimize(on), unknown_entities(silent)]),
+		set_logtalk_flag(source_data, OldSourceData),
+		diagnostics_preflight(file(test_entities), Issues),
+		logtalk_load(test_entities, [reload(always), source_data(on), unknown_entities(silent)]).
+
+	test(dcs_preflight_source_data_off, deterministic, [cleanup(restore_test_entities)]) :-
+		object_property(stand_alone_prototype, file(File)),
+		test_directories(Root, Directory),
+		{asserta(logtalk_library_path(dcs_test_library, Directory))},
+		logtalk_load(test_entities, [reload(always), source_data(off), optimize(on), unknown_entities(silent)]),
+		Issue = preflight_issue(missing_analysis_prerequisite, warning, _, context(file, File), File, 0-0, [prerequisite(source_data)]),
+		diagnostics_preflight(file(File), [Issue]),
+		forall(
+			member(Target, [directory(Directory), rdirectory(Root), library(dcs_test_library), rlibrary(dcs_test_library), all]),
+			(	diagnostics_preflight(Target, Issues),
+				assertion(member(Issue, Issues)),
+				diagnostics_preflight(Target, Filtered, [exclude_files([File])]),
+				\+ member(Issue, Filtered)
+			)
+		),
+		diagnostics_preflight(rdirectory(Root), Excluded, [exclude_directories([Directory])]),
+		\+ member(Issue, Excluded).
 
 	test(dcs_preflight_warning_01, deterministic) :-
 		retractall(preflight_warning(_)),
@@ -523,14 +546,8 @@
 
 	test(dcs_preflight_warning_02, deterministic) :-
 		retractall(preflight_warning(_)),
-		current_logtalk_flag(source_data, OldSourceData),
-		current_logtalk_flag(optimize, OldOptimize),
-		set_logtalk_flag(source_data, off),
-		set_logtalk_flag(optimize, off),
-		logtalk_load(test_entities, [reload(always), unknown_entities(silent)]),
+		logtalk_load(test_entities, [reload(always), source_data(off), optimize(off), unknown_entities(silent)]),
 		file(test_entities),
-		set_logtalk_flag(source_data, OldSourceData),
-		set_logtalk_flag(optimize, OldOptimize),
 		logtalk_load(test_entities, [reload(always), source_data(on), unknown_entities(silent)]),
 		setof(Warning, preflight_warning(Warning), Warnings),
 		assertion(subsumes_term([
@@ -574,6 +591,10 @@
 	remove_test_library_aliases :-
 		{retractall(logtalk_library_path(dcs_test_library, _))},
 		{retractall(logtalk_library_path(dcs_test_alias, _))}.
+
+	restore_test_entities :-
+		remove_test_library_aliases,
+		logtalk_load(test_entities, [reload(always), source_data(on), unknown_entities(silent)]).
 
 	diagnostic_predicate(EntityKind, Entity, Predicate, diagnostic(_RuleId, _Severity, _Confidence, _Message, context(EntityKind, Entity), _File, _Lines, Properties)) :-
 		member(predicate(Predicate), Properties).
