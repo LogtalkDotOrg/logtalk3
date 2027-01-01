@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:7:1,
+		version is 0:8:0,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'Unit tests for the "lgtunit" tool input/output testing predicates.'
 	]).
 
@@ -274,22 +274,6 @@
 
 	test(stream_position_1_01, deterministic(ground(Position))) :-
 		^^stream_position(Position).
-
-	% coverage report paths
-
-	:- if(current_object(coverage_report)).
-		test(coverage_xml_path, deterministic(Assertion)) :-
-			^^set_text_output(xml_path, ''),
-			coverage_report<<write_xml_path(xml_path, 'cov&scope/<a>"b"''c''&amp;.lgt'),
-			^^text_output_assertion(xml_path, 'cov&amp;scope/&lt;a&gt;&quot;b&quot;&apos;c&apos;&amp;amp;.lgt', Assertion).
-	:- endif.
-
-	:- if(current_object(cobertura_report)).
-		test(cobertura_xml_path, deterministic(Assertion)) :-
-			^^set_text_output(xml_path, ''),
-			cobertura_report<<write_xml_path(xml_path, 'cov&scope/"a\tb\nc\rd".lgt'),
-			^^text_output_assertion(xml_path, 'cov&amp;scope/&quot;a&#9;b&#10;c&#13;d&quot;.lgt', Assertion).
-	:- endif.
 
 	cleanup :-
 		(	os::file_exists(foo42) ->

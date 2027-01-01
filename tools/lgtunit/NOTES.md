@@ -1,7 +1,7 @@
 ________________________________________________________________________
 
 This file is part of Logtalk <https://logtalk.org/>  
-SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>  
+SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>  
 SPDX-License-Identifier: Apache-2.0
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,14 +74,18 @@ To test this tool, load its `tester.lgt` file:
 
 	| ?- logtalk_load(lgtunit(tester)).
 
+To run just the code coverage report tests, load `tester_coverage.lgt`:
+
+	| ?- logtalk_load(lgtunit(tester_coverage)).
+
 
 Writing and running tests
 -------------------------
 
 In order to write your own unit tests, define objects extending the `lgtunit`
 object. You may start by copying the `samples/tests-sample.lgt` file (at the
-root of the Logtalk distribution) to a `tests.lgt` file in your project directory
-and editing it to add your tests:
+root of the Logtalk distribution) to a `tests.lgt` file in your project
+directory and editing it to add your tests:
 
 	:- object(tests,
 		extends(lgtunit)).

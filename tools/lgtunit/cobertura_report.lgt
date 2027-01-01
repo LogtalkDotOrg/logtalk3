@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,12 +33,13 @@
 :- object(cobertura_report).
 
 	:- info([
-		version is 1:0:3,
+		version is 1:0:4,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'Intercepts unit test execution messages and generates a ``cobertura.xml`` file with code coverage results.',
 		remarks is [
-			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(cobertura_report))``.'
+			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(cobertura_report))``.',
+			'Line coverage' - 'Each predicate contributes its covered clause count to the line of its first clause. Predicates without line information are excluded from line totals.'
 		]
 	]).
 
@@ -50,44 +51,20 @@
 		argnames is ['Year', 'Month', 'Day', 'Hours', 'Minutes', 'Seconds']
 	]).
 
-	:- private(class_/5).
-	:- dynamic(class_/5).
-	:- mode(class_(?entity_identifier, ?atom, ?integer, ?integer, ?integer), zero_or_more).
-	:- info(class_/5, [
-		comment is 'Table of entity coverage data.',
-		argnames is ['Entity', 'File', 'Line', 'Covered', 'Total']
+	:- private(class_/2).
+	:- dynamic(class_/2).
+	:- mode(class_(?entity_identifier, ?atom), zero_or_more).
+	:- info(class_/2, [
+		comment is 'Table of entity source files.',
+		argnames is ['Entity', 'File']
 	]).
 
-	:- private(method_/8).
-	:- dynamic(method_/8).
-	:- mode(method_(?entity_identifier, ?atom, ?predicate_indicator, ?integer, ?integer, ?integer, ?float, ?list), zero_or_more).
-	:- info(method_/8, [
+	:- private(method_/6).
+	:- dynamic(method_/6).
+	:- mode(method_(?entity_identifier, ?atom, ?predicate_indicator, ?integer, ?integer, ?integer), zero_or_more).
+	:- info(method_/6, [
 		comment is 'Table of predicate coverage data.',
-		argnames is ['Entity', 'File', 'Predicate', 'Line', 'Covered', 'Total', 'Percentage', 'Clauses']
-	]).
-
-	:- private(lines_covered_/1).
-	:- dynamic(lines_covered_/1).
-	:- mode(lines_covered_(?integer), zero_or_one).
-	:- info(lines_covered_/1, [
-		comment is 'Counter for total covered lines.',
-		argnames is ['Covered']
-	]).
-
-	:- private(lines_total_/1).
-	:- dynamic(lines_total_/1).
-	:- mode(lines_total_(?integer), zero_or_one).
-	:- info(lines_total_/1, [
-		comment is 'Counter for total lines.',
-		argnames is ['Total']
-	]).
-
-	:- private(summary_/2).
-	:- dynamic(summary_/2).
-	:- mode(summary_(?integer, ?integer), zero_or_one).
-	:- info(summary_/2, [
-		comment is 'Coverage summary with covered and total entity counts.',
-		argnames is ['Covered', 'Total']
+		argnames is ['Entity', 'File', 'Predicate', 'Line', 'Covered', 'Total']
 	]).
 
 	% intercept all messages from the "lgtunit" object while running tests
@@ -104,13 +81,8 @@
 
 	message_hook(tests_started) :-
 		retractall(timestamp_(_, _, _, _, _, _)),
-		retractall(class_(_, _, _, _, _)),
-		retractall(method_(_, _, _, _, _, _, _, _)),
-		retractall(lines_covered_(_)),
-		retractall(lines_total_(_)),
-		retractall(summary_(_, _)),
-		assertz(lines_covered_(0)),
-		assertz(lines_total_(0)).
+		retractall(class_(_, _)),
+		retractall(method_(_, _, _, _, _, _)).
 
 	message_hook(tests_start_date_time(Year, Month, Day, Hours, Minutes, Seconds)) :-
 		!,
@@ -130,47 +102,20 @@
 		open(ReportFile, write, _, [alias(cobertura_report)]).
 
 	message_hook(entity_coverage_starts(Entity)) :-
-		entity_file(Entity, File, Line),
-		assertz(class_(Entity, File, Line, 0, 0)).
+		entity_file(Entity, File),
+		assertz(class_(Entity, File)).
 
-	message_hook(entity_predicate_coverage(Entity, Predicate, Covered, Total, Percentage, Clauses)) :-
+	message_hook(entity_predicate_coverage(Entity, Predicate, Covered, Total, _Percentage, _Clauses)) :-
 		entity_predicate_location(Predicate, Entity, File, Line),
-		assertz(method_(Entity, File, Predicate, Line, Covered, Total, Percentage, Clauses)),
-		(	retract(class_(Entity, File, EntityLine, FileCovered0, FileTotal0)) ->
+		(	class_(Entity, File) ->
 			true
-		;	EntityLine = Line,
-			FileCovered0 = 0,
-			FileTotal0 = 0
+		;	assertz(class_(Entity, File))
 		),
-		FileCovered is FileCovered0 + Covered,
-		FileTotal is FileTotal0 + Total,
-		assertz(class_(Entity, File, EntityLine, FileCovered, FileTotal)),
-		retract(lines_covered_(Covered0)),
-		Covered1 is Covered0 + Covered,
-		assertz(lines_covered_(Covered1)),
-		retract(lines_total_(Total0)),
-		Total1 is Total0 + Total,
-		assertz(lines_total_(Total1)).
-
-	message_hook(covered_entities_numbers(Covered, Total, _Percentage)) :-
-		assertz(summary_(Covered, Total)).
+		assertz(method_(Entity, File, Predicate, Line, Covered, Total)).
 
 	message_hook(tests_ended) :-
-		lines_covered_(LinesCovered),
-		lines_total_(LinesTotal),
-		( 	LinesTotal =:= 0 ->
-			LineRate is 0.0
-		;	LineRate is float(LinesCovered / LinesTotal)
-		),
-		( 	summary_(EntitiesCovered, EntitiesTotal) ->
-			true
-		;	EntitiesCovered = 0,
-			EntitiesTotal = 0
-		),
-		( 	EntitiesTotal =:= 0 ->
-			EntitiesRate = 0.0
-		;	EntitiesRate is float(EntitiesCovered / EntitiesTotal)
-		),
+		line_coverage(_, _, _, LinesCovered, LinesTotal),
+		line_rate(LinesCovered, LinesTotal, LineRate),
 		timestamp_value(TimeStamp),
 		write(cobertura_report, '<?xml version="1.0" encoding="UTF-8"?>'), nl(cobertura_report),
 		write(cobertura_report, '<coverage line-rate="'),
@@ -187,12 +132,12 @@
 		write(cobertura_report, '  </sources>'), nl(cobertura_report),
 		write(cobertura_report, '  <packages>'), nl(cobertura_report),
 		write(cobertura_report, '    <package name="tests" line-rate="'),
-		write(cobertura_report, EntitiesRate),
+		write(cobertura_report, LineRate),
 		write(cobertura_report, '" branch-rate="0.0" complexity="0.0">'), nl(cobertura_report),
 		write(cobertura_report, '      <classes>'), nl(cobertura_report),
 		forall(
-			class_(Entity, File, _Line, Covered, Total),
-			write_class(Entity, File, Covered, Total)
+			class_(Entity, File),
+			write_class(Entity, File)
 		),
 		write(cobertura_report, '      </classes>'), nl(cobertura_report),
 		write(cobertura_report, '    </package>'), nl(cobertura_report),
@@ -231,11 +176,9 @@
 	escape_xml_character('\n') --> ['&', '#', '1', '0', ';'].
 	escape_xml_character('\r') --> ['&', '#', '1', '3', ';'].
 
-	write_class(Entity, File, Covered, Total) :-
-		( 	Total =:= 0 ->
-			ClassRate is 0.0
-		;	ClassRate is float(Covered / Total)
-		),
+	write_class(Entity, File) :-
+		line_coverage(Entity, File, Lines, Covered, Total),
+		line_rate(Covered, Total, ClassRate),
 		write(cobertura_report, '        <class name="'),
 		write(cobertura_report, Entity),
 		write(cobertura_report, '" filename="'),
@@ -245,56 +188,88 @@
 		write(cobertura_report, '" branch-rate="0.0" complexity="0.0">'), nl(cobertura_report),
 		write(cobertura_report, '          <methods>'), nl(cobertura_report),
 		forall(
-			method_(Entity, File, Predicate, Line, Covered0, Total0, _MethodRate, _Clauses),
-			write_method(Predicate, Line, Covered0, Total0)
+			method_(Entity, File, Predicate, Line, MethodCovered, MethodTotal),
+			write_method(Predicate, Line, MethodCovered, MethodTotal)
 		),
 		write(cobertura_report, '          </methods>'), nl(cobertura_report),
 		write(cobertura_report, '          <lines>'), nl(cobertura_report),
 		forall(
-			method_(Entity, File, _Predicate, Line, MethodCovered, _Total, _MethodRate, _Clauses),
-			write_line(Line, MethodCovered)
+			member(line(File, Line)-Hits, Lines),
+			write_line(Line, Hits)
 		),
 		write(cobertura_report, '          </lines>'), nl(cobertura_report),
 		write(cobertura_report, '        </class>'), nl(cobertura_report).
 
 	write_method(Predicate, Line, Covered, Total) :-
-		( 	Total =:= 0 ->
-			MethodRate is 0.0
-		;	MethodRate is float(Covered / Total)
-		),
+		line_rate(Covered, Total, MethodRate),
 		write(cobertura_report, '            <method name="'),
 		write(cobertura_report, Predicate),
 		write(cobertura_report, '" signature="" line-rate="'),
 		write(cobertura_report, MethodRate),
 		write(cobertura_report, '" branch-rate="0.0">'), nl(cobertura_report),
 		write(cobertura_report, '              <lines>'), nl(cobertura_report),
-		write_line(Line, Covered),
+		(	Line >= 1 ->
+			write_line(Line, Covered)
+		;	true
+		),
 		write(cobertura_report, '              </lines>'), nl(cobertura_report),
 		write(cobertura_report, '            </method>'), nl(cobertura_report).
 
-	write_line(Line, Covered) :-
-		( 	Covered > 0 ->
-			Hits = Covered
-		;	Hits = 0
+	% count each source line once across all classes or within one class
+	line_coverage(Entity, File, Lines, Covered, Total) :-
+		findall(line(File, Line)-Hits, method_(Entity, File, _, Line, Hits, _), Pairs),
+		line_coverage(Pairs, Lines, Covered, Total).
+
+	line_coverage(Pairs, Lines, Covered, Total) :-
+		keysort(Pairs, Sorted),
+		merge_lines(Sorted, Lines),
+		coverage_counts(Lines, Covered, Total).
+
+	merge_lines([], []).
+	merge_lines([line(_, Line)-_| Pairs], Lines) :-
+		Line < 1,
+		!,
+		merge_lines(Pairs, Lines).
+	merge_lines([Key-Hits1, Key-Hits2| Pairs], Lines) :-
+		!,
+		Hits is Hits1 + Hits2,
+		merge_lines([Key-Hits| Pairs], Lines).
+	merge_lines([Pair| Pairs], [Pair| Lines]) :-
+		merge_lines(Pairs, Lines).
+
+	coverage_counts(Pairs, Covered, Total) :-
+		coverage_counts(Pairs, 0, 0, Covered, Total).
+
+	coverage_counts([], Covered, Total, Covered, Total).
+	coverage_counts([_-Hits| Pairs], Covered0, Total0, Covered, Total) :-
+		(	Hits > 0 ->
+			Covered1 is Covered0 + 1
+		;	Covered1 = Covered0
 		),
+		Total1 is Total0 + 1,
+		coverage_counts(Pairs, Covered1, Total1, Covered, Total).
+
+	line_rate(Covered, Total, Rate) :-
+		(	Total =:= 0 ->
+			Rate is 0.0
+		;	Rate is float(Covered / Total)
+		).
+
+	write_line(Line, Hits) :-
 		write(cobertura_report, '                <line number="'),
 		write(cobertura_report, Line),
 		write(cobertura_report, '" hits="'),
 		write(cobertura_report, Hits),
 		write(cobertura_report, '" branch="false"/>'), nl(cobertura_report).
 
-	entity_file(Entity, File, Line) :-
+	entity_file(Entity, File) :-
 		( 	current_object(Entity) ->
-			object_property(Entity, file(File0)),
-			object_property(Entity, lines(Line, _))
+			object_property(Entity, file(File0))
 		;	current_category(Entity) ->
-			category_property(Entity, file(File0)),
-			category_property(Entity, lines(Line, _))
+			category_property(Entity, file(File0))
 		;	atom(Entity), current_protocol(Entity) ->
-			protocol_property(Entity, file(File0)),
-			protocol_property(Entity, lines(Line, _))
-		;	File0 = '',
-			Line = -1
+			protocol_property(Entity, file(File0))
+		;	File0 = ''
 		),
 		suppress_path_prefix(File0, File).
 
@@ -324,7 +299,7 @@
 	predicate_source_location(Entity, Properties, File, Line) :-
 		(	member(include(File0), Properties) ->
 			suppress_path_prefix(File0, File)
-		;	entity_file(Entity, File, _)
+		;	entity_file(Entity, File)
 		),
 		( 	member(line_count(Line), Properties) ->
 			true

@@ -14,8 +14,8 @@ Intercepts unit test execution messages and generates a ``lcov.info`` file with 
 |    ``logtalk_load(lgtunit(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:1
-| **Date:** 2026-10-18
+| **Version:** 1:0:2
+| **Date:** 2027-01-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -29,6 +29,8 @@ Intercepts unit test execution messages and generates a ``lcov.info`` file with 
 | **Remarks:**
 
    - Usage: Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(lcov_report))``.
+   - Line coverage: Each predicate contributes its covered clause count to the line of its first clause. Predicates without line information are excluded from line totals.
+   - Shared files: When several entities share a file, function names are qualified with the entity identifier.
 
 | **Inherited public predicates:**
 |    (none)
@@ -69,10 +71,10 @@ Table of entity source files.
 
 ------------
 
-.. index:: predicate_coverage_/8
-.. _lcov_report/0::predicate_coverage_/8:
+.. index:: predicate_coverage_/5
+.. _lcov_report/0::predicate_coverage_/5:
 
-``predicate_coverage_/8``
+``predicate_coverage_/5``
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Table of predicate coverage data.
@@ -81,9 +83,9 @@ Table of predicate coverage data.
 |    ``dynamic``
 
 | **Template:**
-|    ``predicate_coverage_(Entity,File,Predicate,Line,Covered,Total,Percentage,Clauses)``
+|    ``predicate_coverage_(Entity,File,Predicate,Line,Covered)``
 | **Mode and number of proofs:**
-|    ``predicate_coverage_(?entity_identifier,?atom,?predicate_indicator,?integer,?integer,?integer,?float,?list)`` - ``zero_or_more``
+|    ``predicate_coverage_(?entity_identifier,?atom,?predicate_indicator,?integer,?integer)`` - ``zero_or_more``
 
 
 ------------

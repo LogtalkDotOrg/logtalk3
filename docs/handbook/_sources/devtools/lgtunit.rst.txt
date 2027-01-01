@@ -57,6 +57,13 @@ To test this tool, load its ``tester.lgt`` file:
 
    | ?- logtalk_load(lgtunit(tester)).
 
+To run just the code coverage report tests, load
+``tester_coverage.lgt``:
+
+::
+
+   | ?- logtalk_load(lgtunit(tester_coverage)).
+
 Writing and running tests
 -------------------------
 

@@ -14,8 +14,8 @@ Intercepts unit test execution messages and generates a ``cobertura.xml`` file w
 |    ``logtalk_load(lgtunit(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:3
-| **Date:** 2026-12-31
+| **Version:** 1:0:4
+| **Date:** 2027-01-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -29,6 +29,7 @@ Intercepts unit test execution messages and generates a ``cobertura.xml`` file w
 | **Remarks:**
 
    - Usage: Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(cobertura_report))``.
+   - Line coverage: Each predicate contributes its covered clause count to the line of its first clause. Predicates without line information are excluded from line totals.
 
 | **Inherited public predicates:**
 |    (none)
@@ -69,29 +70,29 @@ Test start date and time.
 
 ------------
 
-.. index:: class_/5
-.. _cobertura_report/0::class_/5:
+.. index:: class_/2
+.. _cobertura_report/0::class_/2:
 
-``class_/5``
+``class_/2``
 ^^^^^^^^^^^^
 
-Table of entity coverage data.
+Table of entity source files.
 
 | **Compilation flags:**
 |    ``dynamic``
 
 | **Template:**
-|    ``class_(Entity,File,Line,Covered,Total)``
+|    ``class_(Entity,File)``
 | **Mode and number of proofs:**
-|    ``class_(?entity_identifier,?atom,?integer,?integer,?integer)`` - ``zero_or_more``
+|    ``class_(?entity_identifier,?atom)`` - ``zero_or_more``
 
 
 ------------
 
-.. index:: method_/8
-.. _cobertura_report/0::method_/8:
+.. index:: method_/6
+.. _cobertura_report/0::method_/6:
 
-``method_/8``
+``method_/6``
 ^^^^^^^^^^^^^
 
 Table of predicate coverage data.
@@ -100,66 +101,9 @@ Table of predicate coverage data.
 |    ``dynamic``
 
 | **Template:**
-|    ``method_(Entity,File,Predicate,Line,Covered,Total,Percentage,Clauses)``
+|    ``method_(Entity,File,Predicate,Line,Covered,Total)``
 | **Mode and number of proofs:**
-|    ``method_(?entity_identifier,?atom,?predicate_indicator,?integer,?integer,?integer,?float,?list)`` - ``zero_or_more``
-
-
-------------
-
-.. index:: lines_covered_/1
-.. _cobertura_report/0::lines_covered_/1:
-
-``lines_covered_/1``
-^^^^^^^^^^^^^^^^^^^^
-
-Counter for total covered lines.
-
-| **Compilation flags:**
-|    ``dynamic``
-
-| **Template:**
-|    ``lines_covered_(Covered)``
-| **Mode and number of proofs:**
-|    ``lines_covered_(?integer)`` - ``zero_or_one``
-
-
-------------
-
-.. index:: lines_total_/1
-.. _cobertura_report/0::lines_total_/1:
-
-``lines_total_/1``
-^^^^^^^^^^^^^^^^^^
-
-Counter for total lines.
-
-| **Compilation flags:**
-|    ``dynamic``
-
-| **Template:**
-|    ``lines_total_(Total)``
-| **Mode and number of proofs:**
-|    ``lines_total_(?integer)`` - ``zero_or_one``
-
-
-------------
-
-.. index:: summary_/2
-.. _cobertura_report/0::summary_/2:
-
-``summary_/2``
-^^^^^^^^^^^^^^
-
-Coverage summary with covered and total entity counts.
-
-| **Compilation flags:**
-|    ``dynamic``
-
-| **Template:**
-|    ``summary_(Covered,Total)``
-| **Mode and number of proofs:**
-|    ``summary_(?integer,?integer)`` - ``zero_or_one``
+|    ``method_(?entity_identifier,?atom,?predicate_indicator,?integer,?integer,?integer)`` - ``zero_or_more``
 
 
 ------------

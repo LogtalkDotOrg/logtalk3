@@ -1166,6 +1166,10 @@ when a method's covered clause count differed from the class total.
 Cobertura coverage reports for file paths containing an ampersand or
 other XML special characters.
 
+* FIXED: The `lgtunit` tool LCOV and Cobertura exporters counted a source
+line more than once when several predicates shared it. Both exporters
+now count each line once per file and keep separate predicate results.
+
 * FIXED: The `lgtunit` tool `variant/2` predicate and test outcome could
 mistake a literal `'$VAR'(N)` term for a variable and thus accept terms
 such as `p('$VAR'(0), X)` and `p(Y, '$VAR'(0))` as variants.
