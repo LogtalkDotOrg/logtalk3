@@ -1,7 +1,7 @@
 ________________________________________________________________________
 
 This file is part of Logtalk <https://logtalk.org/>  
-SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>  
+SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>  
 SPDX-License-Identifier: Apache-2.0
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,8 +22,8 @@ RELEASE NOTES
 =============
 
 
-3.105.0 - December ??, 2026
-===========================
+3.105.0 - January ??, 2027
+==========================
 
 Logtalk compiler and runtime
 ----------------------------
@@ -271,6 +271,11 @@ the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress
 valid warnings or report singletons in clauses skipped by conditional
 compilation.
+
+* FIXED: When compiling a Prolog module as an object, the compiler failed
+to report a missing `endif/0` directive at the end of the source file. If
+a missing `endif/0` directive caused the compiler to skip an entity closing
+directive, it incorrectly reported the closing directive as missing.
 
 * FIXED: Bug where messages would be missing from a log file when the
 `logtalk::message_prefix_file/6` hook predicate specified a different line

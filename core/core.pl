@@ -3,7 +3,7 @@
 %  core compiler and runtime
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -9710,6 +9710,11 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_expanded_term'(begin_of_file, _, _) :-
 	!.
 
+'$lgt_compile_expanded_term'(end_of_file, Term, _) :-
+	'$lgt_pp_cc_if_found_'(_),
+	% unexpected end-of-file while compiling a conditional compilation block
+	throw(error(existence_error(directive, endif/0), term_expansion(Term, end_of_file))).
+
 '$lgt_compile_expanded_term'(end_of_file, _, Ctx) :-
 	'$lgt_pp_module_'(Module),
 	!,
@@ -9732,11 +9737,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	% Type == category,
 		throw(error(existence_error(directive, end_category/0), term_expansion(Term, end_of_file)))
 	).
-
-'$lgt_compile_expanded_term'(end_of_file, Term, _) :-
-	'$lgt_pp_cc_if_found_'(_),
-	% unexpected end-of-file while compiling a conditional compilation block
-	throw(error(existence_error(directive, endif/0), term_expansion(Term, end_of_file))).
 
 '$lgt_compile_expanded_term'(end_of_file, _, _) :-
 	!.
@@ -9794,6 +9794,11 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_non_expanded_term'(begin_of_file, _) :-
 	!.
 
+'$lgt_compile_non_expanded_term'(end_of_file, _) :-
+	'$lgt_pp_cc_if_found_'(_),
+	% unexpected end-of-file while compiling a conditional compilation block
+	throw(error(existence_error(directive, endif/0), term(end_of_file))).
+
 '$lgt_compile_non_expanded_term'(end_of_file, Ctx) :-
 	'$lgt_pp_module_'(Module),
 	!,
@@ -9816,11 +9821,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	;	% Type == category,
 		throw(error(existence_error(directive, end_category/0), term(end_of_file)))
 	).
-
-'$lgt_compile_non_expanded_term'(end_of_file, _) :-
-	'$lgt_pp_cc_if_found_'(_),
-	% unexpected end-of-file while compiling a conditional compilation block
-	throw(error(existence_error(directive, endif/0), term(end_of_file))).
 
 '$lgt_compile_non_expanded_term'(end_of_file, _) :-
 	!.

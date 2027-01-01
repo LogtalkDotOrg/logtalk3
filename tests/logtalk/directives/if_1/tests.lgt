@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,16 +20,19 @@
 
 
 :- object(tests,
+	implements(expanding),
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2017-06-30,
+		date is 2027-01-01,
 		comment is 'Unit tests for the if/1 and other conditional compilation built-in directives.'
 	]).
 
-	:- uses(user, [aa/1, bb/1, cc/1, dd/1, ee/1, ff/1, gg/1, hh/1, ii/1, jj/1, ll/1, zz/1]).
+	:- uses(user, [
+		aa/1, bb/1, cc/1, dd/1, ee/1, ff/1, gg/1, hh/1, ii/1, jj/1, ll/1, zz/1
+	]).
 
 	test(if_endif_0) :-
 		aa(0).
@@ -105,5 +108,34 @@
 
 	test(if_end_of_file_0) :-
 		zz(0).
+
+	test(if_end_of_file_1, true(Context == term(end_of_file))) :-
+		\+ logtalk_compile('module_if_true.pl'),
+		retract(missing_endif_(Context)).
+
+	test(if_end_of_file_2, true(Context == term_expansion(end_of_file, end_of_file))) :-
+		\+ logtalk_compile('module_if_fail.pl', [hook(tests)]),
+		retract(missing_endif_(Context)).
+
+	test(if_end_of_file_3, true(Context == term(end_of_file))) :-
+		\+ logtalk_compile(object_if_fail),
+		retract(missing_endif_(Context)).
+
+	test(if_end_of_file_4, true(Context == term(end_of_file))) :-
+		\+ logtalk_compile(object_if_true),
+		retract(missing_endif_(Context)).
+
+	% the folloing clause allows testing for a missing endif/0 directive when
+	% files are expanded using an hook object (see the if_end_of_file_2 test)
+	term_expansion(end_of_file, end_of_file).
+
+	:- private(missing_endif_/1).
+	:- dynamic(missing_endif_/1).
+
+	:- multifile(logtalk::message_hook/4).
+	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(compiler_error(_, _, error(existence_error(directive, endif/0), Context)), error, core, _) :-
+		assertz(missing_endif_(Context)).
 
 :- end_object.
