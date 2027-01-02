@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,15 +23,15 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2027-01-01,
+		date is 2027-01-02,
 		comment is 'Unit tests for the "ports_profiler" tool.'
 	]).
 
 	:- uses(ports_profiler, [
 		start/0, stop/0,
-		data/0, data/1, port/5, clause/5, clause_location/6,
+		data/0, data/1, data/2, port/5, clause/5, clause_location/6,
 		reset/0, reset/1,
 		diagnostics_tool/5, diagnostic_rule/5, diagnostic_rules/1,
 		diagnostic/2, diagnostic/3, diagnostics/2, diagnostics/3,
@@ -43,11 +43,15 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2
+		length/2, member/2, memberchk/2
 	]).
 
 	:- uses(os, [
 		path_concat/3
+	]).
+
+	:- uses(user, [
+		atomic_list_concat/2
 	]).
 
 	setup :-
@@ -69,6 +73,20 @@
 	test(ports_profiler_data_1_02, deterministic) :-
 		^^suppress_text_output,
 		data(non_existent).
+
+	test(ports_profiler_data_2_01, deterministic) :-
+		^^suppress_text_output,
+		data(bar, bar/2).
+
+	test(ports_profiler_data_2_02, deterministic) :-
+		^^set_text_output(''),
+		data(bar, parse/0),
+		^^check_text_output('(no profiling data available)\n').
+
+	test(ports_profiler_data_2_03, deterministic) :-
+		^^set_text_output(''),
+		data(bar, token//1),
+		^^check_text_output('(no profiling data available)\n').
 
 	test(ports_profiler_port_5_01, true(Functor/Arity-Count == solutions/0-1)) :-
 		port(fact, foo, Functor, Arity, Count).
@@ -98,7 +116,10 @@
 		setof(Functor/Arity-Count, port(redo, bar, Functor, Arity, Count), Data).
 
 	test(ports_profiler_diagnostics_tool_5_01, deterministic) :-
-		diagnostics_tool(ports_profiler, ports_profiler, '3.1.0', 'https://logtalk.org/', Properties),
+		diagnostics_tool(ports_profiler, ports_profiler, Version, 'https://logtalk.org/', Properties),
+		object_property(ports_profiler, info(Info)),
+		memberchk(version(Major:Minor:Patch), Info),
+		atomic_list_concat([Major, '.', Minor, '.', Patch], Version),
 		assertion(member(guid(_), Properties)),
 		assertion(member(fingerprint_algorithm(canonical_finding_v1), Properties)).
 
@@ -179,6 +200,20 @@
 				Issues
 			)
 		).
+
+	test(ports_profiler_diagnostics_preflight_2_02, deterministic) :-
+		object_property(ports_profiler, file(File)),
+		diagnostics_preflight(file(File), Issues),
+		assertion(member(preflight_issue(missing_debug_mode, warning, _, context(object, ports_profiler), File, 0-0, [prerequisite(debug)]), Issues)),
+		assertion(member(preflight_issue(no_profiling_data, warning, _, context(tool, ports_profiler), '', 0-0, [prerequisite(profiling_data)]), Issues)),
+		diagnostics_preflight(file(ports_profiler), BasenameIssues),
+		assertion(BasenameIssues == Issues).
+
+	test(ports_profiler_diagnostics_preflight_2_03, deterministic) :-
+		diagnostics_preflight(entity(no_source_data), Issues),
+		assertion(member(preflight_issue(missing_debug_mode, warning, _, context(object, no_source_data), '', 0-0, [prerequisite(debug)]), Issues)),
+		assertion(member(preflight_issue(missing_source_data, note, _, context(object, no_source_data), '', 0-0, [prerequisite(source_data)]), Issues)),
+		assertion(member(preflight_issue(no_profiling_data, warning, _, context(tool, ports_profiler), '', 0-0, [prerequisite(profiling_data)]), Issues)).
 
 	test(ports_profiler_diagnostics_preflight_3_01, deterministic) :-
 		diagnostics_preflight(entity(foo), Issues, [explanations(false)]),

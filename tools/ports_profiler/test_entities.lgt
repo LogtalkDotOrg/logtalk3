@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -151,5 +151,13 @@
 	undeclared(2).
 
 	deterministic_exit(1).
+
+:- end_object.
+
+
+:- object(no_source_data).
+
+	:- set_logtalk_flag(debug, off).
+	:- set_logtalk_flag(source_data, off).
 
 :- end_object.

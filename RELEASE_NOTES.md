@@ -1178,6 +1178,14 @@ all entities in a report.
 * FIXED: The `ports_profiler` tool `reset/1` predicate also deleted clause
 counts and source locations for unrelated entities.
 
+* FIXED: The `ports_profiler` tool preflight checks now report missing
+debug mode for files without profiling data and check both debug mode
+and source data for named entities even when their file is unknown.
+
+* FIXED: The `ports_profiler` tool `data/2` predicate failed for an uncalled
+predicate or non-terminal when other predicates in the entity had profiling
+data.
+
 * FIXED: The `sarif` tool now percent-encodes relative artifact URIs so
 that file names containing spaces, `#`, or other special characters
 resolve correctly.

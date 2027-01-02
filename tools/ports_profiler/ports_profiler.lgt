@@ -26,9 +26,9 @@
 	:- set_logtalk_flag(debug, off).
 
 	:- info([
-		version is 3:1:1,
+		version is 3:1:2,
 		author is 'Paulo Moura',
-		date is 2027-01-01,
+		date is 2027-01-02,
 		comment is 'Predicate execution box model port profiler.'
 	]).
 
@@ -141,7 +141,7 @@
 	]).
 
 	:- uses(logtalk, [
-		expand_library_path/2, file_type_extension/2
+		expand_library_path/2, file_type_extension/2, loaded_file_property/2
 	]).
 
 	:- uses(os, [
@@ -260,7 +260,7 @@
 	target_matches(all, _Entity, _File).
 	target_matches(entity(Entity), Entity, _File).
 	target_matches(file(TargetFile), _Entity, File) :-
-		locate_target_file(TargetFile, FilePath),
+		locate_target_file(captured, TargetFile, FilePath),
 		diagnostic_file_path(File, FilePath).
 	target_matches(directory(Directory0), _Entity, File) :-
 		normalize_directory_path(Directory0, Directory),
@@ -280,29 +280,31 @@
 		; 	sub_library(TopPath, _SubLibrary, Directory)
 		)).
 
-	locate_target_file(LibraryNotation, Path) :-
+	locate_target_file(Scope, LibraryNotation, Path) :-
 		compound(LibraryNotation),
 		!,
 		LibraryNotation =.. [Library, Name],
 		expand_library_path(Library, LibraryPath),
 		atom_concat(LibraryPath, Name, Source),
-		locate_target_file(Source, Path).
-	locate_target_file(Source, Path) :-
+		locate_target_file(Scope, Source, Path).
+	% file given using its name or basename
+	locate_target_file(Scope, Source, Path) :-
 		add_extension(Source, Basename),
-		captured_file(Path, Basename),
+		target_file(Scope, Path, Basename),
 		\+ (
-			captured_file(OtherPath, Basename),
+			target_file(Scope, OtherPath, Basename),
 			Path \== OtherPath
 		),
 		!.
-	locate_target_file(Source, Path) :-
-		add_extension(Source, SourceWithExtension),
-		captured_file(Path, Basename),
-		diagnostic_file_directory(Path, Directory),
-		atom_concat(Directory, Basename, SourceWithExtension),
+	% file given using a full path
+	locate_target_file(Scope, Source, Path) :-
+		add_extension(Source, Path),
+		target_file(Scope, Path, _),
 		!.
 
-	captured_file(Path, Basename) :-
+	target_file(loaded, Path, Basename) :-
+		loaded_file_property(Path, basename(Basename)).
+	target_file(captured, Path, Basename) :-
 		clause_location_(_, _, _, _, File, _),
 		diagnostic_file_path(File, Path),
 		decompose_file_name(Path, _Directory, Basename).
@@ -357,10 +359,21 @@
 		entity_file(Entity, File).
 	preflight_entity(entity(Entity), Kind, Entity, File) :-
 		entity_kind(Entity, Kind),
-		entity_file(Entity, File).
+		(	entity_file(Entity, File) ->
+			true
+		;	File = ''
+		).
+	preflight_entity(file(Source), Kind, Entity, File) :-
+		locate_target_file(loaded, Source, File),
+		(	loaded_file_property(File, object(Entity)),
+			Kind = object
+		;	loaded_file_property(File, category(Entity)),
+			Kind = category
+		).
 	preflight_entity(Target, Kind, Entity, File) :-
 		Target \= all,
 		Target \= entity(_),
+		Target \= file(_),
 		current_profile_entity(Kind, Entity),
 		entity_file(Entity, File),
 		target_matches(Target, Entity, File).
@@ -545,12 +558,11 @@
 	data(Entity, Functor/Arity) :-
 		!,
 		entity_spec_to_template(Entity, EntityTemplate),
-		(	\+ \+ clause_(EntityTemplate, _, _, _, _) ->
-			setof(
+		(	setof(
 				ClauseNumber-Count,
 				clause_(EntityTemplate, Functor, Arity, ClauseNumber, Count),
 				ClauseCounts
-			),
+			) ->
 			write_data_predicate(ClauseCounts)
 		;	% no profiling data collected so far for this entity predicate
 			write_data_predicate([])
