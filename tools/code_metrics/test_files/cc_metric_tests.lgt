@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2022 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:2:0,
+		version is 0:3:0,
 		author is 'Paulo Moura',
-		date is 2021-05-08,
+		date is 2027-01-02,
 		comment is 'Unit tests for the cyclomatic complexity metric.'
 	]).
 
@@ -40,5 +40,15 @@
 
 	test(cc_metric_01, true(Score == 2)) :-
 		entity_score(expert_system, Score).
+
+	% two callers share a single target
+	test(cc_parametric_receiver, true(Score == 3)) :-
+		entity_score(metric_client, Score).
+
+	test(cc_parametric_updates, true(Score == 3)) :-
+		entity_score(metric_updater(_), Score).
+
+	test(cc_mixed_receivers, true(Score == 3)) :-
+		entity_score(metric_mixed_sender, Score).
 
 :- end_object.

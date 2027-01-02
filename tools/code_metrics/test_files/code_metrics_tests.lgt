@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -51,9 +51,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:9:2,
+		version is 0:10:0,
 		author is 'Ebrahim Azarisooreh',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Unit tests for code metrics framework.'
 	]).
 
@@ -101,6 +101,24 @@
 		list::memberchk(lgtunit, Libraries),
 		\+ list::member(code_metrics, Libraries).
 
+	test(code_metrics_rlibrary_aliases, deterministic(list::length(Aliases, 1)), [
+		cleanup({retractall(logtalk_library_path(metric_test_alias, _))})
+	]) :-
+		logtalk::expand_library_path(lgtunit, Directory),
+		{asserta(logtalk_library_path(metric_test_alias, Directory))},
+		rlibrary_test_metric::scanned_libraries([], Libraries),
+		findall(Alias, (list::member(Alias, Libraries), logtalk::expand_library_path(Alias, Directory)), Aliases),
+		rlibrary_test_metric::scanned_libraries([exclude_libraries([lgtunit])], Filtered),
+		list::memberchk(metric_test_alias, Filtered).
+
+	test(code_metrics_rlibrary_score_aliases, deterministic(Recursive == Score), [
+		cleanup({retractall(logtalk_library_path(metric_test_alias, _))})
+	]) :-
+		logtalk::expand_library_path(options, Directory),
+		{asserta(logtalk_library_path(metric_test_alias, Directory))},
+		noc_metric::library_score(options, Score),
+		noc_metric::rlibrary_score(options, Recursive).
+
 	test(code_metrics_directory, deterministic) :-
 		logtalk::expand_library_path(options, Directory),
 		directory(Directory).
@@ -126,6 +144,20 @@
 		\+ list::member(expert_system, Entities),
 		\+ list::member(cat_a, Entities),
 		\+ list::member(prot_a, Entities).
+
+	test(code_metrics_all_exclude_file, deterministic) :-
+		object_property(obj_a, file(File)),
+		rlibrary_test_metric::scanned_entities([exclude_files([File])], Entities),
+		list::memberchk(expert_system, Entities),
+		list::memberchk(user, Entities),
+		\+ list::member(metric_sender(_), Entities),
+		\+ list::member(cat_a, Entities),
+		\+ list::member(prot_a, Entities).
+
+	test(code_metrics_all_exclude_module, deterministic) :-
+		rlibrary_test_metric::scanned_entities([exclude_files([metric_test_module])], Entities),
+		list::memberchk(obj_a, Entities),
+		\+ list::member(metric_test_module, Entities).
 
 	test(code_metrics_all_exclude_entities, deterministic) :-
 		Options = [exclude_entities([metric_sender(_), metric_updater(_), cat_a])],

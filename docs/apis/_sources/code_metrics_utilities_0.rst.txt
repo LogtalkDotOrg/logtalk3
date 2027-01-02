@@ -14,8 +14,8 @@ Internal predicates for analyzing source code.
 |    ``logtalk_load(code_metrics(loader))``
 
 | **Author:** Paulo Moura and Ebrahim Azarisooreh
-| **Version:** 0:7:1
-| **Date:** 2026-12-31
+| **Version:** 0:7:2
+| **Date:** 2027-01-02
 
 | **Compilation flags:**
 |    ``static``
@@ -231,6 +231,44 @@ True if the file is not being excluded.
 |    ``not_excluded_file(ExcludedFiles,Path,Basename)``
 | **Mode and number of proofs:**
 |    ``not_excluded_file(+list(atom),+atom,+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: predicate_edge/3
+.. _code_metrics_utilities/0::predicate_edge/3:
+
+``predicate_edge/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Enumerates calls and updates with known targets using predicate keys for both endpoints.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predicate_edge(Entity,Caller,Callee)``
+| **Mode and number of proofs:**
+|    ``predicate_edge(+entity_identifier,-callable,-callable)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: predicate_key/2
+.. _code_metrics_utilities/0::predicate_key/2:
+
+``predicate_key/2``
+^^^^^^^^^^^^^^^^^^^
+
+Returns a key for a predicate indicator that ignores the parameter bindings of a parametric receiver.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predicate_key(Predicate,Key)``
+| **Mode and number of proofs:**
+|    ``predicate_key(+callable,-callable)`` - ``one``
 
 
 ------------

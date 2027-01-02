@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2022 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:2:0,
+		version is 0:3:0,
 		author is 'Paulo Moura',
-		date is 2021-05-08,
+		date is 2027-01-02,
 		comment is 'Unit tests for the unique predicate nodes metric.'
 	]).
 
@@ -40,5 +40,14 @@
 
 	test(upn_metric_01, true(Score == 5)) :-
 		entity_score(expert_system, Score).
+
+	test(upn_parametric_receivers, true(Score == 3)) :-
+		entity_score(metric_sender(_), Score).
+
+	test(upn_parametric_updates, true(Score == 3)) :-
+		entity_score(metric_updater(_), Score).
+
+	test(upn_mixed_receivers, true(Score == 4)) :-
+		entity_score(metric_mixed_sender, Score).
 
 :- end_object.

@@ -542,8 +542,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-03-30</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2027-01-02</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -572,8 +572,8 @@
 </div>
 <blockquote>
 <div><ul class="simple">
-<li><p>Score computation: Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct internal calls between them.</p></li>
-<li><p>Score interpretation: A score of 1 indicates a fully cohesive entity. Higher scores indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.</p></li>
+<li><p>Score computation: Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct calls and updates between them.</p></li>
+<li><p>Score interpretation: A score of 1 indicates a fully cohesive entity. Empty objects and categories score <code class="docutils literal notranslate"><span class="pre">lcom(1,0)</span></code>. Higher component counts indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.</p></li>
 <li><p>Score representation: The score is represented by the compound term <code class="docutils literal notranslate"><span class="pre">lcom(Components,</span> <span class="pre">Predicates)</span></code> where <code class="docutils literal notranslate"><span class="pre">Components</span></code> is the number of connected components and <code class="docutils literal notranslate"><span class="pre">Predicates</span></code> is the total number of locally defined (non-auxiliary) predicates.</p></li>
 </ul>
 </div></blockquote>

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-03-13,
+		date is 2027-01-02,
 		comment is 'Unit tests for the lcom_metric object.'
 	]).
 
@@ -53,6 +53,15 @@
 	% category: f->g => 1 component, 2 predicates
 	test(lcom_metric_cat1, true(Score == lcom(1,2))) :-
 		entity_score(lcom_cat_1, Score).
+
+	test(lcom_initialization_calls, true(Score == lcom(2,2))) :-
+		entity_score(lcom_initialization, Score).
+
+	test(lcom_initialization_updates, true(Score == lcom(2,2))) :-
+		entity_score(lcom_initialization_updates, Score).
+
+	test(lcom_empty, true(Score == lcom(1,0))) :-
+		entity_score(cat_d, Score).
 
 	% protocol: entity_score/2 must fail
 	test(lcom_metric_protocol, fail) :-

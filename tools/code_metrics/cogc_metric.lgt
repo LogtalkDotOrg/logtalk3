@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,15 +23,15 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
-		comment is 'Cognitive complexity metric (approximation). For each non-auxiliary predicate, the score contribution is the number of extra clauses (i.e. number of clauses minus one, for multi-clause branching) plus one if the predicate is directly recursive. The entity score is the sum of all predicate contributions. Protocols are not scored as they cannot define predicates.',
+		date is 2027-01-02,
+		comment is 'Cognitive complexity metric (approximation). For each non-auxiliary predicate, the score contribution is the number of clauses after the first plus one if the predicate is directly recursive. The entity score is the sum of all predicate contributions. Protocols are not scored as they cannot define predicates.',
 		remarks is [
 			'Limitations' - 'The reflection API does not expose control constructs such as cuts, conditionals, or disjunctions. This metric approximates cognitive complexity using only clause-level branching and direct recursion.',
-			'Branching' - 'A predicate with N clauses contributes N-1 to the score, representing the N-1 extra choices a reader must track.',
+			'Branching' - 'A predicate with N clauses contributes max(0, N-1) to the score.',
 			'Recursion' - 'A predicate that directly calls itself (within the same entity) contributes an additional 1 to the score.',
-			'Score interpretation' - 'The score is represented by a non-negative integer. Higher scores indicate predicates or entities that are harder to understand due to more branching choices or self-recursion. A score of 0 means all predicates are single-clause and non-recursive.',
+			'Score interpretation' - 'The score is represented by a non-negative integer. Higher scores indicate predicates or entities that are harder to understand due to more branching choices or self-recursion. A score of 0 means all predicates have at most one clause and are non-recursive.',
 			'Aggregation' - 'File, directory, and library scores are computed by summing the individual entity scores.'
 		]
 	]).
@@ -69,7 +69,7 @@
 		object_property(Entity, defines(_/_, Properties)),
 		\+ member(auxiliary, Properties),
 		memberchk(number_of_clauses(N), Properties),
-		Branching is N - 1,
+		Branching is max(0, N - 1),
 		(	member(recursive, Properties) ->
 			Recursion = 1
 		;	Recursion = 0
@@ -83,7 +83,7 @@
 			Recursion = 1
 		;	Recursion = 0
 		),
-		Branching is N - 1,
+		Branching is max(0, N - 1),
 		Contribution is Branching + Recursion.
 
 	process_entity(Kind, Entity) :-

@@ -1138,6 +1138,27 @@ receiver once in coupling scores. RFC scores distinguish predicates in
 different parametric objects and count repeated calls and updates to the
 same predicate once.
 
+* FIXED: The `code_metrics` tool could omit calls and updates to parametric
+receivers from unique predicate node and cyclomatic complexity scores.
+The Halstead metric could count the same predicate more than once.
+
+* FIXED: The `code_metrics` tool could report negative cognitive complexity
+for dynamic predicates without clauses.
+
+* FIXED: The `code_metrics` tool LCOM metric could count unrelated predicates
+as connected through an initialization directive. Empty entities now score
+`lcom(1,0)` as documented.
+
+* FIXED: The `code_metrics` tool `doc_metric::entity_score/2` predicate
+now fails for unknown entities instead of returning a score of zero.
+
+* FIXED: The `code_metrics` tool now counts each directory once in recursive
+library scans even when multiple library aliases refer to it.
+
+* FIXED: The `code_metrics` tool could ignore `exclude_files/1` when
+scanning all loaded entities. File exclusions without an extension now
+also match Prolog modules compiled as objects.
+
 * FIXED: The `code_metrics` tool `entity/1` predicate now warns and fails
 for an unknown compound entity identifier instead of raising a protocol
 identifier type error.

@@ -533,7 +533,7 @@
   <p class="right" id="cogc-metric-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="cogc-metric">
 <h1><code class="docutils literal notranslate"><span class="pre">cogc_metric</span></code><a class="headerlink" href="#cogc-metric" title="Link to this heading"></a></h1>
-<p>Cognitive complexity metric (approximation). For each non-auxiliary predicate, the score contribution is the number of extra clauses (i.e. number of clauses minus one, for multi-clause branching) plus one if the predicate is directly recursive. The entity score is the sum of all predicate contributions. Protocols are not scored as they cannot define predicates.</p>
+<p>Cognitive complexity metric (approximation). For each non-auxiliary predicate, the score contribution is the number of clauses after the first plus one if the predicate is directly recursive. The entity score is the sum of all predicate contributions. Protocols are not scored as they cannot define predicates.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -542,8 +542,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:2</div>
-<div class="line"><strong>Date:</strong> 2026-12-31</div>
+<div class="line"><strong>Version:</strong> 1:0:3</div>
+<div class="line"><strong>Date:</strong> 2027-01-02</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -574,9 +574,9 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Limitations: The reflection API does not expose control constructs such as cuts, conditionals, or disjunctions. This metric approximates cognitive complexity using only clause-level branching and direct recursion.</p></li>
-<li><p>Branching: A predicate with N clauses contributes N-1 to the score, representing the N-1 extra choices a reader must track.</p></li>
+<li><p>Branching: A predicate with N clauses contributes max(0, N-1) to the score.</p></li>
 <li><p>Recursion: A predicate that directly calls itself (within the same entity) contributes an additional 1 to the score.</p></li>
-<li><p>Score interpretation: The score is represented by a non-negative integer. Higher scores indicate predicates or entities that are harder to understand due to more branching choices or self-recursion. A score of 0 means all predicates are single-clause and non-recursive.</p></li>
+<li><p>Score interpretation: The score is represented by a non-negative integer. Higher scores indicate predicates or entities that are harder to understand due to more branching choices or self-recursion. A score of 0 means all predicates have at most one clause and are non-recursive.</p></li>
 <li><p>Aggregation: File, directory, and library scores are computed by summing the individual entity scores.</p></li>
 </ul>
 </div></blockquote>

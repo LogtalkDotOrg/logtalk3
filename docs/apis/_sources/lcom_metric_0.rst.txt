@@ -14,8 +14,8 @@ Lack of Cohesion Of Methods metric (LCOM4).
 |    ``logtalk_load(code_metrics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-03-30
+| **Version:** 1:0:1
+| **Date:** 2027-01-02
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -32,8 +32,8 @@ Lack of Cohesion Of Methods metric (LCOM4).
 
 | **Remarks:**
 
-   - Score computation: Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct internal calls between them.
-   - Score interpretation: A score of 1 indicates a fully cohesive entity. Higher scores indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.
+   - Score computation: Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct calls and updates between them.
+   - Score interpretation: A score of 1 indicates a fully cohesive entity. Empty objects and categories score ``lcom(1,0)``. Higher component counts indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.
    - Score representation: The score is represented by the compound term ``lcom(Components, Predicates)`` where ``Components`` is the number of connected components and ``Predicates`` is the total number of locally defined (non-auxiliary) predicates.
 
 | **Inherited public predicates:**

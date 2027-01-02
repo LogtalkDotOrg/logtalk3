@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2022 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:1:1,
+		version is 0:2:0,
 		author is 'Paulo Moura',
-		date is 2020-04-13,
+		date is 2027-01-02,
 		comment is 'Unit tests for the code documentation metric.'
 	]).
 
@@ -47,6 +47,15 @@
 
 	test(doc_user) :-
 		doc_metric_valid(user).
+
+	test(doc_unknown_atom, fail) :-
+		doc_metric::entity_score(unknown_metric_test_entity, _).
+
+	test(doc_unknown_compound, fail) :-
+		doc_metric::entity_score(unknown_metric_test_entity(_), _).
+
+	test(doc_undocumented, true(Score == 0)) :-
+		doc_metric::entity_score(metric_sender(_), Score).
 
 	% auxiliary predicates
 

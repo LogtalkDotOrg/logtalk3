@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,18 +24,22 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:5:5,
+		version is 0:5:6,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Cyclomatic complexity metric. All defined predicates that are not called or updated are counted as graph connected components (the reasoning being that these predicates can be considered entry points). The score is represented by a non-negative integer.'
 	]).
 
 	:- uses(list, [
-		length/2, member/2, memberchk/2
+		length/2, member/2
 	]).
 
 	:- uses(numberlist, [
 		sum/2
+	]).
+
+	:- uses(pairs, [
+		values/2
 	]).
 
 	:- uses(logtalk, [
@@ -53,64 +57,15 @@
 	entity_score(protocol, _, 0) :-
 		!.
 	entity_score(Kind, Entity, Score) :-
-		predicate_edges(Kind, Entity, Edges),
-		predicate_nodes(Kind, Entity, Nodes),
+		findall(Caller-Callee, ^^predicate_edge(Entity, Caller, Callee), Bag),
+		sort(Bag, Edges),
+		length(Edges, NumberOfEdges),
+		values(Edges, Callees),
+		findall(Predicate, ^^defines_predicate(Entity, Predicate), Predicates, Callees),
+		sort(Predicates, Nodes),
+		length(Nodes, NumberOfNodes),
 		connected_components(Kind, Entity, Components),
-		Score is Edges - Nodes + 2 * Components.
-
-	predicate_edges(object, Entity, Edges) :-
-		findall(
-			Caller-Callee,
-			(	object_property(Entity, calls(Callee, CallProperties)),
-				ground(Callee),
-				memberchk(caller(Caller), CallProperties)
-			),
-			CallEdges
-		),
-		findall(
-			Updater-Dynamic,
-			(	object_property(Entity, updates(Dynamic, UpdateProperties)),
-				ground(Dynamic),
-				memberchk(updater(Updater), UpdateProperties)
-			),
-			AllEdges,
-			CallEdges
-		),
-		sort(AllEdges, AllEdgesSorted),
-		length(AllEdgesSorted, Edges).
-	predicate_edges(category, Entity, Edges) :-
-		findall(
-			Caller-Callee,
-			(	category_property(Entity, calls(Callee, CallProperties)),
-				ground(Callee),
-				memberchk(caller(Caller), CallProperties)
-			),
-			CallEdges
-		),
-		findall(
-			Updater-Dynamic,
-			(	category_property(Entity, updates(Dynamic, UpdateProperties)),
-				ground(Dynamic),
-				memberchk(updater(Updater), UpdateProperties)
-			),
-			AllEdges,
-			CallEdges
-		),
-		sort(AllEdges, AllEdgesSorted),
-		length(AllEdgesSorted, Edges).
-
-	predicate_nodes(object, Entity, Nodes) :-
-		findall(Caller, (object_property(Entity, defines(Caller, DefinesProperties)), \+ member(auxiliary, DefinesProperties)), Bag0),
-		findall(Callee, (object_property(Entity, calls(Callee, _)), ground(Callee)), Bag1, Bag0),
-		findall(Dynamic, (object_property(Entity, updates(Dynamic, _)), ground(Dynamic)), Bag, Bag1),
-		sort(Bag, Sorted),
-		length(Sorted, Nodes).
-	predicate_nodes(category, Entity, Nodes) :-
-		findall(Caller, (category_property(Entity, defines(Caller, DefinesProperties)), \+ member(auxiliary, DefinesProperties)), Bag0),
-		findall(Callee, (category_property(Entity, calls(Callee, _)), ground(Callee)), Bag1, Bag0),
-		findall(Dynamic, (category_property(Entity, updates(Dynamic, _)), ground(Dynamic)), Bag, Bag1),
-		sort(Bag, Sorted),
-		length(Sorted, Nodes).
+		Score is NumberOfEdges - NumberOfNodes + 2 * Components.
 
 	connected_components(object, Entity, Components) :-
 		findall(

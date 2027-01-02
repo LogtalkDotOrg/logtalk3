@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,13 +23,13 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-03-30,
+		date is 2027-01-02,
 		comment is 'Lack of Cohesion Of Methods metric (LCOM4).',
 		remarks is [
-			'Score computation' - 'Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct internal calls between them.',
-			'Score interpretation' - 'A score of 1 indicates a fully cohesive entity. Higher scores indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.',
+			'Score computation' - 'Computes the number of connected components in the undirected graph whose nodes are the locally defined predicates and whose edges represent direct calls and updates between them.',
+			'Score interpretation' - 'A score of 1 indicates a fully cohesive entity. Empty objects and categories score ``lcom(1,0)``. Higher component counts indicate that the entity may benefit from being split. Protocols are not scored as they cannot define predicates.',
 			'Score representation' - 'The score is represented by the compound term ``lcom(Components, Predicates)`` where ``Components`` is the number of connected components and ``Predicates`` is the total number of locally defined (non-auxiliary) predicates.'
 		]
 	]).
@@ -54,13 +54,19 @@
 	entity_score_(Kind, Entity, Components, Total) :-
 		defined_predicates(Kind, Entity, Defined),
 		length(Defined, Total),
-		findall(
-			Caller-Callee,
-			internal_edge(Kind, Entity, Defined, Caller, Callee),
-			RawEdges
-		),
-		sort(RawEdges, Edges),
-		connected_components(Defined, Edges, Components).
+		(	Defined == [] ->
+			Components = 1
+		;	findall(
+				Caller-Callee,
+				(	^^predicate_edge(Entity, Caller, Callee),
+					memberchk(Caller, Defined),
+					memberchk(Callee, Defined)
+				),
+				RawEdges
+			),
+			sort(RawEdges, Edges),
+			connected_components(Defined, Edges, Components)
+		).
 
 	defined_predicates(object, Entity, Defined) :-
 		findall(
@@ -80,31 +86,6 @@
 			Bag
 		),
 		sort(Bag, Defined).
-
-	internal_edge(object, Entity, Defined, Caller, Callee) :-
-		object_property(Entity, calls(Callee, Properties)),
-		ground(Callee),
-		Callee = _/_,
-		memberchk(caller(Caller), Properties),
-		member(Callee, Defined).
-	internal_edge(object, Entity, Defined, Caller, Callee) :-
-		object_property(Entity, updates(Callee, Properties)),
-		ground(Callee),
-		Callee = _/_,
-		memberchk(updater(Caller), Properties),
-		member(Callee, Defined).
-	internal_edge(category, Entity, Defined, Caller, Callee) :-
-		category_property(Entity, calls(Callee, Properties)),
-		ground(Callee),
-		Callee = _/_,
-		memberchk(caller(Caller), Properties),
-		member(Callee, Defined).
-	internal_edge(category, Entity, Defined, Caller, Callee) :-
-		category_property(Entity, updates(Callee, Properties)),
-		ground(Callee),
-		Callee = _/_,
-		memberchk(updater(Caller), Properties),
-		member(Callee, Defined).
 
 	% connected_components(+Nodes, +Edges, -Count)
 	% Count = number of connected components in the undirected graph

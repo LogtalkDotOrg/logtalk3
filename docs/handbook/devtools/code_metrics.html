@@ -169,6 +169,11 @@ a particular predicate depends on the specific metric. A set of
 predicates prints, by default, the computed metric values to the
 standard output. A second set of predicates computes and returns a score
 (usually a compound term with the computed metric values as arguments).</p>
+<p>Recursive library scans count each directory once, even when several
+library aliases refer to it. The <code class="docutils literal notranslate"><span class="pre">exclude_libraries/1</span></code> option filters
+sub-library aliases before selecting directories. Use
+<code class="docutils literal notranslate"><span class="pre">exclude_directories/1</span></code> to skip a directory and its descendants
+regardless of their aliases.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>This tool API documentation is available at:</p>
@@ -288,8 +293,9 @@ Higher <code class="docutils literal notranslate"><span class="pre">Components</
 split into separate, more focused entities. Entities with no predicates
 or a single predicate always score <code class="docutils literal notranslate"><span class="pre">lcom(1,</span> <span class="pre">N)</span></code>.</p>
 <p>Protocols are not scored by this metric (they never define predicate
-clauses). Only direct bare-predicate calls (as reported by the Logtalk
-reflection API) are counted as internal edges; external message-sends
+clauses). Only direct calls and updates between locally defined
+predicates count as internal edges. Calls and updates from
+initialization directives and external message sends
 (<code class="docutils literal notranslate"><span class="pre">Object::Predicate</span></code>) are excluded.</p>
 <p>For more details on the LCOM4 variant, see:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="o">@</span>inproceedings<span class="k">{</span><span class="nv">Hitz</span><span class="o">:</span><span class="m">1995</span>,
@@ -365,14 +371,14 @@ footprints, which increases testing effort.</p>
 <h2>Cognitive complexity metric<a class="headerlink" href="#cognitive-complexity-metric" title="Link to this heading"></a></h2>
 <p>The cognitive complexity (<code class="docutils literal notranslate"><span class="pre">cogc_metric</span></code>) metric is an approximation of
 the Cognitive Complexity metric proposed by Campbell (2018). For each
-non-auxiliary predicate, the score contribution is the number of extra
-clauses (number of clauses minus one, representing multi-clause
-branching choices) plus one if the predicate is directly recursive (i.e.
-calls itself within the same entity). The entity score is the sum of all
-predicate contributions.</p>
-<p>A score of 0 means all predicates are single-clause and non-recursive.
-Higher scores indicate entities with more branching and recursion, which
-typically require more effort to understand and test.</p>
+non-auxiliary predicate, the score contribution is the number of clauses
+after the first plus one if the predicate is directly recursive (i.e.
+calls itself within the same entity). A dynamic predicate with no
+clauses contributes zero. The entity score is the sum of all predicate
+contributions.</p>
+<p>A score of 0 means all predicates have at most one clause and are
+non-recursive. Higher scores indicate entities with more branching and
+recursion, which typically require more effort to understand and test.</p>
 <p><strong>Approximation note</strong>: the Logtalk reflection API does not expose the
 use of control constructs such as cuts, if-then-else, disjunction, or
 <code class="docutils literal notranslate"><span class="pre">catch/3</span></code> in the predicate clause bodies. Thus, these constructs
@@ -422,6 +428,9 @@ would require switching to use the parser to collect information on
 syntactic literals, which would imply a much larger computation cost.
 The number of predicate calls doesn’t include calls to built-in
 predicates and can underestimate recursive calls.</p>
+<p>Distinct predicate counts ignore the parameter bindings of a parametric
+receiver. Each call or update reported by the reflection API still
+contributes to the occurrence counts.</p>
 <p>The computation of this metric is parameterized by the <em>Stroud</em>
 coefficient for computing the time required to program (default is 18).
 The following individual measures are computed:</p>
@@ -461,8 +470,10 @@ paper:</p>
 </pre></div>
 </div>
 <p>The nodes include called and updated predicates independently of where
-they are defined. It also includes multifile predicates contributed to
-other entities.</p>
+they are defined, including multifile predicates contributed to other
+entities. Calls and updates to a parametric receiver ignore its
+parameter bindings. Calls and updates with a variable receiver are
+excluded.</p>
 </section>
 <section id="cyclomatic-complexity-metric">
 <h2>Cyclomatic complexity metric<a class="headerlink" href="#cyclomatic-complexity-metric" title="Link to this heading"></a></h2>

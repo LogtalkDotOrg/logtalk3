@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2018-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2018-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:2:1,
+		version is 0:3:0,
 		author is 'Paulo Moura',
-		date is 2024-05-14,
+		date is 2027-01-02,
 		comment is 'Unit tests for the Halstead complexity metric.'
 	]).
 
@@ -66,6 +66,16 @@
 		entity_score(h_obj, pn_pan_cn_can_ev_el_v_d_e_t_b(Pn,PAn,Cn,CAn,_,_,_,_,_,_,_)),
 		Pn == 4, PAn == 4,
 		Cn == 4, CAn == 4.
+
+	test(halstead_parametric_receiver, true(v(Pn,PAn,Cn,CAn) == v(3,1,4,1))) :-
+		entity_score(metric_client, pn_pan_cn_can_ev_el_v_d_e_t_b(Pn,PAn,Cn,CAn,_,_,_,_,_,_,_)).
+
+	test(halstead_parametric_updates, true(v(Pn,PAn,Cn,CAn) == v(3,4,4,5))) :-
+		entity_score(metric_updater(_), pn_pan_cn_can_ev_el_v_d_e_t_b(Pn,PAn,Cn,CAn,_,_,_,_,_,_,_)).
+
+	% the two variable receivers are still distinct from the known receiver
+	test(halstead_mixed_receivers, true(Pn == 6)) :-
+		entity_score(metric_mixed_sender, pn_pan_cn_can_ev_el_v_d_e_t_b(Pn,_,_,_,_,_,_,_,_,_,_)).
 
 	% auxiliary predicates
 

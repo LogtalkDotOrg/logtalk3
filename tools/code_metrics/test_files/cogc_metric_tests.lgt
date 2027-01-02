@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-03-14,
+		date is 2027-01-02,
 		comment is 'Unit tests for the cogc_metric object.'
 	]).
 
@@ -41,7 +41,7 @@
 	test(cogc_metric_01, true(Score == 0)) :-
 		entity_score(cogc_obj_1, Score).
 
-	% cogc_obj_2: p/1 has 3 clauses, no recursion => 3-1 = 2
+	% the empty dynamic predicate must not cancel an extra clause of p/1
 	test(cogc_metric_02, true(Score == 2)) :-
 		entity_score(cogc_obj_2, Score).
 
@@ -56,6 +56,9 @@
 	% cogc_cat_1: f/1 has 2 clauses, no recursion => 1
 	test(cogc_metric_05, true(Score == 1)) :-
 		entity_score(cogc_cat_1, Score).
+
+	test(cogc_empty_dynamic_predicate, true(Score == 0)) :-
+		entity_score(obj_e, Score).
 
 	% protocol: entity_score/2 must fail
 	test(cogc_metric_protocol, fail) :-

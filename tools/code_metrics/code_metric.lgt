@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -24,9 +24,9 @@
 	extends((code_metrics_utilities, options))).
 
 	:- info([
-		version is 0:15:3,
+		version is 0:15:4,
 		author is 'Ebrahim Azarisooreh and Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Core predicates for computing source code metrics.'
 	]).
 
@@ -514,15 +514,12 @@
 
 	rlibrary_scores(Library, Scores, Options) :-
 		expand_library_path(Library, Path),
-		(	setof(Member, rlibrary_member(Library, Path, Member, Options), Members) ->
-			findall(
-				Score,
-				(	member(Member, Members),
-					::library_score(Member, Score, Options)
-				),
-				Scores
-			)
-		;	Scores = []
+		findall(
+			Score,
+			(	rlibrary_member(Library, Path, Member, Options),
+				::library_score(Member, Score, Options)
+			),
+			Scores
 		).
 
 	rlibrary_member(TopLibrary, TopPath, Library, Options) :-
@@ -530,8 +527,15 @@
 		(	Library = TopLibrary,
 			Path = TopPath
 		;	^^option(exclude_libraries(ExcludedLibraries), Options),
-			sub_library(TopLibrary, TopPath, Library, Path),
-			\+ member(Library, ExcludedLibraries)
+			% group eligible aliases by path and use the first one for each sub-directory
+			setof(
+				Alias,
+				(	sub_library(TopLibrary, TopPath, Alias, Path),
+					Path \== TopPath,
+					\+ member(Alias, ExcludedLibraries)
+				),
+				[Library| _]
+			)
 		),
 		\+ excluded_directory(Path, ExcludedDirectories).
 
@@ -562,15 +566,23 @@
 	process_all(Options) :-
 		^^option(exclude_entities(ExcludedEntities), Options),
 		^^option(exclude_directories(ExcludedDirectories), Options),
+		^^option(exclude_files(ExcludedFiles), Options),
 		forall(
 			(	all(Kind, Entity),
 				\+ member(Entity, ExcludedEntities),
-				\+ (	ExcludedDirectories \== [],
-					^^entity_property(Entity, file(_, Directory)),
-					excluded_directory(Directory, ExcludedDirectories)
-				)
+				included_entity_file(Entity, ExcludedDirectories, ExcludedFiles)
 			),
 			::process_entity(Kind, Entity)
+		).
+
+	included_entity_file(_, [], []) :-
+		!.
+	included_entity_file(Entity, ExcludedDirectories, ExcludedFiles) :-
+		(	^^entity_property(Entity, file(Basename, Directory)) ->
+			\+ excluded_directory(Directory, ExcludedDirectories),
+			atom_concat(Directory, Basename, File),
+			^^not_excluded_file(ExcludedFiles, File, Basename)
+		;	true
 		).
 
 	all(object, Entity) :-

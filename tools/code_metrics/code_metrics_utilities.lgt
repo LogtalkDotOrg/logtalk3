@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -23,9 +23,9 @@
 :- category(code_metrics_utilities).
 
 	:- info([
-		version is 0:7:1,
+		version is 0:7:2,
 		author is 'Paulo Moura and Ebrahim Azarisooreh',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Internal predicates for analyzing source code.',
 		remarks is [
 			'Usage' - 'This is meant to be imported by any metric added to the system.',
@@ -104,6 +104,20 @@
 		argnames is ['ExcludedFiles', 'Path', 'Basename']
 	]).
 
+	:- protected(predicate_edge/3).
+	:- mode(predicate_edge(+entity_identifier, -callable, -callable), zero_or_more).
+	:- info(predicate_edge/3, [
+		comment is 'Enumerates calls and updates with known targets using predicate keys for both endpoints.',
+		argnames is ['Entity', 'Caller', 'Callee']
+	]).
+
+	:- protected(predicate_key/2).
+	:- mode(predicate_key(+callable, -callable), one).
+	:- info(predicate_key/2, [
+		comment is 'Returns a key for a predicate indicator that ignores the parameter bindings of a parametric receiver.',
+		argnames is ['Predicate', 'Key']
+	]).
+
 	:- uses(list, [
 		member/2, memberchk/2
 	]).
@@ -180,6 +194,19 @@
 	known_target(Target) :-
 		ground(Target).
 
+	predicate_edge(Entity, Caller, Callee) :-
+		(	entity_calls(Entity, Source, Target)
+		;	entity_updates(Entity, Source, Target)
+		),
+		predicate_key(Source, Caller),
+		predicate_key(Target, Callee).
+
+	predicate_key(Receiver::Predicate, Functor/Arity::Predicate) :-
+		compound(Receiver),
+		!,
+		functor(Receiver, Functor, Arity).
+	predicate_key(Predicate, Predicate).
+
 	defines_predicate(Entity, Predicate) :-
 		current_entity(Entity),
 		entity_kind(Entity, Kind),
@@ -236,19 +263,17 @@
 		\+ instantiates_class(Ancestor, Entity),
 		\+ specializes_class(Ancestor, Entity).
 
-	not_excluded_file([], _, _).
-	not_excluded_file([ExcludedFile| ExcludedFiles], Path, Basename) :-
-		% files in the exclusion list may be given by full path or by basename
-		\+ member(Path, [ExcludedFile| ExcludedFiles]),
-		\+ member(Basename, [ExcludedFile| ExcludedFiles]),
-		% files in the exclusion list may be given with or without extension
-		\+ (	file_type_extension(logtalk, Extension),
-				atom_concat(Source, Extension, Path),
-				member(Source, [ExcludedFile| ExcludedFiles])
-		),
-		\+ (	file_type_extension(logtalk, Extension),
-				atom_concat(Source, Extension, Basename),
-				member(Source, [ExcludedFile| ExcludedFiles])
+	not_excluded_file([], _, _) :-
+		!.
+	not_excluded_file(ExcludedFiles, Path, Basename) :-
+		% files may be listed by full path or basename, with or without extension
+		\+ member(Path, ExcludedFiles),
+		\+ member(Basename, ExcludedFiles),
+		\+ (	file_type_extension(source, Extension),
+				(	atom_concat(Source, Extension, Path)
+				;	atom_concat(Source, Extension, Basename)
+				),
+				member(Source, ExcludedFiles)
 		).
 
 :- end_category.

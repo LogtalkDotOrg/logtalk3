@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:4:1,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'API-level tests to exercise the entity/file/directory/library/all predicates in metrics.'
 	]).
 
@@ -137,6 +137,19 @@
 		Options = [exclude_directories([SubDirectory]), exclude_files([]), exclude_entities([])],
 		noc_metric<<directory_score(Directory, Root, Options),
 		noc_metric<<rdirectory_score(Directory, Total, Options).
+
+	test(directory_exclude_module, deterministic) :-
+		object_property(metric_test_module, file(Basename, Directory)),
+		atom_concat(Directory, Basename, File),
+		atom_concat(Directory, metric_test_module, Path),
+		noc_metric::directory_score(Directory, number_of_clauses(Total, User)),
+		forall(
+			list::member(Excluded, [File, Basename, Path, metric_test_module]),
+			(	Options = [exclude_files([Excluded]), exclude_entities([])],
+				noc_metric<<directory_score(Directory, number_of_clauses(T, U), Options),
+				lgtunit::assertion(Excluded, (Total =:= T + 1, User =:= U + 1))
+			)
+		).
 
 	test(rdirectory_exclude_file, true((T =:= R + F, TU =:= RU + FU))) :-
 		object_property(noc_metric, file(_, Directory)),

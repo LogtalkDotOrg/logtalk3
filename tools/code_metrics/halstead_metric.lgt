@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2018-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2018-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	imports((code_metrics_utilities, code_metric))).
 
 	:- info([
-		version is 0:10:0,
+		version is 0:10:1,
 		author is 'Paulo Moura',
-		date is 2025-01-04,
+		date is 2027-01-02,
 		comment is 'Computes Halstead complexity numbers for an entity.',
 		parameters is ['Stroud' - 'Coefficient for computing the time required to program.'],
 		remarks is [
@@ -94,14 +94,15 @@
 		sum(Arities, PAn).
 	predicate_data(category, Entity, Pn, PAn, Cn, CAn) :-
 		findall(
-			Predicate-Arity,
+			Key-Arity,
 			(	(	category_property(Entity, declares(Predicate, _))
 				;	category_property(Entity, defines(Predicate, DefinesProperties)),
 					\+ member(auxiliary, DefinesProperties)
 				;	category_property(Entity, calls(Predicate, _))
 				;	category_property(Entity, updates(Predicate, _))
 				),
-				predicate_arity(Predicate, Arity)
+				predicate_arity(Predicate, Arity),
+				^^predicate_key(Predicate, Key)
 			),
 			PredicatesArities
 		),
@@ -138,14 +139,15 @@
 		CAn is CAn0 + CAn1.
 	predicate_data(object, Entity, Pn, PAn, Cn, CAn) :-
 		findall(
-			Predicate-Arity,
+			Key-Arity,
 			(	(	object_property(Entity, declares(Predicate, _))
 				;	object_property(Entity, defines(Predicate, DefinesProperties)),
 					\+ member(auxiliary, DefinesProperties)
 				;	object_property(Entity, calls(Predicate, _))
 				;	object_property(Entity, updates(Predicate, _))
 				),
-				predicate_arity(Predicate, Arity)
+				predicate_arity(Predicate, Arity),
+				^^predicate_key(Predicate, Key)
 			),
 			PredicatesArities
 		),

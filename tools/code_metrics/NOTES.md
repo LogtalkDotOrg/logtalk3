@@ -1,7 +1,7 @@
 ________________________________________________________________________
 
 This file is part of Logtalk <https://logtalk.org/>  
-SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
+SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 SPDX-License-Identifier: Apache-2.0
 
@@ -33,6 +33,11 @@ of a particular predicate depends on the specific metric. A set of
 predicates prints, by default, the computed metric values to the standard
 output. A second set of predicates computes and returns a score (usually
 a compound term with the computed metric values as arguments).
+
+Recursive library scans count each directory once, even when several
+library aliases refer to it. The `exclude_libraries/1` option filters
+sub-library aliases before selecting directories. Use `exclude_directories/1`
+to skip a directory and its descendants regardless of their aliases.
 
 
 API documentation
@@ -164,9 +169,9 @@ more focused entities. Entities with no predicates or a single predicate
 always score `lcom(1, N)`.
 
 Protocols are not scored by this metric (they never define predicate clauses).
-Only direct bare-predicate calls (as reported by the Logtalk reflection API)
-are counted as internal edges; external message-sends (`Object::Predicate`) are
-excluded.
+Only direct calls and updates between locally defined predicates count as
+internal edges. Calls and updates from initialization directives and external
+message sends (`Object::Predicate`) are excluded.
 
 For more details on the LCOM4 variant, see:
 
@@ -251,12 +256,12 @@ Cognitive complexity metric
 
 The cognitive complexity (`cogc_metric`) metric is an approximation of the
 Cognitive Complexity metric proposed by Campbell (2018). For each non-auxiliary
-predicate, the score contribution is the number of extra clauses (number of
-clauses minus one, representing multi-clause branching choices) plus one if the
-predicate is directly recursive (i.e. calls itself within the same entity). The
-entity score is the sum of all predicate contributions.
+predicate, the score contribution is the number of clauses after the first
+plus one if the predicate is directly recursive (i.e. calls itself within the
+same entity). A dynamic predicate with no clauses contributes zero. The entity
+score is the sum of all predicate contributions.
 
-A score of 0 means all predicates are single-clause and non-recursive.
+A score of 0 means all predicates have at most one clause and are non-recursive.
 Higher scores indicate entities with more branching and recursion, which
 typically require more effort to understand and test.
 
@@ -322,6 +327,10 @@ parser to collect information on syntactic literals, which would imply a
 much larger computation cost. The number of predicate calls doesn't include
 calls to built-in predicates and can underestimate recursive calls.
 
+Distinct predicate counts ignore the parameter bindings of a parametric
+receiver. Each call or update reported by the reflection API still contributes
+to the occurrence counts.
+
 The computation of this metric is parameterized by the _Stroud_ coefficient
 for computing the time required to program (default is 18). The following
 individual measures are computed:
@@ -359,8 +368,9 @@ paper:
 	}
 
 The nodes include called and updated predicates independently of where
-they are defined. It also includes multifile predicates contributed to
-other entities.
+they are defined, including multifile predicates contributed to other
+entities. Calls and updates to a parametric receiver ignore its parameter
+bindings. Calls and updates with a variable receiver are excluded.
 
 
 Cyclomatic complexity metric

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2017-2022 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2017-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-FileCopyrightText: 2017 Ebrahim Azarisooreh <ebrahim.azarisooreh@gmail.com>
 %  SPDX-License-Identifier: Apache-2.0
 %
@@ -268,6 +268,24 @@
 :- end_object.
 
 
+:- object(lcom_initialization).
+
+	:- initialization((init_data, init_log)).
+
+	init_data.
+	init_log.
+
+:- end_object.
+
+
+:- object(lcom_initialization_updates).
+
+	:- dynamic([data/1, log/1]).
+	:- initialization((assertz(data(ready)), assertz(log(started)))).
+
+:- end_object.
+
+
 % one component in a category: f -> g
 :- category(lcom_cat_1).
 
@@ -296,6 +314,19 @@
 	:- public(ping/0).
 
 	ping.
+
+:- end_object.
+
+
+:- object(metric_client).
+
+	:- public([send/0, send/1]).
+
+	send :-
+		metric_peer(default)::ping.
+
+	send(Peer) :-
+		metric_peer(Peer)::ping.
 
 :- end_object.
 
@@ -394,7 +425,8 @@
 % three-clause predicate, no recursion: (3-1) = 2; score = 2
 :- object(cogc_obj_2).
 
-	:- public(p/1).
+	:- public([p/1, cache/1]).
+	:- dynamic(cache/1).
 
 	p(a).
 	p(b).
