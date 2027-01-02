@@ -1182,6 +1182,9 @@ counts and source locations for unrelated entities.
 that file names containing spaces, `#`, or other special characters
 resolve correctly.
 
+* FIXED: The `tool_diagnostics` tool could list a parametric entity more
+than once in a diagnostic summary and count its findings repeatedly.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 

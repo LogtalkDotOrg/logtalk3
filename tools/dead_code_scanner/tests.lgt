@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:12:3,
+		version is 0:13:0,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2027-01-01,
+		date is 2027-01-02,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
 	]).
 
@@ -181,13 +181,32 @@
 		diagnostics_summary(entity(category), Summary, [waive_findings([dead_predicate(local_dead_code, medium, _, category, category, dead_predicate_1/0, _, _)])]),
 		assertion(Summary == diagnostics_summary(entity(category), 1, 4, diagnostic_breakdown([rule_count(local_dead_code, 4)], [severity_count(note, 4)], [confidence_count(medium, 4)]), [context_summary(context(category, category), 4, diagnostic_breakdown([rule_count(local_dead_code, 4)], [severity_count(note, 4)], [confidence_count(medium, 4)]))])).
 
+	test(dcs_summary_file_parametric, deterministic) :-
+		object_property(parametric_object(_), file(File)),
+		diagnostics_summary(file(File), diagnostics_summary(_, _, Total, _, Summaries)),
+		findall(Count, member(context_summary(context(object, parametric_object(_)), Count, _), Summaries), ObjectCounts),
+		findall(Count, member(context_summary(context(category, parametric_category(_)), Count, _), Summaries), CategoryCounts),
+		assertion(ObjectCounts == [2]),
+		assertion(CategoryCounts == [2]),
+		findall(Count, member(context_summary(_, Count, _), Summaries), Counts),
+		assertion(numberlist::sum(Counts, Total)).
+
+	test(dcs_summary_distinct_contexts, variant(Counts, [parametric_object(_)-2, parametric_object(a)-2])) :-
+		diagnostics(entity(parametric_object(Parameter)), General),
+		diagnostics(entity(parametric_object(a)), Specific),
+		list::append(General, Specific, Diagnostics),
+		dead_code_scanner<<(^^context_summaries(Diagnostics, Summaries)),
+		assertion(var(Parameter)),
+		findall(Entity-Count, member(context_summary(context(object, Entity), Count, _), Summaries), Counts).
+
 	test(dcs_summary_all_01, variant(SummaryContexts, Contexts)) :-
 		diagnostics(all, Diagnostics),
 		diagnostics_summary(all, diagnostics_summary(all, TotalContexts, TotalDiagnostics, _Breakdown, ContextSummaries)),
-		setof(Context, RuleId^Severity^Confidence^Message^File^Lines^Properties^member(diagnostic(RuleId, Severity, Confidence, Message, Context, File, Lines, Properties), Diagnostics), Contexts),
-		findall(Context, member(context_summary(Context, _DiagnosticsCount, _ContextBreakdown), ContextSummaries), SummaryContexts),
+		findall(Context, member(diagnostic(_, _, _, _, Context, _, _, _), Diagnostics), Contexts0),
+		list::msort(Contexts0, Contexts),
+		findall(Context, (member(context_summary(Context, Count, _), ContextSummaries), integer::between(1, Count, _)), SummaryContexts),
 		assertion(length(Diagnostics, TotalDiagnostics)),
-		assertion(length(Contexts, TotalContexts)).
+		assertion(length(ContextSummaries, TotalContexts)).
 
 	test(dcs_category_03, deterministic) :-
 		predicates(category, Predicates, [exclude_predicates([dead_predicate/0, dead_non_terminal//0])]),

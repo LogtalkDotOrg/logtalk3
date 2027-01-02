@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,16 +23,16 @@
 	implements(tool_diagnostics_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-04-01,
+		date is 2027-01-02,
 		comment is 'Default definitions for diagnostics targets, rule enumeration, and summary/breakdown helpers.'
 	]).
 
 	:- protected(context_summaries/2).
 	:- mode(context_summaries(+list(compound), -list(compound)), one).
 	:- info(context_summaries/2, [
-		comment is 'Returns a list of context summary terms for a list of diagnostics.',
+		comment is 'Returns one summary per distinct context, grouping diagnostics whose contexts are variants.',
 		argnames is ['Diagnostics', 'ContextSummaries']
 	]).
 
@@ -45,6 +45,10 @@
 
 	:- uses(list, [
 		length/2, member/2
+	]).
+
+	:- uses(term, [
+		variant/2
 	]).
 
 	diagnostic_target(all).
@@ -63,25 +67,27 @@
 		).
 
 	context_summaries(Diagnostics, ContextSummaries) :-
-		(	setof(Context, RuleId^Severity^Confidence^Message^File^Lines^Properties^member(diagnostic(RuleId, Severity, Confidence, Message, Context, File, Lines, Properties), Diagnostics), Contexts) ->
-			context_summaries(Contexts, Diagnostics, ContextSummaries)
-		;	ContextSummaries = []
-		).
+		context_summaries(Diagnostics, [], Summaries),
+		sort(Summaries, ContextSummaries).
 
-	context_summaries([], _Diagnostics, []).
-	context_summaries([Context| Contexts], Diagnostics, [context_summary(Context, DiagnosticsCount, Breakdown)| ContextSummaries]) :-
-		context_diagnostics(Diagnostics, Context, ContextDiagnostics),
+	context_summaries([], Summaries, Summaries).
+	context_summaries([Diagnostic| Diagnostics], Summaries0, Summaries) :-
+		Diagnostic = diagnostic(_, _, _, _, Context0, _, _, _),
+		copy_term(Context0, Context),
+		context_diagnostics(Diagnostics, Context, Matching, Remaining),
+		ContextDiagnostics = [Diagnostic| Matching],
 		length(ContextDiagnostics, DiagnosticsCount),
 		diagnostics_breakdown(ContextDiagnostics, Breakdown),
-		context_summaries(Contexts, Diagnostics, ContextSummaries).
+		context_summaries(Remaining, [context_summary(Context, DiagnosticsCount, Breakdown)| Summaries0], Summaries).
 
-	context_diagnostics([], _Context, []).
-	context_diagnostics([Diagnostic| Diagnostics], Context, ContextDiagnostics) :-
-		(	Diagnostic = diagnostic(_, _, _, _, Context, _, _, _) ->
-			ContextDiagnostics = [Diagnostic| Rest]
-		;	ContextDiagnostics = Rest
-		),
-		context_diagnostics(Diagnostics, Context, Rest).
+	context_diagnostics([], _Context, [], []).
+	context_diagnostics([Diagnostic| Diagnostics], Context, [Diagnostic| Matching], Remaining) :-
+		Diagnostic = diagnostic(_, _, _, _, OtherContext, _, _, _),
+		variant(Context, OtherContext),
+		!,
+		context_diagnostics(Diagnostics, Context, Matching, Remaining).
+	context_diagnostics([Diagnostic| Diagnostics], Context, Matching, [Diagnostic| Remaining]) :-
+		context_diagnostics(Diagnostics, Context, Matching, Remaining).
 
 	diagnostics_breakdown(Diagnostics, diagnostic_breakdown(RuleCounts, SeverityCounts, ConfidenceCounts)) :-
 		diagnostic_rule_counts(Diagnostics, RuleCounts),

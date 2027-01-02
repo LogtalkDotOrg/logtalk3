@@ -14,8 +14,8 @@ Default definitions for diagnostics targets, rule enumeration, and summary/break
 |    ``logtalk_load(tool_diagnostics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-04-01
+| **Version:** 1:0:1
+| **Date:** 2027-01-02
 
 | **Compilation flags:**
 |    ``static``
@@ -25,6 +25,7 @@ Default definitions for diagnostics targets, rule enumeration, and summary/break
 |    ``public`` :ref:`tool_diagnostics_protocol <tool_diagnostics_protocol/0>`
 | **Uses:**
 |    :ref:`list <list/0>`
+|    :ref:`term <term/0>`
 
 | **Remarks:**
 |    (none)
@@ -50,7 +51,7 @@ Protected predicates
 ``context_summaries/2``
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Returns a list of context summary terms for a list of diagnostics.
+Returns one summary per distinct context, grouping diagnostics whose contexts are variants.
 
 | **Compilation flags:**
 |    ``static``
