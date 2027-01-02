@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,9 +33,9 @@
 :- object(coverage_report).
 
 	:- info([
-		version is 3:2:3,
+		version is 3:2:4,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Intercepts unit test execution messages and generates a ``coverage_report.xml`` file with a test suite code coverage results.',
 		remarks is [
 			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(coverage_report))``.'
@@ -218,8 +218,12 @@
 
 	% XML auxiliary predicates
 
-	write_xml_path(Stream, Path) :-
-		atom_chars(Path, Chars),
+	write_xml_text(Stream, Text) :-
+		(	atom(Text) ->
+			atom_chars(Text, Chars)
+		;	% the lgtunit loader can load term_io after this object
+			{term_io::write_term_to_chars(Text, Chars, [numbervars(true)])}
+		),
 		phrase(escape_xml_characters(Chars), EscapedChars),
 		atom_chars(Escaped, EscapedChars),
 		write(Stream, Escaped).
@@ -257,8 +261,8 @@
 		write(coverage_report, '<'),
 		write(coverage_report, Tag),
 		write(coverage_report, '>'),
-		(	Tag == file ->
-			write_xml_path(coverage_report, Text)
+		(	(Tag == file; Tag == name; Tag == object) ->
+			write_xml_text(coverage_report, Text)
 		;	write(coverage_report, Text)
 		),
 		write(coverage_report, '</'),

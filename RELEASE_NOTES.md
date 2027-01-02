@@ -1210,6 +1210,10 @@ when a method's covered clause count differed from the class total.
 Cobertura coverage reports for file paths containing an ampersand or
 other XML special characters.
 
+* FIXED: The `lgtunit` tool now escapes entity and predicate names in
+native XML and Cobertura coverage reports. Previously, operators such
+as `assignvars::(<=)/2` could make both reports invalid.
+
 * FIXED: The `lgtunit` tool LCOV and Cobertura exporters counted a source
 line more than once when several predicates shared it. Both exporters
 now count each line once per file and keep separate predicate results.

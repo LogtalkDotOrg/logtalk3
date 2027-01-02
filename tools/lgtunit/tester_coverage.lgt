@@ -33,6 +33,12 @@
 	set_logtalk_flag(optimize, on),
 	logtalk_load(loader),
 	logtalk_load([
+		assignvars(assignvarsp),
+		assignvars(assignvars)
+	], [
+		source_data(on)
+	]),
+	logtalk_load([
 		coverage_report,
 		cobertura_report,
 		lcov_report

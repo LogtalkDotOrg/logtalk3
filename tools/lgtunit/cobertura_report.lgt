@@ -33,9 +33,9 @@
 :- object(cobertura_report).
 
 	:- info([
-		version is 1:0:4,
+		version is 1:0:5,
 		author is 'Paulo Moura',
-		date is 2027-01-01,
+		date is 2027-01-02,
 		comment is 'Intercepts unit test execution messages and generates a ``cobertura.xml`` file with code coverage results.',
 		remarks is [
 			'Usage' - 'Simply load this object before running your tests using the goal ``logtalk_load(lgtunit(cobertura_report))``.',
@@ -151,8 +151,12 @@
 		;	TimeStamp is 0
 		).
 
-	write_xml_path(Stream, Path) :-
-		atom_chars(Path, Chars),
+	write_xml_text(Stream, Text) :-
+		(	atom(Text) ->
+			atom_chars(Text, Chars)
+		;	% the lgtunit loader can load term_io after this object
+			{term_io::write_term_to_chars(Text, Chars, [numbervars(true)])}
+		),
 		phrase(escape_xml_characters(Chars), EscapedChars),
 		atom_chars(Escaped, EscapedChars),
 		write(Stream, Escaped).
@@ -180,9 +184,9 @@
 		line_coverage(Entity, File, Lines, Covered, Total),
 		line_rate(Covered, Total, ClassRate),
 		write(cobertura_report, '        <class name="'),
-		write(cobertura_report, Entity),
+		write_xml_text(cobertura_report, Entity),
 		write(cobertura_report, '" filename="'),
-		write_xml_path(cobertura_report, File),
+		write_xml_text(cobertura_report, File),
 		write(cobertura_report, '" line-rate="'),
 		write(cobertura_report, ClassRate),
 		write(cobertura_report, '" branch-rate="0.0" complexity="0.0">'), nl(cobertura_report),
@@ -203,7 +207,7 @@
 	write_method(Predicate, Line, Covered, Total) :-
 		line_rate(Covered, Total, MethodRate),
 		write(cobertura_report, '            <method name="'),
-		write(cobertura_report, Predicate),
+		write_xml_text(cobertura_report, Predicate),
 		write(cobertura_report, '" signature="" line-rate="'),
 		write(cobertura_report, MethodRate),
 		write(cobertura_report, '" branch-rate="0.0">'), nl(cobertura_report),
