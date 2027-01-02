@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,9 +22,9 @@
 :- object(sarif).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-10-23,
+		date is 2027-01-02,
 		comment is 'Shared SARIF report generator for tools implementing the diagnostics protocol.'
 	]).
 
@@ -57,7 +57,7 @@
 	]).
 
 	:- uses(atom, [
-		replace_sub_atom/4
+		replace_sub_atom/4, split/3
 	]).
 
 	:- uses(git, [
@@ -91,6 +91,10 @@
 
 	:- uses(term_io, [
 		write_term_to_atom/3
+	]).
+
+	:- uses(uri_template(atom), [
+		expand/3 as expand_uri_template/3
 	]).
 
 	:- uses(url(atom), [
@@ -403,8 +407,11 @@
 
 	relative_artifact_uri(File0, Root, RelativeURI) :-
 		normalized_internal_path(File0, File),
-		atom_concat(Root, RelativeURI, File),
-		RelativeURI \== ''.
+		atom_concat(Root, RelativePath, File),
+		RelativePath \== '',
+		split(RelativePath, '/', Segments),
+		expand_uri_template('{/segments*}', [segments-list(Segments)], Path),
+		atom_concat('/', RelativeURI, Path).
 
 	fingerprint_pairs(RuleId, File, Lines, Context, Properties, diagnostics_tool(_Id, _Name, _Version, _InformationURI, ToolProperties), NormalizationContext, [partialFingerprints-PartialFingerprints, fingerprints-Fingerprints]) :-
 		normalized_location_identity(File, NormalizationContext, LocationIdentity),

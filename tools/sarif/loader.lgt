@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,6 +26,7 @@
 	logtalk_load(os(loader)),
 	logtalk_load(reader(loader)),
 	logtalk_load(term_io(loader)),
+	logtalk_load(uri_template(loader)),
 	logtalk_load(url(loader)),
 	logtalk_load(uuid(loader)),
 	logtalk_load(sarif, [optimize(on)])

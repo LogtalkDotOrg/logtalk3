@@ -1178,6 +1178,10 @@ all entities in a report.
 * FIXED: The `ports_profiler` tool `reset/1` predicate also deleted clause
 counts and source locations for unrelated entities.
 
+* FIXED: The `sarif` tool now percent-encodes relative artifact URIs so
+that file names containing spaces, `#`, or other special characters
+resolve correctly.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 

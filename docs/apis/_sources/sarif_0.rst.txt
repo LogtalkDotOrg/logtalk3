@@ -14,8 +14,8 @@ Shared SARIF report generator for tools implementing the diagnostics protocol.
 |    ``logtalk_load(sarif(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:0
-| **Date:** 2026-10-23
+| **Version:** 1:2:1
+| **Date:** 2027-01-02
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -31,6 +31,7 @@ Shared SARIF report generator for tools implementing the diagnostics protocol.
 |    :ref:`reader <reader/0>`
 |    :ref:`term_io <term_io/0>`
 |    :ref:`type <type/0>`
+|    :ref:`uri_template(Representation) <uri_template/1>`
 |    :ref:`url(Representation) <url/1>`
 |    :ref:`user <user/0>`
 |    :ref:`uuid <uuid/0>`

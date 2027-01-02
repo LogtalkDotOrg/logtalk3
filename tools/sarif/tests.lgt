@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:2,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-24,
+		date is 2027-01-02,
 		comment is 'Unit tests for the sarif tool.'
 	]).
 
@@ -333,6 +333,21 @@
 		json_parse(file(ReportFile), JSON),
 		sarif_schema(Schema),
 		json_schema_validate(Schema, JSON).
+
+	test(sarif_relative_uri_01, deterministic) :-
+		object_property(sarif_provenance_fixture, file(_, Directory)),
+		atom_concat(Directory, 'a #1%20?.lgt', File),
+		generate(sarif_provenance_fixture, file(File), atom(Atom), []),
+		json_parse(atom(Atom), {'$schema'-_, version-'2.1.0', runs-[Run]}),
+		sarif_result_uri_ok(Run, 'APP_ROOT', 'a%20%231%2520%3F.lgt').
+
+	test(sarif_relative_uri_02, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		atom_codes(Name, [0'c, 0'a, 0'f, 0xE9, 0'., 0'l, 0'g, 0't]),
+		object_property(sarif_provenance_fixture, file(_, Directory)),
+		atom_concat(Directory, Name, File),
+		generate(sarif_provenance_fixture, file(File), atom(Atom), []),
+		json_parse(atom(Atom), {'$schema'-_, version-'2.1.0', runs-[Run]}),
+		sarif_result_uri_ok(Run, 'APP_ROOT', 'caf%C3%A9.lgt').
 
 	test(sarif_windows_drive_uri_01, deterministic) :-
 		generate(sarif_windows_path_fixture, directory('C:\\Temp\\app'), atom(Atom), []),
