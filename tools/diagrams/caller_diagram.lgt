@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	imports(diagram(Format))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Predicates for generating caller diagrams showing direct and indirect callers of a predicate or a non-terminal.',
 		parameters is [
 			'Format' - 'Graph language file format.'
@@ -45,14 +45,6 @@
 	:- info(predicate/1, [
 		comment is 'Creates a caller diagram for the given predicate using default options. Predicates are specified as ``Entity::Name/Arity``. Non-terminals are specified as ``Entity::Name//Arity``.',
 		argnames is ['QualifiedIndicator']
-	]).
-
-	:- private(pending_caller_/3).
-	:- dynamic(pending_caller_/3).
-	:- mode(pending_caller_(?atom, ?qualified_predicate_indicator, ?nonvar), zero_or_more).
-	:- info(pending_caller_/3, [
-		comment is 'Queue of predicates whose callers have yet to be processed.',
-		argnames is ['Kind', 'QualifiedIndicator', 'Node']
 	]).
 
 	:- uses(list, [
@@ -77,7 +69,7 @@
 		open(OutputPath, write, Stream, [alias(diagram_output_file)]),
 		(	Format::file_header(diagram_output_file, DiagramName, [description(Description)| Options]),
 			Format::graph_header(diagram_output_file, DiagramName, DiagramName, entity, Options),
-			process_callers(Kind, Entity, Indicator, Options),
+			find_callers(Kind, Entity, Indicator, Options),
 			^^output_edges(Options),
 			Format::graph_footer(diagram_output_file, DiagramName, DiagramName, entity, Options),
 			Format::file_footer(diagram_output_file, DiagramName, [description(Description)| Options]) ->
@@ -126,26 +118,21 @@
 			atomic_list_concat([EFunctor, '/', EArity], Name)
 		).
 
-	process_callers(Kind, Entity, Indicator, Options) :-
+	find_callers(Kind, Entity, Indicator, Options) :-
 		^^ground_entity_identifier(Kind, Entity, GroundEntity),
 		Target = GroundEntity::Indicator,
 		^^output_node(Target, Target, target, [], public_predicate, Options),
-		assertz(pending_caller_(Kind, Entity::Indicator, Target)),
-		process_callers(Target, Options).
+		^^option(externals(Externals), Options),
+		^^option(exclude_entities(ExcludedEntities), Options),
+		^^option(exclude_directories(ExcludedDirectories), Options),
+		^^option(exclude_files(ExcludedFiles), Options),
+		find_callers(Kind, Entity::Indicator, Target, Target, Externals, ExcludedEntities, ExcludedDirectories, ExcludedFiles, Options).
 
 	% keep the qualified compiled indicator for reflection separate from
 	% the diagram node, which may be unqualified or a non-terminal
-	process_callers(Target, Options) :-
-		(	retract(pending_caller_(Kind, Predicate, Node)) ->
-			find_callers(Kind, Predicate, Node, Target, Options),
-			process_callers(Target, Options)
-		;	true
-		).
-
-	find_callers(Kind, Predicate, Node, Target, Options) :-
-		^^option(exclude_directories(ExcludedDirectories), Options),
-		caller(Kind, Predicate, CallerKind, Caller),
-		\+ excluded_caller(CallerKind, Caller, ExcludedDirectories),
+	find_callers(Kind, Predicate, Node, Target, Externals, ExcludedEntities, ExcludedDirectories, ExcludedFiles, Options) :-
+		caller(Kind, Predicate, CallerKind, Caller, Externals),
+		included_caller(CallerKind, Caller, ExcludedEntities, ExcludedDirectories, ExcludedFiles),
 		caller_node(CallerKind, Caller, Target, CallerNode, Caption, Type),
 		% a caller can call several predicates, or the same predicate at several sites
 		\+ ^^edge(CallerNode, Node, _, calls_predicate, _),
@@ -153,23 +140,29 @@
 		% only new nodes need to be expanded, even when a call closes a cycle
 		\+ ^^node(CallerNode, _, _, _, _, _),
 		^^output_node(CallerNode, CallerNode, Caption, [], Type, Options),
-		assertz(pending_caller_(CallerKind, Caller, CallerNode)),
+		find_callers(CallerKind, Caller, CallerNode, Target, Externals, ExcludedEntities, ExcludedDirectories, ExcludedFiles, Options),
 		fail.
-	find_callers(_, _, _, _, _).
+	find_callers(_, _, _, _, _, _, _, _, _).
 
-	caller(Kind, Entity::Indicator, Kind, Entity::Caller) :-
+	caller(Kind, Entity::Indicator, Kind, Entity::Caller, _) :-
 		entity_property(Kind, Entity, calls(Indicator, Properties)),
 		memberchk(caller(Caller), Properties),
 		Caller \== Indicator.
-	caller(_, Entity::Indicator, OtherKind, Other::Caller) :-
+	caller(_, Entity::Indicator, OtherKind, Other::Caller, true) :-
 		entity_property(OtherKind, Other, calls(Entity::Indicator, Properties)),
 		Other \= Entity,
 		memberchk(caller(Caller), Properties).
 
-	excluded_caller(Kind, Entity::_, ExcludedDirectories) :-
-		ExcludedDirectories \== [],
-		entity_property(Kind, Entity, file(_, Directory)),
-		^^excluded_directory(Directory, ExcludedDirectories).
+	included_caller(_, _, [], [], []) :-
+		!.
+	included_caller(Kind, Entity::_, ExcludedEntities, ExcludedDirectories, ExcludedFiles) :-
+		\+ member(Entity, ExcludedEntities),
+		(	ExcludedDirectories == [], ExcludedFiles == [] ->
+			true
+		;	entity_property(Kind, Entity, file(Basename, Directory)),
+			atom_concat(Directory, Basename, Path),
+			^^not_excluded_file(Path, Basename, ExcludedDirectories, ExcludedFiles)
+		).
 
 	caller_node(Kind, Entity::Indicator, Target, Node, Caption, Type) :-
 		entity_property(Kind, Entity, defines(Indicator, Properties)),
@@ -196,10 +189,6 @@
 		object_property(Entity, Property).
 	entity_property(category, Entity, Property) :-
 		category_property(Entity, Property).
-
-	reset :-
-		^^reset,
-		retractall(pending_caller_(_, _, _)).
 
 	output_externals(_).
 

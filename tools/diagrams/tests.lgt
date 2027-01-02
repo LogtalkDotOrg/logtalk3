@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -526,9 +526,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:5:2,
+		version is 0:6:0,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-02,
 		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
 	]).
 
@@ -624,13 +624,10 @@
 		dot_dependency_edge('dot_dias/test_library_dependency_diagram.dot', Child, Parent).
 
 	test(dot_library_dependency_alias, true, [cleanup({retractall(logtalk_library_path(diagrams_test_alias, _))})]) :-
-		logtalk::expand_library_path(code_metrics, Metrics),
-		logtalk::expand_library_path(options, Options),
-		{assertz(logtalk_library_path(diagrams_test_alias, Metrics))},
-		library_dependency_diagram(dot)::library(diagrams_test_alias),
-		File = 'dot_dias/diagrams_test_alias_library_dependency_diagram.dot',
-		dot_dependency_edge(File, Metrics, Options),
-		\+ dot_dependency_edge(File, Metrics, Metrics).
+		check_library_alias(library_dependency_diagram(dot), 'dot_dias/diagrams_test_alias_library_dependency_diagram.dot').
+
+	test(dot_library_load_alias, true, [cleanup({retractall(logtalk_library_path(diagrams_test_alias, _))})]) :-
+		check_library_alias(library_load_diagram(dot), 'dot_dias/diagrams_test_alias_library_load_diagram.dot').
 
 	test(dot_directory_dependency_exclude_directories, true) :-
 		os::make_directory_path('dot_dias/project/app/child'),
@@ -716,14 +713,32 @@
 		dot_diagram_output('dot_dias/xref_test_target_token_3_caller_diagram.dot', Output),
 		dot_caller_edge(Output, 'caller_test_grammar::read_pair//2', 'xref_test_source::parse//1').
 
+	test(dot_caller_externals_false, true) :-
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [externals(false)]),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		dot_caller_edge(Output, 'visit_all/1', 'caller_test_tree::walk/1'),
+		dot_caller_edge(Output, 'visit/1', 'visit_all/1'),
+		dot_caller_edge(Output, 'caller_test_tree::walk/1', 'visit/1'),
+		\+ sub_atom(Output, _, _, _, 'caller_test_paths::'),
+		\+ sub_atom(Output, _, _, _, 'caller_test_pair::'),
+		\+ sub_atom(Output, _, _, _, 'caller_test_client::').
+
+	test(dot_caller_exclude_entities, true) :-
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [exclude_entities([caller_test_pair])]),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		dot_caller_edge(Output, 'caller_test_paths::left/1', 'caller_test_tree::walk/1'),
+		\+ sub_atom(Output, _, _, _, 'caller_test_pair::'),
+		\+ sub_atom(Output, _, _, _, 'caller_test_client::').
+
+	test(dot_caller_exclude_files, true) :-
+		object_property(caller_test_paths, file(Path)),
+		check_caller_exclusion(exclude_files([Path])),
+		check_caller_exclusion(exclude_files(['test_objects.lgt'])),
+		check_caller_exclusion(exclude_files([test_objects])).
+
 	test(dot_caller_exclude_directories, true) :-
 		object_property(caller_test_paths, file(_, Directory)),
-		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [exclude_directories([Directory])]),
-		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
-		sub_atom(Output, _, _, _, '"caller_test_tree::walk/1"'),
-		\+ sub_atom(Output, _, _, _, '"caller_test_paths::left/1"'),
-		\+ sub_atom(Output, _, _, _, '"caller_test_pair::both/1"'),
-		\+ sub_atom(Output, _, _, _, ' -> ').
+		check_caller_exclusion(exclude_directories([Directory])).
 
 	test(dot_caller_exclude_category_directory, true) :-
 		category_property(caller_test_grammar, file(_, Directory)),
@@ -881,6 +896,22 @@
 		sub_atom(Output, _, _, _, 'href=\'options_entity_diagram.html\' title=\'Zoom\'').
 
 	% auxiliary predicates
+
+	check_library_alias(Diagram, File) :-
+		logtalk::expand_library_path(code_metrics, Metrics),
+		logtalk::expand_library_path(options, Options),
+		{assertz(logtalk_library_path(diagrams_test_alias, Metrics))},
+		Diagram::library(diagrams_test_alias),
+		dot_dependency_edge(File, Metrics, Options),
+		\+ dot_dependency_edge(File, Metrics, Metrics).
+
+	check_caller_exclusion(Option) :-
+		caller_diagram(dot)::predicate(caller_test_tree::walk/1, [Option]),
+		dot_diagram_output('dot_dias/caller_test_tree_walk_1_caller_diagram.dot', Output),
+		sub_atom(Output, _, _, _, '"caller_test_tree::walk/1"'),
+		\+ sub_atom(Output, _, _, _, '"caller_test_paths::left/1"'),
+		\+ sub_atom(Output, _, _, _, '"caller_test_pair::both/1"'),
+		\+ sub_atom(Output, _, _, _, ' -> ').
 
 	check_library_exclusion(Diagram, File) :-
 		logtalk::expand_library_path(code_metrics, Directory),

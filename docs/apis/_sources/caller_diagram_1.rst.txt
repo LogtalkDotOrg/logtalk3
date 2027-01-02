@@ -17,8 +17,8 @@ Predicates for generating caller diagrams showing direct and indirect callers of
 |    ``logtalk_load(diagrams(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:2
-| **Date:** 2026-12-31
+| **Version:** 1:0:3
+| **Date:** 2027-01-02
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -90,24 +90,7 @@ Protected predicates
 Private predicates
 ------------------
 
-.. index:: pending_caller_/3
-.. _caller_diagram/1::pending_caller_/3:
-
-``pending_caller_/3``
-^^^^^^^^^^^^^^^^^^^^^
-
-Queue of predicates whose callers have yet to be processed.
-
-| **Compilation flags:**
-|    ``dynamic``
-
-| **Template:**
-|    ``pending_caller_(Kind,QualifiedIndicator,Node)``
-| **Mode and number of proofs:**
-|    ``pending_caller_(?atom,?qualified_predicate_indicator,?nonvar)`` - ``zero_or_more``
-
-
-------------
+(no local declarations; see entity ancestors if any)
 
 Operators
 ---------

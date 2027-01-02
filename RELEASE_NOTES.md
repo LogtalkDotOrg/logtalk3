@@ -1104,14 +1104,18 @@ external non-terminals using their compiled predicate indicators.
 callers and show only one edge when a caller invoked multiple predicates
 in the diagram.
 
+* FIXED: The `diagrams` tool `caller_diagram` object now skips callers in
+excluded entities and files and omits external callers when using the
+`externals(false)` option.
+
 * FIXED: The `diagrams` tool now skips directories listed in the
 `exclude_directories/1` option and their sub-directories when generating
 directory and library diagrams recursively. The `rlibrary/2` predicate
 no longer creates empty clusters for excluded libraries in entity diagrams.
 The `caller_diagram` object also skips callers from excluded directories.
 
-* FIXED: The `diagrams` tool could show a library as depending on itself
-when two library aliases referred to the same directory.
+* FIXED: The `diagrams` tool could draw a self-edge in library load and
+dependency diagrams when two aliases referred to the same directory.
 
 * FIXED: The `lgtdoc` tool could document sibling directories with a
 common name prefix and descendants of directories excluded using the

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 1998-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	imports(library_diagram(Format))).
 
 	:- info([
-		version is 2:33:1,
+		version is 2:33:2,
 		author is 'Paulo Moura',
-		date is 2024-04-01,
+		date is 2027-01-02,
 		comment is 'Predicates for generating library loading dependency diagrams.',
 		parameters is ['Format' - 'Graph language file format.'],
 		see_also is [library_dependency_diagram(_), directory_dependency_diagram(_), file_dependency_diagram(_), entity_diagram(_)]
@@ -68,24 +68,24 @@
 		^^remember_included_library(Library, Directory),
 		fail.
 	% second, output edges for all libraries loaded by files in this library
-	output_library(Library, Directory, Options) :-
+	output_library(_, Directory, Options) :-
 		^^option(exclude_libraries(ExcludedLibraries), Options),
 		% any Logtalk or Prolog library file may load other files
 		(	logtalk::loaded_file_property(File, directory(Directory))
 		;	modules_diagram_support::loaded_file_property(File, directory(Directory))
 		),
-		% look for a file in another library that have this file as parent
+		% look for a file in another library that has this file as parent
 		(	logtalk::loaded_file_property(Other, parent(File)),
 			logtalk::loaded_file_property(Other, library(OtherLibrary)),
-			Library \== OtherLibrary,
 			\+ member(OtherLibrary, ExcludedLibraries),
 			logtalk::loaded_file_property(Other, directory(OtherDirectory))
 		;	modules_diagram_support::loaded_file_property(Other, parent(File)),
 			modules_diagram_support::loaded_file_property(Other, directory(OtherDirectory)),
-			OtherDirectory \== Directory,
 			% not a Logtalk generated intermediate Prolog file
 			\+ logtalk::loaded_file_property(_, target(Other))
 		),
+		% different library aliases can refer to the same directory
+		OtherDirectory \== Directory,
 		% edge not previously recorded
 		\+ ^^edge(Directory, OtherDirectory, _, _, _),
 		(	logtalk::loaded_file_property(Other, library(OtherLibrary)) ->
