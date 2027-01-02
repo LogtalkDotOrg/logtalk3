@@ -734,7 +734,7 @@ Enumerates, by backtracking, all library sub-libraries.
 ``rlibrary_scores/3``
 ^^^^^^^^^^^^^^^^^^^^^
 
-Collects one score per selected directory in a recursive library scan.
+Collects one score per selected library in a recursive library scan.
 
 | **Compilation flags:**
 |    ``static``

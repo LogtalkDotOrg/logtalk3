@@ -29,6 +29,7 @@
 	logtalk_load(tool_diagnostics(loader)),
 	logtalk_load([dead_code_scanner, dead_code_scanner_messages], [source_data(on), debug(on)]),
 	logtalk_load(test_entities, [source_data(on), unknown_entities(silent)]),
+	logtalk_load('test_files/dcs_test_module.pl', [source_data(on), optimize(on)]),
 	logtalk_load(lgtunit(loader), [source_data(on), optimize(on)]),
 	logtalk_load(tests, [hook(lgtunit), optimize(on)]),
 	tests::run

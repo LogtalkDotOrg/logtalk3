@@ -1155,9 +1155,9 @@ now fails for unknown entities instead of returning a score of zero.
 * FIXED: The `code_metrics` tool now counts each directory once in recursive
 library scans even when multiple library aliases refer to it.
 
-* FIXED: The `code_metrics` tool could ignore `exclude_files/1` when
-scanning all loaded entities. File exclusions without an extension now
-also match Prolog modules compiled as objects.
+* FIXED: The `code_metrics` and `dead_code_scanner` tools could ignore
+`exclude_files/1` when scanning all loaded entities. File exclusions
+without an extension now also match Prolog modules compiled as objects.
 
 * FIXED: The `code_metrics` tool `entity/1` predicate now warns and fails
 for an unknown compound entity identifier instead of raising a protocol
@@ -1175,6 +1175,13 @@ target when a sub-directory contained multiple loaded files.
 * FIXED: The `dead_code_scanner` tool could report duplicate findings
 during recursive library scans when several library aliases referred
 to the same directory.
+
+* FIXED: The `dead_code_scanner` tool ignored `waive_findings/1` when
+printing findings and when querying `predicate/3` and `predicates/3`.
+
+* FIXED: The `dead_code_scanner` tool could report medium confidence for
+dead predicates in included files even when the enclosing entity was
+compiled using the `optimize(on)` option.
 
 * FIXED: The `dead_code_scanner` tool preflight checks now warn on missing
 source data only for files explicitly loaded with `source_data(off)`. This

@@ -24,9 +24,9 @@
 	imports((tool_diagnostics_common, options))).
 
 	:- info([
-		version is 0:18:8,
+		version is 0:18:9,
 		author is 'Barry Evans and Paulo Moura',
-		date is 2027-01-01,
+		date is 2027-01-02,
 		comment is 'A tool for detecting *likely* dead code in compiled Logtalk entities and Prolog modules compiled as objects.',
 		remarks is [
 			'Dead code' - 'A predicate or non-terminal that is not called (directly or indirectly) by any scoped predicate or non-terminal. These predicates and non-terminals are not used, cannot be called without breaking encapsulation, and are thus considered dead code.',
@@ -249,8 +249,7 @@
 
 	target_finding(Target, Finding, Options) :-
 		target_entity(Target, Kind, Entity, Options),
-		dead_code_finding(Kind, Entity, Finding, Options),
-		\+ waived_finding(Finding, Options).
+		dead_code_finding(Kind, Entity, Finding, Options).
 
 	target_diagnostic(Target, Diagnostic, Options) :-
 		target_finding(Target, Finding, Options),
@@ -259,7 +258,7 @@
 	predicates(Entity, Predicates, UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
-		(	setof(Predicate, predicate(Entity, Predicate, Options), Predicates) ->
+		(	setof(Predicate, entity_predicate(Entity, Predicate, Options), Predicates) ->
 			true
 		;	Predicates = []
 		).
@@ -270,50 +269,42 @@
 	predicate(Entity, Predicate, UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
-		\+ (atom(Entity), current_protocol(Entity)),
-		predicate(Entity, Predicate, _, _, Options).
+		entity_predicate(Entity, Predicate, Options).
 
 	predicate(Entity, Predicate) :-
 		predicate(Entity, Predicate, []).
 
-	predicate(Entity, Predicate, File, Lines, Options) :-
-		local_dead_predicate(Entity, Predicate, File, Lines, Options).
-	predicate(Entity, Predicate, File, Lines, Options) :-
-		unused_uses_resource(Entity, _Object, Predicate, File, Lines, Options).
-	predicate(Entity, Predicate, File, Lines, Options) :-
-		unused_use_module_resource(Entity, _Module, Predicate, File, Lines, Options).
+	entity_predicate(Entity, Predicate, Options) :-
+		target_finding(entity(Entity), dead_predicate(_, _, _, _, _, Predicate, _, _), Options).
+
+	dead_code_finding(Kind, Entity, Finding, Options) :-
+		^^option(waive_findings(WaivedFindings), Options),
+		entity_analysis_settings(Entity, SourceData, Optimize),
+		finding(Class, Entity, Predicate, File, Lines, ExtraProperties, Options),
+		(	Class == local_dead_code,
+			Optimize == off ->
+			Confidence = medium
+		;	Confidence = high
+		),
+		Properties = [source_data(SourceData), optimize(Optimize)| ExtraProperties],
+		Finding = dead_predicate(Class, Confidence, Properties, Kind, Entity, Predicate, File, Lines),
+		\+ member(Finding, WaivedFindings).
 
 	% local predicates not called, directly or indirectly, by scoped predicates
-	dead_code_finding(Kind, Entity, dead_predicate(Class, Confidence, Properties, Kind, Entity, Predicate, File, Lines), Options) :-
-		local_dead_predicate(Entity, Predicate, File, Lines, Options),
-		Class = local_dead_code,
-		local_dead_code_confidence(Entity, File, Confidence),
-		finding_properties(Class, Entity, File, [], Properties).
-	dead_code_finding(Kind, Entity, dead_predicate(Class, Confidence, Properties, Kind, Entity, Predicate, File, Lines), Options) :-
-		unused_uses_resource(Entity, Object, Predicate, File, Lines, Options),
-		Class = unused_uses_resource,
-		Confidence = high,
-		finding_properties(Class, Entity, File, [resource(Object)], Properties).
-	dead_code_finding(Kind, Entity, dead_predicate(Class, Confidence, Properties, Kind, Entity, Predicate, File, Lines), Options) :-
-		unused_use_module_resource(Entity, Module, Predicate, File, Lines, Options),
-		Class = unused_use_module_resource,
-		Confidence = high,
-		finding_properties(Class, Entity, File, [module(Module)], Properties).
+	finding(local_dead_code, Entity, Predicate, File, Lines, [], Options) :-
+		local_dead_predicate(Entity, Predicate, File, Lines, Options).
+	finding(unused_uses_resource, Entity, Predicate, File, Lines, [resource(Object)], Options) :-
+		unused_uses_resource(Entity, Object, Predicate, File, Lines, Options).
+	finding(unused_use_module_resource, Entity, Predicate, File, Lines, [module(Module)], Options) :-
+		unused_use_module_resource(Entity, Module, Predicate, File, Lines, Options).
 
-	finding_properties(_Class, Entity, File, ExtraProperties, [source_data(SourceData), optimize(Optimize)| ExtraProperties]) :-
-		entity_analysis_settings(Entity, File, SourceData, Optimize).
-
-	local_dead_code_confidence(Entity, File, high) :-
-		entity_analysis_settings(Entity, File, _SourceData, on),
-		!.
-	local_dead_code_confidence(_Entity, _File, medium).
-
-	entity_analysis_settings(Entity, File, SourceData, Optimize) :-
+	entity_analysis_settings(Entity, SourceData, Optimize) :-
 		(	entity_property(Entity, source_data) ->
 			SourceData = on
 		;	SourceData = off
 		),
-		(	loaded_file_property(File, mode(optimal)) ->
+		(	entity_property(Entity, file(File)),
+			loaded_file_property(File, mode(optimal)) ->
 			Optimize = on
 		;	Optimize = off
 		).
@@ -736,16 +727,14 @@
 	target_entity(all, Kind, Entity, Options) :-
 		^^option(exclude_entities(ExcludedEntities), Options),
 		^^option(exclude_directories(ExcludedDirectories), Options),
+		^^option(exclude_files(ExcludedFiles), Options),
 		(	current_object(Entity),
 			Kind = object
 		;	current_category(Entity),
 			Kind = category
 		),
 		\+ member(Entity, ExcludedEntities),
-		\+ (	ExcludedDirectories \== [],
-			entity_property(Entity, file(_, Directory)),
-			excluded_directory(Directory, ExcludedDirectories)
-		).
+		included_entity_file(Entity, ExcludedDirectories, ExcludedFiles).
 
 	target_entity(entity(Entity), Kind, Entity, _Options) :-
 		(	current_object(Entity) ->
@@ -758,6 +747,16 @@
 	target_entity(Target, Kind, Entity, Options) :-
 		target_file(Target, Path, Options),
 		file_entity(Path, Kind, Entity, Options).
+
+	included_entity_file(_, [], []) :-
+		!.
+	included_entity_file(Entity, ExcludedDirectories, ExcludedFiles) :-
+		(	entity_property(Entity, file(Basename, Directory)) ->
+			\+ excluded_directory(Directory, ExcludedDirectories),
+			atom_concat(Directory, Basename, File),
+			not_excluded_file(ExcludedFiles, File, Basename)
+		;	true
+		).
 
 	target_file(file(Source), Path, _Options) :-
 		locate_file(Source, Path).
@@ -953,23 +952,17 @@
 		^^option(exclude_predicates(ExcludedPredicates), Options),
 		memberchk(Predicate, ExcludedPredicates).
 
-	waived_finding(Finding, Options) :-
-		^^option(waive_findings(WaivedFindings), Options),
-		\+ \+ member(Finding, WaivedFindings).
-
-	not_excluded_file([], _, _).
-	not_excluded_file([ExcludedFile| ExcludedFiles], Path, Basename) :-
-		% files in the exclusion list may be given by full path or by basename
-		\+ member(Path, [ExcludedFile| ExcludedFiles]),
-		\+ member(Basename, [ExcludedFile| ExcludedFiles]),
-		% files in the exclusion list may be given with or without extension
-		\+ (	file_type_extension(logtalk, Extension),
-				atom_concat(Source, Extension, Path),
-				member(Source, [ExcludedFile| ExcludedFiles])
-		),
-		\+ (	file_type_extension(logtalk, Extension),
-				atom_concat(Source, Extension, Basename),
-				member(Source, [ExcludedFile| ExcludedFiles])
+	not_excluded_file([], _, _) :-
+		!.
+	not_excluded_file(ExcludedFiles, Path, Basename) :-
+		% files may be listed by full path or basename, with or without extension
+		\+ member(Path, ExcludedFiles),
+		\+ member(Basename, ExcludedFiles),
+		\+ (	file_type_extension(source, Extension),
+				(	atom_concat(Source, Extension, Path)
+				;	atom_concat(Source, Extension, Basename)
+				),
+				member(Source, ExcludedFiles)
 		).
 
 	fix_option(exclude_directories(Directories0), exclude_directories(Directories)) :-

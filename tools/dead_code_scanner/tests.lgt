@@ -24,7 +24,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:13:0,
+		version is 0:14:0,
 		author is 'Barry Evans and Paulo Moura',
 		date is 2027-01-02,
 		comment is 'Unit tests for the "dead_code_scanner" tool.'
@@ -35,10 +35,10 @@
 		diagnostics_summary/2, diagnostics_summary/3,
 		diagnostics_preflight/2, diagnostics_preflight/3,
 		predicates/2, predicates/3, predicate/2, predicate/3,
-		all/0,
+		all/0, all/1,
 		rlibrary/1, library/1,
 		rdirectory/2, rdirectory/1, directory/1,
-		file/1,
+		file/1, file/2,
 		entity/2, entity/1
 	]).
 
@@ -129,6 +129,17 @@
 		assertion(Predicates == [
 			dead_predicate_1/0, dead_predicate_2/0, dead_predicate_3/0
 		]).
+
+	test(dcs_waive_findings, deterministic) :-
+		Options = [waive_findings([dead_predicate(local_dead_code, high, _, object, dcs_test_module, unused/0, _, _)])],
+		predicates(dcs_test_module, Predicates, Options),
+		assertion(Predicates == [included/0]),
+		findall(Predicate, predicate(dcs_test_module, Predicate, Options), Enumerated),
+		assertion(Enumerated == [included/0]),
+		retractall(reported_predicate(_)),
+		file(dcs_test_module, Options),
+		findall(Predicate, reported_predicate(Predicate), Reported),
+		assertion(Reported == [included/0]).
 
 	test(dcs_finding_entity_01, deterministic) :-
 		setof(Diagnostic, diagnostic(entity(category), Diagnostic), Diagnostics),
@@ -418,6 +429,29 @@
 		assertion(dead_code_scanner<<rlibrary_path(Root, Included, Options)),
 		\+ dead_code_scanner<<rlibrary_path(Root, Excluded, Options).
 
+	test(dcs_diagnostic_all_exclude_file, deterministic) :-
+		object_property(dcs_test_module, file(File)),
+		Options = [exclude_files([File])],
+		diagnostics(all, Diagnostics, Options),
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, stand_alone_prototype), _, _, _), Diagnostics)),
+		\+ member(diagnostic(_, _, _, _, context(object, dcs_test_module), _, _, _), Diagnostics),
+		retractall(reported_predicate(_)),
+		all(Options),
+		\+ reported_predicate(_).
+
+	test(dcs_diagnostic_directory_exclude_module, deterministic) :-
+		object_property(dcs_test_module, file(Basename, Directory)),
+		atom_concat(Directory, Basename, File),
+		atom_concat(Directory, dcs_test_module, Path),
+		diagnostics(directory(Directory), Diagnostics),
+		assertion(member(diagnostic(local_dead_code, _, _, _, context(object, dcs_test_module), _, _, _), Diagnostics)),
+		forall(
+			member(Excluded, [File, Basename, Path, dcs_test_module]),
+			(	diagnostics(directory(Directory), Filtered, [exclude_files([Excluded])]),
+				assertion(Filtered == [])
+			)
+		).
+
 	test(dcs_diagnostic_all_exclude_directory, deterministic) :-
 		object_property(stand_alone_prototype, file(_, Directory)),
 		Options = [exclude_directories([Directory])],
@@ -588,11 +622,23 @@
 		assertion(member(finding_properties(FindingProperties), Properties)),
 		assertion(member(optimize(on), FindingProperties)).
 
+	test(dcs_local_dead_code_confidence_include, deterministic) :-
+		once(object_property(dcs_test_module, defines(included/0, Properties))),
+		memberchk(include(File), Properties),
+		memberchk(lines(Start, End), Properties),
+		diagnostics(entity(dcs_test_module), Diagnostics),
+		assertion(member(diagnostic(local_dead_code, warning, high, _, context(object, dcs_test_module), File, Start-End, [
+			finding_properties([source_data(on), optimize(on)]), entity_kind(object), entity(dcs_test_module), predicate(included/0)
+		]), Diagnostics)).
+
 	% suppress all messages from the "dead_code_scanner"
 	% component to not pollute the unit tests output
 
 	:- private(preflight_warning/1).
 	:- dynamic(preflight_warning/1).
+
+	:- private(reported_predicate/1).
+	:- dynamic(reported_predicate/1).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
@@ -600,6 +646,8 @@
 	logtalk::message_hook(Message, _Kind, dead_code_scanner, _Tokens) :-
 		Message = missing_analysis_prerequisite(_, _),
 		assertz(preflight_warning(Message)).
+	logtalk::message_hook(dead_predicate(_, _, _, object, dcs_test_module, Predicate, _, _), warning, dead_code_scanner, _Tokens) :-
+		assertz(reported_predicate(Predicate)).
 	logtalk::message_hook(_Message, _Kind, dead_code_scanner, _Tokens).
 
 	test_directories(Root, Directory) :-
