@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2026-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	implements(mutator_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-03-20,
+		date is 2027-01-01,
 		comment is 'Mutator common predicate utilities.'
 	]).
 
@@ -196,22 +196,16 @@
 		logtalk::print_message(information, mutation_testing, mutated_term(Mutator, Original, Mutation, Variables, File, StartLine-EndLine)).
 	print_mutation(false, _Original, _Mutation).
 
-	target_predicate((Head :- _Body), Entity, Predicate) :-
-		!,
-		target_predicate(Head, Entity, Predicate).
-	target_predicate((Head, _ --> _Body), Entity, Predicate) :-
-		!,
-		target_predicate(Head, Entity, Predicate).
-	target_predicate((Head --> _Body), Entity, Predicate) :-
-		!,
-		target_predicate(Head, Entity, Predicate).
-	target_predicate(Head, Entity, Predicate) :-
+	target_predicate(Term, Entity, Predicate) :-
 		logtalk_load_context(entity_identifier, Entity),
-		once((
-			Predicate = Name/Arity
-		;   Predicate = Name//Arity
-		)),
-		functor(Head, Name, Arity).
+		(   Term = (Head :- _) ->
+			template_matches_predicate_(Head, predicate, Predicate)
+		;   Term = ((Head, _) --> _) ->
+			template_matches_predicate_(Head, non_terminal, Predicate)
+		;   Term = (Head --> _) ->
+			template_matches_predicate_(Head, non_terminal, Predicate)
+		;   template_matches_predicate_(Term, predicate, Predicate)
+		).
 
 	target_predicate_clause_index(Term, Entity, Predicate, ClauseIndex) :-
 		target_predicate(Term, Entity, Predicate),

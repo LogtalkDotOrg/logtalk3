@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2026-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:4:2,
+		version is 1:4:3,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'Mutation testing tool.'
 	]).
 
@@ -698,9 +698,14 @@
 
 	build_mutants([], _, _, _, Mutants, Mutants).
 	build_mutants([Predicate| Predicates], Entity, Mutators, Limit, Mutants0, Mutants) :-
-		(   entity_defines(Entity, Predicate, Properties) ->
+		(   Predicate = Functor//Arity ->
+			ExtendedArity is Arity + 2,
+			CompiledPredicate = Functor/ExtendedArity
+		;   CompiledPredicate = Predicate
+		),
+		(   entity_defines(Entity, CompiledPredicate, Properties) ->
 			true
-		;   entity_declares(Entity, Predicate, Properties)
+		;   entity_declares(Entity, CompiledPredicate, Properties)
 		),
 		(   member(number_of_clauses(NumberOfClauses), Properties) ->
 			true
@@ -1207,28 +1212,16 @@
 		nl(Stream),
 		!.
 
-	stryker_json_report(report(_Container, Reports), JSON) :-
-		valid(list, Reports),
-		!,
-		container_reports_file_results(Reports, FileResults0),
+	stryker_json_report(Report, json(Pairs)) :-
+		(   Report = report(_Container, Reports) ->
+			valid(list, Reports)
+		;   Reports = [Report]
+		),
+		container_reports_file_results(Reports, 1, FileResults0),
 		merge_file_results(FileResults0, MergedFileResults),
 		file_results_pairs(MergedFileResults, FilePairs),
 		container_thresholds(Reports, High, Low),
-		report_json_pairs(MergedFileResults, FilePairs, High, Low, Pairs),
-		JSON = json(Pairs).
-	stryker_json_report(report(Entity, summary(_Total, _Killed, _Survived, _Untested, _Timeout, _NoCoverage, _Errors, _Score, Threshold, _Passed), Results), JSON) :-
-		report_file_result(report(Entity, summary(_, _, _, _, _, _, _, _, Threshold, _), Results), FileResult),
-		FileResult = file_result(File, Language, Source, Mutants),
-		High is max(0, min(100, round(Threshold))),
-		FilePairs = [
-			File-json([
-				'language'-Language,
-				'source'-Source,
-				'mutants'-Mutants
-			])
-		],
-		report_json_pairs([FileResult], FilePairs, High, 0, Pairs),
-		JSON = json(Pairs).
+		report_json_pairs(MergedFileResults, FilePairs, High, Low, Pairs).
 
 	report_json_pairs(FileResults, FilePairs, High, Low, [
 		'$schema'-'https://git.io/mutation-testing-schema',
@@ -1332,7 +1325,7 @@
 		atomic_list_concat([Major, Minor, Patch], '.', Version).
 
 	system_json(json([
-		'ci'-CI,
+		'ci'- @CI,
 		'os'-json([
 			'platform'-Platform
 		])
@@ -1366,15 +1359,12 @@
 		!.
 	ci_environment(false).
 
-	container_reports_file_results([], []).
-	container_reports_file_results([Report| Reports], [FileResult| FileResults]) :-
-		report_file_result(Report, FileResult),
-		container_reports_file_results(Reports, FileResults).
-
-	report_file_result(report(Entity, _Summary, Results), file_result(File, logtalk, Source, Mutants)) :-
+	container_reports_file_results([], _, []).
+	container_reports_file_results([report(Entity, _Summary, Results)| Reports], Index, [file_result(File, logtalk, Source, Mutants)| FileResults]) :-
 		entity_file(Entity, File),
 		file_source(File, Source),
-		results_mutants_json(Results, Mutants).
+		results_mutants_json(Results, Index, NextIndex, Mutants),
+		container_reports_file_results(Reports, NextIndex, FileResults).
 
 	file_source(File, Source) :-
 		(   catch(read_file_codes(File, Codes), _, fail) ->
@@ -1395,10 +1385,12 @@
 			read_stream_codes(Stream, Rest)
 		).
 
-	results_mutants_json([], []).
-	results_mutants_json([mutant_result(Index, Mutant, Status)| Results], [JSONMutant| JSONMutants]) :-
-		mutant_json(Index, Mutant, Status, JSONMutant),
-		results_mutants_json(Results, JSONMutants).
+	% mutant indexes restart for each entity but JSON IDs must be unique across the report
+	results_mutants_json([], Index, Index, []).
+	results_mutants_json([mutant_result(_, Mutant, Status)| Results], Index0, Index, [JSONMutant| JSONMutants]) :-
+		mutant_json(Index0, Mutant, Status, JSONMutant),
+		Index1 is Index0 + 1,
+		results_mutants_json(Results, Index1, Index, JSONMutants).
 
 	mutant_json(Index, Mutant, Status, json(Pairs)) :-
 		normalize_mutant(Mutant, Entity, Predicate, Target, Mutator, Occurrence),
@@ -1458,13 +1450,11 @@
 		;   StartLine = 1,
 			EndLine = 1
 		),
-		(   StartLine == EndLine ->
-			EndLineForJSON is EndLine + 1
-		;   EndLineForJSON = EndLine
-		),
+		% the end position is exclusive
+		EndLineForJSON is EndLine + 1,
 		Location = json([
-			'start'-json(['line'-StartLine, 'column'-0]),
-			'end'-json(['line'-EndLineForJSON, 'column'-0])
+			'start'-json(['line'-StartLine, 'column'-1]),
+			'end'-json(['line'-EndLineForJSON, 'column'-1])
 		]).
 
 	container_thresholds([], 0, 0).

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2026-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -128,6 +128,9 @@
 
 :- object(mt_dcg_sample).
 
+	:- public(dcg_multi/0).
+	dcg_multi.
+
 	:- public(dcg_multi//0).
 	dcg_multi --> [a].
 	dcg_multi --> [b].
@@ -140,6 +143,10 @@
 
 	:- public(dcg_guard//0).
 	dcg_guard --> [N], {N > 0}.
+
+	:- public(dcg_guard/0).
+	dcg_guard :-
+		dcg_guard_check.
 
 	:- public(dcg_guard_check/0).
 	dcg_guard_check :-

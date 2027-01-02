@@ -1164,6 +1164,17 @@ of parametric objects and categories.
 in library and directory campaigns. The `include_entities/1` and
 `exclude_entities/1` options now accept parametric objects and categories.
 
+* FIXED: The `mutation_testing` tool failed to discover mutants for
+non-terminals and entities defining them. The `fail_insertion` and
+`body_goal_negation` mutators also treated grammar rules as facts.
+
+* FIXED: The `mutation_testing` tool could mutate a predicate instead of
+a non-terminal with the same name and arity, or vice versa.
+
+* FIXED: The `mutation_testing` tool JSON reports now use one-based
+positions, a boolean `system.ci` value, and unique mutant IDs across
+all entities in a report.
+
 * FIXED: The `ports_profiler` tool `reset/1` predicate also deleted clause
 counts and source locations for unrelated entities.
 

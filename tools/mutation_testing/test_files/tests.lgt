@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  This file is part of Logtalk <https://logtalk.org/>
-%  SPDX-FileCopyrightText: 2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-FileCopyrightText: 2026-2027 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
 %  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2026-12-31,
+		date is 2027-01-01,
 		comment is 'Unit tests for the "mutation_testing" tool.'
 	]).
 
@@ -81,6 +81,13 @@
 		mutation_testing::predicate_mutants(mt_fail_insertion, a/0, Mutants, [mutators([fail_insertion])]),
 		length(Mutants, Length).
 
+	test(mt_predicate_mutants_4_03, deterministic(Clauses == [1, 1, 2, 2, 3, 3, 4, 4])) :-
+		mutation_testing::predicate_mutants(mt_dcg_sample, dcg_multi//0, Mutants, [mutators([fail_insertion]), max_mutations_per_mutator(all)]),
+		findall(Clause, member(mutant(mt_dcg_sample, dcg_multi//0, clause(Clause), fail_insertion, _), Mutants), Clauses).
+
+	test(mt_predicate_mutants_4_04, deterministic(Mutants == [])) :-
+		mutation_testing::predicate_mutants(mt_dcg_sample, dcg_multi//0, Mutants, [mutators([body_goal_negation])]).
+
 	% entity_mutants/2 tests
 
 	test(mt_entity_mutants_2_01, deterministic(Mutants \== [])) :-
@@ -95,6 +102,11 @@
 	test(mt_entity_mutants_3_01, subsumes(mutant(mt_other_sample, _, _, fail_insertion, _), Mutant)) :-
 		mutation_testing::entity_mutants(mt_other_sample, Mutants, [mutators([fail_insertion])]),
 		memberchk(Mutant, Mutants).
+
+	test(mt_entity_mutants_3_02, deterministic) :-
+		mutation_testing::entity_mutants(mt_dcg_sample, Mutants, [mutators([fail_insertion]), max_mutations_per_mutator(1)]),
+		memberchk(mutant(mt_dcg_sample, dcg_multi//0, clause(1), fail_insertion, 1), Mutants),
+		memberchk(mutant(mt_dcg_sample, dcg_multi_check/1, clause(1), fail_insertion, 1), Mutants).
 
 	test(mt_entity_mutants_occurrence_01, deterministic(Mutants == [mutant(mt_other_sample, check/1, clause(1), fail_insertion, 1), mutant(mt_other_sample, check/1, clause(1), fail_insertion, 2)])) :-
 		mutation_testing::entity_mutants(mt_other_sample, Mutants, [mutators([fail_insertion])]).
@@ -346,6 +358,18 @@
 		assertion(mt_dcg_sample::dcg_multi_check(a)),
 		logtalk_load(test_entities, [reload(always), source_data(on)]),
 		assertion(mt_dcg_sample::dcg_multi_check(b)).
+
+	test(mt_mutator_fail_insertion_dcg_02, deterministic) :-
+		load_with_hook(fail_insertion(mt_dcg_sample, dcg_multi//0, 1, 1, false)),
+		assertion(mt_dcg_sample::dcg_multi),
+		assertion(\+ mt_dcg_sample::dcg_multi_check(a)),
+		logtalk_load(test_entities, [reload(always), source_data(on)]).
+
+	test(mt_mutator_fail_insertion_dcg_03, deterministic) :-
+		load_with_hook(fail_insertion(mt_dcg_sample, dcg_guard/0, 1, 1, false)),
+		assertion(\+ mt_dcg_sample::dcg_guard),
+		assertion(mt_dcg_sample::dcg_guard_check),
+		logtalk_load(test_entities, [reload(always), source_data(on)]).
 
 	test(mt_mutator_body_goal_negation_01, deterministic) :-
 		load_with_hook(body_goal_negation(mt_sample, check/1, 1, 1, false)),
@@ -675,34 +699,60 @@
 		JSON = json(Pairs),
 		assertion(memberchk('$schema'-'https://git.io/mutation-testing-schema', Pairs)),
 		assertion(memberchk('schemaVersion'-'2', Pairs)),
-		assertion(memberchk('thresholds'-json(Thresholds), Pairs)),
+		memberchk('thresholds'-json(Thresholds), Pairs),
 		assertion(memberchk('high'-_, Thresholds)),
 		assertion(memberchk('low'-_, Thresholds)),
-		assertion(memberchk('projectRoot'-ProjectRoot, Pairs)),
+		memberchk('projectRoot'-ProjectRoot, Pairs),
 		assertion(ProjectRoot \== ''),
-		assertion(memberchk('files'-json(FilePairs), Pairs)),
-		assertion(memberchk('framework'-json(FrameworkPairs), Pairs)),
+		memberchk('files'-json(FilePairs), Pairs),
+		memberchk('framework'-json(FrameworkPairs), Pairs),
 		assertion(memberchk('name'-'Logtalk "mutation_testing" tool', FrameworkPairs)),
 		assertion(memberchk('version'-_, FrameworkPairs)),
-		assertion(memberchk('system'-json(SystemPairs), Pairs)),
-		assertion(memberchk('ci'-_, SystemPairs)),
-		assertion(memberchk('os'-json(OSPairs), SystemPairs)),
+		memberchk('system'-json(SystemPairs), Pairs),
+		memberchk('ci'-CI, SystemPairs),
+		assertion(memberchk(CI, [@true, @false])),
+		memberchk('os'-json(OSPairs), SystemPairs),
 		assertion(memberchk('platform'-_, OSPairs)),
 		FilePairs = [File-FileReport| _],
 		assertion(File \== ''),
 		FileReport = json(FileReportPairs),
 		assertion(memberchk('language'-_, FileReportPairs)),
 		assertion(memberchk('source'-_, FileReportPairs)),
-		assertion(memberchk('mutants'-Mutants, FileReportPairs)),
-		assertion(Mutants \== []),
-		Mutants = [json(MutantPairs)| _],
+		memberchk('mutants'-[json(MutantPairs)], FileReportPairs),
+		memberchk('location'-json(Location), MutantPairs),
+		memberchk('start'-json(Start), Location),
+		memberchk('end'-json(End), Location),
+		once(object_property(mt_sample, defines(check/1, Properties))),
+		memberchk(lines(FirstLine, LastLine), Properties),
+		EndLine is LastLine + 1,
+		assertion(memberchk('line'-FirstLine, Start)),
+		assertion(memberchk('line'-EndLine, End)),
+		assertion(memberchk('column'-1, Start)),
+		assertion(memberchk('column'-1, End)),
 		assertion(memberchk('description'-_, MutantPairs)),
 		assertion(memberchk('replacement'-_, MutantPairs)),
 		(   report_schema_available(SchemaPath) ->
-			assertion(json_schema::parse(file(SchemaPath), Schema)),
+			json_schema::parse(file(SchemaPath), Schema),
 			assertion(json_schema::validate(Schema, JSON))
 		;   true
 		).
+
+	test(mt_format_report_json_01, deterministic) :-
+		loaded_test_directory(Directory),
+		Summary = summary(1, 1, 0, 0, 0, 0, 0, 100.0, 0.0, true),
+		Reports = [
+			report(mt_sample, Summary, [mutant_result(1, mutant(mt_sample, check/1, clause(1), fail_insertion, 1), killed)]),
+			report(mt_other_sample, Summary, [mutant_result(1, mutant(mt_other_sample, check/1, clause(1), fail_insertion, 1), killed)])
+		],
+		^^set_text_output(json_report, ''),
+		mutation_testing::format_report(json_report, json, report(directory(Directory), Reports)),
+		^^text_output_contents(json_report, Chars),
+		json(list, dash, atom)::parse(chars(Chars), json(Pairs)),
+		memberchk('files'-json([_-json(FilePairs)]), Pairs),
+		memberchk('mutants'-[json(First), json(Second)], FilePairs),
+		memberchk('id'-FirstId, First),
+		memberchk('id'-SecondId, Second),
+		assertion(FirstId \== SecondId).
 
 	test(mt_report_file_name_option_01, deterministic(os::file_exists(Report))) :-
 		^^suppress_text_output,
